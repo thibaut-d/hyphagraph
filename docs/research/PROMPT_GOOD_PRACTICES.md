@@ -222,13 +222,13 @@ cover distinct cases — not two instances of the same case.
 
 **Good example pair:**
 - A positive finding with `finding_polarity: supports`
-- A null or negative finding with `finding_polarity: contradicts`
+- A null finding with `finding_polarity: neutral`
 
 **What external implementations do:** HyperGraphRAG and Hyper-RAG use minimal examples
 (often one). GraphRAG uses slightly richer examples but focuses on format rather than
 edge cases. HyphaGraph's batch prompt is notable for covering:
 - Combination therapy (two agents in one relation)
-- A null finding (`contradicts` polarity with a `causes` relation type)
+- A null safety finding (`neutral` polarity with a `causes` relation type)
 - A mechanism/background statement (`statement_kind: background`)
 - A hypothesis (`finding_polarity: uncertain`)
 
@@ -337,19 +337,25 @@ to participants." The mechanism sentence is `background`.
 
 **Rule:** If the source reports that a tested relation was not found, did not reach
 significance, or produced mixed results, still extract the relation — set
-`finding_polarity` to `contradicts` or `mixed` instead of omitting it.
+`finding_polarity` to `neutral`, `uncertain` or `mixed` instead of omitting it. Reserve
+`contradicts` for evidence against the relation.
 
 **Why:** SciFact's `REFUTES` label exists precisely because negative evidence matters.
-A null finding for a drug side effect is as informative as a positive one. Omitting
+A null finding for a drug side effect is informative too, but how much depends on its
+precision: 0 events in 30 patients is still compatible with a risk of about 10%. Omitting
 null findings produces a systematically optimistic knowledge graph.
 
 **Specific pattern for safety findings:**
 ```
-For side-effect findings where no significant difference is found versus control:
-- Use relation_type "causes" with finding_polarity "contradicts"
-- Do NOT use "other"
+For side-effect findings on a named harm, use relation_type "causes", never "other":
+- more of the harm, significant or interval excluding no increase: "supports"
+- no significant difference, or no event: "neutral", with the printed figures
+- source states that a clinically important increase is ruled out: "contradicts"
+- raw counts only, without test, interval or conclusion: "uncertain", with both arms' counts
+- significantly less of the harm than the comparator: relation_type "decreases_risk"
+The model never calculates an interval or chooses a clinical threshold.
 Example: "no significant increase in nausea compared to placebo"
-→ causes(agent=drug, target=nausea, control_group=placebo), finding_polarity=contradicts
+→ causes(agent=drug, target=nausea, control_group=placebo), finding_polarity=neutral
 ```
 
 ---
@@ -580,7 +586,7 @@ failure or HyphaGraph production incident:
 | Inventing relation types | Breaks downstream parser | Use only the fixed enum, fallback to `other` |
 | Creating entities for metadata | Inflates entity count with noise | Keep dosage/duration in scope/evidence_context |
 | Collapsing combination therapy to single agent | Misrepresents evidence | Two agent roles in one relation |
-| Omitting null findings | Optimism bias in the graph | Extract with `finding_polarity: contradicts` |
+| Omitting null findings | Optimism bias in the graph | Extract with `finding_polarity: neutral` |
 | Merging contradictory findings | Destroys conflict signal | Always emit separate relations |
 | Paraphrasing in `text_span` | Breaks audit trail | `text_span` must be exact source substring |
 | Upgrading hedged language | Inflates confidence | Map modal language to `hypothesis` or `uncertain` |
@@ -605,7 +611,7 @@ Silent drift in prompt wording accumulates into untraceable quality changes.
 
 When iterating on extraction prompts, the test cases that matter most are:
 
-- A null finding (did the model extract it with `contradicts` polarity?)
+- A null finding (did the model extract it as `neutral`, not as evidence against the harm?)
 - A combination therapy statement (did the model emit two agent roles?)
 - A background statement about mechanism (did the model mark it as `background`?)
 - A hedged hypothesis (did the model mark it as `hypothesis` or `uncertain`?)

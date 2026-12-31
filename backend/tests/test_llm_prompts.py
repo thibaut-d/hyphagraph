@@ -113,6 +113,34 @@ def test_relation_prompt_requires_explicit_relations_and_separate_conflicts():
     assert "If the span only says current treatments are limited" in RELATION_EXTRACTION_PROMPT
 
 
+def test_relation_and_batch_prompts_share_the_adverse_event_polarity_rule():
+    """PERS-01: a harm finding without a clear difference is not evidence of safety."""
+    for raw, label in [
+        (RELATION_EXTRACTION_PROMPT, "relation"),
+        (format_batch_extraction_prompt("text"), "batch"),
+    ]:
+        prompt = " ".join(raw.split())
+        for rule in [
+            '"supports" when the source reports more of the harm than with the comparator',
+            "interval that excludes no increase",
+            '"neutral" when no significant difference is found',
+            '"neutral" when no event occurred',
+            '"contradicts" only when the source itself states that a clinically important increase is ruled out',
+            'When it reports significantly less of the harm than the comparator, use "decreases_risk"',
+            '"uncertain" when only raw counts or percentages are printed',
+            "Do not calculate an interval and do not choose a clinical threshold yourself",
+        ]:
+            assert rule in prompt, f"{label}: {rule}"
+        assert 'nausea vs placebo" → relation_type "causes", target=nausea, finding_polarity "neutral"' in prompt, label
+        assert "found no evidence it does more than control" not in prompt, label
+
+
+def test_batch_prompt_example_codes_a_null_safety_finding_as_neutral():
+    prompt = format_batch_extraction_prompt("text")
+    example = prompt.split('"text_span": "no significant difference in gastrointestinal adverse events', 1)[1]
+    assert '"finding_polarity": "neutral"' in example.split('"assertion_text"', 1)[0]
+
+
 def test_relation_and_batch_prompts_block_invented_role_names():
     for prompt, label in [
         (RELATION_EXTRACTION_PROMPT, "relation"),
