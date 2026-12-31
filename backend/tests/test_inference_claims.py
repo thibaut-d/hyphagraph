@@ -449,3 +449,58 @@ def test_long_repetitive_comparator_is_read_quickly():
                  "pre-treatment " + "of the same x " * 2000, "None " + "before " * 3000):
         comparator_category(_with(ssris_treat_pain(), scope={"comparator": text}))
     assert time.perf_counter() - started < 5
+
+
+# Real wordings of scope.comparator on "causes" findings of the site, 31 December 2026.
+@pytest.mark.parametrize("text", [
+    "Placebo", "Placebo or sham", "placebo (PBO)", "Placebo or no treatment", "Placebo/control",
+    "Placebo (saline or vehicle injections at matched sites)", "placebo cannabis", "matched placebo",
+    "Placebo (per-arm rates, no between-arm test)", "vehicle-treated mice", "sham-operated rats",
+    "untreated control rats", "no intervention", "waitlist (delayed cannabis)", "Placebo (0.9% saline injection)",
+])
+def test_adverse_effect_against_a_written_placebo(text):
+    from app.services.inference.claims import comparator_category, comparator_texts
+
+    rel = _with(relation("causes", [("agent", SSRIS), ("target", PAIN)]), scope={"comparator": text})
+    assert comparator_category(rel) == "placebo"
+    assert comparator_texts(rel) == [text]
+
+
+@pytest.mark.parametrize("text", [
+    # another treatment, or a placebo next to one
+    "Danazol", "Other treatment", "Placebo or usual care", "placebo or active comparator",
+    "Amitriptyline 25 mg plus placebo", "Placebo plus trazodone 25 mg", "oral THC 9 mg with placebo CBD",
+    "tolterodine as active placebo", "Placebo (sulfasalazine in 1 trial)",
+    "Placebo (inert; diphenhydramine active placebo in the lumbar radiculopathy cross-over trial)",
+    "Usual care (including wait-list)", "non-cannabis control (placebo in 29 of 32 trials)",
+    "Botulinum neurotoxin A (BoNT-A), indirect comparison via placebo",
+    # a reference group, the patients themselves, or no comparison
+    "wild-type mice", "control group", "baseline before treatment", "No pretreatment",
+    "None (placebo arms 17.1%)", "none printed for placebo",
+])
+def test_adverse_effect_with_any_other_text_stays_unspecified(text):
+    from app.services.inference.claims import comparator_category, comparator_texts
+
+    rel = _with(relation("causes", [("agent", SSRIS), ("target", PAIN)]), scope={"comparator": text})
+    assert comparator_category(rel) == "unspecified"
+    assert comparator_texts(rel) == []
+
+
+def test_written_placebo_and_placebo_entity_make_one_adverse_effect_claim():
+    a, b = uuid4(), uuid4()
+    roles = [("agent", SSRIS), ("target", PAIN)]
+    claims = compute_claim_inferences(
+        [
+            _with(relation("causes", roles, source=a), scope={"comparator": "placebo"}),
+            relation("causes", [*roles, ("control_group", PLACEBO)], source=b),
+        ],
+        {a: 1.0, b: 1.0},
+    )
+    assert [(c.comparator_category, c.source_count) for c in claims] == [("placebo", 2)]
+
+
+def test_written_placebo_outside_effects_changes_nothing():
+    from app.services.inference.claims import comparator_category
+
+    rel = _with(relation("associated_with", [("agent", SSRIS), ("target", PAIN)]), scope={"comparator": "placebo"})
+    assert comparator_category(rel) == "unspecified"

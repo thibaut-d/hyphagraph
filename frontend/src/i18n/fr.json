@@ -2549,6 +2549,7 @@
       "other": "est lié à"
     },
     "comparator_unspecified": "comparateur non précisé",
+    "comparator_one_group": "résultat dans un seul groupe",
     "qualifier": {
       "timeframe": "période",
       "population": "population",

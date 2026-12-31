@@ -183,10 +183,29 @@ def _own_state_or_none(text: str) -> str | None:
     return None
 
 
-def _free_text_comparator(relation: RelationRead) -> str | None:
-    """The comparator written as free text on a treatment finding without a control_group
-    entity, whatever it says."""
-    if relation.kind not in TEXT_COMPARATOR_KINDS:
+# Adverse effects: a written comparator is read only when it is an inactive control and
+# nothing else. Other wordings ("wild-type mice", "Danazol") can be a reference group.
+PLACEBO_TEXT_KINDS = {"causes"}
+_PLACEBO_FIRST_RE = re.compile(
+    r"(?:(?:matched|matching|inert|inactive)\s+)?"
+    r"(?:placebo|sham|vehicle|untreated|no\s+(?:treatment|intervention)|wait(?:ing)?[- ]?list)\b",
+    re.I,
+)
+# "Placebo plus trazodone", "Placebo (sulfasalazine in 1 trial)", "active placebo".
+_ADDED_TREATMENT_RE = re.compile(r"\bplus\b|\bactive\b|\bin\s+\d+\s+(?:trials?|studies|study|rcts?)\b", re.I)
+
+
+def _is_placebo_only(text: str) -> bool:
+    if _ADDED_TREATMENT_RE.search(text):
+        return False
+    parts = _specific_comparator_parts(re.sub(r"\([^)]*\)", " ", text))
+    return bool(parts) and all(_PLACEBO_FIRST_RE.match(part) for part in parts)
+
+
+def _free_text_comparator(relation: RelationRead, kinds: set[str] = TEXT_COMPARATOR_KINDS) -> str | None:
+    """The comparator written as free text on a finding of these kinds without a
+    control_group entity, whatever it says."""
+    if relation.kind not in kinds:
         return None
     if any(role.role_type in COMPARATOR_ROLES for role in relation.roles or []):
         return None
@@ -197,7 +216,10 @@ def _free_text_comparator(relation: RelationRead) -> str | None:
 def comparator_texts(relation: RelationRead) -> list[str]:
     """The free-text comparator of a treatment finding without a control_group entity,
     when it names something to compare with; [] otherwise. The patients' own state before
-    treatment is not another treatment."""
+    treatment is not another treatment. For an adverse effect, a placebo only."""
+    placebo = _free_text_comparator(relation, PLACEBO_TEXT_KINDS)
+    if placebo is not None:
+        return [placebo] if _is_placebo_only(placebo) else []
     text = _free_text_comparator(relation)
     if text is None or _own_state_or_none(text) or not _specific_comparator_parts(text):
         return []
@@ -211,6 +233,8 @@ def comparator_category(relation: RelationRead) -> str:
         for role in relation.roles or []
         if role.role_type in COMPARATOR_ROLES
     ]
+    if not comparators and relation.kind in PLACEBO_TEXT_KINDS:
+        return "placebo" if comparator_texts(relation) else "unspecified"
     if not comparators:
         comparators = [_slug(p) for text in comparator_texts(relation) for p in _specific_comparator_parts(text)]
     if not comparators:

@@ -42,6 +42,12 @@ Consequences:
   `unspecified`. A baseline comparator also marks the finding as a within-group change, counted at half
   weight. Mixed or unclear wordings ("pre-treatment values or control diet") and earlier drug
   regimens ("GnRH agonist pretreatment before IVF") keep the general reading.
+- For adverse effects (`causes`) without a `control_group` entity, the text is read only when it is an
+  inactive control and nothing else ("placebo", "sham-operated rats", "placebo or no treatment"): the
+  category is then `placebo`. Any other text ("Danazol", "wild-type mice", "placebo or usual care",
+  "amitriptyline plus placebo") leaves it `unspecified`.
+- When every finding of an `unspecified` claim is a within-group change, the interface says
+  "result within one group" instead of "comparator not stated".
 - The claim id is a stable hash of the key (`claim_id`, 16 hex chars).
 - **Subgroup qualifiers** are part of the key. When graph consolidation splits a compound
   entity into its head (`abdominal-pain` → `pain` + location `abdominal`,

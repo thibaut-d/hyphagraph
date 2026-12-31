@@ -201,6 +201,7 @@ class DomainClaim(Schema):
     confidence: float = 0.0
     disagreement: float = 0.0
     finding_count: int = 0
+    within_group_count: int = 0  # findings reporting a change inside one group (half weight)
     source_count: int = 0
     supporting_studies: int = 0
     contradicting_studies: int = 0

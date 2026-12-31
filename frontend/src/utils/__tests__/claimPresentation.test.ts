@@ -56,6 +56,15 @@ describe("claim presentation", () => {
     ).toBe("vs usual care");
   });
 
+  it("says one group only when every finding is a change inside one group", () => {
+    const label = (over: Partial<ClaimInference>) => formatClaimComparators(claim(over), t);
+    expect(label({ finding_count: 2, within_group_count: 2 })).toBe("result within one group");
+    expect(label({ finding_count: 2, within_group_count: 1 })).toBe("comparator not stated");
+    expect(label({ finding_count: 0, within_group_count: 0 })).toBe("comparator not stated");
+    expect(label({ finding_count: 1, within_group_count: 1, comparator_category: "active", comparator_texts: ["usual care"] }))
+      .toBe("vs usual care");
+  });
+
   it("says when the comparator is not stated", () => {
     expect(formatClaimComparators(claim({}), t)).toBe("comparator not stated");
   });
