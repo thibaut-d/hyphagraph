@@ -26,7 +26,9 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import type { RelationRead } from "../../types/relation";
 import { sourceRelationKind } from "./sourceRelationKind";
 import { SourceParticipants } from "./SourceParticipants";
+import { OriginalNote } from "../OriginalNote";
 import { formatDirectionLabel, normalizeRelationDirection } from "../../utils/relationPresentation";
+import { readableNotes } from "../../utils/recordedNotes";
 import { resultLinks } from "virtual:study-catalogue";
 import { practicePath } from "../research/practiceNav";
 
@@ -69,19 +71,6 @@ export function SourceRelationsSection({
   const highlightedRelation = highlightedRelationId
     ? relations.find((relation) => relation.id === highlightedRelationId) ?? null
     : null;
-
-  const resolveNotes = (notes: string | Record<string, string> | null | undefined) => {
-    if (!notes) {
-      return null;
-    }
-
-    if (typeof notes === "string") {
-      return notes;
-    }
-
-    return notes.en || Object.values(notes)[0] || null;
-  };
-
 
   const getDirectionBucket = (relation: RelationRead): "supports" | "contradicts" | "other" => {
     const direction = normalizeRelationDirection(relation.direction);
@@ -261,7 +250,8 @@ export function SourceRelationsSection({
                         const isHighlighted = relation.id === highlightedRelationId;
                         const summary = summaryFor(relation);
                         const locator = guidanceLocator(relation);
-                        const notes = resolveNotes(relation.notes);
+                        const note = readableNotes(relation.notes, i18n.language);
+                        const notes = note?.text;
                         const prefix = locator && locator + " — ";
                         const resolvedNotes = prefix && notes?.startsWith(prefix)
                           ? notes.slice(prefix.length)
@@ -352,6 +342,7 @@ export function SourceRelationsSection({
                                         >
                                           {!locator && <strong>{t("evidence.table.notes", "Notes")} · </strong>}
                                           <span>{resolvedNotes}</span>
+                                          <OriginalNote text={note?.original} />
                                         </Typography>
                                       )}
                                     </>

@@ -38,7 +38,7 @@ describe("labels on the French pages", () => {
   it("names the kind, the roles and the entities in the evidence table", () => {
     const { container } = render(
       <MemoryRouter>
-        <EvidenceTableSection resolveNotes={() => null} language="fr" relations={[relation]} sortField="kind" sortOrder="asc" onSort={() => {}} />
+        <EvidenceTableSection language="fr" relations={[relation]} sortField="kind" sortOrder="asc" onSort={() => {}} />
       </MemoryRouter>,
     );
     expect(screen.getByText("Cause")).toBeInTheDocument();

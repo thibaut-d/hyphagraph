@@ -2645,6 +2645,7 @@
     "overlap_hint": "Reviews largely pool the same trials: together they make one vote, where each weighs by what it reports (number of studies, risk-of-bias assessment, GRADE, meta-analysis). Studies published after the latest review vote on their own; earlier ones, covered by the reviews, are shown without a vote."
   },
   "evidence": {
+    "original_note": "Original note in English:",
     "header_claim": "Evidence for: {{claim}}",
     "neutral": "Neutral",
     "supports": "Supports",

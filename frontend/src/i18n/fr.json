@@ -2729,6 +2729,7 @@
     }
   },
   "evidence": {
+    "original_note": "Note d’origine en anglais :",
     "header_claim": "Preuves pour : {{claim}}",
     "neutral": "Neutre",
     "supports": "Soutient",

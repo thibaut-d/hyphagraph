@@ -29,6 +29,8 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CancelIcon from "@mui/icons-material/Cancel";
 
 import { SourceContribution } from "../api/explanations";
+import { readableNotes } from "../utils/recordedNotes";
+import { OriginalNote } from "./OriginalNote";
 
 
 type SortField = "contribution" | "confidence" | "year" | "trust";
@@ -40,16 +42,8 @@ interface EvidenceTraceProps {
 }
 
 
-
-/** The assertion recorded from the source; extraction notes only when none was recorded. */
-function supportingStatement(source: SourceContribution): string | undefined {
-  if (source.relation_assertion) return source.relation_assertion;
-  const notes = source.relation_notes;
-  return notes ? notes["en"] || Object.values(notes)[0] || undefined : undefined;
-}
-
 export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [sortField, setSortField] = useState<SortField>("contribution");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
@@ -157,7 +151,10 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
           </TableRow>
         </TableHead>
         <TableBody>
-          {sortedChain.map((source) => (
+          {sortedChain.map((source) => {
+            // Extraction notes appear only when the source's assertion was not recorded.
+            const note = readableNotes(source.relation_notes, i18n.language);
+            return (
             <TableRow key={source.relation_id} hover>
               <TableCell>
                 <Link
@@ -177,9 +174,14 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
               </TableCell>
 
               <TableCell sx={{ maxWidth: 280 }}>
-                {supportingStatement(source) ? (
+                {source.relation_assertion ? (
                   <Typography variant="body2" lang="en" sx={{ fontStyle: "italic", color: "text.secondary" }}>
-                    "{supportingStatement(source)}"
+                    "{source.relation_assertion}"
+                  </Typography>
+                ) : note ? (
+                  <Typography variant="body2" sx={{ fontStyle: "italic", color: "text.secondary" }}>
+                    "{note.text}"
+                    <OriginalNote text={note.original} />
                   </Typography>
                 ) : (
                   <Typography variant="body2" color="text.secondary">
@@ -275,7 +277,8 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
                 </Typography>
               </TableCell>
             </TableRow>
-          ))}
+            );
+          })}
         </TableBody>
       </Table>
     </TableContainer>

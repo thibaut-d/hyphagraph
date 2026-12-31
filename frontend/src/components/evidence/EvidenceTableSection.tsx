@@ -23,6 +23,8 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import type { EnrichedRelation } from "../../hooks/useEvidenceRelations";
 import { participantName } from "../../utils/claimPresentation";
 import { formatRelationKind, formatRoleLabel } from "../../utils/relationPresentation";
+import { readableNotes } from "../../utils/recordedNotes";
+import { OriginalNote } from "../OriginalNote";
 import { DataTableCard } from "../ui";
 
 export type SortField = "kind" | "direction" | "confidence" | "source" | "trust";
@@ -35,10 +37,6 @@ interface EvidenceTableSectionProps {
   sortField: SortField;
   sortOrder: SortOrder;
   onSort: (field: SortField) => void;
-  resolveNotes: (
-    notes: string | Record<string, string> | null | undefined,
-    language: string,
-  ) => string | null;
 }
 
 function getDirectionChip(direction: string, t: (key: string, fallback: string) => string) {
@@ -81,7 +79,6 @@ export function EvidenceTableSection({
   sortField,
   sortOrder,
   onSort,
-  resolveNotes,
 }: EvidenceTableSectionProps) {
   const { t } = useTranslation();
 
@@ -142,7 +139,7 @@ export function EvidenceTableSection({
         </TableHead>
         <TableBody>
           {relations.map((relation) => {
-            const resolvedNotes = resolveNotes(relation.notes, language);
+            const note = readableNotes(relation.notes, language);
             const confidence = relation.confidence ?? 0;
             const sourceTarget = `/sources/${relation.source_id}?relation=${relation.id}#relation-${relation.id}`;
 
@@ -220,8 +217,8 @@ export function EvidenceTableSection({
                 </TableCell>
 
                 <TableCell>
-                  {resolvedNotes ? (
-                    <Tooltip title={resolvedNotes} arrow>
+                  {note ? (
+                    <Tooltip title={<>{note.text}<OriginalNote text={note.original} /></>} arrow>
                       <IconButton size="small">
                         <HelpIcon fontSize="small" />
                       </IconButton>

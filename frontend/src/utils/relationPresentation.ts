@@ -1,6 +1,7 @@
 import type { RelationRead } from "../types/relation";
 import { formatClaimStatement, formatQualifier, participantName } from "./claimPresentation";
 import { isComparator } from "./relationContext";
+import { readableNotes } from "./recordedNotes";
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
@@ -80,17 +81,9 @@ export function formatRelationContext(
     parts.push(scopeSummary);
   }
 
-  if (relation.notes) {
-    const notesValue =
-      typeof relation.notes === "string"
-        ? relation.notes
-        : Object.values(relation.notes)
-            .filter((value): value is string => Boolean(value))
-            .join(" ");
-    const compactNotes = notesValue.trim();
-    if (compactNotes) {
-      parts.push(compactNotes.length > 120 ? `${compactNotes.slice(0, 117)}...` : compactNotes);
-    }
+  const note = readableNotes(relation.notes, language)?.text;
+  if (note) {
+    parts.push(note.length > 120 ? `${note.slice(0, 117)}...` : note);
   }
 
   return parts;
