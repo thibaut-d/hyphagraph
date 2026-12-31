@@ -147,7 +147,7 @@ test.describe('Entity CRUD Operations', () => {
     }
 
     await page.goto('/entities');
-    const searchInput = page.getByRole('combobox', { name: /search the knowledge base/i });
+    const searchInput = page.getByRole('combobox', { name: /search papers, concepts and relations/i });
     await expect(searchInput).toBeVisible({ timeout: 5000 });
     await searchInput.fill(entity1);
 
