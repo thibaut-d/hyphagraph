@@ -44,8 +44,10 @@ Consequences:
   regimens ("GnRH agonist pretreatment before IVF") keep the general reading.
 - For adverse effects (`causes`) without a `control_group` entity, the text is read only when it is an
   inactive control and nothing else ("placebo", "sham-operated rats", "placebo or no treatment"): the
-  category is then `placebo`. Any other text ("Danazol", "wild-type mice", "placebo or usual care",
-  "amitriptyline plus placebo") leaves it `unspecified`.
+  category is then `placebo`. It is `active` when every part of the text names a recognised treatment
+  ("Danazol", "conventional laparoscopy", "usual care") other than the studied one at another dose or
+  route. Any other text ("wild-type mice", "morphine without nandrolone", "placebo or usual care")
+  leaves it `unspecified`, as does a treatment missing from the recognised names.
 - When every finding of an `unspecified` claim is a within-group change, the interface says
   "result within one group" instead of "comparator not stated".
 - The claim id is a stable hash of the key (`claim_id`, 16 hex chars).

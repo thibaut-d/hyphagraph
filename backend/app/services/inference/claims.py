@@ -183,9 +183,9 @@ def _own_state_or_none(text: str) -> str | None:
     return None
 
 
-# Adverse effects: a written comparator is read only when it is an inactive control and
-# nothing else. Other wordings ("wild-type mice", "Danazol") can be a reference group.
-PLACEBO_TEXT_KINDS = {"causes"}
+# Adverse effects: a written comparator is read only when it is clearly an inactive control
+# or clearly another treatment. Other wordings ("wild-type mice") can be a reference group.
+STRICT_TEXT_KINDS = {"causes"}
 _PLACEBO_FIRST_RE = re.compile(
     r"(?:(?:matched|matching|inert|inactive)\s+)?"
     r"(?:placebo|sham|vehicle|untreated|no\s+(?:treatment|intervention)|wait(?:ing)?[- ]?list)\b",
@@ -202,6 +202,71 @@ def _is_placebo_only(text: str) -> bool:
     return bool(parts) and all(_PLACEBO_FIRST_RE.match(part) for part in parts)
 
 
+# Drug names by their international stems, then names met in the collection. A name that is
+# missing here leaves the comparator unspecified; it never gives a wrong category.
+_DRUG_NAME_RE = re.compile(
+    r"""\b(?:gnrh[- ]?antagonist|gnrh[- ]?agonist|gonadotropin-releasing[- ]hormone[- ]analogue
+    |(?!cocaine)[a-z]*(?:mab|cept|tinib|triptan|gepant|relin|profen|oxicam|coxib|fentanil|fentanyl|caine|azepam|azolam
+        |triptyline|oxetine|gabalin|setron|medetomidine|trexate|prazole)
+    |danazol|leuprolin|leuprolide|gestrinone|dienogest|mifepristone|letrozole|cabergoline|morphine|hydromorphone|codeine
+    |tramadol|methadone|buprenorphine|oxycodone|dipyrone|paracetamol|acetaminophen|naproxen|celecoxib|diclofenac
+    |ketorolac|ketamine|topiramate|valproate|baclofen|prochlorperazine|dronabinol|nabilone|cannabidiol|sulfasalazine
+    |leflunomide|teriflunomide|mitoxantrone|paclitaxel|cyclophosphamide|mebeverine|alverine|simethicone|otilonium
+    |pinaverium|trimebutine|hyoscine|linaclotide|plecanatide|xylazine|romifidine|detomidine|stiripentol|fenfluramine
+    |hyaluronic[- ]acid|etonogestrel|levonorgestrel)\b""",
+    re.I | re.X,
+)
+_TREATMENT_CLASS_RE = re.compile(
+    r"""^other\s+(?:active\s+)?treatments?$
+    |\b(?:nsaids?|dmards?|csdmards?|tnfi|hrt|contraceptives?|contraceptive\s+pills?|progest[oa]gens?|progestogen-only|antidepressants
+        |dopaminergics|hifu|cbt|tens|acupuncture|physiotherapy|surgery|laparoscopy|minilaparotomy|resection|excision
+        |shaving|osteotomy|arthroplasty|arthrocentesis|ovariectomy|fasciectomy|internal\s+fixation|lumbar\s+interbody\s+fusion)\b
+    |\b(?:tnf(?:-α)?|jak)\s+inhibitors?\b|\banti-tnf\s+therap(?:y|ies)\b|\bwestern\s+(?:medicine|medication)\b
+    |\b(?:usual|standard|conservative|nonoperative|perioperative)\s+care\b
+    |\b(?:conventional|standard|hormonal|pharmacological|cognitive-behaviou?ral)\s+(?:treatments?|therap(?:y|ies)|medication)\b
+    |\bmultidisciplinary\s+rehabilitation\b""",
+    re.I | re.X,
+)
+# Subjects, a state, the absence of something or an inactive product: not another treatment.
+_REFERENCE_GROUP_RE = re.compile(
+    r"""\b(?:mice|mouse|rats?|animals?|horses?|sheep|pups|littermates|patients?|participants?|subjects?|skin|tissue
+    |controls?|baseline|before|after|pre|values?|thresholds?|without|no|not|non|none|stopped|withdrawal|challenge
+    |pre-?treatment|saline|vehicle|diagnostic|doses?|network)\b""",
+    re.I | re.X,
+)
+_INACTIVE_WORD_RE = re.compile(r"\b(?:placebo|sham|simulated|inactive|wait(?:ing)?[- ]?list|attention)\b", re.I)
+_COMBINED_AGENT_RE = re.compile(r"(?:^|-)(?:plus|and|with|combinations?)(?:-|$)")
+_PER_UNIT_RE = re.compile(r"/\s?(?:kg|m2|h|hour|day|daily|week)\b", re.I)
+
+
+def _drug_names(text: str) -> set[str]:
+    text = re.sub(r"\bgnrh-?a(?:gonists?)?\b", "gnrh agonist", text.replace("GnRH ", "GnRH-"), flags=re.I)
+    text = re.sub(r"\b(ant)?agonists\b", r"\1agonist", text, flags=re.I)
+    return {re.sub(r"[- ]", " ", m.group().lower()) for m in _DRUG_NAME_RE.finditer(text)}
+
+
+def _is_other_treatment(text: str, agents: list[str]) -> bool:
+    """Every part of the text names a treatment, and not the studied one at another dose or
+    by another route ("nafarelin 400 mcg" for nafarelin)."""
+    bare = re.sub(r",?\s+not containing [\w -]+$", "", re.sub(r"\([^)]*\)", " ", text).strip(), flags=re.I)
+    if _INACTIVE_WORD_RE.search(text) or _REFERENCE_GROUP_RE.search(bare):
+        return False
+    parts = [p.strip(" .") for p in re.split(r",|;|/|\+|\b(?:or|and|plus|with)\b", _PER_UNIT_RE.sub(" ", bare), flags=re.I)]
+    if not all(_drug_names(p) or _TREATMENT_CLASS_RE.search(p) for p in parts):
+        return False
+    if len(parts) > 1 and re.search(r"\bplus\b|\+", bare):
+        return True  # the studied drug with an added one is another regimen
+    studied = {name for agent in agents if not _COMBINED_AGENT_RE.search(agent) for name in _drug_names(agent)}
+    return not studied & _drug_names(bare)
+
+
+def _strict_text_category(relation: RelationRead, text: str) -> str | None:
+    if _is_placebo_only(text):
+        return "placebo"
+    agents = [(role.entity_slug or "").lower() for role in relation.roles or [] if role.role_type == "agent"]
+    return "active" if _is_other_treatment(text, agents) else None
+
+
 def _free_text_comparator(relation: RelationRead, kinds: set[str] = TEXT_COMPARATOR_KINDS) -> str | None:
     """The comparator written as free text on a finding of these kinds without a
     control_group entity, whatever it says."""
@@ -216,10 +281,11 @@ def _free_text_comparator(relation: RelationRead, kinds: set[str] = TEXT_COMPARA
 def comparator_texts(relation: RelationRead) -> list[str]:
     """The free-text comparator of a treatment finding without a control_group entity,
     when it names something to compare with; [] otherwise. The patients' own state before
-    treatment is not another treatment. For an adverse effect, a placebo only."""
-    placebo = _free_text_comparator(relation, PLACEBO_TEXT_KINDS)
-    if placebo is not None:
-        return [placebo] if _is_placebo_only(placebo) else []
+    treatment is not another treatment. For an adverse effect, only a text that is clearly
+    a placebo or clearly another treatment."""
+    strict = _free_text_comparator(relation, STRICT_TEXT_KINDS)
+    if strict is not None:
+        return [strict] if _strict_text_category(relation, strict) else []
     text = _free_text_comparator(relation)
     if text is None or _own_state_or_none(text) or not _specific_comparator_parts(text):
         return []
@@ -233,8 +299,9 @@ def comparator_category(relation: RelationRead) -> str:
         for role in relation.roles or []
         if role.role_type in COMPARATOR_ROLES
     ]
-    if not comparators and relation.kind in PLACEBO_TEXT_KINDS:
-        return "placebo" if comparator_texts(relation) else "unspecified"
+    if not comparators and relation.kind in STRICT_TEXT_KINDS:
+        texts = comparator_texts(relation)
+        return (_strict_text_category(relation, texts[0]) if texts else None) or "unspecified"
     if not comparators:
         comparators = [_slug(p) for text in comparator_texts(relation) for p in _specific_comparator_parts(text)]
     if not comparators:

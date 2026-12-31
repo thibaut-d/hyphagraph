@@ -468,7 +468,7 @@ def test_adverse_effect_against_a_written_placebo(text):
 
 @pytest.mark.parametrize("text", [
     # another treatment, or a placebo next to one
-    "Danazol", "Other treatment", "Placebo or usual care", "placebo or active comparator",
+    "Placebo or usual care", "placebo or active comparator",
     "Amitriptyline 25 mg plus placebo", "Placebo plus trazodone 25 mg", "oral THC 9 mg with placebo CBD",
     "tolterodine as active placebo", "Placebo (sulfasalazine in 1 trial)",
     "Placebo (inert; diphenhydramine active placebo in the lumbar radiculopathy cross-over trial)",
@@ -504,3 +504,65 @@ def test_written_placebo_outside_effects_changes_nothing():
 
     rel = _with(relation("associated_with", [("agent", SSRIS), ("target", PAIN)]), scope={"comparator": "placebo"})
     assert comparator_category(rel) == "unspecified"
+
+
+def _harm(agent_slug, comparator):
+    rel = _with(relation("causes", [("agent", SSRIS), ("target", PAIN)]), scope={"comparator": comparator})
+    rel.roles[0].entity_slug = agent_slug
+    return rel
+
+
+@pytest.mark.parametrize("agent, text", [
+    ("gestrinone", "Danazol"),
+    ("gestrinone", "Other treatment (danazol or leuprolin)"),
+    ("oral-progestagens", "GnRH agonists"),
+    ("dienogest", "Combined oral contraceptives (COC), not containing dienogest"),
+    ("tanezumab", "NSAIDs (naproxen 500 mg b.i.d. or celecoxib 100 mg b.i.d.)"),
+    ("etanercept", "Infliximab"),
+    ("dexmedetomidine", "fentanyl 5 µg/kg/hour"),
+    ("cannabidiol", "oral codeine-acetaminophen 30 to 300 mg every 4 hours"),
+    ("eluxadoline", "alverine citrate + simethicone (ACS)"),
+    ("tramadol-dipyrone-combination", "tramadol alone or dipyrone alone"),
+    ("gnrh-agonist", "GnRHa plus progestogen-only add-back"),
+    ("robotic-assisted-laparoscopy", "Conventional laparoscopy"),
+    ("yoga", "usual care"),
+    ("moxibustion", "Western medicine"),
+    ("exercise-therapy", "Cognitive-behavioural therapy"),
+])
+def test_adverse_effect_against_a_written_treatment(agent, text):
+    from app.services.inference.claims import comparator_category, comparator_texts
+
+    assert comparator_category(_harm(agent, text)) == "active"
+    assert comparator_texts(_harm(agent, text)) == [text]
+
+
+@pytest.mark.parametrize("agent, text", [
+    # a reference group, or the treated subjects themselves
+    ("morphine", "Wild-type mice"), ("morphine", "Saline-treated rats"), ("oxaliplatin", "control group"),
+    ("fentanyl", "BIS values before fentanyl administration"), ("tnf-inhibitors", "baseline before treatment"),
+    ("morphine", "patients who stopped morphine"), ("fentanyl", "Pre-fentanyl nociceptive threshold"),
+    # the studied treatment left out, or given at another dose or by another route
+    ("nandrolone", "Morphine without nandrolone"), ("tnf-inhibitors", "No TNFi"), ("non-steroidal-anti-inflammatory-drugs", "No NSAIDs"),
+    ("nafarelin", "Nafarelin 400 mcg daily"), ("cannabidiol", "other doses of oral cannabidiol"),
+    ("ketamine-bolus", "ketamine as a continuous infusion"), ("gnrh-agonist", "Subcutaneous GnRHa"),
+    # an inactive or mixed control, or something the rule does not recognise
+    ("butorphanol", "xylazine with saline"), ("topiramate", "Placebo or mebeverine"), ("yoga", "Usual care (including wait-list)"),
+    ("laparoscopic-ablation-or-excision", "Diagnostic laparoscopy only"), ("pd128907", "cocaine"),
+    ("dp32", "morphine and TRV130"), ("delta-9-tetrahydrocannabinol", "Temsirolimus pre-treatment"), ("thc-cbd-combination", "none printed"), ("targeted-axspa-therapies", "Included network comparators"),
+])
+def test_adverse_effect_text_that_is_not_clearly_another_treatment(agent, text):
+    from app.services.inference.claims import comparator_category, comparator_texts
+
+    assert comparator_category(_harm(agent, text)) == "unspecified"
+    assert comparator_texts(_harm(agent, text)) == []
+
+
+def test_long_comparator_text_is_read_quickly():
+    import time
+
+    from app.services.inference.claims import comparator_category
+
+    start = time.perf_counter()
+    for text in ("a" * 20000, "morphine " * 3000, "x-" * 10000, "morphine/" * 3000):
+        comparator_category(_harm("gestrinone", text))
+    assert time.perf_counter() - start < 2
