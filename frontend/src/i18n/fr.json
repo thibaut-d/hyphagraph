@@ -2478,6 +2478,7 @@
     "evidence_counts": "{{findings}} résultat(s) issu(s) de {{sources}} source(s)",
     "reading_supports": "Les résultats soutiennent cette affirmation.",
     "reading_contradicts": "Les résultats contredisent cette affirmation.",
+    "under_review": "Hypothèse examinée",
     "reading_mixed": "Les résultats ne dégagent pas de tendance nette.",
     "reading_neutral": "Un résultat neutre ne démontre pas une absence d’effet.",
     "reading_opposed": "Certains résultats soutiennent cette affirmation et d’autres la contredisent.",

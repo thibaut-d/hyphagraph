@@ -8,6 +8,7 @@ import { commonArea, exerciseId, needs, practicePath, studyPracticeLink } from '
 import { createHash } from 'node:crypto';
 import { author, date, readings } from '../practiceReadings.json';
 import { practiceRecord } from '../practiceRecord';
+import archive from '../practiceArchive.json';
 import clinicalOrder from '../clinicalOrder.json';
 import consultations from '../consultationReadings.json';
 import { studyTopics } from '../studyReading';
@@ -35,6 +36,18 @@ function visit(path: string, lang: 'fr' | 'en' = 'fr') {
 
 describe('Clinical reading dates', () => {
   const card = { id: 'example', revision: 'example' };
+
+  it('keeps published summaries and their original fingerprints distinct from current ones', () => {
+    expect(new Set(archive.readings.map((item) => item.id)).size).toBe(archive.readings.length);
+    for (const item of archive.readings) {
+      const current = readings.find((c) => c.id === item.id)!;
+      const { revision, date: recorded, content } = practiceRecord(item, archive.date);
+      expect(recorded <= practiceRecord(current, date).date).toBe(true);
+      expect(current.revision).not.toBe(revision);
+      const hash = createHash('sha256').update(JSON.stringify([recorded, archive.author, content]));
+      expect(hash.digest('hex')).toBe(revision);
+    }
+  });
 
   it.each(['fr', 'en'] as const)('shows the date of the individual summary in %s', async (lang) => {
     for (const [id, expected] of [
@@ -328,6 +341,9 @@ describe('Clinical decisions', () => {
     expect(searchIds(medical, lang).sort()).toEqual([
       'chronic-pain-cannabis-access',
       'chronic-pain-cannabis-international',
+      'chronic-pain-cannabis-label',
+      'chronic-pain-cannabis-monitoring',
+      'chronic-pain-cannabis-opioid-reduction',
       'chronic-pain-medical-cannabis',
       'fibromyalgia-cannabis-thc',
     ]);
@@ -337,21 +353,57 @@ describe('Clinical decisions', () => {
     expect(searchIds('THC/CBD', lang, 'fibromyalgia')).toEqual(['fibromyalgia-cannabis-thc']);
     expect(searchIds('Epidyolex', lang)).toEqual(['chronic-pain-cbd-epilepsy']);
     expect(searchIds(fr ? 'CBD épilepsie' : 'CBD epilepsy', lang)[0]).toBe('chronic-pain-cbd-epilepsy');
-    expect(searchIds('cannabis Canada', lang)).toEqual(['chronic-pain-cannabis-international']);
+    expect(searchIds('cannabis Canada', lang)).toEqual([
+      'chronic-pain-cannabis-international',
+      'chronic-pain-cannabis-label',
+      'chronic-pain-cannabis-monitoring',
+      'chronic-pain-cannabis-thc-safety',
+    ]);
     expect(searchIds('cannabis Authier', lang)).toEqual(['chronic-pain-cannabis-access']);
     expect(searchIds(fr ? 'CBD non médical' : 'non-medical CBD', lang)).toEqual(['chronic-pain-cbd-interactions']);
     expect(searchIds('CBD', lang)).toContain('fibromyalgia-cannabis-cbd');
   });
 
+  it.each(['fr', 'en'] as const)('opens current and archived versions by exact former title in %s', async (lang) => {
+    for (const old of archive.readings) {
+      const current = readings.find((c) => c.id === old.id)!;
+      for (const theme of ['', current.area])
+        expect(searchIds(old.question[lang], lang, theme)[0]).toBe(current.id);
+      const { container, unmount } = visit(practicePath(current.area, current.id), lang);
+      await screen.findByText(visibleText(current.answer[lang]));
+      const history = container.querySelector('[data-practice] details')!;
+      fireEvent.click(history.querySelector('summary')!);
+      const toggle = history.querySelector('button')!;
+      expect(toggle).toHaveTextContent(practiceRecord(old, archive.date).date);
+      expect(history.querySelector('[data-previous]')).toBeNull();
+      fireEvent.click(toggle);
+      const previous = history.querySelector('[data-previous]')!;
+      expect(previous).toHaveTextContent(visibleText(old.answer[lang]));
+      expect(previous).toHaveTextContent(old.revision);
+      expect(history.querySelector('code')).toHaveTextContent(current.revision);
+      expect(Array.from(previous.querySelectorAll('a'), (link) => link.getAttribute('href'))).toEqual(
+        old.sources.map((s) => s.url),
+      );
+      fireEvent.click(toggle);
+      expect(history.querySelector('[data-previous]')).toBeNull();
+      unmount();
+    }
+  });
   it.each(['fr', 'en'] as const)('keeps cannabis formulation and condition qualifiers in %s', (lang) => {
     const fr = lang === 'fr';
     const cbd = 'fibromyalgia-cannabis-cbd';
     const ms = 'chronic-pain-cannabis-spasticity-ms';
     const countries = 'chronic-pain-cannabis-international';
-    for (const theme of ['', 'fibromyalgia']) {
-      expect(searchIds(fr ? 'CBD sans THC' : 'CBD without THC', lang, theme)).toEqual([cbd]);
-      expect(searchIds(fr ? 'cannabis sans THC' : 'THC-free cannabis', lang, theme)).toEqual([cbd]);
-      expect(searchIds(fr ? 'THC sans CBD' : 'THC without CBD', lang, theme)).toEqual([]);
+    const pregnancy = 'chronic-pain-cbd-pregnancy';
+    const safety = 'chronic-pain-cannabis-thc-safety';
+    for (const theme of ['', 'fibromyalgia', 'chronic-pain']) {
+      const cbdOnly = theme === 'fibromyalgia' ? [cbd] : theme ? [pregnancy] : [cbd, pregnancy];
+      const thcOnly = theme === 'fibromyalgia' ? [] : [safety];
+      for (const term of fr ? ['CBD sans THC', 'cannabis sans THC', 'CBD seul'] :
+        ['CBD without THC', 'THC-free cannabis', 'CBD only', 'CBD alone'])
+        expect(searchIds(term, lang, theme)).toEqual(cbdOnly);
+      for (const term of fr ? ['THC sans CBD', 'THC seul'] : ['THC without CBD', 'THC only', 'THC alone'])
+        expect(searchIds(term, lang, theme)).toEqual(thcOnly);
     }
     for (const theme of ['', 'chronic-pain']) {
       const condition = fr ? 'SEP' : 'MS';
@@ -362,8 +414,32 @@ describe('Clinical decisions', () => {
       expect(searchIds(fr ? 'CBD sans THC SEP' : 'MS CBD without THC', lang, theme)).toEqual([]);
       expect(searchIds('cannabis USA', lang, theme)).toEqual([countries]);
       expect(searchIds(fr ? 'THC douleur neuropathique' : 'THC neuropathic pain', lang, theme))
-        .toEqual(['chronic-pain-medical-cannabis']);
+        .toEqual(['chronic-pain-medical-cannabis', safety]);
+      expect(searchIds(fr ? 'cannabis spasticité' : 'cannabis spasticity', lang, theme))
+        .toEqual([ms, countries]);
+      expect(searchIds(fr ? 'accès cannabis médical' : 'medical cannabis access', lang, theme)[0])
+        .toBe(countries);
+      expect(searchIds(fr ? 'CBD sans THC grossesse' : 'THC-free CBD pregnancy', lang, theme))
+        .toEqual([pregnancy]);
+      expect(searchIds(fr ? 'CBD allaitement' : 'CBD breastfeeding', lang, theme)).toEqual([pregnancy]);
     }
+  });
+  it.each(['fr', 'en'] as const)('directs product, safety and oncology questions in %s', (lang) => {
+    const questions = [
+      ['étiquette CBD', 'CBD oil label', 'chronic-pain-cannabis-label'],
+      ['conduite CBD', 'driving after CBD', 'chronic-pain-cbd-driving'],
+      ['CBD test salivaire', 'CBD saliva test', 'chronic-pain-cbd-driving'],
+      ['CBD grossesse', 'CBD pregnancy', 'chronic-pain-cbd-pregnancy'],
+      ['RECANN effets indésirables', 'RECANN adverse reactions', 'chronic-pain-cannabis-monitoring'],
+      ['risques THC', 'THC side effects', 'chronic-pain-cannabis-thc-safety'],
+      ['cannabis nausées chimiothérapie', 'cannabis chemotherapy nausea', 'chronic-pain-cannabis-cancer-nausea'],
+      ['cannabis réduire opioïde', 'cannabis opioid reduction', 'chronic-pain-cannabis-opioid-reduction'],
+      ['CBD tramadol', 'CBD tramadol', 'chronic-pain-cbd-interactions'],
+      ['arrêt tramadol', 'stopping tramadol', 'chronic-pain-tramadol-withdrawal'],
+    ];
+    for (const theme of ['', 'chronic-pain'])
+      for (const [fr, en, id] of questions)
+        expect(searchIds(lang === 'fr' ? fr : en, lang, theme)[0]).toBe(id);
   });
   it.each(['fr', 'en'] as const)('separates CBD, THC, nerve pain and prescribing rules in %s', async (lang) => {
     const fibro = 'fibromyalgia-cannabis-cbd';
@@ -876,6 +952,35 @@ describe('Clinical decisions', () => {
     expect(searchIds(fr ? 'eDOL 3 mois' : 'eDOL 3 months', lang, 'migraine')).toEqual([]);
   });
 
+  it.each(['fr', 'en'] as const)('treats a whole MS or SEP as the condition in %s', (lang) => {
+    for (const theme of ['', 'chronic-pain', 'fibromyalgia']) {
+      const ms = searchIds('multiple sclerosis', lang, theme);
+      const sep = searchIds('sclérose en plaques', lang, theme);
+      expect(searchIds('MS', lang, theme)).toEqual(ms);
+      expect(searchIds('ms', lang, theme)).toEqual(ms);
+      expect(searchIds('SEP', lang, theme)).toEqual(sep);
+      expect(searchIds('sep', lang, theme)).toEqual(sep);
+      expect(searchIds('AB', lang, theme)).toEqual([]);
+      if (theme !== 'fibromyalgia') {
+        expect(ms[0]).toBe('chronic-pain-cannabis-spasticity-ms');
+        expect(sep[0]).toBe(ms[0]);
+        expect(searchIds('VR', lang, theme)).toEqual(['chronic-pain-child-vr-blood-draw']);
+      }
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('distinguishes weak opioids from weak advice in %s', (lang) => {
+    const terms = lang === 'fr' ? ['opioïde faible', 'opioïdes faibles'] : ['weak opioid', 'weak opioids'];
+    for (const theme of ['', 'chronic-pain'])
+      for (const term of terms)
+        expect(searchIds(term, lang, theme)).toEqual(['chronic-pain-joint-opioids']);
+    if (lang === 'fr') {
+      const doses = searchIds('faibles doses opioïdes', lang);
+      expect(doses).toHaveLength(4);
+      expect(searchIds('opioïdes faibles doses', lang)).toEqual(doses);
+    }
+  });
+
   it.each(['fr', 'en'] as const)('keeps the condition in standalone cannabis searches in %s', (lang) => {
     const disease = lang === 'fr' ? 'SEP' : 'MS';
     const id = 'chronic-pain-cannabis-spasticity-ms';
@@ -1038,6 +1143,18 @@ describe('Clinical decisions', () => {
     ]);
     expect(searchIds(fr ? 'fentanyl transmuqueux' : 'transmucosal fentanyl', lang))
       .toEqual([fentanyl, 'chronic-pain-noncancer-fentanyl', prevention]);
+  });
+
+  it('distinguishes overdose prevention from a dose review citing the prevention guideline', () => {
+    for (const theme of ['', 'chronic-pain']) {
+      expect(searchIds('prévenir une surdose opioïdes', 'fr', theme)).toEqual([
+        'chronic-pain-opioid-storage',
+        'chronic-pain-methadone-benzodiazepine',
+      ]);
+      expect(searchIds('éviter un surdosage', 'fr', theme)[0]).toBe('chronic-pain-child-tramadol-drops');
+      expect(searchIds('cannabis réduire opioïde', 'fr', theme))
+        .toEqual(['chronic-pain-cannabis-opioid-reduction']);
+    }
   });
 
   it.each(['fr', 'en'] as const)('prioritises cancer emergencies without confusing dose and back pain in %s', (lang) => {

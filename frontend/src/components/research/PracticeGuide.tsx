@@ -5,7 +5,7 @@ import { clinicalListOrigin } from './discoveryLinks';
 import { clinicalPriority } from './questionOrder';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import Open from '@mui/icons-material/OpenInNewRounded';
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { areas, discoveryPath, type Language } from './discovery';
 import {
   clinicalAreaPath,
@@ -19,6 +19,7 @@ import {
 import { studyTopics, type StudyEntry } from './studyReading';
 import consultations from './consultationReadings.json';
 import data from './practiceReadings.json';
+import archive from './practiceArchive.json';
 import { practiceRecord } from './practiceRecord';
 import styles from './DiscoveryGuide.module.css';
 import css from './PracticeGuide.module.css';
@@ -52,12 +53,19 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-medical-cannabis': 'cannabis thérapeutique medicinal cannabis neuropathic',
   'fibromyalgia-cannabis-thc': 'cannabis médical medical cannabis cannabis thérapeutique medicinal cannabis THC CBD',
   'chronic-pain-cbd-epilepsy': 'Epidyolex Dravet Lennox Gastaut Bourneville tuberous sclerosis',
-  'chronic-pain-cannabis-spasticity-ms': 'nabiximols THC CBD CANNAMS',
+  'chronic-pain-cannabis-spasticity-ms': 'nabiximols THC CBD CANNAMS spasticité spasticity',
   'chronic-pain-cannabis-access':
     'cannabis thérapeutique medicinal cannabis expérimentation pilot Authier Véran décrets RECANN Marinol dronabinol Sativex THC',
   'chronic-pain-cannabis-international':
     'cannabis thérapeutique medicinal cannabis remboursement reimbursement Suisse Switzerland Allemagne Germany Angleterre England Canada Sativex THC/CBD Spain Espagne USA',
   'chronic-pain-cbd-interactions': 'fainting',
+  'chronic-pain-cannabis-label': 'étiquette composition différence label comparison dominant THC CBD',
+  'chronic-pain-cbd-driving': 'conduite conduire driving saliva salivaire test dépistage THC CBD',
+  'chronic-pain-cbd-pregnancy': 'allaitement breastfeeding grossesse pregnancy CBD alone',
+  'chronic-pain-cannabis-monitoring': 'suivi monitoring RECANN tolérance adverse reactions',
+  'chronic-pain-cannabis-cancer-nausea': 'chimiothérapie chemotherapy nausea nausées',
+  'chronic-pain-cannabis-opioid-reduction': 'réduire réduction opioid opioïde reduction',
+  'chronic-pain-cannabis-thc-safety': 'risks risques side effects adverse events THC seul THC sans CBD THC only THC alone THC without CBD',
   'chronic-pain-opioid-suicide-risk':
     'risque suicidaire suicide risk suicidal thoughts idées suicidaires renouvellement renewal',
 
@@ -251,7 +259,9 @@ const periodPainAliases = new Set([
 ]);
 
 function searchPhrase(query: string) {
-  if (/\b(?:cannabis|cbd|cannabidiol|thc)\b/.test(query) && /\b(?:sep|ms)\b/.test(query))
+  // The whole clinical acronym SEP must not match sept or séparément.
+  if (query === 'ms' || /\bsep\b/.test(query) ||
+      (/\b(?:cannabis|cbd|cannabidiol|thc)\b/.test(query) && /\bms\b/.test(query)))
     return query.replace(/\bsep\b/, 'sclerose en plaques').replace(/\bms\b/, 'multiple sclerosis');
   if (query.startsWith('edol ') || query.endsWith(' edol')) {
     const period = edolPeriods.get(query.replace(/^edol | edol$/, ''));
@@ -336,7 +346,7 @@ export function PracticeMatches({
   const withoutThc = /\b(?:(?:sans|without) thc|thc free)\b/;
   const withoutCbd = /\b(?:(?:sans|without) cbd|cbd free)\b/;
   const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(
-    scopedIntent.replace(withoutThc, 'cbd'),
+    scopedIntent.replace(withoutThc, 'cbd').replace(/\b(cbd|cannabidiol) only\b/, '$1 alone'),
   );
   const carePain = carePainPhrase.test(phrase) || painfulCare.test(phrase);
   const painDuringCare = /\bpain during care\b/.test(phrase) || painfulProcedure.test(phrase);
@@ -381,9 +391,14 @@ export function PracticeMatches({
   const nonMedicalCbd = /\b(?:cbd non medical|non medical cbd)\b/.test(query);
   const cbd = /\b(?:cbd|cannabidiol)\b/.test(phrase);
   const thc = /\b(?:thc|tetrahydrocannabinol)\b/.test(phrase);
+  // A product label and a driving decision discuss both compounds even when only CBD is named.
+  const cbdProduct = /\b(?:huiles?|oil|etiquette|label|dominant|conduite|conduire|driving|saliv\w+)\b/.test(query);
+  const thcAlone = withoutCbd.test(query) || /\bthc (?:seul|only|alone)\b/.test(query);
   const cbdAlone = withoutThc.test(query) || /\b(?:cbd|cannabidiol) (?:seul|alone|only)\b/.test(query);
   const sclerosis = /\b(?:sclerose en plaques|multiple sclerosis)\b/.test(phrase);
   const medicalCannabis = /\b(?:cannabis medical|medical cannabis)\b/.test(query) && !query.includes('non medical');
+  const weakOpioidPhrase = /\b(?:opioides? faibles?|weak opioids?)\b/;
+  const weakOpioids = query.match(weakOpioidPhrase)?.[0] === query;
   const mixedPain = /^(?:douleurs? mixtes?|mixed pains?)$/.test(query);
   const remoteAlert = /^(?:alertes? a distance|remote alerts?)$/.test(query);
   const opioidContext = /\b(?:opioides?|opioids?|fentanyl|surdosage|surdose|overdose|intoxication|poisoning)\b/.test(query);
@@ -417,22 +432,35 @@ export function PracticeMatches({
     /\b(?:arret|arreter|stop|stopping)\b/.test(phrase);
   const gabapentinoids = /\bgabapentinoide?s?\b/.test(phrase);
   const wantsCip = tokens.includes('cip') || tokens.some((t) => /^\d{13}$/.test(t));
+  // A copied title from an earlier edition opens the current card and its history.
+  // Never search superseded recommendations for partial or symptomatic queries.
+  const former = archive.readings.find(
+    (item) => normal(item.question.fr) === query || normal(item.question.en) === query,
+  );
   const scores = new Map<string, number>();
   // A standalone FiRST screen can be qualified by its topic. Keep "first visit" free.
   const firstScreen =
     tokens.includes('first') &&
     tokens.every((t) => ['first', 'fibromyalgie', 'fibromyalgia'].includes(t));
   const matches = allQuestions.filter((c) => {
+    if (c.id === former?.id) {
+      scores.set(c.id, 0);
+      return true;
+    }
     if (firstScreen && ![c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'))) return false;
     const title = normal([c.question.fr, c.question.en].join(' '));
     // A combination study or a citation alone cannot answer a CBD-only question.
     if (cbd || thc || tokens.includes('epidyolex')) {
       const focus = title + ' ' + normal(decisionTerms[c.id] ?? '');
-      const containsThc = /\bthc\b/.test(focus);
+      const containsThc = /\bthc\b/.test(focus.replace(/\b(?:(?:sans|without) thc|thc free)\b/g, ''));
       if (thc && !containsThc) return false;
-      if (cbdAlone && !/\b(?:cbd|cannabidiol) (?:seul|alone)\b/.test(focus)) return false;
-      if (cbd && !thc && (!/\b(?:cbd|cannabidiol)\b/.test(focus) || (containsThc && !sclerosis)))
-        return false;
+      if (thcAlone && !/\bthc (?:seul|only|alone)\b/.test(focus)) return false;
+      const cbdOnlyFocus = withoutThc.test(focus) || /\b(?:cbd|cannabidiol) (?:seul|alone)\b/.test(focus);
+      if (cbdAlone && !cbdOnlyFocus) return false;
+      if (cbd && !thc && !/\b(?:cbd|cannabidiol)\b/.test(focus)) return false;
+      if (cbd && !thc && containsThc && !sclerosis) {
+        if (!cbdProduct || !/\b(?:etiquette|label|conduite|driving)\b/.test(focus)) return false;
+      }
       if (tokens.includes('epidyolex') && !focus.includes('epidyolex')) return false;
     }
     // The theme also lists pregnancy, even for unrelated endometriosis decisions.
@@ -524,7 +552,9 @@ export function PracticeMatches({
       if (!relevant) return false;
     }
     // A reference about pregnancy can also be cited for a postpartum decision.
-    const sources = normal(c.sources.map((s) => ('issuer' in s ? s.issuer : s.title)).join(' '));
+    // Citing an overdose prevention guideline does not make the decision about an overdose.
+    const sources = normal(c.sources.map((s) => ('issuer' in s ? s.issuer : s.title)).join(' '))
+      .replace(/\b(?:surdoses?|surdosages?|overdoses?)\b/g, ' ');
     const text = normal(
       [
         subject,
@@ -535,6 +565,8 @@ export function PracticeMatches({
     );
     const includes = (sentence: string) => {
       // Scattered words such as “get back” and “low intensity” describe other topics.
+      // A low dose or a weak recommendation does not describe the weak opioid class.
+      if (weakOpioids && !weakOpioidPhrase.test(sentence)) return false;
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
       // Cannabidiol in a warning about non-medical CBD is not a medical cannabis indication.
       if (nonMedicalCbd && !/\b(?:cbd non medical|non medical cbd)\b/.test(sentence)) return false;
@@ -645,14 +677,13 @@ function questionLinks(items: Card[], lang: Language, origin: QuestionOrigin, la
   );
 }
 
-function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: QuestionOrigin }) {
+function CardText({ card, lang, origin }: { card: Card; lang: Language; origin?: QuestionOrigin }) {
   const fr = lang === 'fr';
   const related = card.related?.map((id) => {
     const target = data.readings.find((reading) => reading.id === id);
     if (!target) throw new Error('Unknown related clinical question: ' + id);
     return target;
   });
-  const { date } = practiceRecord(card, data.date);
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   const action = (
     <>
@@ -661,7 +692,7 @@ function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: Qu
     </>
   );
   return (
-    <article data-practice={card.id} className={styles.card + ' ' + css.article}>
+    <>
       <p className={css.answer}>{card.answer[lang]}</p>
       {!mobile && action}
       <div className={css.caution}>
@@ -677,7 +708,7 @@ function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: Qu
           </ul>
         </section>
       ))}
-      {related && questionLinks(related, lang, origin, fr ? 'Questions liées' : 'Related questions')}
+      {related && origin && questionLinks(related, lang, origin, fr ? 'Questions liées' : 'Related questions')}
       <h3>{fr ? 'Textes de référence' : 'Source documents'}</h3>
       {card.sources.map((s) => (
         <a
@@ -691,6 +722,50 @@ function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: Qu
           <small>{s.locator[lang]}</small>
         </a>
       ))}
+    </>
+  );
+}
+
+function PreviousVersion({ id, lang }: { id: string; lang: Language }) {
+  const [expanded, setExpanded] = useState(false);
+  const old = archive.readings.find((item) => item.id === id);
+  if (!old) return null;
+  const { date, revision } = practiceRecord(old, archive.date);
+  const fr = lang === 'fr';
+  return (
+    <>
+      <button
+        type="button"
+        className={css.previous}
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
+        {fr ? 'Version précédente du ' : 'Previous version dated '}
+        <time dateTime={date}>{date}</time>
+      </button>
+      {expanded && (
+        <div data-previous={id}>
+          <p>
+            {fr
+              ? 'Ancienne rédaction à comparer à la réponse actuelle. Sans validation clinique.'
+              : 'Earlier wording for comparison with the current answer. No clinical validation.'}
+          </p>
+          <h3>{old.question[lang]}</h3>
+          <CardText card={old} lang={lang} />
+          <p>{archive.author} · SHA-256</p>
+          <code>{revision}</code>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: QuestionOrigin }) {
+  const fr = lang === 'fr';
+  const { date } = practiceRecord(card, data.date);
+  return (
+    <article data-practice={card.id} className={styles.card + ' ' + css.article}>
+      <CardText card={card} lang={lang} origin={origin} />
       <details className={css.proof}>
         <summary>{fr ? 'Historique de cette fiche' : 'History of this summary'}</summary>
         <p>
@@ -706,6 +781,7 @@ function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: Qu
           · SHA-256
         </div>
         <code>{card.revision}</code>
+        <PreviousVersion id={card.id} lang={lang} />
       </details>
     </article>
   );

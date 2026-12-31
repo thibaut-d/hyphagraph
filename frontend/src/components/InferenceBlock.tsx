@@ -226,6 +226,9 @@ function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: str
           mb={2}
         >
           <Box sx={{ flex: 1 }}>
+            <Typography variant="body2" color="text.secondary">
+              {t("claim.under_review", "Claim under review")}
+            </Typography>
             <Typography variant="h6">{formatClaimStatement(claim, t, i18n?.language)}</Typography>
             {comparators && (
               <Typography variant="body2" color="text.secondary">

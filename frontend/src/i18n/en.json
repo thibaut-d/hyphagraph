@@ -2478,6 +2478,7 @@
     "evidence_counts": "{{findings}} finding(s) from {{sources}} source(s)",
     "reading_supports": "The findings support this claim.",
     "reading_contradicts": "The findings contradict this claim.",
+    "under_review": "Claim under review",
     "reading_mixed": "The findings do not point clearly in one direction.",
     "reading_neutral": "Neutral evidence does not establish that there is no effect.",
     "reading_opposed": "Some findings support this claim and others contradict it.",

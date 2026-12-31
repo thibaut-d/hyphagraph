@@ -104,6 +104,18 @@
   min-height: 44px;
   font-weight: 600;
 }
+.previous {
+  display: block;
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--d-action);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .proof code {
   display: block;
   overflow-wrap: anywhere;
