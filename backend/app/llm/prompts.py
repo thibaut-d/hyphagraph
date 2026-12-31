@@ -299,11 +299,21 @@ RELATION EXTRACTION RULES:
   outcomes than the comparator. Do not mark those therapeutic no-difference findings as
   "contradicts".
 - For side-effect or safety findings where a specific adverse event or harm endpoint is named and
-  no significant difference is found versus a control or placebo, use "causes" with
-  finding_polarity "contradicts" — do NOT use "other". Example: "no significant increase in
-  nausea compared to placebo" → relation_type "causes", target=nausea,
-  finding_polarity "contradicts". This captures that the study tested whether the drug causes the
-  named effect and found no evidence it does more than control.
+  either compared with a control or placebo or reported as not having occurred, use relation_type
+  "causes" — do NOT use "other". An absence of significant difference is not evidence of safety.
+  Set finding_polarity to:
+  - "supports" when the source reports more of the harm than with the comparator, with a
+    significant difference or an interval that excludes no increase
+  - "neutral" when no significant difference is found. Example: "no significant increase in
+    nausea vs placebo" → relation_type "causes", target=nausea, finding_polarity "neutral"
+  - "neutral" when no event occurred. Copy the source counts, such as "0/49", to
+    statistical_support when stated
+  - "contradicts" only when the source itself states that a clinically important increase is
+    ruled out, for example with a prespecified margin. When it reports significantly less of the
+    harm than the comparator, use "decreases_risk" instead
+  - "uncertain" when only raw counts or percentages are printed, without a test, an interval or
+    an author conclusion. Copy the counts of both arms to statistical_support
+  Do not calculate an interval and do not choose a clinical threshold yourself.
 - Generic safety conclusions such as "safe for use", "well tolerated", or "no safety concerns"
   are NOT valid causes relations unless the same local span names a concrete adverse event, harm,
   toxicity, or safety outcome as target/outcome. Keep generic safety as an outcome/methodology or
@@ -656,11 +666,22 @@ Extract:
    - for null efficacy findings such as "did not significantly improve", "no significant difference", or "similar to placebo", use finding_polarity "neutral" unless the source explicitly says the intervention performed worse than the comparator
    - if the same entities appear in multiple contradictory or differently qualified spans, emit separate relations instead of merging them
    - if the source uses modal or hedged language such as "may", "might", "could", "suggests", "potential", or "appears to", prefer statement_kind "hypothesis" or finding_polarity "uncertain" unless the same span reports direct measured findings
-   - For side-effect or safety findings where a specific adverse event or harm endpoint is named
-     and no significant difference is found versus a control or placebo, use relation_type
-     "causes" with finding_polarity "contradicts" — do NOT use "other". Example: "no
-     significant increase in nausea vs placebo" → relation_type "causes", target=nausea,
-     finding_polarity "contradicts".
+   - For side-effect or safety findings where a specific adverse event or harm endpoint is named and
+     either compared with a control or placebo or reported as not having occurred, use relation_type
+     "causes" — do NOT use "other". An absence of significant difference is not evidence of safety.
+     Set finding_polarity to:
+     - "supports" when the source reports more of the harm than with the comparator, with a
+       significant difference or an interval that excludes no increase
+     - "neutral" when no significant difference is found. Example: "no significant increase in
+       nausea vs placebo" → relation_type "causes", target=nausea, finding_polarity "neutral"
+     - "neutral" when no event occurred. Copy the source counts, such as "0/49", to
+       statistical_support when stated
+     - "contradicts" only when the source itself states that a clinically important increase is
+       ruled out, for example with a prespecified margin. When it reports significantly less of the
+       harm than the comparator, use "decreases_risk" instead
+     - "uncertain" when only raw counts or percentages are printed, without a test, an interval or
+       an author conclusion. Copy the counts of both arms to statistical_support
+     Do not calculate an interval and do not choose a clinical threshold yourself.
    - Generic safety conclusions such as "safe for use", "well tolerated", or "no safety
      concerns" are NOT valid causes relations unless the same local span names a concrete adverse
      event, harm, toxicity, or safety outcome as target/outcome. Keep generic safety as an
@@ -884,10 +905,10 @@ Respond with JSON containing two arrays:
       ],
       "confidence": "medium",
       "text_span": "no significant difference in gastrointestinal adverse events was observed between metformin and placebo groups",
-      "notes": "Null safety finding: metformin did not cause significantly more gastrointestinal adverse events than placebo",
+      "notes": "Null safety finding: no significant difference versus placebo, which does not rule out an increase",
       "evidence_context": {{
         "statement_kind": "finding",
-        "finding_polarity": "contradicts",
+        "finding_polarity": "neutral",
         "evidence_strength": "strong",
         "study_design": "meta_analysis",
         "assertion_text": "No significant difference in gastrointestinal adverse events was found between metformin and placebo."
