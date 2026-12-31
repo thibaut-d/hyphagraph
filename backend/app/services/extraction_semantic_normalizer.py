@@ -106,13 +106,33 @@ _TREATS_CUE_PATTERN = re.compile(
     r")\b",
     re.IGNORECASE,
 )
-_CAUSES_CUE_PATTERN = re.compile(
+# The passage says that something harmful was reported or caused.
+_HARM_CONTEXT_PATTERN = re.compile(
     r"\b("
-    r"adverse event|adverse events|side effect|side effects|dropout|dropout rates|"
-    r"complaint|complaints|caused|causes|reported more|reported fewer|dry mouth|"
-    r"headache|headaches|nausea|sedation|somnolence|sexual dysfunction|"
-    r"gastrointestinal"
+    r"adverse (?:events?|effects?|reactions?)|side effects?|dropouts?|dropout rates|"
+    r"complaints?|caused|causes|reported more"
     r")\b",
+    re.IGNORECASE,
+)
+# Read on the relation target only: "headache" in a passage can be the treated condition.
+_HARM_TARGET_PATTERN = re.compile(
+    r"\b("
+    r"adverse|side effects?|dropouts?|complaints?|dry mouth|headaches?|nausea|sedation|"
+    r"somnolence|sexual dysfunction|gastrointestinal"
+    r")\b",
+    re.IGNORECASE,
+)
+_GENERIC_SAFETY_TARGET_PATTERN = re.compile(
+    r"\b(tolerability|tolerance to treatment|safety|safety profile|acceptability)\b", re.IGNORECASE
+)
+_BENEFIT_WORDING_PATTERN = re.compile(
+    r"\b(reduc\w+|improv\w+|decreas\w+|alleviat\w+|reliev\w+|relief|prevent\w*|ameliorat\w+|"
+    r"effective(?:ly|ness)?|efficacy|beneficial|benefits?|fewer|less|lower(?:ed)?)\b",
+    re.IGNORECASE,
+)
+_MORE_HARM_PATTERN = re.compile(
+    r"\b(increas\w+|reported more|more (?:frequent|common)(?:ly)?|"
+    r"higher (?:rates?|incidence|frequency|risk))\b",
     re.IGNORECASE,
 )
 _ASSOCIATION_CUE_PATTERN = re.compile(
@@ -606,7 +626,9 @@ class ExtractionSemanticNormalizer:
         role_types = {role.role_type for role in roles}
         if "agent" not in role_types or not role_types.intersection({"target", "outcome"}):
             return False
-        if _CAUSES_CUE_PATTERN.search(text_span):
+        if _HARM_CONTEXT_PATTERN.search(text_span) or self._target_matches(
+            roles, _GENERIC_SAFETY_TARGET_PATTERN
+        ):
             return False
         if _TREATS_CUE_PATTERN.search(text_span):
             return True
@@ -618,6 +640,13 @@ class ExtractionSemanticNormalizer:
         }
         return bool(target_like_categories.intersection({"disease", "symptom", "outcome"}))
 
+    def _target_matches(self, roles: list[ExtractedRole], pattern: re.Pattern[str]) -> bool:
+        return any(
+            pattern.search(f"{role.entity_slug.replace('-', ' ')} {role.source_mention or ''}")
+            for role in roles
+            if role.role_type in {"target", "outcome"}
+        )
+
     def _looks_like_causes(
         self,
         text_span: str,
@@ -625,7 +654,19 @@ class ExtractionSemanticNormalizer:
         roles: list[ExtractedRole],
         entity_lookup: dict[str, ExtractedEntity],
     ) -> bool:
-        if not _CAUSES_CUE_PATTERN.search(text_span):
+        """Whether an unclassified relation reports a harm of the agent.
+
+        A named symptom can be the treated condition, and a benefit is never a harm: when
+        the wording is mixed, the relation stays unclassified for review.
+        """
+        if self._target_matches(roles, _GENERIC_SAFETY_TARGET_PATTERN):
+            return False
+        names_harm = self._target_matches(roles, _HARM_TARGET_PATTERN)
+        if not names_harm and not _HARM_CONTEXT_PATTERN.search(text_span):
+            return False
+        if _BENEFIT_WORDING_PATTERN.search(text_span) and not (
+            names_harm and _MORE_HARM_PATTERN.search(text_span)
+        ):
             return False
 
         target_like_categories = {
