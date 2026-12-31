@@ -363,6 +363,30 @@ describe('Clinical decisions', () => {
     expect(searchIds(alternative, 'fr').length).toBeGreaterThan(0);
   });
 
+  it.each([
+    ['fibromialgie', 'fibromyalgie'],
+    ['sciatiqe', 'sciatique'],
+    ['fibromyalgie tramdol', 'fibromyalgie tramadol'],
+  ])('suggests the closest spelling for %s', (term, corrected) => {
+    render(
+      <MemoryRouter>
+        <PracticeMatches term={term} lang="fr" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    const href = screen.getByRole('link', { name: /Essayer/ }).getAttribute('href')!;
+    expect(new URL(href, 'https://example.test').searchParams.get('q')).toBe(corrected);
+    expect(searchIds(corrected, 'fr').length).toBeGreaterThan(0);
+  });
+
+  it('does not correct a search that already finds questions', () => {
+    render(
+      <MemoryRouter>
+        <PracticeMatches term="sciatique" lang="fr" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('link', { name: /Essayer/ })).toBeNull();
+  });
+
   it.each(['mal de dos reprise travail enceinte', 'courrier centre douleur enfant',
     'douleurs partout sans fatigue'])('does not discard qualifiers for %s', (term) => {
     render(

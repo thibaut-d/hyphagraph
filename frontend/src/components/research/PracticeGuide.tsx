@@ -220,6 +220,54 @@ const normal = (text: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+// Vocabulary of the question titles and their topic labels, keyed by the normalised
+// spelling and keeping the first accented form for display.
+let vocabulary: Map<string, string> | null = null;
+function questionVocabulary() {
+  if (vocabulary) return vocabulary;
+  vocabulary = new Map();
+  for (const c of allQuestions)
+    for (const word of [c.question.fr, c.question.en, searchSubject(c)].join(' ').match(/[\p{L}\p{N}]+/gu) ?? []) {
+      const key = normal(word);
+      if (key.length >= 4 && !vocabulary.has(key)) vocabulary.set(key, word.toLowerCase());
+    }
+  return vocabulary;
+}
+function editDistance(a: string, b: string, limit: number) {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j++)
+      current[j] = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    previous = current;
+  }
+  return previous[b.length];
+}
+/** A query whose unknown words are replaced by the closest word of the questions (one
+ *  edit up to seven letters, two beyond), or null when nothing needs correcting. */
+export function spellingCorrection(query: string) {
+  const words = questionVocabulary();
+  let changed = false;
+  const corrected = query.split(' ').map((token) => {
+    if (token.length < 5 || words.has(token)) return token;
+    const limit = token.length >= 8 ? 2 : 1;
+    let best: [number, string] | null = null;
+    for (const [key, display] of words) {
+      const distance = editDistance(token, key, limit);
+      if (distance <= limit && (!best || distance < best[0])) best = [distance, display];
+    }
+    if (!best) return token;
+    changed = true;
+    return best[1];
+  });
+  return changed ? corrected.join(' ') : null;
+}
+
 // Resolve only complete searches where a short qualifier changes the population or follow-up.
 // The rest of the matcher drops tokens shorter than three characters, including numbers and MS.
 const edolPeriods = new Map([
@@ -704,7 +752,9 @@ export function PracticeMatches({
     scores.set(c.id, exact ? 0 : includes(subject) ? 1 : 2);
     return true;
   });
-  const alternative = reformulations.find((entry) => entry.expressions.includes(query))?.[lang];
+  const alternative =
+    reformulations.find((entry) => entry.expressions.includes(query))?.[lang] ??
+    (matches.length ? null : spellingCorrection(query));
   const suggestion = alternative && (
     <Link
       to={'/?' + new URLSearchParams({ mode: 'physician', q: alternative })}

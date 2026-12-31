@@ -1933,7 +1933,7 @@
   },
   "inferences": {
     "title": "Computed Inferences",
-    "showing": "{{rows}} readings built from {{entities}} loaded entities out of {{total}}.",
+    "showing": "{{rows}} readings built from the first {{entities}} entities out of {{total}}. The counts grow as you scroll the list.",
     "loading": "Loading entities...",
     "noEntities": "No entities found. Create entities and relations to see computed inferences.",
     "kind_filter": "Relation type",

@@ -1933,7 +1933,7 @@
   },
   "inferences": {
     "title": "Inférences calculées",
-    "showing": "{{rows}} lectures construites à partir de {{entities}} entités chargées sur {{total}}.",
+    "showing": "{{rows}} lectures construites à partir des {{entities}} premières entités sur {{total}}. Les compteurs augmentent à mesure que vous faites défiler la liste.",
     "loading": "Chargement des entités...",
     "noEntities": "Aucune entité trouvée. Créez des entités et des relations pour voir les inférences calculées.",
     "kind_filter": "Type de relation",

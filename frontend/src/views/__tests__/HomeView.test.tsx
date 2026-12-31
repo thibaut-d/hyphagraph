@@ -120,6 +120,18 @@ describe("HomeView", () => {
     expect(await screen.findByRole("tab", { name: "journeys.research", selected: true })).toBeVisible();
   });
 
+  it("states the promise on the landing page only", async () => {
+    const { container, unmount } = renderView("/?mode=physician");
+    await screen.findByRole("tab", { name: "journeys.physician", selected: true });
+    const promise = container.querySelector("[data-home-promise]");
+    expect(promise).not.toBeNull();
+    expect(promise!.querySelector('a[href="/about"]')).not.toBeNull();
+    unmount();
+    const theme = renderView("/?mode=physician&area=fibromyalgia");
+    await screen.findByRole("tab", { name: "journeys.physician", selected: true });
+    expect(theme.container.querySelector("[data-home-promise]")).toBeNull();
+  });
+
   it("keeps an explicit physician link even with a researcher preference", async () => {
     saveHomeReading("reader", "research");
     authState.user = { id: "reader", is_superuser: false };

@@ -418,13 +418,26 @@ function ResearchHome() {
         spacing={1}
         justifyContent="space-between"
       >
-        <Typography
-          component="h1"
-          variant="h4"
-          sx={{ fontSize: { xs: 26, sm: 34 }, lineHeight: 1.2, textWrap: 'balance' }}
-        >
-          {t(physician ? 'journeys.physicianTitle' : 'research.explore')}
-        </Typography>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography
+            component="h1"
+            variant="h4"
+            sx={{ fontSize: { xs: 26, sm: 34 }, lineHeight: 1.2, textWrap: 'balance' }}
+          >
+            {t(physician ? 'journeys.physicianTitle' : 'research.explore')}
+          </Typography>
+          {/* First visit: state the promise and lead to the page that demonstrates it. */}
+          {!term && !browsing && !inPathway && !catalogueOpen && (
+            <Typography data-home-promise="" color="text.secondary" sx={{ mt: 1, fontSize: { xs: 15, sm: 16 } }}>
+              {isFrench
+                ? 'Chaque réponse garde sa population, son comparateur et sa source.'
+                : 'Every answer keeps its population, comparator and source.'}{' '}
+              <Link component={RouterLink} to="/about" sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
+                {isFrench ? `Pourquoi ${siteDisplayName} ?` : `Why ${siteDisplayName}?`} →
+              </Link>
+            </Typography>
+          )}
+        </Box>
         <Box sx={{ width: { xs: '100%', md: 300 }, flexShrink: 0 }}>
           <ReadingModes />
           <Link
