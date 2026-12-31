@@ -1949,6 +1949,11 @@
       "detail": "Détail"
     },
     "stat_rows": "Lectures",
+    "direction_all": "Tous les sens",
+    "direction_supports": "Plutôt favorable",
+    "direction_contradicts": "Plutôt contradictoire",
+    "direction_mixed": "Mitigé ou équilibré",
+    "direction_no_data": "Sans score",
     "stat_loading": "{{loading}} entités en chargement, {{errors}} en échec",
     "stat_supports": "Lectures plutôt favorables",
     "stat_contradicts": "Lectures plutôt contradictoires",
