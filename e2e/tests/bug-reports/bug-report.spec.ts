@@ -181,7 +181,7 @@ test.describe('Bug Report', () => {
       await page.getByLabel(/your message/i).fill('Wrong CAPTCHA test — this message is long enough to pass.');
       await captchaInput.fill('9999');
       await page.getByRole('button', { name: /submit report/i }).click();
-      await expect(page.getByRole('alert').filter({ hasText: /failed|error|captcha/i })).toBeVisible({ timeout: 5000 });
+      await expect(page.getByRole('alert').filter({ hasText: /check the calculation/i })).toBeVisible({ timeout: 5000 });
     });
   });
 });
