@@ -9808,8 +9808,8 @@
         "en": "Ask which preparation and outcome matter to the person. A THC-rich oil improved the overall fibromyalgia score compared with placebo in 17 women followed for eight weeks. This score also measures impact on daily life."
       },
       "caution": {
-        "fr": "L’essai de l’huile équilibrée portait surtout sur la faisabilité et la tolérance. Seules 20 des 24 personnes ont contribué à la comparaison de la douleur. La différence moyenne reste compatible avec une absence d’effet. Vertiges et somnolence sont possibles avec le THC.",
-        "en": "The balanced oil trial focused on feasibility and tolerability. Only 20 of the 24 participants contributed to the pain comparison. The mean difference remains compatible with no effect. THC can cause dizziness and drowsiness."
+        "fr": "En 2025, la HAS a jugé les preuves insuffisantes pour recommander les cannabinoïdes dans la fibromyalgie. L’essai de l’huile équilibrée évaluait surtout la faisabilité et la tolérance. Seules 20 des 24 personnes ont contribué à la comparaison de la douleur. La différence moyenne reste compatible avec une absence d’effet. Le THC peut entraîner vertiges et somnolence.",
+        "en": "In 2025 the French HAS judged evidence insufficient to recommend cannabinoids for fibromyalgia. The balanced oil trial focused on feasibility and tolerability. Only 20 of the 24 participants contributed to the pain comparison. The mean difference remains compatible with no effect. THC can cause dizziness and drowsiness."
       },
       "sections": [
         {
@@ -9819,8 +9819,8 @@
           },
           "items": [
             {
-              "fr": "Après une seule inhalation chez 20 personnes, aucune préparation n’a mieux soulagé la douleur spontanée en moyenne que le placebo. Avec une préparation THC/CBD, 90 % ont pourtant atteint 30 % de soulagement contre 55 % sous placebo. Le suivi a duré trois heures.",
-              "en": "After one inhalation in 20 people, no preparation improved average spontaneous pain more than placebo. Yet 90% reached 30% relief with one THC/CBD product versus 55% on placebo. Follow-up lasted three hours."
+              "fr": "Dans un essai croisé chez 20 femmes, aucune préparation inhalée n’a mieux soulagé la douleur spontanée en moyenne que le placebo. Après une inhalation de Bediol (THC et CBD), 18 sur 20 ont atteint au moins 30 % de soulagement à un moment du suivi, contre 11 sur 20 sous placebo. Cela ne signifie pas que ce soulagement a duré trois heures.",
+              "en": "In a crossover trial in 20 women, no inhaled preparation relieved average spontaneous pain more than placebo. After a single inhalation of Bediol (THC and CBD), 18 of 20 reached at least 30% relief at some point during follow-up, compared with 11 of 20 on placebo. This does not mean relief lasted three hours."
             },
             {
               "fr": "La synthèse de Lam observe une amélioration par rapport au début du traitement. Dix des douze études sont observationnelles. Le bénéfice durable dans la fibromyalgie reste incertain.",
@@ -9850,11 +9850,11 @@
         },
         {
           "title": "van de Donk et coll. · Pain · PMID 30585986",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/30585986/",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430597/",
           "edition": "2019",
           "locator": {
-            "fr": "Résumé. Essai croisé avec quatre préparations, inhalation unique et suivi de trois heures. Moyenne et seuil de réponse de 30 %.",
-            "en": "Abstract. Four-way crossover study, single inhalation, three hours of follow-up. Mean response and 30% response threshold."
+            "fr": "Méthodes, résultats et figure 4A. Essai croisé à quatre préparations. Seuil de 30 % atteint au moins une fois au cours des trois heures d’observation.",
+            "en": "Methods, Results and Figure 4A. Four-way crossover trial. A 30% reduction reached at least once during three hours of follow-up."
           }
         },
         {
@@ -9892,7 +9892,7 @@
         "chronic-pain-medical-cannabis"
       ],
       "date": "2026-12-31",
-      "revision": "5e69004ef49bd955450cebb9894e5b8eab6a6f3e37f963b8a597c73acd84f089"
+      "revision": "a3543c22ad17bb46d47c279ca16372e402c7f2db369cb439511bdda888f62817"
     },
     {
       "id": "fibromyalgia-melatonin-carnitine",
@@ -12231,8 +12231,8 @@
         "en": "Discuss sleep and pain separately. Canadian guidance in 2012 considered a prescription trial, especially for significant sleep disturbance. In 2025 the French HAS judged evidence insufficient to recommend cannabinoids for fibromyalgia."
       },
       "caution": {
-        "fr": "Sur 31 participants, 29 ont terminé l’essai. Chaque traitement a duré deux semaines. On ne peut en déduire un bénéfice à long terme ni appliquer ces résultats au CBD seul ou à une huile de cannabis.",
-        "en": "Of 31 participants, 29 completed the trial. Each treatment lasted two weeks. This cannot establish long-term benefit or predict results with CBD alone or cannabis oil."
+        "fr": "Sur 31 participants, 29 ont terminé l’essai. Chaque traitement a duré deux semaines. Les effets indésirables, en général légers à modérés, étaient plus fréquents sous nabilone. On ne peut en déduire un bénéfice à long terme ni appliquer ces résultats au CBD seul ou à une huile de cannabis.",
+        "en": "Of 31 participants, 29 completed the trial. Each treatment lasted two weeks. Adverse events were generally mild to moderate and more frequent with nabilone. This cannot establish long-term benefit or predict results with CBD alone or cannabis oil."
       },
       "sources": [
         {
@@ -12240,8 +12240,8 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/20007734/",
           "edition": "2010",
           "locator": {
-            "fr": "Résumé, méthodes et résultats. Insomnie, différence de 3,2 points, IC à 95 % de 1,2 à 5,3. Douleur en critère secondaire.",
-            "en": "Abstract, Methods and Results. Insomnia score difference 3.2 points, 95% CI 1.2 to 5.3. Pain was a secondary outcome."
+            "fr": "Résumé, méthodes et résultats. Insomnie, différence de 3,2 points, IC à 95 % de 1,2 à 5,3. Douleur en critère secondaire. Tolérance comparée des deux traitements.",
+            "en": "Abstract, Methods and Results. Insomnia score difference 3.2 points, 95% CI 1.2 to 5.3. Pain was a secondary outcome. Adverse events with both treatments."
           }
         },
         {
@@ -12269,7 +12269,7 @@
         "fibromyalgia-cannabis-cbd"
       ],
       "date": "2026-12-31",
-      "revision": "59b76c5be86907a2605cf2d46a30fd0306e0be972eeba3bbca09aa511615fb20"
+      "revision": "3b042968bdac58384c46a8dd734414379f21d07bfe37ca2c12bec97f5c128591"
     },
     {
       "id": "chronic-pain-procedural-pain",
@@ -18766,12 +18766,12 @@
         "en": "Chronic nerve pain in adults. How much relief can medical cannabis with THC and CBD provide?"
       },
       "answer": {
-        "fr": "Certains médicaments contenant du THC soulagent modestement la douleur à court terme. Avec les formes équilibrées en THC et CBD, davantage de personnes pourraient obtenir au moins 30 % de soulagement qu’avec un placebo. Pour une réduction de moitié, le bénéfice reste incertain, quelle que soit la composition.",
-        "en": "Some THC-containing medicines provide modest short-term pain relief. With balanced THC/CBD products, more people may achieve at least 30% relief than with placebo. Whether more people achieve 50% relief remains uncertain across formulations."
+        "fr": "Avec les médicaments équilibrés en THC et CBD, environ 7 personnes de plus sur 100 pourraient obtenir au moins 30 % de soulagement par rapport au placebo. Les auteurs jugent cet écart peu important en pratique. La confiance dans ce résultat est faible. Pour un soulagement d’au moins 50 %, le bénéfice reste incertain, quelle que soit la formulation.",
+        "en": "With balanced THC/CBD medicines, about 7 more people in 100 may obtain at least 30% pain relief than with placebo. The authors judged this difference too small to be clinically meaningful. Confidence in this finding is low. Whether more people achieve at least 50% relief remains uncertain across formulations."
       },
       "action": {
-        "fr": "Revoir les traitements déjà essayés, médicamenteux ou non. Si la douleur résiste malgré des soins adaptés, discuter un avis spécialisé. Avec les formes équilibrées, les arrêts pour effets indésirables pourraient augmenter légèrement. Ce résultat reste incertain.",
-        "en": "Review previous treatments, including non-drug approaches. If pain persists despite appropriate care, discuss specialist referral. With balanced products, slightly more people may stop treatment because of adverse effects. Confidence in this finding is low."
+        "fr": "Revoir les traitements déjà essayés, médicamenteux ou non. Si la douleur persiste malgré des soins adaptés, discuter un avis spécialisé. Avec les formes équilibrées, environ 5 personnes de plus sur 100 pourraient arrêter le traitement pour effets indésirables par rapport au placebo. La confiance dans cette estimation est faible.",
+        "en": "Review previous treatments, including non-drug approaches. If pain persists despite appropriate care, discuss specialist referral. With balanced products, about 5 more people in 100 may stop treatment because of adverse effects than with placebo. Confidence in this estimate is low."
       },
       "caution": {
         "fr": "Une revue de 25 essais sur la douleur chronique, surtout neuropathique, a trouvé un gain moyen de 0,54 point sur 10 par rapport au placebo pour les extraits buccaux équilibrés en THC et CBD. Vertiges, somnolence et nausées étaient plus fréquents. Les essais ont duré un à six mois.",
@@ -18785,6 +18785,15 @@
           "locator": {
             "fr": "19 janvier, principaux résultats et conclusions. Distinguer les seuils de 30 % et 50 % et les arrêts pour effets indésirables. Confiance faible à très faible.",
             "en": "19 January, Key messages and Authors’ conclusions. Distinguish the 30% and 50% relief thresholds and withdrawals due to adverse effects. Low to very low certainty."
+          }
+        },
+        {
+          "title": "Cochrane · CD012182 · PMID 41548880",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41548880/#abstract",
+          "edition": "2026",
+          "locator": {
+            "fr": "Résumé, synthèse des résultats, THC et CBD équilibrés contre placebo. Soulagement ≥ 30 % sur 10 essais, 1 285 personnes, différence de 7 points de pourcentage (IC à 95 % de 2 à 12). Arrêts pour effets indésirables sur 11 essais, 1 449 personnes, différence de 5 points (IC à 95 % de 2 à 9).",
+            "en": "Abstract, Synthesis of results, balanced THC/CBD versus placebo. At least 30% relief across 10 trials, 1,285 people, difference of 7 percentage points (95% CI 2 to 12). Withdrawals due to adverse events across 11 trials, 1,449 people, difference of 5 percentage points (95% CI 2 to 9)."
           }
         },
         {
@@ -18825,7 +18834,6 @@
         }
       ],
       "studies": [],
-      "date": "2026-12-31",
       "related": [
         "chronic-pain-cannabis-access",
         "chronic-pain-cannabis-international",
@@ -18850,7 +18858,8 @@
           ]
         }
       ],
-      "revision": "d3ec447765c5d93db703c52c4a398ca4557d8d24bacdbc0de65a743b133345b2"
+      "date": "2026-12-31",
+      "revision": "ce6a84cdfb588411b4b43bd097c83f5eb401dae204690a7cc942e5c2399c6f9c"
     },
     {
       "id": "chronic-pain-cannabis-access",
@@ -21228,8 +21237,8 @@
       "id": "chronic-pain-cannabis-spasticity-ms",
       "need": "adapt",
       "question": {
-        "fr": "Sclérose en plaques et raideur musculaire douloureuse. Peut-on promettre un bénéfice du cannabis à deux ans ?",
-        "en": "Multiple sclerosis and painful muscle stiffness. Can I promise a benefit from cannabis at two years?"
+        "fr": "Sclérose en plaques et raideur musculaire douloureuse. Peut-on promettre un bénéfice du spray de cannabis THC/CBD à deux ans ?",
+        "en": "Multiple sclerosis and painful muscle stiffness. Can I promise a benefit from THC/CBD cannabis spray at two years?"
       },
       "answer": {
         "fr": "Le spray THC/CBD (nabiximols) réduit probablement la spasticité ressentie à court terme. Dans cinq essais chez 1 143 personnes, environ 216 de plus sur 1 000 ont rapporté une amélioration importante par rapport au placebo, sur quatorze semaines au plus. On ne peut promettre le même effet à deux ans.",
@@ -21288,7 +21297,7 @@
         "chronic-pain-cannabis-international",
         "chronic-pain-medical-cannabis"
       ],
-      "revision": "f99df2233a8ee420195ca091aec729a2a556cd3703b7522bae2095c18a9e7249"
+      "revision": "61d07f334a01e715a75a5d07dc972896f042a9bcd23a2ccabcdfc631f13417c0"
     },
     {
       "area": "chronic-pain",

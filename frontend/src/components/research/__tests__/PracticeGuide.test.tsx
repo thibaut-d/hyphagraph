@@ -141,6 +141,49 @@ describe('Clinical decisions', () => {
       expect(screen.getByText('maximal-strength')).toBeVisible();
     },
   );
+  it.each(['fr', 'en'] as const)('keeps the original list across exercise links in %s', async (lang) => {
+    const area = 'fibromyalgia';
+    for (const first of ['need', undefined]) {
+      const path = practicePath(area, first ? 'treat' : '');
+      const { container, unmount } = visit(path, lang);
+      const main = readings.find((c) => c.id === exerciseId)!;
+      const row = await screen.findByText(visibleText(main.question[lang]));
+      expect(row.closest('a')).toHaveAttribute('href', practicePath(area, exerciseId, first));
+      fireEvent.click(row);
+      await screen.findByText(main.answer[lang]);
+      const level = readings.find((c) => c.id === exerciseId + '-level')!;
+      const link = screen.getByText(visibleText(level.question[lang])).closest('a')!;
+      expect(link).toHaveAttribute('href', practicePath(area, level.id, first));
+      fireEvent.click(link);
+      await screen.findByText(level.answer[lang]);
+      expect(screen.getByText(lang === 'fr' ? 'Activité physique' : 'Physical activity').closest('a'))
+        .toHaveAttribute('href', practicePath(area, exerciseId, first));
+      const back = container.querySelector('[data-clinical-back]')!;
+      expect(back).toHaveAttribute('href', path);
+      fireEvent.click(back);
+      expect(await screen.findByText(visibleText(main.question[lang]))).toBeVisible();
+      unmount();
+    }
+  });
+  it.each(['fr', 'en'] as const)('preserves entry and order across related questions in %s', async (lang) => {
+    const source = readings.find((c) => c.id === 'fibromyalgia-cannabis-cbd')!;
+    for (const first of ['need', undefined]) {
+      const { container, unmount } = visit(practicePath(source.area, source.id, first), lang);
+      await screen.findByText(source.answer[lang]);
+      const links = Array.from(container.querySelectorAll('[data-practice] nav a'));
+      expect(links.map((link) => link.getAttribute('href'))).toEqual(
+        source.related!.map((id) => practicePath(readings.find((c) => c.id === id)!.area, id, first)),
+      );
+      const other = readings.find((c) => c.id === 'chronic-pain-cbd-epilepsy')!;
+      fireEvent.click(links.find((link) => link.textContent === other.question[lang])!);
+      await screen.findByText(other.answer[lang]);
+      const back = screen.getByText(visibleText(source.question[lang])).closest('a')!;
+      expect(back).toHaveAttribute('href', practicePath(source.area, source.id, first));
+      fireEvent.click(back);
+      expect(await screen.findByText(source.answer[lang])).toBeVisible();
+      unmount();
+    }
+  });
   it.each(needs)('allows entry by $id and keeps the selected need', async (need) => {
     const { container } = visit(practicePath('', need.id));
     const first = readings.find((c) => c.need === need.id)!;
@@ -300,6 +343,28 @@ describe('Clinical decisions', () => {
     expect(searchIds('CBD', lang)).toContain('fibromyalgia-cannabis-cbd');
   });
 
+  it.each(['fr', 'en'] as const)('keeps cannabis formulation and condition qualifiers in %s', (lang) => {
+    const fr = lang === 'fr';
+    const cbd = 'fibromyalgia-cannabis-cbd';
+    const ms = 'chronic-pain-cannabis-spasticity-ms';
+    const countries = 'chronic-pain-cannabis-international';
+    for (const theme of ['', 'fibromyalgia']) {
+      expect(searchIds(fr ? 'CBD sans THC' : 'CBD without THC', lang, theme)).toEqual([cbd]);
+      expect(searchIds(fr ? 'cannabis sans THC' : 'THC-free cannabis', lang, theme)).toEqual([cbd]);
+      expect(searchIds(fr ? 'THC sans CBD' : 'THC without CBD', lang, theme)).toEqual([]);
+    }
+    for (const theme of ['', 'chronic-pain']) {
+      const condition = fr ? 'SEP' : 'MS';
+      expect(searchIds('THC ' + condition, lang, theme)).toEqual([ms, countries]);
+      expect(searchIds(condition + ' THC/CBD', lang, theme)).toEqual([ms, countries]);
+      expect(searchIds('CBD ' + condition, lang, theme)).toEqual([ms, countries]);
+      expect(searchIds(fr ? 'CBD seul SEP' : 'CBD alone MS', lang, theme)).toEqual([]);
+      expect(searchIds(fr ? 'CBD sans THC SEP' : 'MS CBD without THC', lang, theme)).toEqual([]);
+      expect(searchIds('cannabis USA', lang, theme)).toEqual([countries]);
+      expect(searchIds(fr ? 'THC douleur neuropathique' : 'THC neuropathic pain', lang, theme))
+        .toEqual(['chronic-pain-medical-cannabis']);
+    }
+  });
   it.each(['fr', 'en'] as const)('separates CBD, THC, nerve pain and prescribing rules in %s', async (lang) => {
     const fibro = 'fibromyalgia-cannabis-cbd';
     const access = 'chronic-pain-cannabis-access';
@@ -339,7 +404,9 @@ describe('Clinical decisions', () => {
     const ms = await open('chronic-pain-cannabis-spasticity-ms');
     expect(ms).toHaveTextContent(/nabiximols.*216.*CANNAMS.*309/);
     const pain = await open(nerve);
-    expect(pain).toHaveTextContent(/30.*(moitié|50%)/);
+    expect(pain).toHaveTextContent(/7 (?:personnes de plus sur|more people in) 100.*30\s*%.*50\s*%/);
+    expect(pain).toHaveTextContent(/5 (?:personnes de plus sur|more people in) 100/);
+    expect(pain.querySelector('a[href*="41548880"]')).toBeVisible();
     expect(pain).toHaveTextContent(/0[,.]54/);
     expect(await open(fibro)).toBeVisible();
   });

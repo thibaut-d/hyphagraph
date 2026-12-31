@@ -1,6 +1,7 @@
 import { useMediaQuery, useTheme } from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
 import { ClinicalList, ClinicalReturn } from './ClinicalList';
+import { clinicalListOrigin } from './discoveryLinks';
 import { clinicalPriority } from './questionOrder';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import Open from '@mui/icons-material/OpenInNewRounded';
@@ -48,14 +49,14 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-substitution-surgery': 'MSO TSO chirurgie surgical perioperative',
   'chronic-pain-opioid-taper-failure': 'échec diminution failed taper failure',
   'chronic-pain-methadone-restart': 'MSO TSO interruption interrupted',
-  'chronic-pain-medical-cannabis': 'cannabis thérapeutique medicinal cannabis',
+  'chronic-pain-medical-cannabis': 'cannabis thérapeutique medicinal cannabis neuropathic',
   'fibromyalgia-cannabis-thc': 'cannabis médical medical cannabis cannabis thérapeutique medicinal cannabis THC CBD',
   'chronic-pain-cbd-epilepsy': 'Epidyolex Dravet Lennox Gastaut Bourneville tuberous sclerosis',
   'chronic-pain-cannabis-spasticity-ms': 'nabiximols THC CBD CANNAMS',
   'chronic-pain-cannabis-access':
     'cannabis thérapeutique medicinal cannabis expérimentation pilot Authier Véran décrets RECANN Marinol dronabinol Sativex THC',
   'chronic-pain-cannabis-international':
-    'cannabis thérapeutique medicinal cannabis remboursement reimbursement Suisse Switzerland Allemagne Germany Angleterre England Canada Sativex Spain Espagne USA',
+    'cannabis thérapeutique medicinal cannabis remboursement reimbursement Suisse Switzerland Allemagne Germany Angleterre England Canada Sativex THC/CBD Spain Espagne USA',
   'chronic-pain-cbd-interactions': 'fainting',
   'chronic-pain-opioid-suicide-risk':
     'risque suicidaire suicide risk suicidal thoughts idées suicidaires renouvellement renewal',
@@ -250,8 +251,8 @@ const periodPainAliases = new Set([
 ]);
 
 function searchPhrase(query: string) {
-  if (query === 'cannabis sep' || query === 'sep cannabis') return 'cannabis sclerose en plaques';
-  if (query === 'cannabis ms' || query === 'ms cannabis') return 'cannabis multiple sclerosis';
+  if (/\b(?:cannabis|cbd|cannabidiol|thc)\b/.test(query) && /\b(?:sep|ms)\b/.test(query))
+    return query.replace(/\bsep\b/, 'sclerose en plaques').replace(/\bms\b/, 'multiple sclerosis');
   if (query.startsWith('edol ') || query.endsWith(' edol')) {
     const period = edolPeriods.get(query.replace(/^edol | edol$/, ''));
     if (period) return 'edol ' + period;
@@ -268,7 +269,7 @@ function matchesWord(token: string, word: string) {
   // Keep the final S in CRPS and AINS to avoid matching CRP and "ainsi".
   // APA is adapted physical activity. The prefix also occurs in "apaisement".
   // "Childbearing potential" is an adult precaution, not a paediatric indication.
-  if (['cou', 'crp', 'crps', 'cip', 'acr', 'apa', 'ains', 'innova', 'child', 'tens', 'vr', 'ort'].includes(token))
+  if (['cou', 'crp', 'crps', 'cip', 'acr', 'apa', 'ains', 'innova', 'child', 'tens', 'vr', 'ort', 'usa'].includes(token))
     return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
@@ -331,7 +332,12 @@ export function PracticeMatches({
     /\b(?:(?:sans|without) cancer|(?:hors|non) cancer(?:euses?|eux))\b/g,
     'hors cancer',
   );
-  const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(scopedIntent);
+  // A negative qualifier must not turn a CBD-only search into a THC search.
+  const withoutThc = /\b(?:(?:sans|without) thc|thc free)\b/;
+  const withoutCbd = /\b(?:(?:sans|without) cbd|cbd free)\b/;
+  const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(
+    scopedIntent.replace(withoutThc, 'cbd'),
+  );
   const carePain = carePainPhrase.test(phrase) || painfulCare.test(phrase);
   const painDuringCare = /\bpain during care\b/.test(phrase) || painfulProcedure.test(phrase);
   const generalCare = [carePainPhrase, painfulCare, painfulProcedure].some(
@@ -373,8 +379,10 @@ export function PracticeMatches({
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
   const backache = /\bmal de dos\b/.test(phrase);
   const nonMedicalCbd = /\b(?:cbd non medical|non medical cbd)\b/.test(query);
-  const cbd = /\b(?:cbd|cannabidiol)\b/.test(query);
-  const thc = /\b(?:thc|tetrahydrocannabinol)\b/.test(query);
+  const cbd = /\b(?:cbd|cannabidiol)\b/.test(phrase);
+  const thc = /\b(?:thc|tetrahydrocannabinol)\b/.test(phrase);
+  const cbdAlone = withoutThc.test(query) || /\b(?:cbd|cannabidiol) (?:seul|alone|only)\b/.test(query);
+  const sclerosis = /\b(?:sclerose en plaques|multiple sclerosis)\b/.test(phrase);
   const medicalCannabis = /\b(?:cannabis medical|medical cannabis)\b/.test(query) && !query.includes('non medical');
   const mixedPain = /^(?:douleurs? mixtes?|mixed pains?)$/.test(query);
   const remoteAlert = /^(?:alertes? a distance|remote alerts?)$/.test(query);
@@ -422,7 +430,9 @@ export function PracticeMatches({
       const focus = title + ' ' + normal(decisionTerms[c.id] ?? '');
       const containsThc = /\bthc\b/.test(focus);
       if (thc && !containsThc) return false;
-      if (cbd && !thc && (containsThc || !/\b(?:cbd|cannabidiol)\b/.test(focus))) return false;
+      if (cbdAlone && !/\b(?:cbd|cannabidiol) (?:seul|alone)\b/.test(focus)) return false;
+      if (cbd && !thc && (!/\b(?:cbd|cannabidiol)\b/.test(focus) || (containsThc && !sclerosis)))
+        return false;
       if (tokens.includes('epidyolex') && !focus.includes('epidyolex')) return false;
     }
     // The theme also lists pregnancy, even for unrelated endometriosis decisions.
@@ -528,6 +538,7 @@ export function PracticeMatches({
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
       // Cannabidiol in a warning about non-medical CBD is not a medical cannabis indication.
       if (nonMedicalCbd && !/\b(?:cbd non medical|non medical cbd)\b/.test(sentence)) return false;
+      if (withoutCbd.test(query) && !withoutCbd.test(sentence)) return false;
       if (medicalCannabis && !/\b(?:cannabis medical|medical cannabis)\b/.test(sentence.replace(/\bnon medical\b/g, '')))
         return false;
       if (remoteAlert && !/\b(?:alertes? a distance|remote alerts?)\b/.test(sentence)) return false;
@@ -613,12 +624,19 @@ export function PracticeMatches({
   );
 }
 
-function questionLinks(items: Card[], lang: Language, label?: string) {
+type QuestionOrigin = { first?: string; list: ReturnType<typeof clinicalListOrigin> };
+
+function questionLinks(items: Card[], lang: Language, origin: QuestionOrigin, label?: string) {
   const Container = label ? 'nav' : 'div';
   return items.length > 0 && (
     <Container className={styles.panel} aria-label={label}>
       {items.map((item) => (
-        <Link key={item.id} className={styles.row} to={practicePath(item.area, item.id)}>
+        <Link
+          key={item.id}
+          className={styles.row}
+          to={practicePath(item.area, item.id, origin.first)}
+          state={origin.list}
+        >
           <span>{item.question[lang]}</span>
           <Next />
         </Link>
@@ -627,7 +645,7 @@ function questionLinks(items: Card[], lang: Language, label?: string) {
   );
 }
 
-function Answer({ card, lang }: { card: Card; lang: Language }) {
+function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: QuestionOrigin }) {
   const fr = lang === 'fr';
   const related = card.related?.map((id) => {
     const target = data.readings.find((reading) => reading.id === id);
@@ -659,7 +677,7 @@ function Answer({ card, lang }: { card: Card; lang: Language }) {
           </ul>
         </section>
       ))}
-      {related && questionLinks(related, lang, fr ? 'Questions liées' : 'Related questions')}
+      {related && questionLinks(related, lang, origin, fr ? 'Questions liées' : 'Related questions')}
       <h3>{fr ? 'Textes de référence' : 'Source documents'}</h3>
       {card.sources.map((s) => (
         <a
@@ -719,7 +737,8 @@ export default function PracticeGuide({
   }
   const need = needs.find((n) => n.id === facet);
   const card = data.readings.find((c) => c.id === facet && c.area === area);
-  const { key, hash, state } = useLocation();
+  const { key, hash, search, state } = useLocation();
+  const origin = { first, list: clinicalListOrigin(new URLSearchParams(search), state) };
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   useLayoutEffect(() => {
     if (card && mobile && !hash && !state?.clinicalSource) jump(titleRef.current);
@@ -741,9 +760,9 @@ export default function PracticeGuide({
         <Link to={discoveryPath(true)}>{fr ? 'Accueil' : 'Home'}</Link>
       </div>
     );
-  const crumb = (to: string, title: string) => (
+  const crumb = (to: string, title: string, list?: QuestionOrigin['list']) => (
     <span>
-      <Link to={to}>{title}</Link>
+      <Link to={to} state={list}>{title}</Link>
       <Next fontSize="small" />
     </span>
   );
@@ -768,7 +787,11 @@ export default function PracticeGuide({
             )}
           {card &&
             exercisePart(card) &&
-            crumb(practicePath(area, exerciseId), fr ? 'Activité physique' : 'Physical activity')}
+            crumb(
+              practicePath(area, exerciseId, first),
+              fr ? 'Activité physique' : 'Physical activity',
+              origin.list,
+            )}
         </nav>
         {card && <ClinicalReturn lang={lang} />}
         <h2 className={css.heading} ref={titleRef} tabIndex={card ? -1 : undefined}>
@@ -798,7 +821,7 @@ export default function PracticeGuide({
                   </button>
                 </div>
               )}
-              <Answer key={card.id} card={card} lang={lang} />
+              <Answer key={card.id} card={card} lang={lang} origin={origin} />
             </div>
             {more.length > 0 && (
               <div className={css.guide}>
@@ -808,13 +831,13 @@ export default function PracticeGuide({
                       ? 'Adapter à la situation du patient'
                       : 'Adjust to the patient’s circumstances'}
                   </h3>
-                  {questionLinks(more.filter((c) => c.need === 'adapt'), lang)}
+                  {questionLinks(more.filter((c) => c.need === 'adapt'), lang, origin)}
                 </div>
                 <div>
                   <h3 className={css.sub} ref={typeRef} tabIndex={-1}>
                     {fr ? 'Choisir le type d’exercice' : 'Choose a type of exercise'}
                   </h3>
-                  {questionLinks(more.filter((c) => c.need === 'treat'), lang)}
+                  {questionLinks(more.filter((c) => c.need === 'treat'), lang, origin)}
                 </div>
               </div>
             )}
