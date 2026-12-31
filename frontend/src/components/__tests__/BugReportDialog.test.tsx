@@ -55,6 +55,34 @@ describe("BugReportDialog", () => {
     expect(screen.getByText("Loading CAPTCHA…")).toBeInTheDocument();
   });
 
+  it.each([
+    ["finishes loading", null, { id: "u" }],
+    ["expires", { id: "u" }, null],
+  ])("keeps what was typed when the session %s", async (_case, before, after) => {
+    auth.user = before;
+    vi.mocked(submitBugReport).mockResolvedValue({} as never);
+    const dialog = () => <BugReportDialog open onClose={() => {}} />;
+    const { rerender } = render(dialog());
+    fireEvent.click(screen.getByRole("radio", { name: "Bug" }));
+    write(/your message/i, "The menu could be shorter");
+    write(/email/i, "reader@example.org");
+    await waitFor(() => expect(getCaptcha).toHaveBeenCalledTimes(before ? 0 : 1));
+
+    auth.user = after;
+    rerender(dialog());
+
+    expect(screen.getByRole("radio", { name: "Bug" })).toBeChecked();
+    expect(screen.getByLabelText(/your message/i)).toHaveValue("The menu could be shorter");
+    expect(screen.getByLabelText(/email/i)).toHaveValue("reader@example.org");
+    if (after) expect(screen.queryByLabelText(/What is \d/)).not.toBeInTheDocument();
+    else fireEvent.change(await screen.findByLabelText("What is 1 + 1?"), { target: { value: "2" } });
+    send();
+    await waitFor(() => expect(submitBugReport).toHaveBeenCalledOnce());
+    const sent = vi.mocked(submitBugReport).mock.calls[0][0];
+    if (after) expect(sent).not.toHaveProperty("captcha_token");
+    else expect(sent).toMatchObject({ captcha_token: "t1", captcha_answer: "2" });
+  });
+
   it("asks for a kind before sending a report opened from the menu", async () => {
     auth.user = { id: "u" };
     vi.mocked(submitBugReport).mockResolvedValue({} as never);

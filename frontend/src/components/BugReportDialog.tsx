@@ -64,10 +64,15 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
     setContact("");
     setError(null);
     setSuccess(false);
-    if (!user) loadCaptcha();
-    // A language change must not erase a message being written.
+  }, [open, subject]);
+
+  // Separate from the reset: the session can load or expire while a message is being written.
+  const anonymous = !user;
+  useEffect(() => {
+    if (open && anonymous) loadCaptcha();
+    // A language change must not replace a calculation being answered.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, user, subject]);
+  }, [open, anonymous, subject]);
 
   const handleSubmit = async () => {
     if (!kind) {
@@ -96,7 +101,7 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
         subject,
         page_url: window.location.href.slice(0, 2048),
         user_agent: navigator.userAgent.slice(0, 512),
-        ...(captcha && { captcha_token: captcha.token, captcha_answer: captchaAnswer.trim() }),
+        ...(anonymous && captcha && { captcha_token: captcha.token, captcha_answer: captchaAnswer.trim() }),
       });
       setSuccess(true);
     } catch (err) {
