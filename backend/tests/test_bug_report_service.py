@@ -182,7 +182,8 @@ async def test_two_authenticated_reports_need_no_captcha(client, user):
 
 
 @pytest.mark.asyncio
-async def test_submissions_limited_per_minute(client, user):
+async def test_submissions_limited_per_minute(client, user, monkeypatch):
+    monkeypatch.setattr(limiter, "enabled", True)  # .env.test turns rate limiting off
     app.dependency_overrides[get_optional_current_user] = lambda: user
     codes = [
         (await client.post(URL, json={"message": MESSAGE})).status_code for _ in range(11)
