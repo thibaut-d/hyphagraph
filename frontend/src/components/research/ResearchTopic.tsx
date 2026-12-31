@@ -1,9 +1,15 @@
+import { Favorite } from '../notebook/Favorite';
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DocumentMemory, type Snapshot } from './documentMemory';
 import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { physicianSelection } from './physicianLinks';
-import { clinicalListOrigin, discoveryOrigin, publicReadingParams } from './discoveryLinks';
+import {
+  clinicalListOrigin,
+  discoveryOrigin,
+  hasPracticeOrigin,
+  publicReadingParams,
+} from './discoveryLinks';
 import { readingDestination } from './discovery';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
@@ -61,13 +67,15 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const [params] = useSearchParams();
   const q = params.get('q');
   const discovery = discoveryOrigin(params);
+  // A study can be read in either space. Its practice card only exists in physician mode.
+  const practiceOrigin = hasPracticeOrigin(params);
   const returnPath = readingDestination(
     new URLSearchParams({
       ...(discovery ?? { ...(q ? { q } : {}), ...physicianSelection(params) }),
-      ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
+      ...(practiceOrigin || params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
     }),
   );
-  const clinicalOrigin = clinicalListOrigin(params, useLocation().state);
+  const clinicalOrigin = clinicalListOrigin(returnPath, useLocation().state);
   const researchDetail =
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
   // Start the one matching bundle alongside the API. UUID search results and
@@ -340,13 +348,28 @@ function Groups({
         alignItems={{ md: 'center' }}
         justifyContent="space-between"
       >
-        <Typography
-          variant="h4"
-          component="h1"
-          sx={{ fontSize: { xs: comparing ? 21 : 24, sm: 30 }, textWrap: 'balance' }}
-        >
-          {title}
-        </Typography>
+        <Stack direction="row" alignItems="center" gap={1}>
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{ fontSize: { xs: comparing ? 21 : 24, sm: 30 }, textWrap: 'balance' }}
+          >
+            {title}
+          </Typography>
+          {study && !study.stale && !active && !context ? (
+            <Favorite
+              compact
+              kind="study"
+              id={study.study.slug}
+              title={study.study.question[lang?.startsWith('fr') ? 'fr' : 'en']}
+              version={study.study.compilation.outputSha256}
+            />
+          ) : (
+            !active && (
+              <Favorite compact kind="topic" id={slug + ':' + (context ?? '')} title={title} />
+            )
+          )}
+        </Stack>
         <Box sx={{ width: { md: 330 }, flexShrink: 0 }}>
           <ReadingModes />
         </Box>

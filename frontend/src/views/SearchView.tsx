@@ -36,6 +36,7 @@ export function SearchView() {
   const initialQuery = searchParams.get("q") || "";
 
   const [query, setQuery] = useState(initialQuery);
+  const [completedQuery, setCompletedQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [total, setTotal] = useState(0);
   const [entityCount, setEntityCount] = useState(0);
@@ -69,6 +70,7 @@ export function SearchView() {
           offset: (currentPage - 1) * RESULTS_PER_PAGE,
         });
 
+        setCompletedQuery(searchQuery.trim());
         setResults(response.results);
         setTotal(response.total);
         setEntityCount(response.entity_count);
@@ -98,17 +100,15 @@ export function SearchView() {
     return () => clearTimeout(timer);
   }, [query, page, typeFilter, performSearch]);
 
-  // Update URL when query changes
+  // Back and forward restore the submitted query, not intermediate keystrokes.
   useEffect(() => {
-    if (query) {
-      setSearchParams({ q: query });
-    } else {
-      setSearchParams({});
-    }
-  }, [query, setSearchParams]);
+    setQuery(initialQuery);
+    setPage(1);
+  }, [initialQuery]);
 
   const handleQueryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
+    if (!e.target.value.trim() && initialQuery) setSearchParams({}, { replace: true });
     setPage(1); // Reset to first page on new search
   };
 
@@ -173,6 +173,12 @@ export function SearchView() {
               label={t("search.placeholder", "Search entities, sources, relations...")}
               value={query}
               onChange={handleQueryChange}
+              helperText={t("search.keywords")}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.nativeEvent.isComposing && query.trim()) {
+                  setSearchParams({ q: query.trim() });
+                }
+              }}
               fullWidth
               autoFocus
             />
@@ -330,9 +336,16 @@ export function SearchView() {
         )}
 
         {/* No Results */}
-        {!loading && query && results.length === 0 && !error && (
+        {!loading && query.trim() && completedQuery === query.trim() && results.length === 0 && !error && (
           <SectionCard>
             <EmptyState title={t("search.no_results", "No results found")} />
+            <Link
+              component={RouterLink}
+              to={"/?" + new URLSearchParams({ mode: "physician", q: query.trim() })}
+              sx={{ display: "block", textAlign: "center", py: 1.5 }}
+            >
+              {t("search.tryQuestions", "Search clinical questions with these words")}
+            </Link>
           </SectionCard>
         )}
 

@@ -142,6 +142,7 @@ describe("About — for patients", () => {
   it("says what the site does not do, and points to a professional", () => {
     renderAt("/about/patients");
     expect(screen.getByRole("heading", { level: 1, name: /living with chronic pain/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
     const notList = screen.getByRole("heading", { name: /does not do/i }).parentElement!;
     expect(within(notList).getAllByRole("listitem")).toHaveLength(4);
     expect(within(notList).getByText(/diagnosis/i)).toBeInTheDocument();

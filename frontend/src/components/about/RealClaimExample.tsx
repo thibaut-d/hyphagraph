@@ -5,6 +5,7 @@ import { Link as RouterLink } from "react-router-dom";
 
 import { getEntity } from "../../api/entities";
 import { getExplanation, type ExplanationRead } from "../../api/explanations";
+import { isWithinOneGroup } from "../../utils/claimPresentation";
 
 /** The live example: Ba-Duan-Jin and pain in fibromyalgia (claim shown in the funder deck). */
 export const EXAMPLE_ENTITY = "fibromyalgia";
@@ -70,7 +71,7 @@ export function RealClaimExample() {
           </Typography>
           {condition && <Chip label={nameOf(condition.display_names, lang, condition.entity_slug ?? "")} variant="outlined" />}
           <Chip
-            label={t(`about.scores.comparator_${claim.comparator_category}`, {
+            label={isWithinOneGroup(claim) ? t("claim.comparator_one_group", "result within one group") : t(`about.scores.comparator_${claim.comparator_category}`, {
               defaultValue: { placebo: "against placebo", active: "against another treatment", unspecified: "comparator not stated" }[claim.comparator_category],
             })}
             sx={{ bgcolor: claim.comparator_category === "unspecified" ? alpha(theme.palette.warning.main, 0.2) : undefined, fontWeight: 700 }}
@@ -120,7 +121,7 @@ export function RealClaimExample() {
               {t("about.scores.example_within", "Marked results describe a change inside the treated group, not a difference with the control: they count for half.")}
             </Typography>
           )}
-          {claim.comparator_category === "unspecified" && (
+          {claim.comparator_category === "unspecified" && !isWithinOneGroup(claim) && (
             <Typography sx={{ mt: 0.75 }}>
               {t("about.scores.example_comparator", "The comparator is not stated: open the articles before reading it as better than another treatment.")}
             </Typography>

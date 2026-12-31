@@ -58,6 +58,17 @@ function open(lang: 'fr' | 'en', extra = '', stale = false) {
 }
 afterEach(() => vi.unstubAllGlobals());
 describe('From a physician question to the evidence graph', () => {
+  it('keeps a practice card as the return destination after switching to research', async () => {
+    open('fr', '&area=fibromyalgia&goal=practice&facet=fibromyalgia-exercise-strength&first=need');
+    await screen.findByText(consultationTitle.fr.replace(/\s+/g, ' '));
+    const back = () => screen.getByRole('link', { name: 'Retour à mon parcours' });
+    const destination = back().getAttribute('href');
+    expect(destination).toContain('mode=physician');
+    fireEvent.click(screen.getAllByRole('tab')[1]);
+    expect(screen.getByTestId('query')).not.toHaveTextContent('mode=physician');
+    expect(back()).toHaveAttribute('href', destination);
+  });
+
   it.each(['fr', 'en'] as const)(
     'returns to the same selection from a physician question and its graph detail (%s)',
     async (lang) => {

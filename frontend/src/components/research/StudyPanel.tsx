@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { Alert, Box, Button, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import Arrow from '@mui/icons-material/ArrowForwardRounded';
@@ -96,6 +97,14 @@ export function StudyPanel({
   return (
     <SectionCard title={panelTitle}>
       <Stack gap={1.75}>
+        {physician && (
+          <Favorite
+            kind="study"
+            id={study.slug}
+            title={panelTitle}
+            version={study.compilation.outputSha256}
+          />
+        )}
         {!retracted &&
           (physician ? (
             <PhysicianSummary study={study} lang={lang} />
@@ -194,6 +203,19 @@ export function StudyPanel({
                     expanded={questionGraph ? active : undefined}
                   />
                 )}
+                <Favorite
+                  kind="finding"
+                  id={pin.relation}
+                  version={pin.revision}
+                  title={[
+                    pin.author,
+                    pin.year,
+                    pin.label?.[lang] ?? pin.timeframe[lang],
+                    pin.locator[lang],
+                  ].join(' · ')}
+                  original={location.url}
+                  to={base + '&claim=' + pin.claim + '&relation=' + pin.relation}
+                />
                 <Box sx={{ flex: 1 }} />
                 <Button
                   component={RouterLink}

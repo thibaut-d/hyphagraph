@@ -25,38 +25,38 @@ const DOMAIN_ORDER = [
 ];
 const ROWS_SHOWN = 5;
 
-type Verdict = "beneficial" | "unfavourable" | "uncertain" | "no_effect" | "none"
-  | "harm_more" | "harm_no_excess" | "harm_no_difference";
+type Verdict = "beneficial" | "unfavourable" | "uncertain" | "inconclusive" | "none"
+  | "harm_more" | "harm_excess_unconfirmed" | "harm_inconclusive";
 const HARMS = "adverse_events";
 
-/** Same thresholds as the claim score bar (InferenceBlock): ±0.3. "No effect" when every
- * vote found no difference. */
+/** Same thresholds as the claim score bar (InferenceBlock): ±0.3. Neutral votes can reflect
+ * insufficient evidence. A zero score can also result from opposing votes. */
 export function verdictOf(score: number | null, allNeutral: boolean): Verdict {
   if (score === null) return "none";
   if (score >= 0.3) return "beneficial";
   if (score <= -0.3) return "unfavourable";
-  if (score === 0 && allNeutral) return "no_effect";
+  if (score === 0 && allNeutral) return "inconclusive";
   return "uncertain";
 }
 
 /** Adverse events are read as harms (backend domains.py): a positive score means more harm;
- * a negative one that an excess was looked for and not found (not "fewer harms"). */
+ * a negative score does not establish safety. */
 export function harmVerdictOf(score: number | null, allNeutral: boolean): Verdict {
   const verdict = verdictOf(score, allNeutral);
   if (verdict === "beneficial") return "harm_more";
-  if (verdict === "unfavourable") return "harm_no_excess";
-  if (verdict === "no_effect") return "harm_no_difference";
+  if (verdict === "unfavourable") return "harm_excess_unconfirmed";
+  if (verdict === "inconclusive") return "harm_inconclusive";
   return verdict;
 }
 
 const VERDICT_COLOR: Record<Verdict, "success" | "error" | "warning" | "default"> = {
   harm_more: "error",
-  harm_no_excess: "success",
-  harm_no_difference: "default",
+  harm_excess_unconfirmed: "default",
+  harm_inconclusive: "warning",
   beneficial: "success",
   unfavourable: "error",
   uncertain: "warning",
-  no_effect: "default",
+  inconclusive: "default",
   none: "default",
 };
 

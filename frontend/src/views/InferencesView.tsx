@@ -291,6 +291,10 @@ export default function InferencesView() {
   const contradictionLeaningCount = rows.filter((row) => getScoreDirection(row.score) === "contradicts").length;
   const mixedCount = rows.filter((row) => getScoreDirection(row.score) === "mixed").length;
   const highDisagreementCount = rows.filter((row) => row.disagreement > 0.3).length;
+  // Counts grow as entities load: show a placeholder until the first readings arrive,
+  // then mark each count as a lower bound while more entities remain.
+  const awaitingFirstRows = rows.length === 0 && (isLoadingPage || loadingEntities > 0 || (hasMore && total === 0));
+  const count = (value: number) => (awaitingFirstRows ? "…" : hasMore ? `${value}+` : value);
 
   return (
     <>
@@ -331,7 +335,7 @@ export default function InferencesView() {
           <StatCard
             icon={TableRowsRoundedIcon}
             label={t("inferences.stat_rows", "Readings")}
-            value={rows.length}
+            value={count(rows.length)}
             hint={t("inferences.stat_loading", "{{loading}} entities loading, {{errors}} failed", {
               loading: loadingEntities,
               errors: errorItems.length,
@@ -340,17 +344,17 @@ export default function InferencesView() {
           <StatCard
             icon={TrendingUpIcon}
             label={t("inferences.stat_supports", "Support-leaning readings")}
-            value={supportLeaningCount}
+            value={count(supportLeaningCount)}
           />
           <StatCard
             icon={TrendingDownIcon}
             label={t("inferences.stat_contradicts", "Contradiction-leaning readings")}
-            value={contradictionLeaningCount}
+            value={count(contradictionLeaningCount)}
           />
           <StatCard
             icon={TrendingFlatIcon}
             label={t("inferences.stat_mixed", "Mixed readings")}
-            value={mixedCount}
+            value={count(mixedCount)}
             hint={t("inferences.stat_high_disagreement", "{{count}} with high disagreement", {
               count: highDisagreementCount,
             })}

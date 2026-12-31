@@ -1,0 +1,225 @@
+{
+  "author": "Codex · IA / AI",
+  "date": "2026-12-28",
+  "readings": [
+    {
+      "id": "fibromyalgia-cannabis-cbd",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Un adulte souhaite essayer le cannabis ou le CBD pour sa fibromyalgie. Que lui répondre ?",
+        "en": "An adult wants to try cannabis or CBD for fibromyalgia. What should I explain?"
+      },
+      "answer": {
+        "fr": "La HAS juge les données insuffisantes pour recommander les cannabinoïdes contre la fibromyalgie. Les produits au cannabidiol (CBD) vendus sans ordonnance dont elle parle ne sont pas des médicaments.",
+        "en": "The French health authority HAS finds insufficient evidence to recommend cannabinoids for fibromyalgia. The non-prescription cannabidiol (CBD) products discussed in its guidance are not medicines."
+      },
+      "action": {
+        "fr": "Demander quel soulagement la personne espère et quel produit elle envisage. Expliquer que sa composition réelle peut différer de l’étiquette. Des intoxications parfois graves ont été signalées, notamment avec des cannabinoïdes de synthèse non déclarés.",
+        "en": "Ask what relief the person hopes for and which product they are considering. Explain that its contents may differ from the label. Serious poisonings have been reported, especially with undeclared synthetic cannabinoids."
+      },
+      "caution": {
+        "fr": "Même en faible quantité, le THC présent dans certains produits au CBD peut provoquer une somnolence. L’Anses et l’ANSM déconseillent ces produits aux personnes qui conduisent ou utilisent des machines.",
+        "en": "Even small amounts of THC in some CBD products can cause drowsiness. The French agencies ANSES and ANSM advise people who drive or operate machinery against using these CBD products."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 27, § 2.8.6, R.84 · Cannabinoïdes et produits au CBD en vente libre",
+            "en": "P. 27, § 2.8.6, R.84 · Cannabinoids and non-prescription CBD products"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 12, R.21 · Attentes, priorités et bénéfices ressentis des soins déjà essayés",
+            "en": "P. 12, R.21 · Expectations, priorities and perceived benefits of previous care"
+          }
+        },
+        {
+          "title": "Anses et ANSM · Intoxications liées aux produits à base de CBD contenant d’autres substances",
+          "url": "https://www.anses.fr/fr/content/augmentation-des-intoxications-causees-par-des-produits-base-de-cbd-contenant-dautres",
+          "edition": "2025",
+          "locator": {
+            "fr": "19 juin, « Les risques des produits au CBD contenant d’autres substances » · Étiquetage, intoxications, somnolence et conduite",
+            "en": "19 June, risks of CBD products containing other substances · Labelling, poisoning, drowsiness and driving"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "40496e13d40aa0e69266dc74b4bb330b191167785f6aec73da0f40c61a2eae04"
+    },
+    {
+      "id": "fibromyalgia-cannabinoids-sleep",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Un cannabinoïde peut-il aider à mieux dormir en cas de fibromyalgie ?",
+        "en": "Can a cannabinoid help someone with fibromyalgia sleep better?"
+      },
+      "answer": {
+        "fr": "En France, la HAS juge les preuves insuffisantes pour recommander les cannabinoïdes dans la fibromyalgie. Le guide canadien de 2012 envisageait un essai sur prescription, surtout en cas de troubles importants du sommeil, avec un faible niveau de preuve.",
+        "en": "France’s HAS finds insufficient evidence to recommend cannabinoids for fibromyalgia. The 2012 Canadian guideline considered a trial of a prescribed cannabinoid, particularly for substantial sleep problems, on limited evidence."
+      },
+      "action": {
+        "fr": "Distinguer le médicament étudié, comme la nabilone, des produits au cannabidiol (CBD) en vente libre. La proposition canadienne ne s’applique pas à ces produits.",
+        "en": "Distinguish a studied medicine such as nabilone from over-the-counter cannabidiol (CBD) products. The Canadian suggestion does not apply to these products."
+      },
+      "caution": {
+        "fr": "Les effets à long terme restent incertains. L’Anses signale des intoxications et une somnolence avec des produits vendus comme du CBD. Une somnolence ne démontre pas une amélioration du sommeil.",
+        "en": "Long-term effects remain uncertain. French safety agency Anses reports poisoning and drowsiness with products sold as CBD. Drowsiness does not establish improved sleep."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+          "locator": {
+            "fr": "p. 27 · R.84 · Cannabinoïdes et CBD en vente libre",
+            "en": "p. 27 · R.84 · Cannabinoids and retail CBD"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Canadian Guidelines for the Diagnosis and Management of Fibromyalgia",
+          "url": "https://www.fmguidelines.ca/management",
+          "locator": {
+            "fr": "§ 2.3.3, nabilone et recommandation 31, niveau 3, grade C",
+            "en": "§ 2.3.3, nabilone and recommendation 31, level 3, grade C"
+          },
+          "edition": "2012"
+        },
+        {
+          "title": "Anses · Intoxications liées aux produits à base de CBD",
+          "url": "https://www.anses.fr/fr/content/augmentation-des-intoxications-causees-par-des-produits-base-de-cbd-contenant-dautres",
+          "locator": {
+            "fr": "19 juin, risques des produits au CBD contenant d’autres substances, somnolence",
+            "en": "19 June, risks of CBD products containing other substances, drowsiness"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "8cd08027e780295d0dd56c55e5e65690e6681f0b3736bd0630b1e63158d3b161"
+    },
+    {
+      "id": "chronic-pain-medical-cannabis",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Le cannabis médical peut-il réduire de moitié une douleur neuropathique chronique chez l’adulte ?",
+        "en": "Can medical cannabis halve chronic nerve pain in adults?"
+      },
+      "answer": {
+        "fr": "On ignore si, avec ces médicaments, davantage d’adultes voient leur douleur diminuer d’au moins 50 % qu’avec un placebo. Cette incertitude concerne les médicaments à dominante de THC, de cannabidiol (CBD) ou associant les deux en proportions équilibrées.",
+        "en": "It is unclear whether more adults achieve at least 50% pain relief with these medicines than with placebo. This uncertainty applies to medicines containing mainly THC, mainly cannabidiol (CBD) or a balanced combination of both."
+      },
+      "action": {
+        "fr": "Revoir les traitements déjà essayés, médicamenteux ou non. Si la douleur résiste malgré des soins adaptés, discuter un avis spécialisé. Avec les formes équilibrées, les arrêts pour effets indésirables pourraient augmenter légèrement. Ce résultat reste incertain.",
+        "en": "Review previous treatments, including non-drug approaches. If pain persists despite appropriate care, discuss specialist referral. With balanced products, slightly more people may stop treatment because of adverse effects. Confidence in this finding is low."
+      },
+      "caution": {
+        "fr": "Le suivi français RECANN décrit des effets neurologiques, digestifs et psychiatriques signalés dans plusieurs indications. Sans groupe de comparaison, il ne démontre ni le bénéfice antalgique ni le risque individuel.",
+        "en": "The French RECANN study describes neurological, digestive and psychiatric adverse reactions reported across several indications. Without a comparison group, it cannot establish pain relief or predict an individual’s risk."
+      },
+      "sources": [
+        {
+          "title": "Cochrane · CD012182, douleur neuropathique chronique de l’adulte",
+          "url": "https://www.cochrane.org/fr/evidence/CD012182_cannabis-products-adults-chronic-neuropathic-pain",
+          "edition": "2026",
+          "locator": {
+            "fr": "19 janvier, « Principaux résultats » et « Conclusions des auteurs ». Seuil de 50 % pour les trois compositions contre placebo, arrêts pour effets indésirables avec les formes équilibrées.",
+            "en": "19 January, Main results and Authors’ conclusions. The 50% relief threshold for all three formulations versus placebo and withdrawals due to adverse events with balanced products."
+          }
+        },
+        {
+          "title": "HAS · Méthode d’évaluation des médicaments à base de cannabis",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/methode_evaluation_cannabis_medical_sem.pdf#page=6",
+          "edition": "2025",
+          "locator": {
+            "fr": "PDF p. 6, premier des cinq cas de l’expérimentation. Douleur neuropathique réfractaire et traitements déjà essayés. Ce cadre ne vaut pas autorisation.",
+            "en": "PDF p. 6, first of five indications in the French pilot. Refractory neuropathic pain and previous treatments. This assessment framework does not confer authorisation."
+          }
+        },
+        {
+          "title": "HAS · Parcours douleur chronique, fiche",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF p. 6, fin du niveau 1. Recours à une structure douleur ou à un service spécialisé pour douleur rebelle malgré des traitements bien conduits.",
+            "en": "PDF p. 6, end of level 1. Referral to a pain service or specialist unit when pain persists despite appropriate primary care."
+          }
+        },
+        {
+          "title": "Chevallier et coll. · RECANN, PMID 41734782",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
+          "edition": "2026",
+          "locator": {
+            "fr": "Résumé, Method, Result et Discussion. Signalements de mars 2021 à mars 2024, toutes indications confondues, sans comparateur.",
+            "en": "Abstract, Method, Result and Discussion. Reports from March 2021 to March 2024 across indications, without a comparison group."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "65b36f22ea8931d83ee39c4704bbac47dcb64e8cd6e2907400a3fec85e10336c"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-cannabis-spasticity-ms",
+      "need": "adapt",
+      "question": {
+        "fr": "Sclérose en plaques et raideur musculaire douloureuse. Peut-on promettre un bénéfice du cannabis à deux ans ?",
+        "en": "Multiple sclerosis and painful muscle stiffness. Can I promise a benefit from cannabis at two years?"
+      },
+      "answer": {
+        "fr": "Non. Dans CANNAMS, 309 participants avaient une spasticité douloureuse résistante aux traitements. À trois mois, la moyenne de la plupart des tests s’est améliorée. À deux ans, cette observation concerne ceux qui poursuivaient le traitement. Le nombre de personnes évaluées par test n’est pas précisé.",
+        "en": "No. In CANNAMS, 309 participants had painful spasticity that persisted despite treatment. Average scores improved on most tests by three months. At two years this observation concerned those still on treatment. The number of people assessed on each test was not specified."
+      },
+      "action": {
+        "fr": "Discuter avec la personne de la douleur, de la marche et du passage du lit au fauteuil. Certaines personnes s’appuient sur cette raideur pour se tenir debout.",
+        "en": "Discuss pain, walking and moving from bed to chair with the person. Some people rely on stiffness to stand."
+      },
+      "caution": {
+        "fr": "Cette étude rétrospective ne démontre pas un effet causal. Elle rapporte 74 arrêts. Poursuivre le traitement ne signifie pas en tirer un bénéfice.",
+        "en": "This retrospective study cannot establish causation. It reports 74 discontinuations. Staying on treatment does not necessarily mean benefiting from it."
+      },
+      "sources": [
+        {
+          "title": "Durand-Dubief et al. · CANNAMS, JNLF, P240",
+          "url": "https://www.jnlf.fr/medias/medias/documents/NEUROL_VOL_181_SUPPL_1_4.pdf#page=133",
+          "edition": "2025",
+          "locator": {
+            "fr": "Revue neurologique, p. S127, résumé P240, méthodes et résultats · Étude rétrospective, 309 inclus, tests à 3 et 24 mois, arrêts",
+            "en": "Revue neurologique, p. S127, abstract P240, Methods and Results · Retrospective study, 309 enrolled, tests at 3 and 24 months, discontinuations"
+          }
+        },
+        {
+          "title": "F-CRIN · CANNAMS",
+          "url": "https://www.fcrin.org/espace-media/communiques-de-presse/le-cannabis-medical-montre-des-resultats-encourageants-chez-des",
+          "edition": "2025",
+          "locator": {
+            "fr": "Communiqué du 21 mai, « Une amélioration des symptômes… » · Résultats à 24 mois chez ceux qui poursuivent et motifs d’arrêt",
+            "en": "Press release, 21 May, section on symptom improvement · Results at 24 months among those still on treatment and reasons for stopping"
+          }
+        },
+        {
+          "title": "NICE · Multiple sclerosis in adults, NG220",
+          "url": "https://www.nice.org.uk/guidance/ng220/resources/multiple-sclerosis-in-adults-management-pdf-66143828948677#page=20",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 19–20, § 1.5.24–26 · Symptômes, équilibre entre bénéfices et risques et rôle de la spasticité pour marcher ou se transférer",
+            "en": "Pp. 19–20, recommendations 1.5.24–26 · Symptoms, balance of benefits and harms and the role of spasticity in walking and transfers"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "0d5b7fcda3e68bbcbd96499219fa5a3ba3c2f294469a91c7de29ea852ae55d7b"
+    }
+  ]
+}

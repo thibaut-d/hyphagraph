@@ -42,10 +42,9 @@ describe('Consultation documents', () => {
     'guides a physician from consultation to a document and back in %s',
     (lang) => {
       const card = items.find((item) => item.id === 'consultation-08')!;
-      const { container } = show('/?mode=physician', lang);
+      const { container } = show('/?mode=physician&goal=consultation', lang);
       const click = (q: string) =>
         fireEvent.click(container.querySelector('a[href*="' + q + '"]')!);
-      click('goal=consultation');
       click('facet=assessment');
       fireEvent.click(screen.getByText(card.question[lang]));
       expect(screen.getByText(card.answer[lang])).toBeVisible();

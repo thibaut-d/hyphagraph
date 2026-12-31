@@ -1,4 +1,40 @@
 {
+  "notebook": {
+    "title": "My notebook",
+    "local": "Favorites and notes are stored in this browser only. Do not enter patient information.",
+    "empty": "Use the star on a question, finding or passage to find it here.",
+    "consultation": "Clinical question",
+    "study": "Study",
+    "topic": "Topic",
+    "finding": "Finding",
+    "passage": "Passage",
+    "source": "Publication",
+    "add": "Add to notebook",
+    "remove": "Remove from notebook",
+    "saved": "In notebook",
+    "added": "Added to notebook",
+    "removed": "Removed from notebook",
+    "update": "Version changed · Update favorite",
+    "updated": "Favorite updated",
+    "changed": "A newer version was detected. Reopen this favorite to review it.",
+    "readError": "Cannot read the notebook. Check your browser storage.",
+    "writeError": "Change not saved. Check storage or changes in another tab.",
+    "retry": "Reload",
+    "close": "Close notebook",
+    "confirm": "Remove this favorite and its note?",
+    "cancelEdit": "Close without saving changes?",
+    "search": "Search notebook",
+    "folder": "Folder",
+    "all": "All folders",
+    "none": "No matching favorites.",
+    "original": "Open source",
+    "edit": "Note and folder",
+    "delete": "Remove",
+    "folderHint": "Choose a folder or enter a new name.",
+    "note": "Personal note or lead to investigate",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
   "trialTable": {
     "audit": "Check table extraction",
     "pdf": "Automatic reading of the original PDF",
@@ -752,7 +788,7 @@
     "filtered_one": "{{count}} question of {{total}}",
     "filtered_other": "{{count}} questions of {{total}}",
     "noneFiltered": "No questions in this list match the filter. Try another term or clear the filter.",
-    "label": "Search by topic or clinical task",
+    "label": "Clinical questions",
     "example": "Back pain, IBS, referral…",
     "intro": "Explore guidance by clinical task and studies by topic. These readings cannot guide individual care.",
     "paths": "HAS exercises by clinical task",
@@ -768,7 +804,7 @@
     "graph": "See topic results in Researcher mode",
     "guideTitle": "Find a reading by topic",
     "guideText": "On the Physician home page, search for “IBS” or “low back pain”. Under the question, check the scope of the institutional source, then open “How this reading was built” to see the versions. Each result links to the article and the full Researcher view.",
-    "guideMore": "On the Physician home page, choose a need or a topic. “Read French HAS guidance” opens indexed passages and separate fictional exercises. “All study questions” opens the full catalogue.",
+    "guideMore": "On the Physician home page, choose a need or topic. “Guidelines and institutional resources” lists references and passages cited in clinical questions. Fictional exercises are separate.",
     "open": "Search the Physician space",
     "cases": "HAS exercise with a fictional case"
   },
@@ -1293,6 +1329,9 @@
     "error_title_generic": "Error"
   },
   "search": {
+    "keywords": "Keywords only. Omit names and identifying details.",
+    "tryQuestions": "Search clinical questions with these words",
+    "tryCorpus": "Search papers, concepts and relations with these words",
     "title": "Search",
     "placeholder": "Search entities, publications, and evidence...",
     "no_results": "No results found",
@@ -1784,8 +1823,8 @@
   },
   "global_search": {
     "label": "Search",
-    "placeholder": "Entities, publications, evidence...",
-    "aria_label": "Search the knowledge base",
+    "placeholder": "Papers, concepts, relations…",
+    "aria_label": "Search papers, concepts and relations",
     "press_enter": "Press Enter to search all results"
   },
   "profile": {
@@ -1891,11 +1930,11 @@
     "inspect_disagreements_desc": "Follow where sources diverge so contradiction stays visible instead of being averaged away.",
     "open_disagreements": "Open disagreement views",
     "cta_about": "Why {{brand}}?",
-    "patients_link": "Living with chronic pain? A simple introduction →"
+    "patients_link": "Patients and families · How to use this site →"
   },
   "inferences": {
     "title": "Computed Inferences",
-    "showing": "{{rows}} readings built from {{entities}} loaded entities out of {{total}}.",
+    "showing": "{{rows}} readings built from the first {{entities}} entities out of {{total}}. The counts grow as you scroll the list.",
     "loading": "Loading entities...",
     "noEntities": "No entities found. Create entities and relations to see computed inferences.",
     "kind_filter": "Relation type",
@@ -1994,7 +2033,7 @@
     "direction": {
       "supports": "Supports",
       "contradicts": "Contradicts",
-      "neutral": "No significant effect"
+      "neutral": "Neutral finding"
     },
     "context_not_counted": "Context ({{kind}}), not counted",
     "within_group": "Change within one group, half weight",
@@ -2482,13 +2521,16 @@
     "evidence_counts": "{{findings}} finding(s) from {{sources}} source(s)",
     "reading_supports": "The findings support this claim.",
     "reading_contradicts": "The findings contradict this claim.",
-    "reading_mixed": "The findings are mixed, null or too balanced to support a strong reading.",
+    "under_review": "Claim under review",
+    "reading_mixed": "The findings do not point clearly in one direction.",
+    "reading_neutral": "Neutral evidence does not establish that there is no effect.",
+    "reading_opposed": "Some findings support this claim and others contradict it.",
     "reading_none": "No finding yet: only context statements mention this claim.",
-    "findings_chip": "{{supporting}} supporting · {{neutral}} null · {{contradicting}} contradicting",
+    "findings_chip": "{{supporting}} supporting · {{neutral}} neutral · {{contradicting}} contradicting",
     "sources_chip": "{{count}} source(s)",
     "context_chip": "{{count}} context statement(s), not counted",
     "computed_reading_description": "Each claim adds up the findings of every source that reports it, weighted by source reliability. Introduction and method statements are shown but not counted. It is a computed reading of the evidence, not an unquestionable conclusion.",
-    "legend_text": "Read these metrics together: the score (from -1 to +1) shows whether the findings support (+1), find no effect (0) or contradict (-1) the claim; confidence grows with the amount of reliable evidence; disagreement highlights findings that point in opposite directions.",
+    "legend_text": "A score of +1 means the findings support the claim and −1 means they contradict it. At 0, findings may be neutral or cancel each other out. The score does not measure effect size. Confidence reflects the weight of evidence. Disagreement indicates opposing findings.",
     "limitation": {
       "context_statements": "{{count}} statement(s) from introductions or methods are listed but not counted in the score.",
       "review_overlap": "Pooling reduces the risk of counting the same studies more than once. {{summary}}."
@@ -2511,6 +2553,7 @@
       "other": "relates to"
     },
     "comparator_unspecified": "comparator not stated",
+    "comparator_one_group": "result within one group",
     "qualifier": {
       "timeframe": "timeframe",
       "population": "population",
@@ -2563,11 +2606,11 @@
       "beneficial": "Beneficial",
       "unfavourable": "Unfavourable",
       "uncertain": "Uncertain",
-      "no_effect": "No effect found",
+      "inconclusive": "Inconclusive findings",
       "none": "No result",
       "harm_more": "More adverse effects",
-      "harm_no_excess": "No excess of adverse effects",
-      "harm_no_difference": "No difference"
+      "harm_excess_unconfirmed": "Excess risk not established",
+      "harm_inconclusive": "Change in risk uncertain"
     },
     "studies_one": "{{count}} study",
     "studies_other": "{{count}} studies",

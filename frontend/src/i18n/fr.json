@@ -1,4 +1,40 @@
 {
+  "notebook": {
+    "title": "Mon carnet",
+    "local": "Favoris et notes enregistrés uniquement dans ce navigateur. N’y inscrivez aucune donnée patient.",
+    "empty": "Utilisez l’étoile sur une question, un résultat ou un passage pour le retrouver ici.",
+    "consultation": "Consultation",
+    "study": "Étude",
+    "topic": "Sujet",
+    "finding": "Résultat",
+    "passage": "Passage",
+    "source": "Publication",
+    "add": "Ajouter au carnet",
+    "remove": "Retirer du carnet",
+    "saved": "Dans le carnet",
+    "added": "Ajouté au carnet",
+    "removed": "Retiré du carnet",
+    "update": "Version modifiée · Actualiser le favori",
+    "updated": "Favori actualisé",
+    "changed": "Une nouvelle version a été détectée. Rouvrez ce favori pour la vérifier.",
+    "readError": "Carnet inaccessible. Vérifiez le stockage du navigateur.",
+    "writeError": "Modification non enregistrée. Vérifiez le stockage ou une modification dans un autre onglet.",
+    "retry": "Relire",
+    "close": "Fermer le carnet",
+    "confirm": "Retirer ce favori et sa note du carnet ?",
+    "cancelEdit": "Fermer sans enregistrer les modifications ?",
+    "search": "Rechercher dans le carnet",
+    "folder": "Dossier",
+    "all": "Tous les dossiers",
+    "none": "Aucun favori ne correspond.",
+    "original": "Ouvrir la source",
+    "edit": "Note et dossier",
+    "delete": "Retirer",
+    "folderHint": "Choisissez un dossier ou saisissez un nouveau nom.",
+    "note": "Note personnelle ou piste à vérifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
   "trialTable": {
     "audit": "Vérifier l’extraction du tableau",
     "pdf": "Lecture automatique du PDF original",
@@ -752,7 +788,7 @@
     "filtered_one": "{{count}} question sur {{total}}",
     "filtered_other": "{{count}} questions sur {{total}}",
     "noneFiltered": "Aucune question dans cette liste pour ce filtre. Essayez un autre terme ou effacez le filtre.",
-    "label": "Rechercher un sujet ou un besoin",
+    "label": "Questions de consultation",
     "example": "Lombalgie, SII, orienter…",
     "intro": "Explorez les recommandations par besoin et les études par sujet. Ces lectures ne permettent pas de décider de soins individuels.",
     "paths": "Exercices HAS par besoin",
@@ -768,7 +804,7 @@
     "graph": "Voir les résultats du sujet en mode Chercheur",
     "guideTitle": "Retrouver une lecture par sujet",
     "guideText": "Sur l’accueil Médecin, recherchez « SII » ou « lombalgie ». Sous la question, ouvrez le repère institutionnel pour connaître sa portée, puis « Comment cette lecture a été construite » pour consulter les versions. Chaque résultat donne accès à l’article et au détail en mode Chercheur.",
-    "guideMore": "Sur l’accueil Médecin, choisissez un besoin ou un thème. « Consulter les recommandations HAS » mène aux passages indexés et aux exercices sur cas fictifs, présentés séparément. « Toutes les questions étudiées » donne accès au catalogue complet.",
+    "guideMore": "Sur l’accueil Médecin, choisissez un besoin ou un thème. « Recommandations et guides institutionnels » rassemble les références des fiches et leurs passages. Les exercices sur cas fictifs sont séparés.",
     "open": "Rechercher dans l’espace Médecin",
     "cases": "Exercice HAS sur un cas fictif"
   },
@@ -1293,6 +1329,9 @@
     "error_title_generic": "Erreur"
   },
   "search": {
+    "keywords": "Mots-clés sans nom ni détail identifiant.",
+    "tryQuestions": "Chercher ces mots dans les questions de consultation",
+    "tryCorpus": "Chercher ces mots dans les articles, concepts et relations",
     "title": "Recherche",
     "placeholder": "Rechercher des entités, publications, preuves...",
     "no_results": "Aucun résultat trouvé",
@@ -1784,8 +1823,8 @@
   },
   "global_search": {
     "label": "Recherche",
-    "placeholder": "Entités, publications, preuves...",
-    "aria_label": "Rechercher dans la base de connaissances",
+    "placeholder": "Articles, concepts, relations…",
+    "aria_label": "Rechercher des articles, concepts et relations",
     "press_enter": "Appuyez sur Entrée pour rechercher tous les résultats"
   },
   "profile": {
@@ -1891,11 +1930,11 @@
     "inspect_disagreements_desc": "Suivre les points où les sources divergent, pour que les contradictions restent visibles au lieu d'être moyennées.",
     "open_disagreements": "Voir les désaccords",
     "cta_about": "Pourquoi {{brand}} ?",
-    "patients_link": "Vous vivez avec une douleur chronique ? Une présentation simple →"
+    "patients_link": "Patients et proches · Comprendre le site →"
   },
   "inferences": {
     "title": "Inférences calculées",
-    "showing": "{{rows}} lectures construites à partir de {{entities}} entités chargées sur {{total}}.",
+    "showing": "{{rows}} lectures construites à partir des {{entities}} premières entités sur {{total}}. Les compteurs augmentent à mesure que vous faites défiler la liste.",
     "loading": "Chargement des entités...",
     "noEntities": "Aucune entité trouvée. Créez des entités et des relations pour voir les inférences calculées.",
     "kind_filter": "Type de relation",
@@ -2443,7 +2482,7 @@
     "direction": {
       "supports": "Soutient",
       "contradicts": "Contredit",
-      "neutral": "Pas d'effet significatif"
+      "neutral": "Résultat neutre"
     },
     "context_not_counted": "Contexte ({{kind}}), non compté",
     "within_group": "Évolution dans un seul groupe, demi-poids",
@@ -2482,13 +2521,16 @@
     "evidence_counts": "{{findings}} résultat(s) issu(s) de {{sources}} source(s)",
     "reading_supports": "Les résultats soutiennent cette affirmation.",
     "reading_contradicts": "Les résultats contredisent cette affirmation.",
-    "reading_mixed": "Les résultats sont partagés, nuls ou trop équilibrés pour une lecture tranchée.",
+    "under_review": "Hypothèse examinée",
+    "reading_mixed": "Les résultats ne dégagent pas de tendance nette.",
+    "reading_neutral": "Un résultat neutre ne démontre pas une absence d’effet.",
+    "reading_opposed": "Certains résultats soutiennent cette affirmation et d’autres la contredisent.",
     "reading_none": "Aucun résultat : seules des phrases de contexte mentionnent cette affirmation.",
-    "findings_chip": "{{supporting}} pour · {{neutral}} sans effet · {{contradicting}} contre",
+    "findings_chip": "{{supporting}} pour · {{neutral}} neutre(s) · {{contradicting}} contre",
     "sources_chip": "{{count}} source(s)",
     "context_chip": "{{count}} phrase(s) de contexte, non comptée(s)",
     "computed_reading_description": "Chaque affirmation additionne les résultats de toutes les sources qui la rapportent, pondérés par la fiabilité de la source. Les phrases d'introduction et de méthode sont affichées mais ne comptent pas. Il s'agit d'une lecture calculée des preuves, pas d'une conclusion incontestable.",
-    "legend_text": "Lisez ces indicateurs ensemble : le score (de -1 à +1) indique si les résultats soutiennent (+1), ne trouvent pas d'effet (0) ou contredisent (-1) l'affirmation ; la confiance augmente avec la quantité de preuves fiables ; le désaccord signale des résultats de sens opposés.",
+    "legend_text": "Un score de +1 indique que les résultats soutiennent l’affirmation, et −1 qu’ils la contredisent. À 0, les résultats peuvent être neutres ou se compenser. Ce score ne mesure pas l’ampleur de l’effet. La confiance dépend du poids des données. Le désaccord signale des résultats opposés.",
     "limitation": {
       "context_statements": "{{count}} phrase(s) d'introduction ou de méthode sont listées mais non comptées dans le score.",
       "review_overlap": "Le regroupement limite le risque de compter plusieurs fois les mêmes études. {{summary}}."
@@ -2511,6 +2553,7 @@
       "other": "est lié à"
     },
     "comparator_unspecified": "comparateur non précisé",
+    "comparator_one_group": "résultat dans un seul groupe",
     "qualifier": {
       "timeframe": "période",
       "population": "population",
@@ -2519,6 +2562,7 @@
       "route": "voie",
       "dosage": "dose",
       "frequency": "fréquence",
+      "measure": "critère",
       "location": "localisation"
     },
     "breakdown_title": "Additionne",
@@ -2527,6 +2571,9 @@
     "part_subgroup": "{{name}}, {{detail}}",
     "overlap_hint": "Les revues portent largement sur les mêmes essais : elles forment ensemble un seul vote, où chacune pèse selon ce qu'elle rapporte (nombre d'études, évaluation du risque de biais, GRADE, méta-analyse). Les études parues après la dernière revue votent à part ; les plus anciennes, couvertes par les revues, sont indiquées sans voter.",
     "qualifier_value": {
+      "psychiatric adverse events": "événements indésirables psychiatriques",
+      "nervous system": "système nerveux",
+      "withdrawals due to adverse events": "arrêts de traitement pour événements indésirables",
       "serious": "grave",
       "severe": "sévère",
       "mild": "léger",
@@ -2585,11 +2632,11 @@
       "beneficial": "Bénéfique",
       "unfavourable": "Défavorable",
       "uncertain": "Incertain",
-      "no_effect": "Sans effet constaté",
+      "inconclusive": "Résultats non concluants",
       "none": "Pas de résultat",
       "harm_more": "Plus d'effets indésirables",
-      "harm_no_excess": "Pas d'excès d'effets indésirables",
-      "harm_no_difference": "Pas de différence"
+      "harm_excess_unconfirmed": "Excès de risque non établi",
+      "harm_inconclusive": "Variation du risque incertaine"
     },
     "studies_one": "{{count}} étude",
     "studies_other": "{{count}} études",
@@ -2601,6 +2648,7 @@
     "hide_detail": "Masquer",
     "part": {
       "aspect": "aspect",
+      "harm": "effet indésirable",
       "instrument": "mesure"
     },
     "part_counts": "{{studies}} ét. ({{supporting}} +, {{neutral}} =, {{contradicting}} −)",

@@ -33,6 +33,19 @@ describe("SearchView", () => {
     vi.clearAllMocks();
   });
 
+  it("offers a clinical search with the same terms when the corpus has no result", async () => {
+    vi.mocked(searchApi.search).mockResolvedValue({
+      query: "pieds qui brûlent", results: [], total: 0, entity_count: 0,
+      source_count: 0, relation_count: 0, limit: 20, offset: 0,
+    });
+    render(<MemoryRouter initialEntries={["/search?q=pieds+qui+br%C3%BBlent"]}>
+      <SearchView />
+    </MemoryRouter>);
+    await waitFor(() => expect(searchApi.search).toHaveBeenCalled());
+    expect(await screen.findByRole("link", { name: /Search clinical questions/ }))
+      .toHaveAttribute("href", "/?mode=physician&q=pieds+qui+br%C3%BBlent");
+  });
+
   it("renders the parsed backend error message inline", async () => {
     vi.spyOn(searchApi, "search").mockRejectedValue({
       code: ErrorCode.RATE_LIMIT_EXCEEDED,

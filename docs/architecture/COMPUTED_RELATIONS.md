@@ -38,12 +38,28 @@ location, effect_size).
 The [claim builder](../../backend/app/services/inference/claims.py) applies these rules.
 
 - Changing a key participant, disease context or relation kind changes the claim.
-- **Comparator category** enters the key. Exact comparator IDs and labels remain available
-  for inspection. A `control_group` entity takes precedence over free text. For `treats`,
-  `prevents` and `decreases_risk` without such an entity, specific control names in
-  `scope.comparator` determine the category. Vague text such as “the control” leaves it
-  unspecified. A mix of active and inactive controls counts as active.
-- The claim ID is a stable hash of the key (`claim_id`, 16 hex characters).
+- Every relation asserting the same claim, from any source, adds up in **one** score.
+- Different outcomes (pain vs depression), efficacy vs adverse effects (`treats` vs `causes`),
+  or different disease contexts are **different claims**: they are never mixed.
+- The exact comparator is reported with the claim. Only its category enters the key: `placebo`
+  (inactive control), `active` (another treatment) or `unspecified`. It comes from the
+  `control_group` entities or, for treatment kinds without one, from the text of `scope.comparator`.
+  Vague text such as “the control” leaves it unspecified. Between `control_group` entities,
+  a mix of active and inactive controls counts as active.
+- A text comparator that is the same patients before treatment ("baseline", "pre-treatment values",
+  "same patients before surgery") or that says "none" is not another treatment: the category stays
+  `unspecified`. A baseline comparator also marks the finding as a within-group change, counted at half
+  weight. Mixed or unclear wordings ("pre-treatment values or control diet") and earlier drug
+  regimens ("GnRH agonist pretreatment before IVF") keep the general reading.
+- For adverse effects (`causes`) without a `control_group` entity, the text is read only when it is an
+  inactive control and nothing else ("placebo", "sham-operated rats", "placebo or no treatment"): the
+  category is then `placebo`. It is `active` when every part of the text names a recognised treatment
+  ("Danazol", "conventional laparoscopy", "usual care") other than the studied one at another dose or
+  route. Any other text ("wild-type mice", "morphine without nandrolone", "placebo or usual care")
+  leaves it `unspecified`, as does a treatment missing from the recognised names.
+- When every finding of an `unspecified` claim is a within-group change, the interface says
+  "result within one group" instead of "comparator not stated".
+- The claim id is a stable hash of the key (`claim_id`, 16 hex chars).
 - **Subgroup qualifiers** are part of the key. When graph consolidation splits a compound
   entity into its head (`abdominal-pain` → `pain` + location `abdominal`,
   `TODO-graph-consolidation.md`), it writes the qualifier as a flat scope key

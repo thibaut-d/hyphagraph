@@ -156,7 +156,7 @@ function InferenceLegend() {
       <Typography variant="body2">
         {t(
           "claim.legend_text",
-          "Read these metrics together: the score (from -1 to +1) shows whether the findings support (+1), find no effect (0) or contradict (-1) the claim; confidence grows with the amount of reliable evidence; disagreement highlights findings that point in opposite directions."
+          "A score of +1 means the findings support the claim and −1 means they contradict it. At 0, findings may be neutral or cancel each other out. The score does not measure effect size. Confidence reflects the weight of evidence. Disagreement indicates opposing findings."
         )}
       </Typography>
     </Alert>
@@ -185,7 +185,7 @@ function ClaimBreakdown({ claim }: { claim: ClaimInference }) {
             {" — "}
             <Box component="span" sx={{ color: part.contradicting_count > 0 ? "warning.main" : "text.secondary" }}>
               {t("claim.findings_chip", {
-                defaultValue: "{{supporting}} supporting · {{neutral}} null · {{contradicting}} contradicting",
+                defaultValue: "{{supporting}} supporting · {{neutral}} neutral · {{contradicting}} contradicting",
                 supporting: part.supporting_count,
                 neutral: part.neutral_count,
                 contradicting: part.contradicting_count,
@@ -207,10 +207,11 @@ function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: str
   const interpretationText = {
     supports: t("claim.reading_supports", "The findings support this claim."),
     contradicts: t("claim.reading_contradicts", "The findings contradict this claim."),
-    mixed: t(
-      "claim.reading_mixed",
-      "The findings are mixed, null or too balanced to support a strong reading."
-    ),
+    mixed: claim.finding_count > 0 && claim.neutral_count === claim.finding_count
+      ? t("claim.reading_neutral", "Neutral evidence does not establish that there is no effect.")
+      : claim.supporting_count > 0 && claim.contradicting_count > 0
+        ? t("claim.reading_opposed", "Some findings support this claim and others contradict it.")
+        : t("claim.reading_mixed", "The findings do not point clearly in one direction."),
     none: t("claim.reading_none", "No finding yet: only context statements mention this claim."),
   }[interpretation.key];
 
@@ -225,6 +226,9 @@ function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: str
           mb={2}
         >
           <Box sx={{ flex: 1 }}>
+            <Typography variant="body2" color="text.secondary">
+              {t("claim.under_review", "Claim under review")}
+            </Typography>
             <Typography variant="h6">{formatClaimStatement(claim, t, i18n?.language)}</Typography>
             {comparators && (
               <Typography variant="body2" color="text.secondary">
@@ -249,7 +253,7 @@ function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: str
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
           <Chip
             label={t("claim.findings_chip", {
-              defaultValue: "{{supporting}} supporting · {{neutral}} null · {{contradicting}} contradicting",
+              defaultValue: "{{supporting}} supporting · {{neutral}} neutral · {{contradicting}} contradicting",
               supporting: claim.supporting_count,
               neutral: claim.neutral_count,
               contradicting: claim.contradicting_count,

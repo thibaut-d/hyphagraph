@@ -5,6 +5,8 @@ import i18n from "../../../i18n";
 
 import { SourceRelationsSection } from "../SourceRelationsSection";
 import type { RelationRead } from "../../../types/relation";
+import { resultLinks } from "virtual:study-catalogue";
+import { practicePath } from "../../research/practiceNav";
 
 function makeRelation(overrides: Partial<RelationRead> = {}): RelationRead {
   return {
@@ -36,6 +38,32 @@ function makeRelation(overrides: Partial<RelationRead> = {}): RelationRead {
 vi.unmock("react-i18next");
 
 describe("SourceRelationsSection", () => {
+  it.each([["fr", "Lire la synthèse"], ["en", "Read the summary"]])(
+    "only links the exact source and relation revision to its reading in %s",
+    async (language, label) => {
+      await i18n.changeLanguage(language);
+      const [id, link] = Object.entries(resultLinks)[0];
+      const role = { ...makeRelation().roles[0], relation_revision_id: link.revision };
+      const current = makeRelation({ id, source_id: link.sourceId, roles: [role] });
+      for (const row of [
+        current,
+        { ...current, source_id: "unrelated" },
+        { ...current, roles: [] },
+        { ...current, roles: [role, { ...role, id: "another", relation_revision_id: "newer" }] },
+      ]) {
+        const view = render(
+          <MemoryRouter>
+            <SourceRelationsSection relations={[row]} relationsError={null} highlightedRelationId={id} />
+          </MemoryRouter>,
+        );
+        const back = screen.queryByRole("link", { name: label });
+        if (row === current) expect(back).toHaveAttribute("href", practicePath(link.area, link.id));
+        else expect(back).toBeNull();
+        view.unmount();
+      }
+    },
+  );
+
   afterEach(async () => {
     cleanup();
     await i18n.changeLanguage("en");

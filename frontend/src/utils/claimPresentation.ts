@@ -75,11 +75,20 @@ export function formatClaimStatement(claim: Statement, t: Translate, language?: 
   return statement;
 }
 
+/** Every finding is a change inside one group and no comparator is recorded. */
+export function isWithinOneGroup(
+  claim: Pick<ClaimInference, "comparator_category" | "within_group_count" | "finding_count">,
+): boolean {
+  return claim.comparator_category === "unspecified" && claim.finding_count > 0 &&
+    claim.within_group_count === claim.finding_count;
+}
+
 /** What the claim is compared with: "vs placebo", "vs exercise, acupuncture", the
- * comparator as written in the article ("vs usual care"), or "comparator not stated".
+ * comparator as written in the article ("vs usual care"), "result within one group"
+ * when every finding is one, or "comparator not stated".
  * The comparator type is part of the claim's identity. */
 export function formatClaimComparators(
-  claim: Pick<ClaimInference, "comparators" | "comparator_category" | "comparator_texts">,
+  claim: Pick<ClaimInference, "comparators" | "comparator_category" | "comparator_texts" | "within_group_count" | "finding_count">,
   t: Translate,
   language?: string,
 ): string | null {
@@ -91,6 +100,9 @@ export function formatClaimComparators(
   }
   if (claim.comparator_texts?.length) {
     return t("claim.versus", { defaultValue: "vs {{comparators}}", comparators: claim.comparator_texts.join("; ") });
+  }
+  if (isWithinOneGroup(claim)) {
+    return t("claim.comparator_one_group", { defaultValue: "result within one group" });
   }
   if (claim.comparator_category === "unspecified") {
     return t("claim.comparator_unspecified", { defaultValue: "comparator not stated" });

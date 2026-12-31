@@ -34,6 +34,7 @@ import { ConsultationGuide, ConsultationLink } from './ConsultationGuide';
 import styles from './DiscoveryGuide.module.css';
 
 const icons = { treatments: Therapy, impact: Trends, risks: Safety, understanding: Insights };
+const ClinicalDocuments = lazy(() => import('./ClinicalDocuments'));
 const PracticeGuide = lazy(() => import('./PracticeGuide'));
 const PracticeStart = lazy(async () => ({
   default: (await import('./PracticeGuide')).PracticeStart,
@@ -114,9 +115,10 @@ export function DiscoveryGuide({
     // Clinical navigation has already positioned the focused element.
     if (
       section.current?.querySelector(
-        '[data-clinical-back]:focus, [data-question]:focus, [data-practice-guide] h2:focus',
+        '[data-clinical-back]:focus, [data-question]:focus, [data-practice-guide] h2:focus, [data-consultation-title]:focus',
       )
-    ) return;
+    )
+      return;
     section.current?.focus({ preventScroll: true });
     if (section.current && section.current.getBoundingClientRect().top < 80)
       section.current.scrollIntoView?.({ block: 'start' });
@@ -246,7 +248,10 @@ export function DiscoveryGuide({
   const careCard = (
     <Link
       className={styles.guideLink}
-      to={discoveryPath(true, { goal: 'guidance', first: 'need' })}
+      to={
+        discoveryPath(true, { goal: 'guidance', first: 'need' }) +
+        (area ? '&refArea=' + encodeURIComponent(area) : '')
+      }
     >
       <Article />
       <span>
@@ -366,7 +371,9 @@ export function DiscoveryGuide({
                   })}
                 </div>
                 <div className={styles.lead}>
-                  {consult}
+                  <Box component="h3" sx={{ py: 2 }}>
+                    {fr ? 'Ressources documentaires' : 'Reference resources'}
+                  </Box>
                   {careCard}
                 </div>
               </>
@@ -404,7 +411,21 @@ export function DiscoveryGuide({
     return frame(
       <>
         {trail}
-        {guidance}
+        <Suspense
+          fallback={
+            <Box role="status">{fr ? 'Chargement des documents…' : 'Loading documents…'}</Box>
+          }
+        >
+          <ClinicalDocuments lang={lang} />
+        </Suspense>
+        <details className={styles.advanced}>
+          <summary>
+            {fr
+              ? 'Passages du graphe et exercices sur cas fictifs'
+              : 'Graph passages and fictional case exercises'}
+          </summary>
+          {guidance}
+        </details>
       </>,
     );
   if (!area)
@@ -429,7 +450,7 @@ export function DiscoveryGuide({
       practice(
         '',
         <>
-          {area === 'fibromyalgia' && careCard}
+          {careCard}
           <details className={styles.advanced}>
             <summary>{fr ? 'Approfondir avec les études' : 'Explore the studies'}</summary>
             {needLinks}

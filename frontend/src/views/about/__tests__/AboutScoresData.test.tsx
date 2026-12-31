@@ -8,7 +8,7 @@ import { computeReading } from "../../../components/about/scoreMath";
 
 vi.mock("../../../api/sources", () => ({ listSources: () => Promise.resolve({ total: 654, items: [] }) }));
 vi.mock("../../../api/relations", () => ({ listRelations: () => Promise.resolve({ total: 6019, items: [] }) }));
-const example = vi.hoisted(() => ({ available: false }));
+const example = vi.hoisted(() => ({ available: false, withinGroup: 1 }));
 vi.mock("../../../api/entities", () => ({
   listEntities: () => Promise.reject(new Error("down")),
   getEntity: () => (example.available ? Promise.resolve({ id: "fibro-id" }) : Promise.reject(new Error("missing"))),
@@ -18,6 +18,8 @@ vi.mock("../../../api/explanations", () => ({
     Promise.resolve({
       claim: {
         comparator_category: "unspecified",
+        finding_count: 2,
+        within_group_count: example.withinGroup,
         score: 1,
         confidence: 0.86,
         disagreement: 0,
@@ -66,6 +68,15 @@ describe("About — scores, real example", () => {
     expect(within(box).getByText(/count for half/i)).toBeInTheDocument();
     expect(within(box).getByRole("link", { name: /detail of the computation/i })).toHaveAttribute("href", "/entities/fibromyalgia/claims/2dd1e07912acf6f3");
     example.available = false;
+  });
+
+  it("says one group instead of a missing comparator when every result is one", async () => {
+    Object.assign(example, { available: true, withinGroup: 2 });
+    render(<MemoryRouter><AboutScoresView /></MemoryRouter>);
+    const box = await screen.findByTestId("about-scores-example");
+    expect(within(box).getByText("result within one group")).toBeInTheDocument();
+    expect(within(box).queryByText(/comparator (is )?not stated/i)).not.toBeInTheDocument();
+    Object.assign(example, { available: false, withinGroup: 1 });
   });
 
   it("hides the example when the claim is missing", async () => {
