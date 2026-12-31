@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { Alert, Box, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { useTranslation } from 'react-i18next';
@@ -126,6 +127,14 @@ function Guideline({ item, batch }: { item: StudyGuideline; batch: GuidanceBatch
         </Box>
         <Box sx={{ borderLeft: 3, borderColor: 'divider', pl: 1.5 }}>
           <Typography variant="subtitle2">{item.title}</Typography>
+          <Favorite
+            compact
+            kind="passage"
+            id={item.slug + ':' + item.url + ':' + item.locator}
+            title={item.title + ' · ' + item.locator}
+            version={item.edition}
+            original={url}
+          />
           <Typography variant="body2">{item.locator}</Typography>
           <Link
             href={url}

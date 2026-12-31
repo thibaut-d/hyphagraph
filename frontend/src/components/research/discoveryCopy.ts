@@ -69,10 +69,10 @@ export function discoveryCopy(lang: Language, doctor: boolean) {
       : fr
         ? 'Questions étudiées'
         : 'Study questions',
-    care: fr ? 'Consulter les recommandations HAS' : 'Read French HAS guidance',
+    care: fr ? 'Recommandations et guides institutionnels' : 'Guidelines and institutional resources',
     careInfo: fr
-      ? 'Diagnostic, traitement, orientation et suivi'
-      : 'Diagnosis, treatment, referral and follow-up for pain',
+      ? 'HAS et autres sources des fiches, par thème et par année'
+      : 'HAS and other sources by topic and year',
     graph: fr ? 'Explorer le graphe de connaissances' : 'Explore the knowledge graph',
     graphInfo: fr
       ? 'Choisissez un point de départ pour suivre les liens entre les études.'

@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { Link } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
 import Next from '@mui/icons-material/ChevronRightRounded';
@@ -5,6 +6,7 @@ import Assignment from '@mui/icons-material/AssignmentOutlined';
 import { areas, discoveryPath, type Language } from './discovery';
 import { ConsultationSources } from './ConsultationSources';
 import { ClinicalList, ClinicalReturn } from './ClinicalList';
+import { useClinicalTitle } from './useClinicalTitle';
 import readings from './consultationReadings.json';
 import styles from './DiscoveryGuide.module.css';
 
@@ -19,7 +21,7 @@ function consultationPath(physician: boolean, area?: string, facet?: string) {
   return discoveryPath(physician, { goal: 'consultation', area, facet });
 }
 function label(lang: Language, physician: boolean) {
-  if (physician) return lang === 'fr' ? 'Préparer une consultation' : 'Prepare for a consultation';
+  if (physician) return lang === 'fr' ? 'Repères documentaires pour le médecin' : 'Clinical references for physicians';
   return lang === 'fr' ? 'Explorer les questions de consultation' : 'Explore clinical questions';
 }
 
@@ -46,6 +48,7 @@ export function ConsultationGuide({ lang, physician, area, facet }: { facet: str
   const start = discoveryPath(physician);
   const items = readings.filter((item) => !area || item.area === area);
   const card = items.find((item) => item.id === facet);
+  const titleRef = useClinicalTitle(physician ? card?.id : undefined);
   const step = steps.find((s) => s.key === facet);
   const selection = items.filter((item) => !step || item.need === step.key);
   const heading = label(lang, physician);
@@ -88,9 +91,22 @@ export function ConsultationGuide({ lang, physician, area, facet }: { facet: str
             </span>
           )}
         </nav>
-        {card && physician && <ClinicalReturn lang={lang} />}
+        {card && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            {physician && <ClinicalReturn lang={lang} />}
+            <Favorite
+              compact
+              kind="consultation"
+              id={card.id}
+              title={card.question[lang]}
+              version={card.sources.map((s) => s.relation_revision_id).join(':')}
+            />
+          </div>
+        )}
         <div className={styles.current}>
-          <h2>{card?.question[lang] ?? step?.[lang] ?? heading}</h2>
+          <h2 ref={titleRef} tabIndex={card ? -1 : undefined} data-consultation-title={card?.id}>
+            {card?.question[lang] ?? step?.[lang] ?? heading}
+          </h2>
         </div>
       </div>
       {card ? (

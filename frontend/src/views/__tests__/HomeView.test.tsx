@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 
 import { HomeView } from "../HomeView";
 import { saveHomeReading } from "../../components/research/homeReading";
@@ -49,10 +49,15 @@ vi.mock("react-i18next", async (importOriginal) => {
   };
 });
 
+function SearchLocation() {
+  return <span data-testid="search-url">{useLocation().search}</span>;
+}
+
 function renderView(path = "/") {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <HomeView />
+      <SearchLocation />
     </MemoryRouter>,
   );
 }
@@ -113,6 +118,18 @@ describe("HomeView", () => {
     authState.loading = false;
     view.rerender(<MemoryRouter><HomeView /></MemoryRouter>);
     expect(await screen.findByRole("tab", { name: "journeys.research", selected: true })).toBeVisible();
+  });
+
+  it("states the promise on the landing page only", async () => {
+    const { container, unmount } = renderView("/?mode=physician");
+    await screen.findByRole("tab", { name: "journeys.physician", selected: true });
+    const promise = container.querySelector("[data-home-promise]");
+    expect(promise).not.toBeNull();
+    expect(promise!.querySelector('a[href="/about"]')).not.toBeNull();
+    unmount();
+    const theme = renderView("/?mode=physician&area=fibromyalgia");
+    await screen.findByRole("tab", { name: "journeys.physician", selected: true });
+    expect(theme.container.querySelector("[data-home-promise]")).toBeNull();
   });
 
   it("keeps an explicit physician link even with a researcher preference", async () => {
@@ -318,6 +335,20 @@ describe("HomeView", () => {
     await waitFor(() => expect(getSuggestions).toHaveBeenCalledWith(query, ["entity"], 12));
   });
 
+  it("only adds a search to the address after confirmation and clears it on reset", async () => {
+    vi.mocked(getSuggestions).mockResolvedValue({ query: "DN4", suggestions: [] });
+    renderView("/?mode=physician");
+    const box = screen.getByRole("searchbox");
+    fireEvent.change(box, { target: { value: "DN4" } });
+    await waitFor(() => expect(getSuggestions).toHaveBeenCalledWith("DN4", ["entity"], 12));
+    const url = screen.getByTestId("search-url");
+    expect(url).not.toHaveTextContent("q=");
+    fireEvent.submit(screen.getByRole("search"));
+    await waitFor(() => expect(url).toHaveTextContent("q=DN4"));
+    fireEvent.change(box, { target: { value: "" } });
+    await waitFor(() => expect(url).not.toHaveTextContent("q="));
+  });
+
   it("keeps a topic selected before search debounce completes", async () => {
     const {slug,entity}=studyTopics()[0];
     vi.mocked(entitiesApi.listEntities).mockResolvedValue({
@@ -428,7 +459,7 @@ describe("HomeView entry points", () => {
     await screen.findByText(/No data yet/);
     expect(screen.getByRole("button", { name: "home.cta_about" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /review new evidence/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /living with chronic pain/i })).toHaveAttribute("href", "/about/patients");
+    expect(screen.getByRole("link", { name: /patients and families/i })).toHaveAttribute("href", "/about/patients");
   });
 
   it("keeps the review queue as the first action for administrators", async () => {

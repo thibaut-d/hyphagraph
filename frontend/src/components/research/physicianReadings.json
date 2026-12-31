@@ -372,7 +372,7 @@
     },
     "chronic-prostatitis-chronic-pelvic-pain-syndrome": {
       "compilation": "89681b0ee0baa19d3babb46fc70a7bab2496aeda413d46490a4e60457141715b",
-      "version": "ffe1197c9db3c8fb5e98a1a050f56d1ef2f88b355da99fc2488568fd9a3851ad",
+      "version": "863ca7bfff71d3492612aadcb428793293bb251d53e2ee0309b4c20496e5f694",
       "question": {
         "fr": "Chez les hommes souffrant de prostatite chronique avec douleurs pelviennes, que sait-on du soulagement et des effets indésirables de l’acupuncture ?",
         "en": "What is known about symptom relief and side effects of acupuncture in men with chronic prostatitis and pelvic pain?"
@@ -596,7 +596,7 @@
     },
     "fatigue": {
       "compilation": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
-      "version": "86836e27b8964030c1152bbcdc9fe5f6dcf5bdfe1dbaec48507fc54d92c75453",
+      "version": "5ab8d8cf55a8cb90fd3c0abc879371624f96fb9d62fe0b757d9cd4978ddd6c3a",
       "question": {
         "fr": "Les personnes sous atogépant pour prévenir la migraine signalent-elles plus souvent de la fatigue ?",
         "en": "Do people taking atogepant to prevent migraine report fatigue more often?"
@@ -692,7 +692,7 @@
     },
     "galcanezumab": {
       "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
-      "version": "835de083c089c8379726c8b15fdc282bf3cc61aae7714c2aa94b705c9a5e9bc1",
+      "version": "95b17be99050b086bcbc41a74d2ad036a157fdbfad755b25ff673b4890613e44",
       "question": {
         "fr": "Après une injection de galcanézumab, les personnes traitées signalent-elles davantage de réactions locales ?",
         "en": "Do people receiving galcanezumab report more reactions at the injection site?"
@@ -708,7 +708,7 @@
     },
     "health-related-quality-of-life": {
       "compilation": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
-      "version": "44c1f8da0f7927b44c3fc77309a9b9dfec44f8825e1c97653ce92adffe4774de",
+      "version": "c4d45e1adc3880c23d50a07994755a76cbe816fcd84999a96a75d95f0ec6cab7",
       "question": {
         "fr": "Le biofeedback améliore-t-il la qualité de vie des personnes atteintes de fibromyalgie ?",
         "en": "Do people with fibromyalgia report a better quality of life with biofeedback?"
@@ -996,7 +996,7 @@
     },
     "migraine": {
       "compilation": "fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83",
-      "version": "2bde7ce081677ee364ae4b4f10368bd27d12b596f3edf4ba98401dad7f559a49",
+      "version": "eaa21ef0bf011c45dbb876937c6cee3289e3df78abb6e4df1f156f2ab17384e6",
       "question": {
         "fr": "L’atogépant en prévention de la migraine expose-t-il davantage aux nausées et à la constipation ?",
         "en": "Do people taking atogepant to prevent migraine report more constipation or nausea?"
@@ -1236,7 +1236,7 @@
     },
     "paracetamol": {
       "compilation": "f45d06918fa301ba6a7a60dae6a1872cebe2b90579abcaeca64fa3a9997b2d90",
-      "version": "8a8873427e6e6f3a6cf269df9715b48e3266977c9914b7f8f7f6bf060e12e5d5",
+      "version": "00efc5a894421f85ef1a6ab10258ebde57a8fe0175bf6e11330ecaf228cf9dc7",
       "question": {
         "fr": "Chez les moins de 18 ans, le paracétamol fait-il disparaître la douleur de la migraine à deux heures ?",
         "en": "Are more under-18s free of migraine pain two hours after taking paracetamol?"
@@ -1364,7 +1364,7 @@
     },
     "rizatriptan": {
       "compilation": "f45d06918fa301ba6a7a60dae6a1872cebe2b90579abcaeca64fa3a9997b2d90",
-      "version": "75bb4bbfdc88356115ad8f64fa5c3a80b69a7a96cb8bbe3bd17a444fd7bf2612",
+      "version": "89541460d1cacc566d38c13229d48bf011c30c2ddf0c1f974046b2abe940e7ac",
       "question": {
         "fr": "À deux heures, le rizatriptan soulage-t-il complètement la douleur de la migraine chez les 12 à 17 ans ?",
         "en": "Are more 12- to 17-year-olds free of migraine pain two hours after taking rizatriptan?"
@@ -1460,7 +1460,7 @@
     },
     "sumatriptan": {
       "compilation": "f45d06918fa301ba6a7a60dae6a1872cebe2b90579abcaeca64fa3a9997b2d90",
-      "version": "1238fa8e11be1161fcea8ba9d821f8edaa1916278455e1ae5e72aa2d976d89bb",
+      "version": "c28a3863a22aed14844cfab36b88a001fdfa1851aa2747b6b65035d520f49bbf",
       "question": {
         "fr": "Chez les moins de 18 ans, le sumatriptan seul fait-il disparaître la douleur de la migraine à deux heures ?",
         "en": "Are more under-18s free of migraine pain two hours after taking sumatriptan alone?"

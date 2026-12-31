@@ -53,6 +53,12 @@
 .article p {
   margin: 6px 0 18px;
 }
+.points {
+  padding-inline-start: 1.25em;
+}
+.points li + li {
+  margin-top: 0.6em;
+}
 .article h3 {
   font-size: 17px;
 }
@@ -97,6 +103,18 @@
   cursor: pointer;
   min-height: 44px;
   font-weight: 600;
+}
+.previous {
+  display: block;
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--d-action);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 .proof code {
   display: block;

@@ -72,12 +72,23 @@ describe("InferenceBlock progressive rendering", () => {
     i === 40 ? claim(i, { score: -0.8 }) : i === 55 ? claim(i, { disagreement: 0.5 }) : claim(i),
   );
 
+  it("distinguishes a neutral finding from opposing findings at the same score", () => {
+    renderBlock([
+      claim(1, { score: 0, finding_count: 1, supporting_count: 0, neutral_count: 1 }),
+      claim(2, { score: 0, finding_count: 2, contradicting_count: 1, disagreement: 1 }),
+    ]);
+    expect(screen.getByText(/Neutral evidence does not establish/)).toBeInTheDocument();
+    expect(screen.getByText(/Some findings support this claim and others contradict it/)).toBeInTheDocument();
+    expect(screen.getAllByText(/\{\{neutral\}\} neutral/)).toHaveLength(2);
+    expect(screen.getByText(/At 0, findings may be neutral or cancel each other out/)).toBeInTheDocument();
+  });
+
   it("always shows contradicting and disputed claims, then the first 25 others", () => {
     renderBlock(claims);
-    expect(screen.getByText(/drug-40/)).toBeInTheDocument();
-    expect(screen.getByText(/drug-55/)).toBeInTheDocument();
+    expect(screen.getByText(/drug 40/)).toBeInTheDocument();
+    expect(screen.getByText(/drug 55/)).toBeInTheDocument();
     expect(claimCards()).toHaveLength(2 + 25);
-    expect(screen.queryByText(/drug-30 /)).not.toBeInTheDocument();
+    expect(screen.queryByText(/drug 30 /)).not.toBeInTheDocument();
     expect(screen.getByText(/lean towards contradiction or are disputed/)).toBeInTheDocument();
     expect(screen.getByText("Contradicting or disputed claims")).toBeInTheDocument();
   });

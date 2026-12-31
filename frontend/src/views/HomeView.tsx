@@ -1,3 +1,4 @@
+import { useDebounce } from '../hooks/useDebounce';
 import { ConsultationMatches } from '../components/research/ConsultationGuide';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
@@ -147,49 +148,40 @@ function ResearchHome() {
   const { user } = useAuthContext();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const clinicalOrigin = clinicalListOrigin(params, useLocation().state);
-  const query = params.get('q') ?? '';
+  const location = useLocation();
+  const clinicalOrigin = clinicalListOrigin(params, location.state);
+  const submitted = params.get('q') ?? '';
   const physician = params.get('mode') === 'physician';
   const inPathway = params.has('care') || params.has('published');
   const browsing = ['area', 'goal', 'facet'].some((key) => params.has(key));
   const isFrench = language === 'fr';
-  const [input, setInput] = useState(query);
-  const pendingSearch = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [input, setInput] = useState(submitted);
+  const term = input.trim();
+  // Only an explicit submission or a selected result makes the search shareable.
+  // Local matches stay immediate, remote suggestions remain debounced.
+  const delayed = useDebounce(term, 300);
+  const query = term === submitted || !term ? term : delayed;
   function chooseLocalResult() {
-    // Cancel synchronously, before React Router commits the selected link.
-    if (pendingSearch.current !== null) clearTimeout(pendingSearch.current);
+    if (!term || term === submitted) return;
+    setParams(
+      { ...(physician ? { mode: 'physician' } : {}), q: term, ...listSelection(params) },
+      { replace: true, preventScrollReset: true, state: { clinicalRestore: location.key } },
+    );
+  }
+  function editSearch(value: string) {
+    setInput(value);
+    if (!value.trim() && submitted) {
+      setParams({ mode: physician ? 'physician' : 'research' }, { replace: true });
+    }
   }
   const [catalogueText, setCatalogueText] = useState(() => params.get('catalog') ?? '');
   const catalogueInput = useRef<HTMLInputElement>(null);
   // Reset on navigation, but never let a filter-only router transition
   // overwrite the next keystroke in the same search.
   const searchKey = searchRouteKey(params);
-  useEffect(() => setInput(query), [query, searchKey]);
+  useEffect(() => setInput(submitted), [submitted, searchKey]);
   const catalogParam = params.get('catalog');
   useEffect(() => setCatalogueText(catalogParam ?? ''), [catalogParam]);
-  useEffect(() => {
-    if (query === input.trim()) return;
-    const token = setTimeout(
-      () =>
-        setParams(
-          readingDestination(
-            new URLSearchParams({
-              ...(inPathway ? physicianSelection(params) : {}),
-              ...(physician && input.trim() ? listSelection(params) : {}),
-              ...(input.trim() ? { q: input.trim() } : {}),
-              ...(physician ? { mode: 'physician' } : {}),
-            }),
-          ),
-          { replace: true },
-        ),
-      300,
-    );
-    pendingSearch.current = token;
-    return () => {
-      clearTimeout(token);
-      pendingSearch.current = null;
-    };
-  }, [input, query, setParams, physician, params, inPathway]);
   // Consultation cards have localized text and sources of their own. Keep the
   // corpus check, but skip the six display names used only by the concept list.
   // A theme page lists its own questions: it needs only to know the graph is not empty,
@@ -255,8 +247,7 @@ function ResearchHome() {
   const emptyGraph = totals.data
     ?.slice(0, 2)
     .every((result) => result.status === 'fulfilled' && result.value.total === 0);
-  const searchPath = '/search?q=' + encodeURIComponent(input.trim());
-  const term = input.trim();
+  const searchPath = '/search?q=' + encodeURIComponent(term);
   const ready =
     !entities.loading &&
     term === query &&
@@ -427,19 +418,39 @@ function ResearchHome() {
         spacing={1}
         justifyContent="space-between"
       >
-        <Typography
-          component="h1"
-          variant="h4"
-          sx={{ fontSize: { xs: 26, sm: 34 }, lineHeight: 1.2, textWrap: 'balance' }}
-        >
-          {t(physician ? 'journeys.physicianTitle' : 'research.explore')}
-        </Typography>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography
+            component="h1"
+            variant="h4"
+            sx={{ fontSize: { xs: 26, sm: 34 }, lineHeight: 1.2, textWrap: 'balance' }}
+          >
+            {t(physician ? 'journeys.physicianTitle' : 'research.explore')}
+          </Typography>
+          {/* First visit: state the promise and lead to the page that demonstrates it. */}
+          {!term && !browsing && !inPathway && !catalogueOpen && (
+            <Typography data-home-promise="" color="text.secondary" sx={{ mt: 1, fontSize: { xs: 15, sm: 16 } }}>
+              {isFrench
+                ? 'Chaque réponse garde sa population, son comparateur et sa source.'
+                : 'Every answer keeps its population, comparator and source.'}{' '}
+              <Link component={RouterLink} to="/about" sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
+                {isFrench ? `Pourquoi ${siteDisplayName} ?` : `Why ${siteDisplayName}?`} →
+              </Link>
+            </Typography>
+          )}
+        </Box>
         <Box sx={{ width: { xs: '100%', md: 300 }, flexShrink: 0 }}>
           <ReadingModes />
+          <Link
+            component={RouterLink}
+            to="/about/patients"
+            sx={{ display: 'block', textAlign: 'center', fontSize: 14, py: 0.75 }}
+          >
+            {t('home.patients_link', 'Patients and families · How to use this site →')}
+          </Link>
         </Box>
       </Stack>
       {physician && inPathway && <PhysicianPathways />}
-      {!catalogueOpen && (
+      {!catalogueOpen && !(physician && params.get('goal') === 'guidance' && !term && !inPathway) && (
         <Box
           component="form"
           role="search"
@@ -456,13 +467,25 @@ function ResearchHome() {
             label={t(physician ? 'physicianFind.label' : 'research.search')}
             placeholder={t(physician ? 'physicianFind.example' : 'research.example')}
             value={input}
-            onChange={(e) => setInput(e.target.value)}
-            sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }}
+            onChange={(e) => editSearch(e.target.value)}
+            helperText={t('search.keywords')}
+            sx={{
+              '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' },
+              '& input::-webkit-search-cancel-button': { display: 'none' },
+            }}
             slotProps={{
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <Search color="primary" />
+                    <IconButton
+                      type="submit"
+                      edge="start"
+                      color="primary"
+                      disabled={!term}
+                      aria-label={isFrench ? 'Lancer la recherche' : 'Run search'}
+                    >
+                      <Search />
+                    </IconButton>
                   </InputAdornment>
                 ),
                 endAdornment: term ? (
@@ -470,7 +493,7 @@ function ResearchHome() {
                     <IconButton
                       aria-label={isFrench ? 'Effacer la recherche' : 'Clear search'}
                       edge="end"
-                      onClick={() => setInput('')}
+                      onClick={() => editSearch('')}
                     >
                       <Clear />
                     </IconButton>
@@ -598,8 +621,8 @@ function ResearchHome() {
           {t('physicianFind.reset')}
         </Link>
       )}
-      {/* VR is a local clinical acronym. Remote suggestions still require three characters. */}
-      {physician && (term.length >= 3 || /^vr$/i.test(term)) && !emptyGraph && (
+      {/* VR and MS are local clinical acronyms. Remote suggestions still require three characters. */}
+      {physician && (term.length >= 3 || /^(?:vr|ms)$/i.test(term)) && !emptyGraph && (
         <Suspense fallback={null}>
           <PracticeMatches term={term} lang={isFrench ? 'fr' : 'en'} onChoose={chooseLocalResult} />
         </Suspense>
@@ -719,6 +742,7 @@ function ResearchHome() {
                             ...(physician ? { mode: 'physician' } : {}),
                           })
                         }
+                        onClick={chooseLocalResult}
                         key={item.id}
                         sx={{ gap: 1, px: 0, py: 1.3 }}
                       >
@@ -761,7 +785,7 @@ function ResearchHome() {
                 </Stack>
               )}
               <Button component={RouterLink} to={searchPath} sx={{ mt: 1, minHeight: 44 }}>
-                {t('research.all')}
+                {physician && term ? t('search.tryCorpus') : t('research.all')}
               </Button>
             </SectionCard>
             <Stack gap={2}>
@@ -812,9 +836,6 @@ function ResearchHome() {
         <Button component={RouterLink} to="/inferences">
           {t('home.cta_explore_evidence', 'Explore evidence')}
         </Button>
-        <Link component={RouterLink} to="/about/patients">
-          {t('home.patients_link', 'Living with chronic pain? A simple introduction →')}
-        </Link>
       </Stack>
     </Stack>
   );

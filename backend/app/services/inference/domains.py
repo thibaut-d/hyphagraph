@@ -188,6 +188,7 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
         confidence=compute_confidence(coverage),
         disagreement=compute_disagreement([(w, c) for w, c, _ in votes]),
         finding_count=len(findings),
+        within_group_count=sum(e.within_group for e in findings),
         source_count=len({e.relation.source_id for e in claim.evidence}),
         supporting_studies=sum(1 for _, c, m in counted if not m and c > 0),
         contradicting_studies=sum(1 for _, c, m in counted if not m and c < 0),

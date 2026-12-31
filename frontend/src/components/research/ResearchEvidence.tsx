@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
@@ -97,6 +98,8 @@ export function ResearchEvidence({
       </Alert>
     );
   const { source } = current;
+  const resultLink = new URLSearchParams(params);
+  resultLink.set('relation', id);
   const publications = Array.from(new Set(rows.map((r) => r.relation.source_id)));
   const offer = pairFor(rows, source.statement_kind === 'finding' ? id : null, null);
 
@@ -232,6 +235,19 @@ export function ResearchEvidence({
                 </MenuItem>
               ))}
             </TextField>
+            <Favorite
+              kind="finding"
+              id={id}
+              title={
+                (source.source_title || t('research.unknown')) +
+                ' · ' +
+                (source.source_year ?? '') +
+                ' · ' +
+                (rows.indexOf(current) + 1)
+              }
+              version={current.relation.roles[0]?.relation_revision_id}
+              to={'/?' + resultLink}
+            />
             <Contribute key={id} entity={reading.entity_id} claim={claim.claim_id} row={current} />
             <RelationGraph
               lead={lead}

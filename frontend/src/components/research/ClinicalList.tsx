@@ -45,7 +45,13 @@ export function ClinicalReturn({ lang }: { lang: Language }) {
         fontWeight: 600,
       }}
     >
-      {lang === 'fr' ? '← Retour aux questions' : '← Back to questions'}
+      {from.get('goal') === 'guidance'
+        ? lang === 'fr'
+          ? '← Retour aux documents'
+          : '← Back to documents'
+        : lang === 'fr'
+          ? '← Retour aux questions'
+          : '← Back to questions'}
     </Box>
   );
 }
@@ -106,7 +112,7 @@ export function ClinicalList({
     Array.from(params.keys()).some((k) => k.startsWith('clinical'));
   const clinicalList = (linksToList ? origin : publicReadingParams(params)).toString();
   function navigation(id: string) {
-    if (hash || id.startsWith('consultation-')) {
+    if (hash) {
       return { onClick: onChoose, state: linksToList ? { clinicalList } : undefined };
     }
     return {

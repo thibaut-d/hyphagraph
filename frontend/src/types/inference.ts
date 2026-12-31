@@ -173,6 +173,8 @@ export interface DomainClaim {
   confidence: number;
   disagreement: number;
   finding_count: number;
+  /** Findings reporting a change inside one group (before/after): half weight. */
+  within_group_count?: number;
   source_count: number;
   supporting_studies: number;
   contradicting_studies: number;

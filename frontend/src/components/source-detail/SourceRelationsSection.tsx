@@ -26,6 +26,16 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import type { RelationRead } from "../../types/relation";
 import { sourceRelationKind } from "./sourceRelationKind";
 import { SourceParticipants } from "./SourceParticipants";
+import { resultLinks } from "virtual:study-catalogue";
+import { practicePath } from "../research/practiceNav";
+
+// A later revision must not silently inherit an interpretation of the old one.
+function summaryFor(relation: RelationRead) {
+  const link = resultLinks[relation.id];
+  if (!link || link.sourceId !== relation.source_id || !relation.roles.length ||
+      !relation.roles.every(role => role.relation_revision_id === link.revision)) return;
+  return practicePath(link.area, link.id);
+}
 
 // Only indexed guidance uses the documented "locator — statement" format.
 function guidanceLocator(relation: RelationRead) {
@@ -51,7 +61,7 @@ export function SourceRelationsSection({
   trail,
   onDeleteRelation,
 }: SourceRelationsSectionProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const unknownKind = t("sources.unknown_relation_kind", "Uncategorized");
   const [directionFilter, setDirectionFilter] = useState<"all" | "supports" | "contradicts" | "other">("all");
   const hasRelations = relations.length > 0;
@@ -253,6 +263,7 @@ export function SourceRelationsSection({
                     <List sx={{ pt: 0 }}>
                       {relationsInGroup.map((relation) => {
                         const isHighlighted = relation.id === highlightedRelationId;
+                        const summary = summaryFor(relation);
                         const locator = guidanceLocator(relation);
                         const notes = resolveNotes(relation.notes);
                         const prefix = locator && locator + " — ";
@@ -350,6 +361,11 @@ export function SourceRelationsSection({
                                     </>
                                   )}
                                   <SourceParticipants roles={relation.roles} />
+                                  {summary && (
+                                    <Link component={RouterLink} to={summary} sx={{ display: "inline-block", py: 1 }}>
+                                      {i18n.language.startsWith("fr") ? "Lire la synthèse" : "Read the summary"}
+                                    </Link>
+                                  )}
                                 </>
                               }
                             />

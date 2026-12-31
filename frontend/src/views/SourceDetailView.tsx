@@ -1,3 +1,4 @@
+import { Favorite } from '../components/notebook/Favorite';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link as RouterLink, useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
@@ -345,6 +346,7 @@ export function SourceDetailView() {
 
   return (
     <Stack spacing={2} sx={{ maxWidth: 1050, mx: "auto", overflowWrap: "anywhere" }}>
+      <Favorite kind="source" id={source.id} title={source.title} to={'/sources/'+source.id} />
       <SourceMetadataSection
         source={source}
         trail={trail}

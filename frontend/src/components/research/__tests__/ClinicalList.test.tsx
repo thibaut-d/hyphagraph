@@ -60,6 +60,18 @@ describe('Clinical question navigation', () => {
     expect(align).toHaveBeenCalledTimes(1);
   });
 
+  it('opens an addressed consultation at its title unless an anchor is specified', () => {
+    const { align } = visit('/?mode=physician&goal=consultation&facet=consultation-06');
+    const title = document.querySelector('[data-consultation-title]');
+    expect(title).toHaveFocus();
+    expect(align.mock.contexts).toEqual([title]);
+  });
+
+  it('does not reposition a shared consultation with an anchor', () => {
+    const { align } = visit('/?mode=physician&goal=consultation&facet=consultation-06#references');
+    expect(align).not.toHaveBeenCalled();
+  });
+
   it('opens shared mobile questions at the title with precautions before actions', async () => {
     const { align } = visit(list + '&facet=migraine-cgrp-injections');
     const warning = await screen.findByText('Précautions et limites');

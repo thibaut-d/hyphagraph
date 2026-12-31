@@ -1,11 +1,11 @@
-import type { ComponentType } from "react";
+import { useLayoutEffect, useRef, type ComponentType } from "react";
 import { Box, Button, Paper, Stack, Typography, alpha, useTheme } from "@mui/material";
 import type { SvgIconProps } from "@mui/material";
 import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
 import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
 import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
 import { useTranslation } from "react-i18next";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 
 import { siteDisplayName } from "../../config/site";
 import { AboutTitle, SectionTitle } from "../../components/about/AboutBlocks";
@@ -54,6 +54,17 @@ export function AboutPatientsView() {
   const { t } = useTranslation();
   const theme = useTheme();
 
+  const page = useRef<HTMLDivElement>(null);
+  const { hash } = useLocation();
+  useLayoutEffect(() => {
+    if (hash) return;
+    const title = page.current?.querySelector('h1');
+    if (!title) return;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    document.scrollingElement?.scrollTo?.(0, 0);
+  }, [hash]);
+
   const steps = [
     { title: t("about.patients.step1_title", "Look up your topic"), text: t("about.patients.step1_text", "A treatment, an exercise, a symptom: type it in the search box.") },
     { title: t("about.patients.step2_title", "Look at who was studied"), text: t("about.patients.step2_text", "Do the participants look like you? Age, sex, how long they had been in pain.") },
@@ -61,7 +72,7 @@ export function AboutPatientsView() {
   ];
 
   return (
-    <Stack spacing={{ xs: 5, md: 7 }} data-testid="about-patients">
+    <Stack ref={page} spacing={{ xs: 5, md: 7 }} data-testid="about-patients">
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "minmax(0,6fr) minmax(0,4fr)" }, gap: { xs: 3, md: 5 }, alignItems: "center" }}>
         <AboutTitle
           lead={t("about.patients.lead", {
