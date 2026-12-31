@@ -37,24 +37,12 @@ import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { useNotification } from "../notifications/NotificationContext";
 import { PageHeader, SectionCard } from "../components/ui";
 import { FindingDirection } from "../components/research/OriginalPassage";
+import { OriginalNote } from "../components/OriginalNote";
+import { readNotes } from "../utils/recordedNotes";
 
 interface RelationDetailData {
   relation: RelationRead;
   source: SourceRead | null;
-}
-
-function formatNotes(notes: string | Record<string, string> | null | undefined) {
-  if (!notes) {
-    return null;
-  }
-
-  if (typeof notes === "string") {
-    return notes;
-  }
-
-  return Object.entries(notes)
-    .map(([language, value]) => `${language}: ${value}`)
-    .join("\n");
 }
 
 export function RelationDetailView() {
@@ -104,7 +92,7 @@ export function RelationDetailView() {
   }
 
   const { relation, source } = data;
-  const notesText = formatNotes(relation.notes);
+  const note = readNotes(relation.notes, i18n?.language ?? "en");
   const trail = readingTrail(state, relation.source_id);
   const sourceState = trail ? { reading: { ...trail, focusId: relation.id } } : undefined;
   const label = (role: RelationRead["roles"][number]) => {
@@ -299,7 +287,7 @@ export function RelationDetailView() {
 
       {!source && <Alert severity="info">{t("relation.source_missing")}</Alert>}
 
-      {(notesText || relation.scope || relation.evidence_context || relation.created_at || relation.updated_at || llmProvenanceVisible) && (
+      {(note || relation.scope || relation.evidence_context || relation.created_at || relation.updated_at || llmProvenanceVisible) && (
         <Paper sx={{ p: 3 }}>
           <Stack spacing={2}>
             <Typography variant="h5">
@@ -342,13 +330,14 @@ export function RelationDetailView() {
                 </Stack>
               </Box>
             )}
-            {notesText && (
+            {note && (
               <Box>
                 <Typography variant="subtitle2" color="text.secondary" gutterBottom>
                   {t("evidence.table.notes", "Notes")}
                 </Typography>
                 <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
-                  {notesText}
+                  {note.text}
+                  <OriginalNote text={note.original} />
                 </Typography>
               </Box>
             )}

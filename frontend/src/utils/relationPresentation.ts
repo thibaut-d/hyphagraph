@@ -1,4 +1,5 @@
 import type { RelationRead, RoleRead } from "../types/relation";
+import { readableNotes } from "./recordedNotes";
 
 const DIRECTION_LABELS: Record<string, string> = {
   supports: "Supports",
@@ -83,6 +84,7 @@ export function formatRelationStatement(relation: RelationRead, fallbackKind: st
 
 export function formatRelationContext(
   relation: Pick<RelationRead, "scope" | "notes">,
+  language: string,
 ): string[] {
   const parts: string[] = [];
 
@@ -94,17 +96,9 @@ export function formatRelationContext(
     parts.push(scopeSummary);
   }
 
-  if (relation.notes) {
-    const notesValue =
-      typeof relation.notes === "string"
-        ? relation.notes
-        : Object.values(relation.notes)
-            .filter((value): value is string => Boolean(value))
-            .join(" ");
-    const compactNotes = notesValue.trim();
-    if (compactNotes) {
-      parts.push(compactNotes.length > 120 ? `${compactNotes.slice(0, 117)}...` : compactNotes);
-    }
+  const note = readableNotes(relation.notes, language)?.text;
+  if (note) {
+    parts.push(note.length > 120 ? `${note.slice(0, 117)}...` : note);
   }
 
   return parts;

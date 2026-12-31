@@ -101,9 +101,9 @@ function ScoreBar({ score }: { score: number | null }) {
 }
 
 function RelationDisplay({ relation, kind }: { relation: RelationRead; kind: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const direction = normalizeRelationDirection(relation.direction);
-  const contextParts = formatRelationContext(relation);
+  const contextParts = formatRelationContext(relation, i18n.language);
 
   return (
     <Box sx={{ p: 1.5, bgcolor: "background.default", borderRadius: 1 }}>

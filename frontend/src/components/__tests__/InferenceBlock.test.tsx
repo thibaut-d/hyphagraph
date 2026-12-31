@@ -6,6 +6,7 @@ import { InferenceBlock } from "../InferenceBlock";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
+    i18n: { language: "en" },
     t: (
       key: string,
       defaultValueOrOptions?: string | { defaultValue?: string; [key: string]: unknown },

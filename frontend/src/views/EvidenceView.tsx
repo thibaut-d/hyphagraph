@@ -36,21 +36,6 @@ import { useEvidenceRelations } from "../hooks/useEvidenceRelations";
 import type { EvidenceItemRead } from "../types/inference";
 import { claimPath, formatClaimStatement } from "../utils/claimPresentation";
 
-function resolveRelationNotes(
-  notes: string | Record<string, string> | null | undefined,
-  language: string,
-): string | null {
-  if (!notes) {
-    return null;
-  }
-
-  if (typeof notes === "string") {
-    return notes;
-  }
-
-  return notes[language] || notes.en || Object.values(notes)[0] || null;
-}
-
 /**
  * EvidenceView Component
  *
@@ -176,7 +161,6 @@ export function EvidenceView() {
         sortField={sortField}
         sortOrder={sortOrder}
         onSort={handleSort}
-        resolveNotes={resolveRelationNotes}
       />
 
       {sourceLoadFailures.length > 0 && (

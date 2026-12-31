@@ -33,7 +33,7 @@ export function SynthesisRelationsSection({
   relationsByKind,
   onSelectKind,
 }: SynthesisRelationsSectionProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const displaySummaries =
     summaries ??
     Object.entries(relationsByKind).map(([kind, relations]) => {
@@ -145,7 +145,7 @@ export function SynthesisRelationsSection({
 
                 <List dense>
                   {examples.map((relation) => {
-                    const contextParts = formatRelationContext(relation);
+                    const contextParts = formatRelationContext(relation, i18n.language);
                     const secondaryParts = [
                       formatDirectionLabel(relation.direction),
                       relation.confidence != null

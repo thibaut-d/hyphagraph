@@ -54,7 +54,7 @@ function EvidenceTable({
   relations: RelationRead[];
   fallbackKind: string;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <Card sx={{ borderColor: titleColor, borderWidth: 1, borderStyle: "solid" }}>
@@ -79,7 +79,7 @@ function EvidenceTable({
               </TableHead>
               <TableBody>
                 {relations.map((relation) => {
-                  const contextParts = formatRelationContext(relation);
+                  const contextParts = formatRelationContext(relation, i18n.language);
                   const scopeLabels =
                     relation.scope && Object.keys(relation.scope).length > 0
                       ? Object.entries(relation.scope).map(([key, value]) =>
