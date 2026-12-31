@@ -42,9 +42,8 @@ test.describe('LLM Extraction Review Queue', () => {
     const emptyState = page.locator('text=/no pending|queue.*empty|all.*reviewed/i').first();
     const hasItems = page.locator('main').getByRole('checkbox').first();
 
-    const emptyVisible = await emptyState.isVisible({ timeout: 5000 });
-    const itemsVisible = await hasItems.isVisible({ timeout: 1000 });
-    expect(emptyVisible || itemsVisible).toBe(true);
+    // isVisible() does not wait; the list loads after the heading
+    await expect(emptyState.or(hasItems).first()).toBeVisible({ timeout: 10000 });
   });
 
   test('should show a refresh button', async ({ page }) => {

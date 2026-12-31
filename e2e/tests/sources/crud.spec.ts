@@ -83,7 +83,8 @@ test.describe('Source CRUD Operations', () => {
     const sourceId = page.url().match(/\/sources\/([a-f0-9-]+)/)?.[1] ?? '';
     cleanup.track('source', sourceId); // Track even though test deletes it; 404 in cleanup is fine
 
-    await page.getByRole('button', { name: /delete/i }).click();
+    // Exact: the notebook button repeats the source title, which contains "delete"
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
 
     const dialog = page.locator('.MuiDialog-root [role="dialog"]');
     if (await dialog.isVisible({ timeout: 2000 })) {

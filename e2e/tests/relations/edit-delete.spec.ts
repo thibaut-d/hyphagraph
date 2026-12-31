@@ -129,9 +129,10 @@ test.describe('Relation Edit and Delete', () => {
     await page.goto(`/sources/${sourceId}`);
     await page.waitForLoadState('domcontentloaded');
 
-    const deleteButton = page.getByRole('button', { name: /delete.*relation|relation.*delete/i }).first()
-      .or(page.locator('[data-testid*="delete-relation"]').first())
-      .or(page.getByRole('button', { name: /delete/i }).nth(1));
+    // The page has several Delete buttons: use the one next to this relation's edit link.
+    const editLink = page.locator(`a[href="/relations/${relationId}/edit"]`);
+    const deleteButton = page.getByRole('listitem').filter({ has: editLink })
+      .getByRole('button', { name: 'Delete', exact: true });
     await expect(deleteButton).toBeVisible({ timeout: 10000 });
     await deleteButton.click();
 
@@ -140,6 +141,7 @@ test.describe('Relation Edit and Delete', () => {
     await confirmButton.click();
     await page.waitForLoadState('networkidle', { timeout: 5000 });
 
+    await expect(editLink).toHaveCount(0);
     await expect(page).toHaveURL(new RegExp(`/sources/${sourceId}`));
   });
 });
