@@ -902,3 +902,231 @@ def test_named_population_is_kept_and_ungrounded_condition_still_rejects():
     assert result.is_valid is False
     assert "ungrounded_relation_role:condition:endometriosis" in result.flags
     assert "population" in [r.role_type for r in relation.roles]
+
+
+class TestComparatorAttribution:
+    """A result sentence whose effect belongs to the comparator goes to human review.
+
+    Wordings come from the findings this rule would have caught: PMID 24886886
+    (nicotine and GABA-B, four findings stored the wrong way round) and PMID 23358238
+    (THC and temsirolimus, three findings). See docs/ideas/relecture-bras-inverses.md.
+    """
+
+    NICOTINE_SOURCE = (
+        "The GABAB receptor agonist, baclofen (3mg/kg, i.p.) abolished nicotine-induced "
+        "antinociceptive effects in the tail-immersion and the hot-plate tests, but did not "
+        "modify nicotine-induced hypolocomotion."
+    )
+
+    def _relation(self, *, span, agent, target, comparator=None, comparator_role=None, scope=None):
+        roles = [
+            ExtractedRole(entity_slug=agent, role_type="agent"),
+            ExtractedRole(entity_slug=target, role_type="target"),
+        ]
+        if comparator_role:
+            roles.append(ExtractedRole(entity_slug=comparator_role, role_type="comparator"))
+        return ExtractedRelation(
+            relation_type="causes",
+            roles=roles,
+            confidence="high",
+            text_span=span,
+            scope={"comparator": comparator} if comparator else scope,
+        )
+
+    def test_blocker_sentence_is_flagged_and_not_auto_committable(self):
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = self._relation(
+            span="baclofen (3mg/kg, i.p.) abolished nicotine-induced antinociceptive effects",
+            agent="nicotine",
+            target="antinociception",
+            comparator="nicotine after pretreatment with baclofen (3mg/kg, i.p.)",
+            comparator_role="baclofen",
+        )
+
+        result = validator.validate_relation(relation, self.NICOTINE_SOURCE)
+
+        assert result.is_valid is True
+        assert "effect_may_belong_to_comparator" in result.flags
+        assert result.validation_score < 0.9
+
+    def test_unchanged_effect_sentence_is_flagged_too(self):
+        """"Did not modify" is the same trap: the comparator is the one doing nothing."""
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = self._relation(
+            span="baclofen (3mg/kg, i.p.) did not modify nicotine-induced hypolocomotion",
+            agent="nicotine",
+            target="hypolocomotion",
+            comparator="nicotine after pretreatment with baclofen (3mg/kg, i.p.)",
+            comparator_role="baclofen",
+        )
+
+        source = (
+            "In mice, baclofen (3mg/kg, i.p.) did not modify nicotine-induced hypolocomotion."
+        )
+        result = validator.validate_relation(relation, source)
+
+        assert "effect_may_belong_to_comparator" in result.flags
+
+    def test_effects_of_agent_wording_is_flagged(self):
+        """The THC wording: "temsirolimus prevented the amnesic effects of THC"."""
+        source = (
+            "Pre-treatment with temsirolimus prevented the amnesic and anxiogenic effects of "
+            "tetrahydrocannabinol in mice."
+        )
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = self._relation(
+            span="temsirolimus prevented the amnesic and anxiogenic effects of tetrahydrocannabinol",
+            agent="tetrahydrocannabinol",
+            target="memory-impairment",
+            comparator="Temsirolimus pre-treatment",
+        )
+
+        result = validator.validate_relation(relation, source)
+
+        assert "effect_may_belong_to_comparator" in result.flags
+
+    def test_placebo_controlled_result_is_not_flagged(self):
+        source = (
+            "Nabiximols increased the risk of serious adverse events compared with placebo "
+            "(RD 0.02, 95% CI -0.03 to 0.07)."
+        )
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = self._relation(
+            span="Nabiximols increased the risk of serious adverse events compared with placebo",
+            agent="nabiximols",
+            target="adverse-events",
+            comparator="Placebo",
+        )
+
+        result = validator.validate_relation(relation, source)
+
+        assert result.flags == []
+        assert result.validation_score == 1.0
+
+    def test_knockout_null_result_is_not_flagged(self):
+        """A null result in a modified animal is recorded with its population, not a comparator product."""
+        source = (
+            "Morphine induced conditioned place preference in wild-type mice but failed to produce "
+            "any response in knockout mice."
+        )
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = self._relation(
+            span="Morphine induced conditioned place preference in wild-type mice but failed to produce any response in knockout mice",
+            agent="morphine",
+            target="conditioned-place-preference",
+            comparator="Wild-type mice",
+        )
+
+        result = validator.validate_relation(relation, source)
+
+        assert result.flags == []
+
+    def test_sentence_without_the_comparator_named_is_not_flagged(self):
+        source = "Duloxetine reduced pain scores compared with pregabalin in this trial."
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = self._relation(
+            span="Duloxetine reduced pain scores compared with pregabalin in this trial",
+            agent="duloxetine",
+            target="pain",
+            comparator="Pregabalin 300 mg",
+        )
+
+        result = validator.validate_relation(relation, source)
+
+        assert result.flags == []
+
+    def test_assertion_text_alone_is_enough_to_flag(self):
+        """The grounded span can be short; the stored passage carries the wording."""
+        from app.llm.schemas import ExtractedRelationEvidenceContext
+
+        source = "In mice, baclofen abolished nicotine-induced antinociceptive effects."
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = ExtractedRelation(
+            relation_type="causes",
+            roles=[
+                ExtractedRole(entity_slug="nicotine", role_type="agent"),
+                ExtractedRole(entity_slug="antinociception", role_type="target"),
+            ],
+            confidence="high",
+            text_span="baclofen abolished nicotine-induced antinociceptive effects",
+            scope={"comparator": "nicotine after pretreatment with baclofen"},
+            evidence_context=ExtractedRelationEvidenceContext(
+                statement_kind="finding",
+                assertion_text="baclofen abolished nicotine-induced antinociceptive effects in the hot-plate test",
+                finding_polarity="contradicts",
+            ),
+        )
+
+        result = validator.validate_relation(relation, source)
+
+        assert "effect_may_belong_to_comparator" in result.flags
+
+    def test_flag_blocks_auto_commit(self):
+        from app.services.extraction_review.auto_commit import check_auto_commit_eligible
+
+        flagged = ValidationResult(
+            is_valid=True,
+            confidence_adjustment=0.9,
+            validation_score=0.8,
+            flags=["effect_may_belong_to_comparator"],
+            matched_span="baclofen abolished nicotine-induced antinociceptive effects",
+        )
+
+        assert check_auto_commit_eligible(flagged, True, 0.9, False) is False
+        assert check_auto_commit_eligible(flagged, True, 0.9, True) is False
+
+    def test_real_thc_wording_with_a_dose_word_is_flagged(self):
+        """The exact stored passage of PMID 23358238, where a dose word follows "produced by"."""
+        source = (
+            "The rapamycin derivative temsirolimus, an inhibitor of the mTOR pathway approved by "
+            "the Food and Drug Administration, prevents both the anxiogenic- and the amnesic-like "
+            "effects produced by acute THC."
+        )
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = ExtractedRelation(
+            relation_type="causes",
+            roles=[
+                ExtractedRole(entity_slug="tetrahydrocannabinol", role_type="agent", source_mention="THC"),
+                ExtractedRole(entity_slug="anxiety", role_type="target"),
+            ],
+            confidence="high",
+            text_span=(
+                "temsirolimus, an inhibitor of the mTOR pathway approved by the Food and Drug "
+                "Administration, prevents both the anxiogenic- and the amnesic-like effects "
+                "produced by acute THC"
+            ),
+            scope={"comparator": "Temsirolimus pre-treatment"},
+        )
+
+        result = validator.validate_relation(relation, source)
+
+        assert "effect_may_belong_to_comparator" in result.flags
+        assert result.validation_score < 0.9
+
+    def test_agent_known_only_by_its_abbreviation_in_the_source_is_flagged(self):
+        """The graph holds "tetrahydrocannabinol"; the source writes "THC" and nothing else."""
+        source = "Temsirolimus pre-treatment prevented the amnesic-like effects of chronic THC."
+        validator = TextSpanValidator(validation_level="moderate")
+        relation = ExtractedRelation(
+            relation_type="causes",
+            roles=[
+                ExtractedRole(entity_slug="tetrahydrocannabinol", role_type="agent"),
+                ExtractedRole(entity_slug="memory-impairment", role_type="target"),
+            ],
+            confidence="high",
+            text_span="Temsirolimus pre-treatment prevented the amnesic-like effects of chronic THC",
+            scope={"comparator": "Temsirolimus pre-treatment"},
+        )
+        lookup = {
+            "tetrahydrocannabinol": ExtractedEntity(
+                slug="tetrahydrocannabinol", category="drug", confidence="high", text_span="THC"
+            ),
+            "memory-impairment": ExtractedEntity(
+                slug="memory-impairment", category="symptom", confidence="high",
+                text_span="amnesic-like effects",
+            ),
+        }
+
+        result = validator.validate_relation(relation, source, entity_lookup=lookup)
+
+        assert "effect_may_belong_to_comparator" in result.flags

@@ -13,6 +13,11 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
+from app.services.extraction_comparator_attribution import (
+    COMPARATOR_ATTRIBUTION_CONFIDENCE,
+    COMPARATOR_ATTRIBUTION_SCORE,
+    comparator_attribution_flag,
+)
 from app.llm.schemas import (
     ExtractedEntity,
     ExtractedRelation,
@@ -201,11 +206,12 @@ class TextSpanValidator:
             )
             if grounding_result is not None:
                 return grounding_result
+            attribution_flag = comparator_attribution_flag(relation, exact_match, entity_lookup)
             return ValidationResult(
                 is_valid=True,
-                confidence_adjustment=1.0,
-                validation_score=1.0,
-                flags=[],
+                confidence_adjustment=COMPARATOR_ATTRIBUTION_CONFIDENCE if attribution_flag else 1.0,
+                validation_score=COMPARATOR_ATTRIBUTION_SCORE if attribution_flag else 1.0,
+                flags=[attribution_flag] if attribution_flag else [],
                 matched_span=exact_match,
             )
 
@@ -220,11 +226,12 @@ class TextSpanValidator:
                 )
                 if grounding_result is not None:
                     return grounding_result
+                attribution_flag = comparator_attribution_flag(relation, fuzzy_match, entity_lookup)
                 return ValidationResult(
                     is_valid=True,
                     confidence_adjustment=0.9 * similarity,
-                    validation_score=similarity,
-                    flags=["fuzzy_match"],
+                    validation_score=min(similarity, COMPARATOR_ATTRIBUTION_SCORE) if attribution_flag else similarity,
+                    flags=["fuzzy_match", attribution_flag] if attribution_flag else ["fuzzy_match"],
                     matched_span=fuzzy_match,
                 )
 
