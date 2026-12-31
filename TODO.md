@@ -3002,6 +3002,7 @@ Repères dans `frontend/src/components/research/studySelections.json` à
   aligné le 31/12 (Claude, branche `claude/jan-rev-01b`), comportement de
   pagination inchangé ; 26 tests InferencesView et claimPresentation passés.
   Changement de test seul, sans mise en ligne.
+- [x] TEST-WORKBENCH-JOURNEYS · 31 décembre. `frontend/src/views/__tests__/WorkbenchView.test.tsx` et `WorkbenchHome.test.tsx` : 26 parcours dépassaient le délai de 15 s (dont deux échecs induits par l'état laissé par un parcours interrompu). Correction reprise du brouillon non commité du 27 décembre : boutons cherchés dans la fenêtre modale ouverte (`workbenchJourney.ts`) et délai de 3 min par parcours, nécessaire sur le serveur à 2 cœurs (60 à 80 s pour les plus longs). 75/75 passés en 28 min sur le serveur.
 - [x] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
   des quatre essais douleur (10 à 15) séparément de la revue (10 à 16)
   dans le tableau 1 et la figure 3 avant de préciser le champ du graphe.
