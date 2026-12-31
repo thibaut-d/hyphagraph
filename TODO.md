@@ -3646,6 +3646,50 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   garde « Garcia-Larrea », la source garde sa graphie, aucune des deux n'est
   réécrite. L'écart de recherche qui en découle est traité en FA-9.
 
+- [ ] FA-10 · Majeur · Couverture du périmètre Analgesia par les questions de
+  l'accueil médecin. Relevé du 31 décembre 2026 sur `algiagraph.com`, build
+  `demo-20261231-172058` : 508 questions réparties en 11 thèmes, dont 211 sous
+  « Douleur chronique et autres situations ». Croisement avec les 6 978 relations
+  de la collection `fondation-analgesia-20261230`, par thème, en comparant le
+  poids de la collection, le poids du graphe entier et le nombre de questions :
+
+  | thème | relations Analgesia | graphe | part | questions |
+  |---|---|---|---|---|
+  | douleur neuropathique | 850 | 1 157 | 73 % | 18 |
+  | opioïdes et mésusage | 389 | 546 | 71 % | 74 |
+  | douleur postopératoire | 163 | 262 | 62 % | 1 |
+  | MEOPA et enfant | 27 | 54 | 50 % | 2 |
+  | neuromodulation | 213 | 590 | 36 % | 6 |
+  | arthrose | 96 | 278 | 35 % | 19 |
+  | migraine | 57 | 1 085 | 5 % | 35 |
+  | SII | 61 | 2 401 | 3 % | 23 |
+  | fibromyalgie | 98 | 4 464 | 2 % | 113 |
+  | endométriose | 54 | 2 501 | 2 % | 22 |
+
+  Lecture : là où la collection Analgesia fournit la majorité des preuves, la
+  couche de questions est la plus mince, et inversement. La fibromyalgie, où
+  Analgesia pèse 2 %, porte 113 questions ; la douleur neuropathique, où elle
+  pèse 73 %, en porte 18. Seuls les opioïdes et le mésusage, cœur du travail
+  d'addictovigilance de la Fondation, sont servis à hauteur des preuves.
+  Trous vérifiés par la recherche publique, preuves présentes mais aucune
+  question : névralgie post-zostérienne (32 relations Analgesia, 66 au graphe),
+  névralgie du trijumeau (13 / 16), emplâtre de lidocaïne (5 / 5).
+  Presque rien : stimulation du cortex moteur 1 question pour 49 relations,
+  rTMS 1 question pour 104, douleur postopératoire 1 pour 92.
+  Second point, de structure : la douleur neuropathique n'a pas de thème propre.
+  Elle est rangée dans « Douleur chronique et autres situations » avec les
+  opioïdes, le cancer, l'arthrose, la pédiatrie et la personne âgée, soit 211
+  des 508 questions sous une étiquette fourre-tout. Voir CONSULT-ACCUEIL, qui
+  relève déjà le problème d'entrée médecin.
+  Correctif proposé : rédiger les questions manquantes à partir des sources
+  Analgesia déjà lues, en priorité douleur neuropathique, douleur postopératoire
+  et neuromodulation, puis sortir la douleur neuropathique en thème propre.
+  Arbitrage éditorial à prendre avec Thibaut avant le 12 janvier : c'est le
+  périmètre de la Fondation qui est en jeu pour la réunion ANALGESIA.
+  Vérification attendue : chaque thème majoritairement Analgesia porte des
+  questions en rapport avec son volume de preuves, et les trois trous
+  ci-dessus ramènent au moins une question.
+
 ## Primary chronic pain guidance · 21 December 2026
 
 Objective. Index adult French HAS and US guidance as traceable statements in
