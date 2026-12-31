@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { Link } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
 import Next from '@mui/icons-material/ChevronRightRounded';
@@ -90,7 +91,18 @@ export function ConsultationGuide({ lang, physician, area, facet }: { facet: str
             </span>
           )}
         </nav>
-        {card && physician && <ClinicalReturn lang={lang} />}
+        {card && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            {physician && <ClinicalReturn lang={lang} />}
+            <Favorite
+              compact
+              kind="consultation"
+              id={card.id}
+              title={card.question[lang]}
+              version={card.sources.map((s) => s.relation_revision_id).join(':')}
+            />
+          </div>
+        )}
         <div className={styles.current}>
           <h2 ref={titleRef} tabIndex={card ? -1 : undefined} data-consultation-title={card?.id}>
             {card?.question[lang] ?? step?.[lang] ?? heading}

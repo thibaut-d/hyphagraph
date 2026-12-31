@@ -1,3 +1,4 @@
+import { Favorite } from '../components/notebook/Favorite';
 import { useCallback, useState } from "react";
 import { Link as RouterLink, useNavigate, useLocation, useParams } from "react-router-dom";
 import { useAuthContext } from "../auth/AuthContext";
@@ -179,6 +180,7 @@ export function RelationDetailView() {
         }
         actions={
           <>
+            <Favorite kind="finding" id={relation.id} title={participantSummary || relation.kind || t("relation.untitled", "Untitled relation")} to={'/relations/'+relation.id}/>
             {trail && (
               <Button
                 startIcon={<ArrowBackIcon />}

@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from "react";
+import { useMemo, useState, useEffect, useCallback } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Box, Drawer } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
 import { Sidebar, SIDEBAR_WIDTH } from "./layout/Sidebar";
+import { NotebookContext, createNotebook } from "./notebook/notebook";
 import { Navbar } from "./layout/Navbar";
 import { MobileSearchDialog } from "./layout/MobileSearchDialog";
 import { BugReportDialog } from "./BugReportDialog";
@@ -25,7 +26,8 @@ export function Layout() {
     && !params.has("prepare") && !params.has("review");
   const noticeInReader = physician && (params.has("published") || !!params.get("topic"));
   const { t } = useTranslation();
-  const { user } = useAuthContext();
+  const { user, loading } = useAuthContext();
+  const notebook = useMemo(() => loading ? null : createNotebook(user?.id ?? null), [loading, user?.id]);
   const handlePageError = usePageErrorHandler();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -123,6 +125,7 @@ export function Layout() {
       </Drawer>
 
       <Box sx={{ ml: { lg: `${SIDEBAR_WIDTH}px` }, px: { lg: 4 }, minWidth: 0 }}>
+        <NotebookContext.Provider value={notebook}>
         <Navbar
           user={user}
           onOpenMenu={() => setMenuOpen(true)}
@@ -143,6 +146,7 @@ export function Layout() {
           {!noticeInReader && <ReadingNotice example={physician} />}
           <Outlet />
         </Box>
+        </NotebookContext.Provider>
       </Box>
 
       <MobileSearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />

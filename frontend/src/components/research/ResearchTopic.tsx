@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DocumentMemory, type Snapshot } from './documentMemory';
 import { QuestionGraph } from './QuestionGraph';
@@ -347,13 +348,28 @@ function Groups({
         alignItems={{ md: 'center' }}
         justifyContent="space-between"
       >
-        <Typography
-          variant="h4"
-          component="h1"
-          sx={{ fontSize: { xs: comparing ? 21 : 24, sm: 30 }, textWrap: 'balance' }}
-        >
-          {title}
-        </Typography>
+        <Stack direction="row" alignItems="center" gap={1}>
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{ fontSize: { xs: comparing ? 21 : 24, sm: 30 }, textWrap: 'balance' }}
+          >
+            {title}
+          </Typography>
+          {study && !study.stale && !active && !context ? (
+            <Favorite
+              compact
+              kind="study"
+              id={study.study.slug}
+              title={study.study.question[lang?.startsWith('fr') ? 'fr' : 'en']}
+              version={study.study.compilation.outputSha256}
+            />
+          ) : (
+            !active && (
+              <Favorite compact kind="topic" id={slug + ':' + (context ?? '')} title={title} />
+            )
+          )}
+        </Stack>
         <Box sx={{ width: { md: 330 }, flexShrink: 0 }}>
           <ReadingModes />
         </Box>

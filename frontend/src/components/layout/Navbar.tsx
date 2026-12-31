@@ -16,6 +16,7 @@ import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 
+import { Notebook } from "../notebook/NotebookMenu";
 import { GlobalSearch } from "../GlobalSearch";
 import { ProfileMenu } from "../ProfileMenu";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -171,13 +172,14 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
           </IconButton>
         </Tooltip>
 
+        <Notebook key={user?.id ?? "guest"} />
         <Tooltip title={themeLabel}>
           <IconButton onClick={toggleColorMode} aria-label={themeLabel} size="small" sx={{ color: "text.secondary" }}>
             {mode === "light" ? <DarkModeOutlinedIcon fontSize="small" /> : <LightModeOutlinedIcon fontSize="small" />}
           </IconButton>
         </Tooltip>
 
-        <Box sx={{ color: "text.secondary" }}>
+        <Box sx={{ color: "text.secondary", "@media (max-width: 370px)": {"& .MuiButton-startIcon":{display:"none"}, "& button":{minWidth:36}} }}>
           <LanguageSwitch />
         </Box>
 

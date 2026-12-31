@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { useId } from 'react';
 import { Box, Divider, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
@@ -123,6 +124,16 @@ function Passage({ source, lang }: { source: ConsultationSource; lang: Props['la
         <Typography color="warning.main" variant="body2">
           {x.unavailable} · {source.locator}
         </Typography>
+      )}
+      {url?.startsWith('https://') && (!printed || printed === page) && (
+        <Favorite
+          compact
+          kind="passage"
+          id={source.relation_id}
+          version={source.relation_revision_id}
+          title={source.title + ' · ' + locator}
+          original={url}
+        />
       )}
       {source.grade && (
         <Typography variant="body2">

@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { Button, Divider, Link, ListItemButton, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { Link as RouterLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -185,6 +186,9 @@ export function Physician({
             ? t('physicianNeeds.' + need)
             : (studyArea ?? title)}
       </Typography>
+      {!selection && (
+        <Favorite kind="topic" id={slug + ':' + (params.get('context') ?? '')} title={title} />
+      )}
       <ReadingModes selection={selection} />
       {practice && (
         <Link

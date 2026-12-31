@@ -1,3 +1,4 @@
+import { Favorite } from '../notebook/Favorite';
 import { useMediaQuery, useTheme } from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
 import { ClinicalList, ClinicalReturn } from './ClinicalList';
@@ -752,16 +753,26 @@ function CardText({ card, lang, origin }: { card: Card; lang: Language; origin?:
       {related && origin && questionLinks(related, lang, origin, fr ? 'Questions liées' : 'Related questions')}
       <h3>{fr ? 'Textes de référence' : 'Source documents'}</h3>
       {card.sources.map((s) => (
-        <a
-          key={s.url + s.locator.fr}
-          className={css.source}
-          href={s.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {s.title} · {s.edition} <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
-          <small>{s.locator[lang]}</small>
-        </a>
+        <div key={s.url + s.locator.fr} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <a
+            style={{ flex: 1, minWidth: 0 }}
+            className={css.source}
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {s.title} · {s.edition} <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
+            <small>{s.locator[lang]}</small>
+          </a>
+          <Favorite
+            compact
+            kind="passage"
+            id={card.id + ':' + s.url + ':' + s.locator.fr}
+            title={s.title + ' · ' + s.locator[lang]}
+            original={s.url}
+            version={card.revision}
+          />
+        </div>
       ))}
     </>
   );
@@ -902,7 +913,20 @@ export default function PracticeGuide({
               origin.list,
             )}
         </nav>
-        {card && <ClinicalReturn lang={lang} />}
+        {card && (
+          <>
+            <div style={{ float: 'right' }}>
+              <Favorite
+                compact
+                kind="consultation"
+                id={card.id}
+                title={card.question[lang]}
+                version={card.revision}
+              />
+            </div>
+            <ClinicalReturn lang={lang} />
+          </>
+        )}
         <h2 className={css.heading} ref={titleRef} tabIndex={card ? -1 : undefined}>
           {card?.question[lang] ??
             (area
