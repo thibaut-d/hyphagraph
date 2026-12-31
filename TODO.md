@@ -3609,6 +3609,41 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   - **Reste** : 196 notices sans relation, décrites par catégorie dans le README de la collection et
     non ligne à ligne dans `deferrals.csv`, qui journalise les sources lues lot par lot.
 
+- [ ] FA-9 · Majeur · `backend/app/services/source_service.py:209-215` La recherche
+  de sources compare la saisie aux colonnes brutes par `ILIKE`, sans repli sur les
+  diacritiques ni sur la ponctuation. Elle replie la casse, et rien d'autre.
+  Mesure du 31 décembre 2026 sur la base de production : **1 866 des 5 825 sources
+  portent un diacritique dans leur liste d'auteurs**, 75 dans leur titre, et
+  l'extension `unaccent` n'est pas installée. Conséquences vérifiées en base :
+  « Mauguiere » sans accent ne ramène qu'**1** des 34 notices qui portent le nom,
+  et « Garcia Larrea » n'en ramène que **2** quand « Garcia-Larrea » en ramène 135.
+  Un clinicien qui tape un nom sans son accent, ou avec l'autre graphie du trait
+  d'union, reçoit une liste partielle sans rien qui le signale. La recherche de
+  questions de l'atelier replie déjà les accents (DES-65A), donc les deux surfaces
+  ne se comportent pas pareil.
+  Correctif : replier les deux côtés de la comparaison, saisie et colonne, sur une
+  même forme sans diacritique ni trait d'union. Sans migration, `translate()` sur
+  les deux côtés suffit et reste lisible ; avec migration, `unaccent` plus un index
+  d'expression est plus rapide mais ajoute une extension à la base. Trancher avec
+  le propriétaire de l'intégration : le choix touche une surface publique partagée
+  et demande un déploiement.
+  Vérification attendue : « Mauguiere », « Mauguière », « Garcia Larrea » et
+  « Garcia-Larrea » ramènent chacun le même ensemble que la graphie exacte, et
+  « Eschalier » garde ses 318 notices.
+  Note de méthode : un premier sondage avait conclu à zéro résultat sur la requête
+  accentuée via le site. C'était un artefact du shell Windows, qui envoyait l'accent
+  en cp1252. En UTF-8 explicite la requête accentuée ramène bien ses 33 notices :
+  la plateforme traite correctement les accents, elle ne les replie simplement pas.
+
+- [x] FA-9bis Contrôle d'attribution de la collection Fondation Analgesia,
+  31 décembre 2026. Les 1 802 sources importées ont toutes une liste d'auteurs
+  non vide en base, et pour 1 800 d'entre elles le patronyme attribué au registre
+  figure littéralement dans cette liste. Les deux écarts, 10795010 et 18774580,
+  portent « Garcia Larrea » sans trait d'union : c'est la graphie de PubMed
+  elle-même sur ces deux notices en français, vérifiée par `efetch`. Le registre
+  garde « Garcia-Larrea », la source garde sa graphie, aucune des deux n'est
+  réécrite. L'écart de recherche qui en découle est traité en FA-9.
+
 ## Primary chronic pain guidance · 21 December 2026
 
 Objective. Index adult French HAS and US guidance as traceable statements in
