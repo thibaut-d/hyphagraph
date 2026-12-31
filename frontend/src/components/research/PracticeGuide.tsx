@@ -764,14 +764,17 @@ function CardText({ card, lang, origin }: { card: Card; lang: Language; origin?:
             {s.title} · {s.edition} <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
             <small>{s.locator[lang]}</small>
           </a>
-          <Favorite
-            compact
-            kind="passage"
-            id={card.id + ':' + s.url + ':' + s.locator.fr}
-            title={s.title + ' · ' + s.locator[lang]}
-            original={s.url}
-            version={card.revision}
-          />
+          {/* Archived text has no reading destination and must not update a current favorite. */}
+          {origin && (
+            <Favorite
+              compact
+              kind="passage"
+              id={card.id + ':' + s.url + ':' + s.locator.fr}
+              title={s.title + ' · ' + s.locator[lang]}
+              original={s.url}
+              version={card.revision}
+            />
+          )}
         </div>
       ))}
     </>

@@ -3,7 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { areas, discoveryPath, tagged } from '../discovery';
 import { DiscoveryGuide } from '../DiscoveryGuide';
-import { PracticeMatches } from '../PracticeGuide';
+import PracticeGuide, { PracticeMatches } from '../PracticeGuide';
+import { createNotebook, NotebookContext } from '../../notebook/notebook';
 import { commonArea, exerciseId, needs, practicePath, studyPracticeLink } from '../practiceNav';
 import { createHash } from 'node:crypto';
 import { author, date, readings } from '../practiceReadings.json';
@@ -36,6 +37,40 @@ function visit(path: string, lang: 'fr' | 'en' = 'fr') {
 
 describe('Clinical reading dates', () => {
   const card = { id: 'example', revision: 'example' };
+
+  it('keeps current passage favorites unchanged when comparing archived readings', () => {
+    const store = createNotebook('archive-test');
+    const id = 'chronic-pain-cannabis-spasticity-ms';
+    const current = readings.find((c) => c.id === id)!;
+    const old = archive.readings.find((c) => c.id === id)!;
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={[practicePath(current.area, id)]}>
+        <NotebookContext.Provider value={store}>
+          <PracticeGuide area={current.area} facet={id} lang="fr" renderQuestions={() => null} />
+        </NotebookContext.Provider>
+      </MemoryRouter>,
+    );
+    const article = container.querySelector('[data-practice]')!;
+    const stars = article.querySelectorAll('button[aria-pressed]');
+    expect(stars).toHaveLength(current.sources.length);
+    const shared = current.sources.findIndex((source) =>
+      old.sources.some((s) => source.url === s.url && source.locator.fr === s.locator.fr),
+    );
+    expect(shared).toBeGreaterThanOrEqual(0);
+    fireEvent.click(stars[shared]);
+    const [saved] = store.snapshot().entries;
+    expect(saved).toMatchObject({ kind: 'passage', version: current.revision });
+    fireEvent.click(article.querySelector('summary')!);
+    fireEvent.click(article.querySelector('button[aria-expanded]')!);
+    expect(store.snapshot().entries).toEqual([saved]);
+    const previous = article.querySelector('[data-previous]')!;
+    expect(Array.from(previous.querySelectorAll('a'), (link) => link.getAttribute('href'))).toEqual(
+      old.sources.map((s) => s.url),
+    );
+    expect(previous.querySelector('[aria-pressed]')).toBeNull();
+    unmount();
+    expect(store.save(saved, undefined)).toBe(true);
+  });
 
   it('keeps published summaries and their original fingerprints distinct from current ones', () => {
     expect(new Set(archive.readings.map((item) => item.id)).size).toBe(archive.readings.length);
