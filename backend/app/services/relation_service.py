@@ -19,7 +19,11 @@ from app.mappers.relation_mapper import (
     relation_to_read,
 )
 from app.services.validation_service import validate_relation
-from app.services.query_predicates import canonical_entity_predicate, canonical_relation_predicate
+from app.services.query_predicates import (
+    canonical_entity_predicate,
+    canonical_relation_predicate,
+    relation_filter_conditions,
+)
 from app.utils.revision_helpers import get_current_revision, create_new_revision
 from app.utils.errors import RelationNotFoundException, ValidationException
 from app.services.inference.read_models import load_display_names, resolve_entity_slugs
@@ -155,17 +159,10 @@ class RelationService:
         kind: str | None = None,
     ) -> PaginatedResponse[RelationRead]:
         """List current relations, optionally those naming an entity in any role or of one kind."""
-        conditions = [canonical_relation_predicate()]
-        if entity_id is not None:
-            conditions.append(
-                RelationRevision.id.in_(
-                    select(RelationRoleRevision.relation_revision_id).where(
-                        RelationRoleRevision.entity_id == entity_id
-                    )
-                )
-            )
-        if kind is not None:
-            conditions.append(RelationRevision.kind == kind)
+        conditions = [
+            canonical_relation_predicate(),
+            *relation_filter_conditions(entity_id=entity_id, kind=kind),
+        ]
 
         count_stmt = (
             select(func.count())

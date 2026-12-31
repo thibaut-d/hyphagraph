@@ -143,7 +143,15 @@ export default function RelationsView() {
       )}
       actions={
         <>
-          <ExportMenu exportType="relations" buttonText={t("export.relations", "Export Relations")} size="small" />
+          <ExportMenu
+            exportType="relations"
+            buttonText={entityId || kind
+              ? t("export.relations_filtered", "Export this selection")
+              : t("export.relations", "Export Relations")}
+            size="small"
+            // On this endpoint, "kind" is the kind of source.
+            filterParams={{ entity_id: entityId || undefined, relation_kind: kind || undefined }}
+          />
           <Button
             component={RouterLink}
             to="/relations/batch"

@@ -4,6 +4,8 @@ Tests for RelationService.
 Tests relation CRUD with role management and source_id immutability.
 Uses scientifically accurate fibromyalgia/chronic pain test data.
 """
+import json
+
 import pytest
 from datetime import datetime, timezone
 from uuid import uuid4
@@ -14,6 +16,7 @@ from app.models.entity import Entity
 from app.models.entity_term import EntityTerm
 from app.models.entity_revision import EntityRevision
 from app.models.relation_revision import RelationRevision
+from app.services.export_service import ExportService
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
 from app.services.entity_service import EntityService
@@ -284,6 +287,11 @@ class TestRelationService:
         async def found(**filters):
             page = await relation_service.list_all(**filters)
             assert page.total == len(page.items)
+            # The export of a filtered list holds the same relations.
+            exported = json.loads(await ExportService(db_session).export_relations(
+                "json", entity_id=filters.get("entity_id"), relation_kind=filters.get("kind")
+            ))
+            assert {item["id"] for item in exported["relations"]} == {str(item.id) for item in page.items}
             return {item.id for item in page.items}
 
         assert await found(entity_id=drug.id) == {treats.id, causes.id}

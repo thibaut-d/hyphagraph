@@ -2869,6 +2869,7 @@
   },
   "export": {
     "relations": "Export Relations",
+    "relations_filtered": "Export this selection",
     "sources": "Export Sources"
   },
   "about": {

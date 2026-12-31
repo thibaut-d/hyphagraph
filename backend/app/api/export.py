@@ -6,6 +6,7 @@ Provides data export functionality in multiple formats.
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import Response
 from typing import Literal, List, Optional
+from uuid import UUID
 
 from app.api.service_dependencies import get_export_service, get_typedb_export_service
 from app.services.export_service import ExportService
@@ -71,11 +72,13 @@ async def export_relations(
     search: Optional[str] = Query(None, description="Search in source title/authors/origin"),
     domain: Optional[List[str]] = Query(None, description="Filter by source domain"),
     role: Optional[List[str]] = Query(None, description="Filter by source graph role"),
+    entity_id: Optional[UUID] = Query(None, description="Only relations naming this entity, in any role"),
+    relation_kind: Optional[str] = Query(None, description="Only relations of this kind", max_length=100),
     service: ExportService = Depends(get_export_service),
     current_user: User = Depends(get_current_user),
 ):
     """
-    Export all relations with their roles.
+    Export relations with their roles, optionally filtered like the relations list.
 
     Formats:
     - json: Complete JSON with all fields and roles
@@ -95,6 +98,8 @@ async def export_relations(
         search=search,
         domain=domain,
         role=role,
+        entity_id=entity_id,
+        relation_kind=relation_kind,
     )
 
     content_types = {
