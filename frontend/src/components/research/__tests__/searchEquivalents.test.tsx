@@ -38,6 +38,10 @@ describe('Search equivalents', () => {
     ['PTH', 'chronic-pain-joint-replacement'],
     ['Lyrica sciatique', 'back-pain-sciatica-gabapentinoids'],
     ['natation fibromyalgie', 'fibromyalgia-exercise-water'],
+    ['Effexor fibromyalgie', 'fibromyalgia-antidepressant-switch'],
+    ['omalgie', 'chronic-pain-shoulder-rehab'],
+    ['Voltarène genou', 'chronic-pain-knee-nsaids'],
+    ['lombosciatique', 'back-pain-sciatica-first-days'],
   ])('finds the question for %s', (term, id) => {
     expect(search(term).ids).toContain(id);
   });
@@ -55,7 +59,7 @@ describe('Search equivalents', () => {
   });
 
   it('matches whole words and the reading language only', () => {
-    expect(withEquivalents('morphinique camera', 'fr')).toBeNull();
+    expect(withEquivalents('morphinomimetique camera', 'fr')).toBeNull();
     expect(withEquivalents('CAM', 'en')).toBeNull();
   });
 
