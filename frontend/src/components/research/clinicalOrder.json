@@ -461,7 +461,13 @@
     "endometriosis-postoperative-prevention",
     "endometriosis-fertility-preservation",
     "endometriosis-hysterectomy",
-    "endometriosis-complementary-care"
+    "endometriosis-complementary-care",
+    "chronic-pain-nabilone-comparator",
+    "chronic-pain-dronabinol-spasticity",
+    "chronic-pain-dronabinol-nausea",
+    "chronic-pain-dronabinol-appetite",
+    "chronic-pain-cbd-sleep",
+    "chronic-pain-cannabinoids-adverse-events"
   ],
   "specialist": [
     "fibromyalgia-exercise-water",
@@ -485,6 +491,10 @@
     "consultation-17",
     "consultation-23",
     "chronic-pain-substitution-surgery",
-    "chronic-pain-opioid-access-africa"
+    "chronic-pain-opioid-access-africa",
+    "bowel-dronabinol-ibs",
+    "chronic-pain-nabilone-parkinson",
+    "chronic-pain-cbd-anxiety",
+    "chronic-pain-nabilone-dependence"
   ]
 }

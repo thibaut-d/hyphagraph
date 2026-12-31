@@ -23,6 +23,7 @@ import consultations from './consultationReadings.json';
 import data from './practiceReadings.json';
 import archive from './practiceArchive.json';
 import { practiceRecord } from './practiceRecord';
+import { ReadingResults } from './ReadingResults';
 import styles from './DiscoveryGuide.module.css';
 import css from './PracticeGuide.module.css';
 
@@ -63,7 +64,7 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-cbd-interactions': 'fainting',
   'chronic-pain-cannabis-label': 'étiquette composition différence label comparison dominant THC CBD',
   'chronic-pain-cbd-driving': 'conduite conduire driving saliva salivaire test dépistage THC CBD',
-  'chronic-pain-cbd-pregnancy': 'allaitement breastfeeding grossesse pregnancy CBD alone',
+  'chronic-pain-cbd-pregnancy': 'allaitement breastfeeding grossesse pregnancy CBD alone CBD seul cannabis sans THC',
   'chronic-pain-cannabis-monitoring': 'suivi monitoring RECANN tolérance adverse reactions',
   'chronic-pain-cannabis-cancer-nausea': 'chimiothérapie chemotherapy nausea nausées',
   'chronic-pain-cannabis-opioid-reduction': 'réduire réduction opioid opioïde reduction',
@@ -414,8 +415,8 @@ export function PracticeMatches({
   const thc = /\b(?:thc|tetrahydrocannabinol)\b/.test(phrase);
   // A product label and a driving decision discuss both compounds even when only CBD is named.
   const cbdProduct = /\b(?:huiles?|oil|etiquette|label|dominant|conduite|conduire|driving|saliv\w+)\b/.test(query);
-  const thcAlone = withoutCbd.test(query) || /\bthc (?:seul|only|alone)\b/.test(query);
-  const cbdAlone = withoutThc.test(query) || /\b(?:cbd|cannabidiol) (?:seul|alone|only)\b/.test(query);
+  const thcAlone = withoutCbd.test(query) || /\bthc (?:seul|only|alone|pur|pure)\b/.test(query);
+  const cbdAlone = withoutThc.test(query) || /\b(?:cbd|cannabidiol) (?:seul|alone|only|pur|pure)\b/.test(query);
   const sclerosis = /\b(?:sclerose en plaques|multiple sclerosis)\b/.test(phrase);
   const medicalCannabis = /\b(?:cannabis medical|medical cannabis)\b/.test(query) && !query.includes('non medical');
   const weakOpioidPhrase = /\b(?:opioides? faibles?|weak opioids?)\b/;
@@ -471,7 +472,43 @@ export function PracticeMatches({
     if (firstScreen && ![c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'))) return false;
     const title = normal([c.question.fr, c.question.en].join(' '));
     // A combination study or a citation alone cannot answer a CBD-only question.
-    if (cbd || thc || tokens.includes('epidyolex')) {
+    let evidenceTerms = '';
+    if ('results' in c && c.results) {
+      if ([c.question.fr, c.question.en].some((q) => normal(q) === query)) {
+        scores.set(c.id, 0);
+        return true;
+      }
+      // Match the preparation of a study arm. Separate CBD and THC arms
+      // in one paper do not constitute evidence about the combination.
+      const eligible = c.results.filter(({ formulation, product }) => {
+        const singleThc = formulation === 'thc' || formulation === 'dronabinol';
+        if (thcAlone || cbdAlone)
+          return thcAlone !== cbdAlone && (thcAlone ? singleThc : formulation === 'cbd');
+        if (cbd && thc) return formulation === 'combination';
+        if (cbd && !['cbd', 'cbd-dominant'].includes(formulation)) return false;
+        if (thc && !singleThc && !['combination', 'thc-dominant'].includes(formulation)) return false;
+        if (/\b(?:cesamet|nabilone)\b/.test(query)) return formulation === 'nabilone';
+        if (/\bdronabinol\b/.test(query)) return formulation === 'dronabinol';
+        if (/\bnabiximols?\b/.test(query)) return /nabiximols/i.test(product.en);
+        return true;
+      });
+      if (!eligible.length) return false;
+      // Avoid joining the drug for one endpoint to a different study in the same card.
+      if (eligible.length < c.results.length) {
+        const endpoint = (row: typeof eligible[number]) =>
+          normal([row.outcome.fr, row.outcome.en].join(' ')).split(' ');
+        const required = tokens.filter((t) => c.results.some((row) => endpoint(row).includes(t)));
+        if (required.length && !eligible.some((row) => required.every((t) => endpoint(row).includes(t))))
+          return false;
+      }
+      evidenceTerms = 'cannabis cannabinoïdes cannabinoids ' + eligible.map((row) => {
+        const aliases = row.formulation === 'nabilone' ? 'Cesamet'
+          : row.formulation === 'cbd' ? 'CBD seul CBD alone CBD pur pure CBD'
+          : ['thc', 'dronabinol'].includes(row.formulation)
+            ? 'THC seul THC only THC alone THC pur pure THC THC sans CBD THC without CBD' : '';
+        return [row.pmid, row.product.fr, row.product.en, row.outcome.fr, row.outcome.en, aliases].join(' ');
+      }).join(' ');
+    } else if (cbd || thc || tokens.includes('epidyolex')) {
       const focus = title + ' ' + normal(decisionTerms[c.id] ?? '');
       const containsThc = /\bthc\b/.test(focus.replace(/\b(?:(?:sans|without) thc|thc free)\b/g, ''));
       if (thc && !containsThc) return false;
@@ -502,10 +539,13 @@ export function PracticeMatches({
       (respiratorySymptoms || poisoning) &&
       (namedTreatment || /\b(?:surdose|overdose|avale|swallowed)\b/.test(title)) &&
       /\b(?:appeler|appelez|call)\b[^.?!]*\b(?:15|112)\b/i.test(c.answer[lang]);
+    // Keep clinical decisions ahead of secondary outcomes when a search names
+    // only the condition. Give the study arm priority when its product is named.
+    const studyQuery = cbd || thc || /\b(?:cannabis|cannabinoides?|cannabinoids?|nabilone|cesamet|dronabinol|nabiximols?|\d{8})\b/.test(query);
     const subject = normal(
       [
         title,
-        area,
+        evidenceTerms ? (studyQuery ? evidenceTerms : '') : area,
         decisionTerms[c.id],
         urgentResponse && respiratorySymptoms
           ? 'urgence emergency respiration lente ralentie dépression difficultés respiratoires slow slowed breathing respiratory depression problems'
@@ -579,6 +619,7 @@ export function PracticeMatches({
     const text = normal(
       [
         subject,
+        !studyQuery ? evidenceTerms : '',
         ...needs.filter((n) => tasksFor(c).includes(n.id)).map((n) => n[lang]),
         ...body,
         pregnancy ? sources.replace(/\b(?:grossesse|enceinte|pregnant|pregnancy)\b/g, ' ') : sources,
@@ -729,7 +770,7 @@ function CardText({ card, lang, origin }: { card: Card; lang: Language; origin?:
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   const action = (
     <>
-      <h3>{fr ? 'En consultation' : 'In consultation'}</h3>
+      <h3>{card.results ? (fr ? 'Interprétation' : 'Interpretation') : (fr ? 'En consultation' : 'In consultation')}</h3>
       <p>{card.action[lang]}</p>
     </>
   );
@@ -750,6 +791,7 @@ function CardText({ card, lang, origin }: { card: Card; lang: Language; origin?:
           </ul>
         </section>
       ))}
+      {card.results && <ReadingResults results={card.results} lang={lang} />}
       {related && origin && questionLinks(related, lang, origin, fr ? 'Questions liées' : 'Related questions')}
       <h3>{fr ? 'Textes de référence' : 'Source documents'}</h3>
       {card.sources.map((s) => (

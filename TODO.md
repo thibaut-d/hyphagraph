@@ -1,3 +1,14 @@
+## CANN-97 · 31 décembre 2026 · codex/cannabis-syntheses97
+
+Suivi de la branche pour ANALGESIA. L’avancement public, les versions, les heures et les liens de recette sont dans le TODO principal sous CANN-97-A et CANN-97-B. Le graphe, les API et les anciennes lectures conservent leurs identifiants.
+
+- [x] A. Rattacher à dix questions les 42 résultats de Bilbao et Spanagel (PMID 35982439), tableau 3. Contrôler le produit, le comparateur, les essais, les effectifs et les intervalles en français et en anglais. La mesure et les identifiants observés entrent dans la révision de la synthèse.
+- [x] Associer les liens avec la source et la version de relation vérifiée. Masquer le retour si la version de la relation a changé. La version de source a été constatée séparément lors du relevé. La page de source présente la version courante.
+- [x] Sur la copie pilote A, ouvrir les dix synthèses et deux témoins dans les deux langues. Vérifier les 42 entrées dans chaque sens, les deux comparateurs de la nabilone, le carnet et les historiques. Les 78 modules des études restent identiques.
+- [ ] B. Assembler les 55 résultats de 16 autres publications sur A. Séparer chaque bras, conserver la portée des comparaisons globales, contrôler les 97 correspondances et les entrées par préparation.
+
+Preuves hors dépôt dans `.temp/pm-analgesia-20270112/syntheses97` du répertoire principal. Les livraisons publiques relèvent exclusivement d’Intégration.
+
 ## ACCUEIL-MED · 30 décembre 2026 · codex/accueil-medecin
 
 Objectif ANALGESIA du 12 janvier. Partir d’un thème pour choisir une question de consultation.

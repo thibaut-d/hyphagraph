@@ -13,6 +13,7 @@ import archive from '../practiceArchive.json';
 import clinicalOrder from '../clinicalOrder.json';
 import consultations from '../consultationReadings.json';
 import { studyTopics } from '../studyReading';
+import { resultLinks } from 'virtual:study-catalogue';
 const visibleText = (s: string) => s.replace(/\s+/gu, ' ');
 
 function visit(path: string, lang: 'fr' | 'en' = 'fr') {
@@ -121,6 +122,42 @@ describe('Clinical reading dates', () => {
 });
 
 describe('Clinical decisions', () => {
+  it('links each reported outcome to exactly one reading and its recorded revision', () => {
+    const seen = new Set<string>();
+    for (const card of readings) {
+      for (const item of card.results ?? []) {
+        expect(seen.has(item.relationId)).toBe(false);
+        seen.add(item.relationId);
+        expect(resultLinks[item.relationId]).toEqual({
+          sourceId: item.sourceId, revision: item.relationRevision, id: card.id, area: card.area,
+        });
+        for (const lang of ['fr', 'en'] as const) {
+          for (const field of [item.product, item.comparison, item.outcome, item.interpretation])
+            expect(field[lang].trim()).not.toBe('');
+        }
+      }
+    }
+    expect(seen.size).toBe(42);
+    expect(seen).toEqual(new Set(Object.keys(resultLinks)));
+  });
+  it.each(['fr', 'en'] as const)('shows both nabilone comparators and links to distinct results in %s', async (lang) => {
+    const card = readings.find((c) => c.id === 'chronic-pain-nabilone-comparator')!;
+    const { container } = visit(practicePath(card.area, card.id), lang);
+    await screen.findByText(visibleText(card.answer[lang]));
+    const details = container.querySelector<HTMLDetailsElement>('details[data-results]')!;
+    expect(details.open).toBe(false);
+    fireEvent.click(details.querySelector('summary')!);
+    const rows = details.querySelectorAll('li');
+    expect(rows).toHaveLength(2);
+    rows.forEach((row, i) => {
+      const item = card.results![i];
+      expect(row).toHaveTextContent(item.comparison[lang]);
+      expect(row).toHaveTextContent(item.interpretation[lang]);
+      expect(row).toHaveTextContent(lang === 'fr' ? 'DMS' : 'SMD');
+      expect(row.querySelector('a')).toHaveAttribute('href',
+        `/sources/${item.sourceId}?relation=${item.relationId}#relation-${item.relationId}`);
+    });
+  });
   it('covers the ten study areas and the cross-cutting clinical decisions', () => {
     expect(new Set(readings.map((c) => c.area))).toEqual(
       new Set([...Object.keys(areas), commonArea]),
@@ -490,8 +527,12 @@ describe('Clinical decisions', () => {
     const pregnancy = 'chronic-pain-cbd-pregnancy';
     const safety = 'chronic-pain-cannabis-thc-safety';
     for (const theme of ['', 'fibromyalgia', 'chronic-pain']) {
-      const cbdOnly = theme === 'fibromyalgia' ? [cbd] : theme ? [pregnancy] : [cbd, pregnancy];
-      const thcOnly = theme === 'fibromyalgia' ? [] : [safety];
+      const byFormulation = (forms: string[]) => Object.values(clinicalOrder).flat().filter((id) =>
+        readings.some((c) => c.id === id && (!theme || c.area === theme) &&
+          c.results?.some((x) => forms.includes(x.formulation))));
+      const cbdOnly = [...(theme === 'fibromyalgia' ? [cbd] : theme ? [pregnancy] : [cbd, pregnancy]),
+        ...byFormulation(['cbd'])];
+      const thcOnly = [...(theme === 'fibromyalgia' ? [] : [safety]), ...byFormulation(['thc', 'dronabinol'])];
       for (const term of fr ? ['CBD sans THC', 'cannabis sans THC', 'CBD seul'] :
         ['CBD without THC', 'THC-free cannabis', 'CBD only', 'CBD alone'])
         expect(searchIds(term, lang, theme)).toEqual(cbdOnly);
@@ -500,8 +541,9 @@ describe('Clinical decisions', () => {
     }
     for (const theme of ['', 'chronic-pain']) {
       const condition = fr ? 'SEP' : 'MS';
-      expect(searchIds('THC ' + condition, lang, theme)).toEqual([ms, countries]);
-      expect(searchIds(condition + ' THC/CBD', lang, theme)).toEqual([ms, countries]);
+      const spasticity = 'chronic-pain-dronabinol-spasticity';
+      expect(searchIds('THC ' + condition, lang, theme)).toEqual([ms, spasticity, countries]);
+      expect(searchIds(condition + ' THC/CBD', lang, theme)).toEqual([ms, spasticity, countries]);
       expect(searchIds('CBD ' + condition, lang, theme)).toEqual([ms, countries]);
       expect(searchIds(fr ? 'CBD seul SEP' : 'CBD alone MS', lang, theme)).toEqual([]);
       expect(searchIds(fr ? 'CBD sans THC SEP' : 'MS CBD without THC', lang, theme)).toEqual([]);
@@ -509,7 +551,7 @@ describe('Clinical decisions', () => {
       expect(searchIds(fr ? 'THC douleur neuropathique' : 'THC neuropathic pain', lang, theme))
         .toEqual(['chronic-pain-medical-cannabis', safety]);
       expect(searchIds(fr ? 'cannabis spasticité' : 'cannabis spasticity', lang, theme))
-        .toEqual([ms, countries]);
+        .toEqual([ms, spasticity, countries]);
       expect(searchIds(fr ? 'accès cannabis médical' : 'medical cannabis access', lang, theme)[0])
         .toBe(countries);
       expect(searchIds(fr ? 'CBD sans THC grossesse' : 'THC-free CBD pregnancy', lang, theme))
@@ -1078,7 +1120,7 @@ describe('Clinical decisions', () => {
     const disease = lang === 'fr' ? 'SEP' : 'MS';
     const id = 'chronic-pain-cannabis-spasticity-ms';
     // The country comparison also covers MS spasticity in England and Spain.
-    const matches = [id, 'chronic-pain-cannabis-international'];
+    const matches = [id, 'chronic-pain-dronabinol-spasticity', 'chronic-pain-cannabis-international'];
     expect(searchIds('cannabis ' + disease, lang)).toEqual(matches);
     expect(searchIds(disease + ' cannabis', lang, 'chronic-pain')).toEqual(matches);
     expect(searchIds('cannabis ' + disease, lang, 'fibromyalgia')).toEqual([]);
@@ -1320,7 +1362,7 @@ describe('Clinical decisions', () => {
       expect(match(fr ? 'codéine enfant' : 'codeine child')).toEqual([ingestion, apnoea]);
       expect(match('codeine childbearing')).toEqual([]);
       expect(match(fr ? 'agitation démence' : 'dementia agitation'))
-        .toEqual(['chronic-pain-dementia-agitation']);
+        .toEqual(['chronic-pain-dementia-agitation', 'chronic-pain-nabilone-parkinson']);
       expect(match(fr ? 'eDOL résultats' : 'eDOL results')).toEqual(['chronic-pain-edol-review']);
       expect(match(fr ? 'eDOL utilité' : 'eDOL usefulness')).toEqual(['chronic-pain-edol-review']);
     }

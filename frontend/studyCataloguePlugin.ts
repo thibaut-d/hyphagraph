@@ -175,6 +175,7 @@ export function studyCataloguePlugin() {
       // optional further reading and never determine the clinical conclusion.
       const practice = read('practiceReadings.json');
       const clinicalIds = new Set<string>();
+      const resultLinks = new Map<string, { sourceId: string; revision: string; area: string; id: string }>();
       for (const reading of practice.readings) {
         const { revision, date, content: card } = practiceRecord(reading, practice.date);
         const digest = createHash('sha256')
@@ -188,6 +189,14 @@ export function studyCataloguePlugin() {
         )
           throw new Error('Review clinical reading and references for ' + card.id);
         clinicalIds.add(card.id);
+        for (const result of card.results ?? []) {
+          if (!result.sourceId || !result.relationId || !result.relationRevision ||
+              !result.sourceRevision || resultLinks.has(result.relationId))
+            throw new Error('Review clinical result and its recorded revision for ' + card.id);
+          resultLinks.set(result.relationId, {
+            sourceId: result.sourceId, revision: result.relationRevision, area: card.area, id: card.id,
+          });
+        }
       }
       for (const slug of Object.keys(extended)) {
         if (!slugs.has(slug)) throw new Error('Unlisted study subject ' + slug);
@@ -197,6 +206,8 @@ export function studyCataloguePlugin() {
         JSON.stringify(index) +
         ';export const extended=' +
         JSON.stringify(extended) +
+        ';export const resultLinks=' +
+        JSON.stringify(Object.fromEntries(resultLinks)) +
         ';export const loaders={' +
         loaders.join(',') +
         '}'

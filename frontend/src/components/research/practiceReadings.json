@@ -22423,6 +22423,1426 @@
       ],
       "date": "2026-12-31",
       "revision": "17bcca05a813337bd97acfa42d843720461b69c4a32b8dda7b17c32414995325"
+    },
+    {
+      "id": "chronic-pain-nabilone-comparator",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique. Le bénéfice de la nabilone dépend-il du comparateur ?",
+        "en": "Chronic pain. Does the evidence for nabilone depend on the comparator?"
+      },
+      "answer": {
+        "fr": "Face au placebo, neuf essais chez 363 participants suggèrent une réduction de la douleur sous nabilone. La confiance dans ce résultat est faible.",
+        "en": "Against placebo, nine trials with 363 participants suggest that nabilone may reduce pain. Certainty is low."
+      },
+      "action": {
+        "fr": "Face à un autre traitement actif, les trois essais chez 262 participants ne permettent pas de conclure à un avantage. La confiance est très faible.",
+        "en": "Against another active treatment, three trials with 262 participants show no clear advantage. Certainty is very low."
+      },
+      "caution": {
+        "fr": "L’écart moyen de −0,41 face au placebo s’exprime en écarts-types. Il ne se lit pas en points sur une échelle de douleur sur dix.",
+        "en": "The mean difference of −0.41 versus placebo is in standard deviation units. It cannot be read as points on a ten-point pain scale."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 8, douleur chronique, deux lignes nabilone. Figure 3, sous-groupes par comparateur.",
+            "en": "Table 3, p. 8, chronic pain, both nabilone rows. Figure 3, subgroups by comparator."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "d4c1c15b-d793-4690-9a5d-a25a2d084841",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "1231a79b-38b2-440c-a389-13ea0b124de9",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Douleur chronique",
+            "en": "Chronic pain"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 9 essais, 363 participants · confiance faible (GRADE)",
+            "en": "Placebo · 9 trials, 363 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Écart en faveur du produit étudié.",
+            "en": "Difference favouring the study drug."
+          },
+          "statistic": "SMD -0.41 (95% CI -0.76 to -0.06)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "0e5159b2-74e6-44d9-809d-c89e294b0d61",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "6b396d3d-db4e-45ad-8f0a-4f02992b3711",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Douleur chronique",
+            "en": "Chronic pain"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 3 essais, 262 participants · confiance très faible (GRADE)",
+            "en": "Active comparator · 3 trials, 262 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.08 (95% CI -0.54 to 0.38)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "bdfa2a412f21f6142ff06f5fc1a63c7ead5643f044ced748c8ebd674a7d8929a"
+    },
+    {
+      "id": "chronic-pain-dronabinol-spasticity",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Que montrent les essais du dronabinol et de la nabilone sur la spasticité ?",
+        "en": "What do trials of dronabinol and nabilone show for spasticity?"
+      },
+      "answer": {
+        "fr": "Aucun bénéfice clair face au placebo pour le dronabinol (THC, 704 participants, confiance faible) ou la nabilone (44 participants, confiance très faible).",
+        "en": "Neither dronabinol (THC, 704 participants, low certainty) nor nabilone (44 participants, very low certainty) shows a clear benefit over placebo."
+      },
+      "action": {
+        "fr": "Dans la sclérose en plaques, la revue étudie séparément les tremblements et les troubles urinaires. Pour ces symptômes, les résultats du dronabinol et des nabiximols (THC et CBD) restent incertains face au placebo.",
+        "en": "In multiple sclerosis, the review considers tremor and bladder dysfunction separately from spasticity. For these symptoms, results for dronabinol and nabiximols (THC and CBD) versus placebo remain uncertain."
+      },
+      "caution": {
+        "fr": "La revue trouve un bénéfice des nabiximols sur la spasticité. Ce résultat porte sur un autre critère que les tremblements et les troubles urinaires.",
+        "en": "The review finds a benefit of nabiximols for spasticity. That finding concerns a different outcome from tremor and bladder dysfunction."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 8 et 10, spasticité et SEP. Méthodes, indications retenues. Figure 4 et figure S15.",
+            "en": "Table 3, pp. 8 and 10, spasticity and MS. Methods, included indications. Figures 4 and S15."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "e6283e5a-632c-4519-912e-88629f9cdb09",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "343b1f75-db87-45e2-b61a-abb27dc8c938",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Spasticité",
+            "en": "Spasticity"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 6 essais, 704 participants · confiance faible (GRADE)",
+            "en": "Placebo · 6 trials, 704 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.08 (95% CI -0.34 to 0.17)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "df5fab4e-31ba-4440-a730-4988018ba025",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "321eb80a-3502-4f6b-86ee-d429409ccc7a",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Spasticité",
+            "en": "Spasticity"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 2 essais, 44 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 2 trials, 44 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.7 (95% CI -1.56 to 0.16)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "dea4072e-5857-4733-88bd-0726eb2bdf17",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "43dcaca6-7560-42eb-bf82-2952d3d77ab9",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Sclérose en plaques, tremblements et troubles urinaires",
+            "en": "Multiple sclerosis, tremor and bladder symptoms"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 2 essais, 660 participants · confiance faible (GRADE)",
+            "en": "Placebo · 2 trials, 660 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.15 (95% CI -0.51 to 0.22)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "db88ecbf-a521-4db5-bda2-f2a30aba8275",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "60e7913b-5b18-41af-ad34-494265630b6c",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "formulation": "combination",
+          "outcome": {
+            "fr": "Sclérose en plaques, tremblements et troubles urinaires",
+            "en": "Multiple sclerosis, tremor and bladder symptoms"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 5 essais, 863 participants · confiance faible (GRADE)",
+            "en": "Placebo · 5 trials, 863 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.14 (95% CI -0.38 to 0.11)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "d12f93be91d468dd8162d60f18ffe942fe7d32211149f2ef698e2ef2645d05e4"
+    },
+    {
+      "id": "chronic-pain-dronabinol-nausea",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Nausées et vomissements. Pourquoi les résultats du dronabinol et de la nabilone diffèrent-ils selon les essais ?",
+        "en": "Nausea and vomiting. Why do trial results differ for dronabinol and nabilone?"
+      },
+      "answer": {
+        "fr": "Le comparateur change. Face à un traitement actif, cinq essais anciens favorisent le dronabinol et onze la nabilone. La confiance dans ces résultats est faible.",
+        "en": "The comparator varies. Five older trials favour dronabinol and eleven favour nabilone over active treatments. Certainty is low."
+      },
+      "action": {
+        "fr": "Face au placebo, les résultats restent incertains pour le dronabinol, la nabilone et les nabiximols (THC et CBD).",
+        "en": "Against placebo, the results remain uncertain for dronabinol, nabilone and nabiximols (THC and CBD)."
+      },
+      "caution": {
+        "fr": "Ces comparaisons portent sur des essais différents. Elles ne démontrent pas une supériorité sur les protocoles antiémétiques actuels.",
+        "en": "These comparisons draw on different trials. They do not establish superiority over current antiemetic regimens."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 8, nausées et vomissements, cinq lignes. Résultats et figure S9.",
+            "en": "Table 3, p. 8, nausea and vomiting, five rows. Results and Figure S9."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "fdad2b84-2760-4e8c-bae1-cec78253c9f6",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "5fe16055-ca08-4273-b112-8b7d946ffe76",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Nausées ou vomissements",
+            "en": "Nausea or vomiting"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 8 essais, 495 participants · confiance faible (GRADE)",
+            "en": "Placebo · 8 trials, 495 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.21 (95% CI -0.49 to 0.07)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "a9b5e603-04bd-412a-897e-c379cf4b11e6",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "1102e240-d6a9-4c2d-95d3-8885b44f8322",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Nausées ou vomissements",
+            "en": "Nausea or vomiting"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 5 essais, 308 participants · confiance faible (GRADE)",
+            "en": "Active comparator · 5 trials, 308 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Écart en faveur du produit étudié.",
+            "en": "Difference favouring the study drug."
+          },
+          "statistic": "SMD -0.28 (95% CI -0.47 to -0.1)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "b8c79fc4-2590-4f37-bde6-89b43aa46a92",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "1ec05950-3ddd-4d16-9f3c-612492c09615",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Nausées ou vomissements",
+            "en": "Nausea or vomiting"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 4 essais, 603 participants · confiance faible (GRADE)",
+            "en": "Placebo · 4 trials, 603 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.09 (95% CI -0.36 to 0.18)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "ebebff68-8cbc-4bb2-a7f6-c35d3c6670dd",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "d998dcd9-e7ef-4336-ab3f-35b38457ee4b",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Nausées ou vomissements",
+            "en": "Nausea or vomiting"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 11 essais, 627 participants · confiance faible (GRADE)",
+            "en": "Active comparator · 11 trials, 627 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Écart en faveur du produit étudié.",
+            "en": "Difference favouring the study drug."
+          },
+          "statistic": "SMD -0.44 (95% CI -0.62 to -0.26)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "3691f63b-0b55-4802-9245-5c5fa2ed8f41",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "31fc3097-12a4-4375-bb05-eb753a9686d4",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "formulation": "combination",
+          "outcome": {
+            "fr": "Nausées ou vomissements",
+            "en": "Nausea or vomiting"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 6 essais, 393 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 6 trials, 393 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.23 (95% CI -0.55 to 0.08)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "11039f4ae6c10773b825baed3e37d2c04629019815995a98e0df02a443a4a2af"
+    },
+    {
+      "id": "chronic-pain-dronabinol-appetite",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Le dronabinol améliore-t-il davantage l’appétit qu’un autre traitement actif ?",
+        "en": "Does dronabinol improve appetite more than another active treatment?"
+      },
+      "answer": {
+        "fr": "Aucun avantage clair dans trois essais chez 795 participants. La différence moyenne standardisée est proche de zéro (−0,02) et la confiance dans le résultat est faible.",
+        "en": "Three trials with 795 participants show no clear advantage. The standardised mean difference is close to zero (−0.02) and certainty is low."
+      },
+      "action": {
+        "fr": "Le bénéfice rapporté pour le dronabinol dans la revue concerne la comparaison avec le placebo. Les autres essais présentés ici portent sur la nabilone et les nabiximols.",
+        "en": "The benefit reported for dronabinol in this review comes from comparisons with placebo. The other trials shown here assessed nabilone and nabiximols."
+      },
+      "caution": {
+        "fr": "L’effet sur l’appétit reste incertain pour la nabilone face au placebo ou à un traitement actif et pour les nabiximols face au placebo. Le score d’appétit ne mesure pas la prise de poids.",
+        "en": "Appetite effects remain uncertain for nabilone versus placebo or active treatment and for nabiximols versus placebo. Appetite scores do not measure weight gain."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 9, appétit. Figure 5, distinguer les deux comparateurs du dronabinol.",
+            "en": "Table 3, p. 9, appetite. Figure 5, separate the two dronabinol comparators."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "6343090d-319e-42cc-a24f-e77e101f654a",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "25429e34-6893-4103-ab25-bc7f67d4cc53",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Appétit",
+            "en": "Appetite"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 3 essais, 795 participants · confiance faible (GRADE)",
+            "en": "Active comparator · 3 trials, 795 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.02 (95% CI -0.39 to 0.34)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "4200d31f-8563-44e3-aecc-afb2514f662b",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "8c965eeb-24f1-46a0-91d4-5d569872a026",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Appétit",
+            "en": "Appetite"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 4 essais, 187 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 4 trials, 187 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.44 (95% CI -0.98 to 0.11)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "4afd3617-bcf3-467c-b22d-a8be78a00232",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "fe5c7c1e-603c-4308-a13b-a28cc68e7e54",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Appétit",
+            "en": "Appetite"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 3 essais, 130 participants · confiance très faible (GRADE)",
+            "en": "Active comparator · 3 trials, 130 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD 0.24 (95% CI -0.51 to 0.99)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "e506f124-1ff9-45a5-9c52-3f749dfad9b0",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "d1994b44-a78c-49cb-a067-8ecffa80da22",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "formulation": "combination",
+          "outcome": {
+            "fr": "Appétit",
+            "en": "Appetite"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 6 essais, 430 participants · confiance faible (GRADE)",
+            "en": "Placebo · 6 trials, 430 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.25 (95% CI -0.61 to 0.1)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "66c5ce2eb3fedf42558aa42eb43da4c5a64d6454e9716dc431ae4c2355da4cdf"
+    },
+    {
+      "id": "bowel-dronabinol-ibs",
+      "area": "bowel",
+      "need": "treat",
+      "question": {
+        "fr": "Intestin irritable. Pourquoi l’effet moyen du dronabinol est-il nul dans ces deux essais ?",
+        "en": "Irritable bowel syndrome. Why was the average effect of dronabinol zero in these two trials?"
+      },
+      "answer": {
+        "fr": "Les deux essais, qui réunissent 81 participants, donnent des résultats de sens opposé sur les symptômes coliques et viscéraux. L’un favorise le dronabinol, l’autre le placebo.",
+        "en": "The two trials, with 81 participants in total, found effects in opposite directions on colonic and visceral symptoms. One favoured dronabinol and the other placebo."
+      },
+      "action": {
+        "fr": "La différence moyenne standardisée vaut zéro, mais son intervalle de confiance à 95 % va de −1,09 à +1,09. Les données restent compatibles avec un effet dans les deux sens.",
+        "en": "The standardised mean difference was zero, but its 95% confidence interval ranged from −1.09 to +1.09. An effect in either direction remains possible."
+      },
+      "caution": {
+        "fr": "La confiance est très faible. Ces essais de prise ponctuelle ne démontrent ni équivalence ni bénéfice durable.",
+        "en": "Certainty is very low. These acute dosing trials establish neither equivalence nor sustained benefit."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 9, syndrome de l’intestin irritable. Résultats, deux essais du dronabinol. Figure S14.",
+            "en": "Table 3, p. 9, IBS. Results, two dronabinol trials. Figure S14."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "95ec8ec9-4509-4da6-a197-05595f0c35c0",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "8ac88ad4-0818-474c-9f62-d316da57c281",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Symptômes coliques et viscéraux de l’intestin irritable",
+            "en": "Colonic and visceral symptoms in irritable bowel syndrome"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 2 essais, 81 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 2 trials, 81 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD 0 (95% CI -1.09 to 1.09)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "da7f280395aae2dc3075058ab45fa613226d039860d722e7088ae44742dea3ea"
+    },
+    {
+      "id": "chronic-pain-nabilone-parkinson",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Maladie de Parkinson et démence. Que sait-on de la nabilone et du dronabinol pour ces deux situations ?",
+        "en": "Parkinson’s disease and dementia. What do we know about nabilone and dronabinol in these two settings?"
+      },
+      "answer": {
+        "fr": "Dans la maladie de Parkinson, deux essais de nabilone chez 51 participants ne montrent pas d’amélioration claire face au placebo. La confiance est très faible.",
+        "en": "In Parkinson’s disease, two trials of nabilone with 51 participants show no clear improvement over placebo. Certainty is very low."
+      },
+      "action": {
+        "fr": "Dans la démence, trois essais chez 115 participants ont évalué le dronabinol contre placebo sur l’agitation. Le bénéfice reste incertain, avec une confiance faible.",
+        "en": "In dementia, three trials with 115 participants assessed dronabinol versus placebo for agitation. Any benefit remains uncertain, with low certainty of evidence."
+      },
+      "caution": {
+        "fr": "Les deux analyses portent sur des produits et des symptômes différents. Elles ne permettent pas de conclure à un ralentissement de la maladie.",
+        "en": "The analyses concern different products and symptoms. They cannot establish whether either disease progresses more slowly."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 10, Parkinson et démence. Figure 7, nabilone. Figure S18, dronabinol.",
+            "en": "Table 3, p. 10, Parkinson’s disease and dementia. Figure 7, nabilone. Figure S18, dronabinol."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "03c29e5b-8c47-4773-b777-262f0471d076",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "f39cfd0d-a580-4277-bd57-284b096a593c",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Symptômes de la maladie de Parkinson",
+            "en": "Parkinson’s disease symptoms"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 2 essais, 51 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 2 trials, 51 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.38 (95% CI -1.05 to 0.29)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "3785794d-ead1-407c-a2b8-51d5cb60a791",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "ebda68e7-897b-485d-af4b-9cd63565f167",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Agitation associée à la démence",
+            "en": "Agitation in dementia"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 3 essais, 115 participants · confiance faible (GRADE)",
+            "en": "Placebo · 3 trials, 115 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.27 (95% CI -0.57 to 0.04)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "817a8a42a63e1536d17e3e12b4ac7e663f661e20c75bd3bf2c5c302cae740ebb"
+    },
+    {
+      "id": "chronic-pain-cbd-anxiety",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Le CBD fait-il mieux que le placebo sur l’anxiété, les symptômes dépressifs ou les symptômes psychotiques ?",
+        "en": "Does CBD outperform placebo for anxiety, depressive symptoms or psychotic symptoms?"
+      },
+      "answer": {
+        "fr": "Aucun bénéfice clair du CBD sur ces trois critères. Pour l’anxiété, 11 essais chez 481 participants donnent une différence moyenne standardisée de −0,34 (IC à 95 % de −0,73 à +0,06).",
+        "en": "CBD shows no clear benefit on these three outcomes. For anxiety, 11 trials with 481 participants give a standardised mean difference of −0.34 (95% CI −0.73 to +0.06)."
+      },
+      "action": {
+        "fr": "Distinguer les symptômes dépressifs mesurés dans diverses maladies des symptômes psychotiques évalués dans les essais. Pour le CBD, la confiance est faible pour les premiers et très faible pour les seconds et l’anxiété.",
+        "en": "Separate depressive symptoms measured across various conditions from psychotic symptoms assessed in the trials. For CBD, certainty is low for depressive symptoms and very low for psychotic symptoms and anxiety."
+      },
+      "caution": {
+        "fr": "Les comparaisons présentées ici pour le dronabinol, la nabilone et les nabiximols ne montrent pas non plus de bénéfice clair sur l’anxiété ou les symptômes dépressifs.",
+        "en": "The comparisons shown here for dronabinol, nabilone and nabiximols also show no clear benefit for anxiety or depressive symptoms."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 10 et 11, anxiété, dépression et ligne cannabidiol pour la psychose. Figures S17, S19 et S21.",
+            "en": "Table 3, pp. 10 and 11, anxiety, depression and the cannabidiol row for psychosis. Figures S17, S19 and S21."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "f038bf3d-a804-4da8-8f9c-9675c092ee45",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "9628fd84-c200-48ff-9d11-882cd4d5ba93",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Anxiété",
+            "en": "Anxiety"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 4 essais, 113 participants · confiance faible (GRADE)",
+            "en": "Placebo · 4 trials, 113 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.03 (95% CI -0.47 to 0.41)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "9c225840-70e8-452f-be67-815d5b302d6b",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "789fd2a0-18bc-404d-b824-f20aa276753c",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Anxiété",
+            "en": "Anxiety"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 6 essais, 147 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 6 trials, 147 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.59 (95% CI -1.4 to 0.22)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "a0a3f524-5b39-40a5-9736-35ea2aa6a523",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "5c458f84-1d64-4734-a483-c0e894d67432",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Anxiété",
+            "en": "Anxiety"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 2 essais, 192 participants · confiance faible (GRADE)",
+            "en": "Active comparator · 2 trials, 192 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.11 (95% CI -0.33 to 0.11)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "a3ad87c4-65ff-41bd-b3f7-ca2d58e335fa",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "aca5c4da-59e4-414a-9df1-837b04afc1c2",
+          "product": {
+            "fr": "Cannabidiol (CBD)",
+            "en": "Cannabidiol (CBD)"
+          },
+          "formulation": "cbd",
+          "outcome": {
+            "fr": "Anxiété",
+            "en": "Anxiety"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 11 essais, 481 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 11 trials, 481 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.34 (95% CI -0.73 to 0.06)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "0f748605-f89a-47e8-b46a-e422f473a859",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "45406848-89cd-4c4d-adbe-3d1c05e0e008",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "formulation": "combination",
+          "outcome": {
+            "fr": "Anxiété",
+            "en": "Anxiety"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 6 essais, 258 participants · confiance faible (GRADE)",
+            "en": "Placebo · 6 trials, 258 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD 0.06 (95% CI -0.23 to 0.34)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "af4ccfd8-1b3e-4017-a6fb-eb8446026fe9",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "ff394001-6897-4da0-a2e0-b1fcf1d8d3d9",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Symptômes dépressifs",
+            "en": "Depressive symptoms"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 7 essais, 700 participants · confiance faible (GRADE)",
+            "en": "Placebo · 7 trials, 700 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.15 (95% CI -0.49 to 0.19)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "7b85f5cf-e5f8-4a57-bf3b-f6f09da400e4",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "8949bd60-12b7-4527-8a44-badb6733d3a1",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Symptômes dépressifs",
+            "en": "Depressive symptoms"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 3 essais, 76 participants · confiance faible (GRADE)",
+            "en": "Placebo · 3 trials, 76 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.03 (95% CI -0.48 to 0.43)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "f846be1e-53c1-4585-a388-019d256e8bdc",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "522e1903-cc0c-4ec8-9cac-5089867b641a",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Symptômes dépressifs",
+            "en": "Depressive symptoms"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 2 essais, 192 participants · confiance faible (GRADE)",
+            "en": "Active comparator · 2 trials, 192 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.03 (95% CI -0.23 to 0.17)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "d91e2f11-f5dd-470b-990b-41e96b09d272",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "07210c1b-8548-48d6-bc47-a4e04633b065",
+          "product": {
+            "fr": "Cannabidiol (CBD)",
+            "en": "Cannabidiol (CBD)"
+          },
+          "formulation": "cbd",
+          "outcome": {
+            "fr": "Symptômes dépressifs",
+            "en": "Depressive symptoms"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 6 essais, 301 participants · confiance faible (GRADE)",
+            "en": "Placebo · 6 trials, 301 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD 0.12 (95% CI -0.09 to 0.34)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "f2d53e99-0e4d-41c8-9823-ac8813d73f05",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "94021170-3809-45ba-abcf-752e7687e14c",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "formulation": "combination",
+          "outcome": {
+            "fr": "Symptômes dépressifs",
+            "en": "Depressive symptoms"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 7 essais, 413 participants · confiance modérée (GRADE)",
+            "en": "Placebo · 7 trials, 413 participants · moderate certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.12 (95% CI -0.36 to 0.13)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "c3846cca-6b1d-4cdd-94f9-b57ae85228eb",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "0f6c5644-0da9-4f10-a5d8-2b8ac943108c",
+          "product": {
+            "fr": "Cannabidiol (CBD)",
+            "en": "Cannabidiol (CBD)"
+          },
+          "formulation": "cbd",
+          "outcome": {
+            "fr": "Symptômes de schizophrénie ou de psychose",
+            "en": "Symptoms of schizophrenia or psychosis"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 3 essais, 152 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 3 trials, 152 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.24 (95% CI -0.81 to 0.33)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "466e1a62fdee4604e5585176eecaa84181f4b3d98c719de866079731792f7687"
+    },
+    {
+      "id": "chronic-pain-cbd-sleep",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Le CBD améliore-t-il le sommeil par rapport au placebo ? Que montrent les essais de nabilone ?",
+        "en": "Does CBD improve sleep compared with placebo? What do the nabilone trials show?"
+      },
+      "answer": {
+        "fr": "Les huit essais du CBD chez 961 participants ne montrent pas d’amélioration claire du sommeil face au placebo. Le constat est similaire pour le dronabinol. La confiance est faible.",
+        "en": "Eight CBD trials with 961 participants show no clear improvement in sleep over placebo. Findings for dronabinol are similar. Certainty is low."
+      },
+      "action": {
+        "fr": "Pour la nabilone, six essais chez 175 participants suggèrent une amélioration face au placebo. La différence moyenne standardisée est de −0,58 (IC à 95 % de −1,14 à −0,01).",
+        "en": "For nabilone, six trials with 175 participants suggest an improvement over placebo. The standardised mean difference is −0.58 (95% CI −1.14 to −0.01)."
+      },
+      "caution": {
+        "fr": "Les résultats de la nabilone varient beaucoup entre essais et la confiance est très faible. Les deux essais face à un traitement actif ne montrent pas d’avantage clair.",
+        "en": "Nabilone results vary widely between trials and certainty is very low. The two trials against active treatment show no clear advantage."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 11, sommeil, dronabinol, nabilone et cannabidiol. Figure 8 par produit et comparateur.",
+            "en": "Table 3, p. 11, sleep, dronabinol, nabilone and cannabidiol. Figure 8 by product and comparator."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "0a0816cc-8239-47e9-afe7-3a02f9d8b655",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "d4bdbc51-ed1c-4097-8b6d-9e2a223b1755",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Sommeil",
+            "en": "Sleep"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 7 essais, 683 participants · confiance faible (GRADE)",
+            "en": "Placebo · 7 trials, 683 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.13 (95% CI -0.39 to 0.12)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "1dbc94c7-f4a7-4d0d-9fe8-5730487d57eb",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "77964601-e1fb-4015-822d-de0931393cac",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Sommeil",
+            "en": "Sleep"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 6 essais, 175 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 6 trials, 175 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Écart en faveur du produit étudié.",
+            "en": "Difference favouring the study drug."
+          },
+          "statistic": "SMD -0.58 (95% CI -1.14 to -0.01)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "941ccc32-7229-4e99-afcc-c767540b4a92",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "3baedfed-1609-47c4-95e1-472b9f193c77",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Sommeil",
+            "en": "Sleep"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 2 essais, 200 participants · confiance très faible (GRADE)",
+            "en": "Active comparator · 2 trials, 200 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.21 (95% CI -0.97 to 0.55)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "bc38fcbc-924c-4b67-9b08-c45970825639",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "f7191e83-fcf2-46d9-a4a9-d4a7eab90271",
+          "product": {
+            "fr": "Cannabidiol (CBD)",
+            "en": "Cannabidiol (CBD)"
+          },
+          "formulation": "cbd",
+          "outcome": {
+            "fr": "Sommeil",
+            "en": "Sleep"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 8 essais, 961 participants · confiance faible (GRADE)",
+            "en": "Placebo · 8 trials, 961 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.06 (95% CI -0.23 to 0.11)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "902a083001262d82301ac79ddba2f74873eb437cb4d87bd01fc87310ee19a994"
+    },
+    {
+      "id": "chronic-pain-nabilone-dependence",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Dépendance à une substance. Que mesurent les essais de nabilone, de dronabinol et de CBD ?",
+        "en": "Substance dependence. What do trials of nabilone, dronabinol and CBD measure?"
+      },
+      "answer": {
+        "fr": "Les scores étudiés s’améliorent en moyenne face au placebo pour la nabilone (70 participants) et le dronabinol (196 participants). La confiance est faible pour chacun de ces deux produits.",
+        "en": "The scores assessed in these trials improved on average versus placebo for nabilone (70 participants) and dronabinol (196 participants). Certainty is low for both products."
+      },
+      "action": {
+        "fr": "Pour le CBD, les sept essais chez 353 participants donnent des résultats variables. La différence face au placebo reste incertaine et la confiance est très faible.",
+        "en": "For CBD, results vary across seven trials with 353 participants. The difference versus placebo remains uncertain and certainty is very low."
+      },
+      "caution": {
+        "fr": "Une amélioration moyenne des scores ne prouve ni une abstinence durable ni la possibilité de réduire un traitement opioïde pour la douleur.",
+        "en": "An average improvement in scores does not establish lasting abstinence or show that opioid doses for pain can be reduced."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 12, troubles liés à l’usage de substances, trois comparaisons au placebo. Figure 9.",
+            "en": "Table 3, p. 12, substance use disorders, placebo comparisons for these three products. Figure 9."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "0992996e-ae21-4417-b03f-beeb1988e30f",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "30e86f4f-c895-4d9b-9f1f-458218364011",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Trouble de l’usage de substances, scores étudiés",
+            "en": "Substance use disorder, symptom scores"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 3 essais, 196 participants · confiance faible (GRADE)",
+            "en": "Placebo · 3 trials, 196 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Écart en faveur du produit étudié.",
+            "en": "Difference favouring the study drug."
+          },
+          "statistic": "SMD -0.47 (95% CI -0.73 to -0.2)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "c063d196-419e-4b39-ac35-6621e44bf57e",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "e5eead23-32e4-405e-87b8-ce1880c20e9f",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Trouble de l’usage de substances, scores étudiés",
+            "en": "Substance use disorder, symptom scores"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 3 essais, 70 participants · confiance faible (GRADE)",
+            "en": "Placebo · 3 trials, 70 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Écart en faveur du produit étudié.",
+            "en": "Difference favouring the study drug."
+          },
+          "statistic": "SMD -0.55 (95% CI -0.93 to -0.18)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "574c5e25-b252-4045-9a1f-123d1b451c8f",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "f88b2c72-f51e-4a9f-864d-38426b3fd702",
+          "product": {
+            "fr": "Cannabidiol (CBD)",
+            "en": "Cannabidiol (CBD)"
+          },
+          "formulation": "cbd",
+          "outcome": {
+            "fr": "Trouble de l’usage de substances, scores étudiés",
+            "en": "Substance use disorder, symptom scores"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 7 essais, 353 participants · confiance très faible (GRADE)",
+            "en": "Placebo · 7 trials, 353 participants · very low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "SMD -0.2 (95% CI -0.63 to 0.24)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "edeb3509dca82d7e9c99d6a9a7019d19424b31d0af1c3b087be900f9e31fb010"
+    },
+    {
+      "id": "chronic-pain-cannabinoids-adverse-events",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Les événements indésirables sont-ils plus fréquents avec les nabiximols, le CBD, le dronabinol ou la nabilone ?",
+        "en": "Are adverse events more frequent with nabiximols, CBD, dronabinol or nabilone?"
+      },
+      "answer": {
+        "fr": "Oui, face au placebo, toutes indications confondues. Pour le CBD, la revue estime 147 personnes de plus sur 1 000 rapportant un événement indésirable (IC à 95 % de 19 à 259 de plus).",
+        "en": "Yes, versus placebo across indications. For CBD, the review estimates that 147 more people per 1,000 report an adverse event (95% CI 19 to 259 more)."
+      },
+      "action": {
+        "fr": "La confiance est modérée face au placebo sauf pour le dronabinol, où elle est faible. Face à un traitement actif, les événements sont aussi plus fréquents avec la nabilone et le dronabinol, avec une confiance faible.",
+        "en": "Certainty versus placebo is moderate except for dronabinol, where it is low. Events are also more frequent with nabilone and dronabinol versus active treatment, with low certainty."
+      },
+      "caution": {
+        "fr": "Ces chiffres portent sur tous les événements indésirables. Ils ne permettent ni d’isoler les événements graves ni de classer les produits entre eux.",
+        "en": "These figures cover adverse events overall. They do not isolate serious events or establish a safety ranking between products."
+      },
+      "sources": [
+        {
+          "title": "Bilbao & Spanagel · BMC Medicine 20, 259 · PMID 35982439",
+          "url": "https://link.springer.com/article/10.1186/s12916-022-02459-1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Tableau 3, p. 12, événements indésirables, six lignes. CBD face au placebo, risque de référence de 482 pour 1 000. Figure S23.",
+            "en": "Table 3, p. 12, adverse events, six rows. CBD versus placebo, baseline risk of 482 per 1,000. Figure S23."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "48989f9c-f38c-43ba-801a-0e8fe15e8be3",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "1e635c8a-d9c3-436b-9c2b-b201a3655425",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Événements indésirables, toutes indications",
+            "en": "Adverse events across indications"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 37 essais, 2707 participants · confiance faible (GRADE)",
+            "en": "Placebo · 37 trials, 2707 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Événements plus fréquents sous ce produit.",
+            "en": "More adverse events with this product."
+          },
+          "statistic": "OR 2.16 (95% CI 1.59 to 2.94)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "98e2af35-9cd2-406d-8be1-17df2c87ff5c",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "83948138-57b1-4035-af2c-9e91f0ff199f",
+          "product": {
+            "fr": "Dronabinol (THC)",
+            "en": "Dronabinol (THC)"
+          },
+          "formulation": "dronabinol",
+          "outcome": {
+            "fr": "Événements indésirables, toutes indications",
+            "en": "Adverse events across indications"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 8 essais, 925 participants · confiance faible (GRADE)",
+            "en": "Active comparator · 8 trials, 925 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Événements plus fréquents sous ce produit.",
+            "en": "More adverse events with this product."
+          },
+          "statistic": "OR 2.75 (95% CI 1.43 to 5.26)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "6d2369b7-0a14-4ce8-a1e1-3b0440657808",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "9e72d4f8-12fb-448d-ad4c-8251adce046c",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Événements indésirables, toutes indications",
+            "en": "Adverse events across indications"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 16 essais, 996 participants · confiance modérée (GRADE)",
+            "en": "Placebo · 16 trials, 996 participants · moderate certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Événements plus fréquents sous ce produit.",
+            "en": "More adverse events with this product."
+          },
+          "statistic": "OR 3.12 (95% CI 1.52 to 6.42)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "c5969ca1-52d2-47eb-b02a-48bdf0979b90",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "22dfd29a-eaf4-45c4-96f1-52a051fa6dc9",
+          "product": {
+            "fr": "Nabilone",
+            "en": "Nabilone"
+          },
+          "formulation": "nabilone",
+          "outcome": {
+            "fr": "Événements indésirables, toutes indications",
+            "en": "Adverse events across indications"
+          },
+          "comparison": {
+            "fr": "Face à un traitement actif · 13 essais, 909 participants · confiance faible (GRADE)",
+            "en": "Active comparator · 13 trials, 909 participants · low certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Événements plus fréquents sous ce produit.",
+            "en": "More adverse events with this product."
+          },
+          "statistic": "OR 2.47 (95% CI 1.45 to 4.20)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "2851f1cf-a55c-4284-8b2f-b72c99bffa9b",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "85cda6b7-3a12-4a1f-afed-eb09a1d6d4f8",
+          "product": {
+            "fr": "Cannabidiol (CBD)",
+            "en": "Cannabidiol (CBD)"
+          },
+          "formulation": "cbd",
+          "outcome": {
+            "fr": "Événements indésirables, toutes indications",
+            "en": "Adverse events across indications"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 22 essais, 1736 participants · confiance modérée (GRADE)",
+            "en": "Placebo · 22 trials, 1736 participants · moderate certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Événements plus fréquents sous ce produit.",
+            "en": "More adverse events with this product."
+          },
+          "statistic": "OR 1.82 (95% CI 1.08 to 3.07)"
+        },
+        {
+          "pmid": "35982439",
+          "sourceId": "fc8bcad9-24e2-49a3-a146-c8e275fdcec8",
+          "relationId": "0eadcf51-08c0-4a8c-9f79-c4cc65681255",
+          "sourceRevision": "7803599a-4337-4ccf-9f74-33b658058095",
+          "relationRevision": "f7d8a202-8350-4981-a543-563630ace2cd",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "formulation": "combination",
+          "outcome": {
+            "fr": "Événements indésirables, toutes indications",
+            "en": "Adverse events across indications"
+          },
+          "comparison": {
+            "fr": "Face au placebo · 33 essais, 4404 participants · confiance modérée (GRADE)",
+            "en": "Placebo · 33 trials, 4404 participants · moderate certainty (GRADE)"
+          },
+          "interpretation": {
+            "fr": "Événements plus fréquents sous ce produit.",
+            "en": "More adverse events with this product."
+          },
+          "statistic": "OR 1.97 (95% CI 1.48 to 2.64)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "fac6a9f7ae5bebf2f8bd9b39559f8455f9e6622c2159a0b504d9d1bbb76a9fa8"
     }
   ]
 }
