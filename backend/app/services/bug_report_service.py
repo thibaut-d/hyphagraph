@@ -17,6 +17,7 @@ import secrets
 import time
 from base64 import urlsafe_b64decode, urlsafe_b64encode
 from datetime import datetime, timedelta, timezone
+from typing import get_args
 from uuid import UUID
 
 from fastapi import status
@@ -31,14 +32,18 @@ from app.schemas.bug_report import (
     BugReportCreate,
     BugReportPage,
     BugReportRead,
+    BugReportUpdate,
     CaptchaChallenge,
+    ReportStatus,
 )
+from app.utils.email import send_email
 from app.utils.errors import AppException, ErrorCode
 
 logger = logging.getLogger(__name__)
 
 _CAPTCHA_TTL = 600  # 10 minutes
 CONTACT_RETENTION = timedelta(days=90)
+OPEN_STATUSES = ("new", "in_progress")
 
 
 def captcha_rejected() -> AppException:
@@ -153,22 +158,26 @@ class BugReportService:
         page: int = 1,
         page_size: int = 50,
         kind: str | None = None,
-        resolved: bool | None = None,
+        report_status: str | None = None,
     ) -> BugReportPage:
-        """Newest first. kind="unclassified" selects reports without a kind."""
+        """Newest first. kind="unclassified": no kind. report_status="open": new or in progress."""
         scope = []
         if kind == "unclassified":
             scope.append(BugReport.kind.is_(None))
         elif kind:
             scope.append(BugReport.kind == kind)
-        counts = await self.db.execute(
-            select(BugReport.resolved, func.count()).where(*scope).group_by(BugReport.resolved)
+        rows = await self.db.execute(
+            select(BugReport.status, func.count()).where(*scope).group_by(BugReport.status)
         )
-        by_state = {state: count for state, count in counts.all()}
-        open_count, resolved_count = by_state.get(False, 0), by_state.get(True, 0)
+        counts = dict.fromkeys(get_args(ReportStatus), 0) | {s: n for s, n in rows.all()}
 
-        if resolved is not None:
-            scope.append(BugReport.resolved.is_(resolved))
+        if report_status == "open":
+            statuses = OPEN_STATUSES
+        elif report_status:
+            statuses = (report_status,)
+        else:
+            statuses = tuple(counts)
+        scope.append(BugReport.status.in_(statuses))
         rows = await self.db.execute(
             select(BugReport, User.email)
             .outerjoin(User, User.id == BugReport.user_id)
@@ -177,20 +186,19 @@ class BugReportService:
             .offset((page - 1) * page_size)
             .limit(page_size)
         )
-        total = {None: open_count + resolved_count, True: resolved_count, False: open_count}
         return BugReportPage(
             items=[_read(report, email) for report, email in rows.all()],
-            total=total[resolved],
-            open_count=open_count,
-            resolved_count=resolved_count,
+            total=sum(counts[s] for s in statuses),
+            open_count=sum(counts[s] for s in OPEN_STATUSES),
+            counts=counts,
         )
 
     # ------------------------------------------------------------------
-    # Resolve (admin)
+    # Follow up (admin)
     # ------------------------------------------------------------------
 
-    async def resolve(
-        self, report_id: UUID, resolved: bool, admin_id: UUID
+    async def follow_up(
+        self, report_id: UUID, changes: BugReportUpdate, admin_id: UUID
     ) -> BugReportRead:
         row = (
             await self.db.execute(
@@ -206,15 +214,42 @@ class BugReportService:
                 message="Report not found",
             )
         report, email = row
-        report.resolved = resolved
-        report.resolved_at = datetime.now(timezone.utc) if resolved else None
-        report.resolved_by = admin_id if resolved else None
+        if changes.status:
+            closed = changes.status not in OPEN_STATUSES
+            # Moving between two closed states keeps the date the retention period runs from.
+            if closed != report.resolved:
+                report.resolved_at = datetime.now(timezone.utc) if closed else None
+                report.resolved_by = admin_id if closed else None
+            report.status = changes.status
+            report.resolved = closed
+        if "internal_note" in changes.model_fields_set:
+            report.internal_note = (changes.internal_note or "").strip() or None
         await self.db.commit()
         await self.db.refresh(report)
-        logger.info(
-            "Report %s marked resolved=%s by admin %s", report_id, resolved, admin_id
-        )
+        logger.info("Report %s followed up by %s: status=%s", report_id, admin_id, report.status)
         return _read(report, email)
+
+
+async def notify_new_report(report: BugReportRead) -> None:
+    """Tell the administrator a report arrived. The message and contact stay on the site."""
+    if not settings.EMAIL_ENABLED:
+        return
+    if not settings.ADMIN_EMAIL:
+        logger.error("Report %s: no notification sent, ADMIN_EMAIL is not set", report.id)
+        return
+    kind = {"bug": "Bug", "suggestion": "Suggestion", "content": "Contenu inexact"}.get(
+        report.kind or "", "Non classé"
+    )
+    url = f"{settings.FRONTEND_URL.rstrip('/')}/admin?tab=reports"
+    text = f"Type : {kind}\nRéférence : {report.id}\n\nOuvrir les signalements : {url}"
+    html = (
+        f"<p>Type : {kind}<br>Référence : {report.id}</p>"
+        f'<p><a href="{url}">Ouvrir les signalements</a></p>'
+    )
+    if not await send_email(
+        settings.ADMIN_EMAIL, f"{settings.EMAIL_FROM_NAME} : nouveau signalement", html, text
+    ):
+        logger.error("Report %s is saved but its notification was not sent", report.id)
 
 
 async def purge_report_contacts(db: AsyncSession) -> int:

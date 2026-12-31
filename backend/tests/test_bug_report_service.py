@@ -3,7 +3,7 @@ import base64
 import re
 import time
 from datetime import datetime, timedelta, timezone
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 import pytest
@@ -11,6 +11,7 @@ import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 
+from app.config import settings
 from app.database import get_db
 from app.dependencies.auth import get_current_active_superuser, get_optional_current_user
 from app.main import app
@@ -192,7 +193,7 @@ async def test_submissions_limited_per_minute(client, user):
 @pytest.mark.asyncio
 async def test_administration_requires_superuser(client, user):
     assert (await client.get(URL)).status_code == 401
-    assert (await client.patch(f"{URL}/{uuid4()}", json={"resolved": True})).status_code == 401
+    assert (await client.patch(f"{URL}/{uuid4()}", json={"status": "fixed"})).status_code == 401
 
 
 @pytest.mark.asyncio
@@ -203,16 +204,18 @@ async def test_list_filters_and_counts_beyond_the_page(client, db_session, user)
         await service.create(BugReportCreate(message=MESSAGE, kind=kind), user_id=user.id)
         for kind in ("bug", "bug", "bug", "suggestion", None)
     ]
-    closed = await client.patch(f"{URL}/{created[0].id}", json={"resolved": True})
+    closed = await client.patch(f"{URL}/{created[0].id}", json={"status": "fixed"})
+    await client.patch(f"{URL}/{created[1].id}", json={"status": "in_progress"})
     assert closed.status_code == 200 and closed.json()["resolved_by"] == str(user.id)
 
     everything = (await client.get(URL, params={"page_size": 2})).json()
     assert len(everything["items"]) == 2
-    assert (everything["total"], everything["open_count"], everything["resolved_count"]) == (5, 4, 1)
+    assert (everything["total"], everything["open_count"]) == (5, 4)
+    assert everything["counts"] == {"new": 3, "in_progress": 1, "fixed": 1, "declined": 0}
     assert everything["items"][0]["user_email"] == "reader@example.com"
 
-    bugs = (await client.get(URL, params={"kind": "bug", "resolved": False})).json()
-    assert (bugs["total"], bugs["open_count"], bugs["resolved_count"]) == (2, 2, 1)
+    bugs = (await client.get(URL, params={"kind": "bug", "status": "open"})).json()
+    assert (bugs["total"], bugs["open_count"], bugs["counts"]["fixed"]) == (2, 2, 1)
     assert {r["kind"] for r in bugs["items"]} == {"bug"}
     old = (await client.get(URL, params={"kind": "unclassified"})).json()
     assert [r["id"] for r in old["items"]] == [str(created[4].id)]
@@ -227,8 +230,93 @@ async def test_list_filters_and_counts_beyond_the_page(client, db_session, user)
 @pytest.mark.asyncio
 async def test_unknown_report_not_found(client, user):
     app.dependency_overrides[get_current_active_superuser] = lambda: user
-    response = await client.patch(f"{URL}/{uuid4()}", json={"resolved": True})
+    response = await client.patch(f"{URL}/{uuid4()}", json={"status": "fixed"})
     assert response.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_status_and_note_change_independently(client, db_session, user):
+    app.dependency_overrides[get_current_active_superuser] = lambda: user
+    report = await BugReportService(db_session).create(BugReportCreate(message=MESSAGE), user_id=None)
+
+    async def patch_report(**changes):
+        response = await client.patch(f"{URL}/{report.id}", json=changes)
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    assert (report.status, report.resolved) == ("new", False)
+    noted = await patch_report(internal_note="  Check table 2 ")
+    assert (noted["internal_note"], noted["status"]) == ("Check table 2", "new")
+    declined = await patch_report(status="declined")
+    assert declined["resolved"] and declined["internal_note"] == "Check table 2"
+    fixed = await patch_report(status="fixed")
+    assert fixed["resolved_at"] == declined["resolved_at"]
+    reopened = await patch_report(status="in_progress")
+    assert (reopened["resolved"], reopened["resolved_at"], reopened["resolved_by"]) == (
+        False,
+        None,
+        None,
+    )
+    assert (await patch_report(internal_note=""))["internal_note"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("payload", [{}, {"status": "done"}, {"resolved": True}])
+async def test_invalid_follow_up_rejected(client, user, payload):
+    app.dependency_overrides[get_current_active_superuser] = lambda: user
+    assert (await client.patch(f"{URL}/{uuid4()}", json=payload)).status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# Notification
+# ---------------------------------------------------------------------------
+
+SEND = "app.services.bug_report_service.send_email"
+
+
+@pytest.fixture
+def mail_enabled(monkeypatch):
+    monkeypatch.setattr(settings, "EMAIL_ENABLED", True)
+    monkeypatch.setattr(settings, "ADMIN_EMAIL", "admin@example.com")
+    monkeypatch.setattr(settings, "FRONTEND_URL", "https://example.com/")
+
+
+@pytest.mark.asyncio
+async def test_notification_omits_what_the_reporter_wrote(client, mail_enabled):
+    payload = await anonymous(
+        client,
+        kind="content",
+        contact_email="doctor@example.com",
+        subject={"type": "consultation", "id": "x", "title": "Private title"},
+    )
+    with patch(SEND, AsyncMock(return_value=True)) as send:
+        response = await client.post(URL, json=payload)
+    send.assert_awaited_once()
+    assert send.await_args.args[0] == "admin@example.com"
+    sent = " ".join(send.await_args.args)
+    assert "https://example.com/admin?tab=reports" in sent and response.json()["id"] in sent
+    for private in (MESSAGE, "doctor@example.com", "Private title"):
+        assert private not in sent
+
+
+@pytest.mark.asyncio
+async def test_failed_notification_is_logged_and_keeps_the_report(client, db_session, mail_enabled):
+    with (
+        patch(SEND, AsyncMock(return_value=False)),
+        patch("app.services.bug_report_service.logger.error") as error,
+    ):
+        response = await client.post(URL, json=await anonymous(client))
+    assert response.status_code == 201
+    error.assert_called_once()
+    assert len((await db_session.execute(select(BugReport))).all()) == 1
+
+
+@pytest.mark.asyncio
+async def test_no_notification_while_email_is_disabled(client, monkeypatch):
+    monkeypatch.setattr(settings, "EMAIL_ENABLED", False)
+    with patch(SEND, AsyncMock()) as send:
+        assert (await client.post(URL, json=await anonymous(client))).status_code == 201
+    send.assert_not_awaited()
 
 
 # ---------------------------------------------------------------------------

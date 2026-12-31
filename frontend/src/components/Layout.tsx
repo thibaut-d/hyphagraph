@@ -9,6 +9,7 @@ import { Navbar } from "./layout/Navbar";
 import { MobileSearchDialog } from "./layout/MobileSearchDialog";
 import { BugReportDialog } from "./BugReportDialog";
 import { ReportContext } from "./report/reportContext";
+import { OpenReportsContext, useOpenReports } from "./report/openReports";
 import type { ReportSubject } from "../api/bugReport";
 import { ReadingNotice } from "./research/ReadingNotice";
 import { useAuthContext } from "../auth/AuthContext";
@@ -31,6 +32,8 @@ export function Layout() {
   const { user, loading } = useAuthContext();
   const notebook = useMemo(() => loading ? null : createNotebook(user?.id ?? null), [loading, user?.id]);
   const handlePageError = usePageErrorHandler();
+
+  const openReports = useOpenReports(!!user?.is_superuser, location.pathname);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -76,6 +79,7 @@ export function Layout() {
       categories={categories}
       onNavigate={closeMenu}
       onReportBug={openBugReport}
+      openReports={openReports.count}
     />
   );
 
@@ -153,7 +157,9 @@ export function Layout() {
         >
           {!noticeInReader && <ReadingNotice example={physician} />}
           <ReportContext.Provider value={reportContent}>
-            <Outlet />
+            <OpenReportsContext.Provider value={openReports.refresh}>
+              <Outlet />
+            </OpenReportsContext.Provider>
           </ReportContext.Provider>
         </Box>
         </NotebookContext.Provider>

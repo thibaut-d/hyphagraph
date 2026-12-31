@@ -2678,6 +2678,8 @@
   },
   "bug_report": {
     "content_action": "Report an error",
+    "open_count_one": "{{count}} open report",
+    "open_count_other": "{{count}} open reports",
     "about": "About:",
     "kind_label": "What is it about?",
     "kind_bug": "Bug",

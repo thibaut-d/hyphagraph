@@ -10,6 +10,7 @@
  */
 
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import {
   Typography,
   Paper,
@@ -155,7 +156,12 @@ const emptyEntityCatForm = () => ({
 
 export function AdminView() {
   const handlePageError = usePageErrorHandler();
+  const location = useLocation();
   const [activeTab, setActiveTab] = useState(0);
+  // Notifications and the navigation badge link straight to the reports.
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("tab") === "reports") setActiveTab(2);
+  }, [location.key, location.search]);
   const [stats, setStats] = useState<UserStats | null>(null);
   const [users, setUsers] = useState<UserListItem[]>([]);
   const [loading, setLoading] = useState(true);

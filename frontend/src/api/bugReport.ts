@@ -1,6 +1,7 @@
 import { apiFetch } from "./client";
 
 export type ReportKind = "bug" | "suggestion" | "content";
+export type ReportStatus = "new" | "in_progress" | "fixed" | "declined";
 
 /** The exact reading a report is about. */
 export interface ReportSubject {
@@ -44,6 +45,8 @@ export interface BugReportRead {
   page_url: string | null;
   user_agent: string | null;
   created_at: string;
+  status: ReportStatus;
+  internal_note: string | null;
   resolved: boolean;
   resolved_at: string | null;
   resolved_by: string | null;
@@ -52,15 +55,16 @@ export interface BugReportRead {
 export interface BugReportPage {
   items: BugReportRead[];
   total: number;
+  /** New and in progress */
   open_count: number;
-  resolved_count: number;
+  counts: Record<ReportStatus, number>;
 }
 
 export interface BugReportFilters {
   page: number;
   page_size: number;
   kind?: ReportKind | "unclassified";
-  resolved?: boolean;
+  status?: ReportStatus | "open";
 }
 
 export function getCaptcha(): Promise<CaptchaChallenge> {
@@ -81,9 +85,16 @@ export function listBugReports(filters: BugReportFilters): Promise<BugReportPage
   return apiFetch<BugReportPage>(`/bug-reports?${query}`);
 }
 
-export function setBugReportResolved(id: string, resolved: boolean): Promise<BugReportRead> {
+export async function countOpenReports(): Promise<number> {
+  return (await listBugReports({ page: 1, page_size: 1 })).open_count;
+}
+
+export function updateBugReport(
+  id: string,
+  changes: { status?: ReportStatus; internal_note?: string },
+): Promise<BugReportRead> {
   return apiFetch<BugReportRead>(`/bug-reports/${id}`, {
     method: "PATCH",
-    body: JSON.stringify({ resolved }),
+    body: JSON.stringify(changes),
   });
 }

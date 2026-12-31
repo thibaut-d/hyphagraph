@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import { cleanup, render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 import { Sidebar } from "../Sidebar";
@@ -20,10 +20,11 @@ function renderSidebar({
   cats = [] as UICategoryOption[],
   onNavigate = vi.fn(),
   onReportBug = vi.fn(),
+  openReports = 0,
 } = {}) {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <Sidebar user={currentUser} categories={cats} onNavigate={onNavigate} onReportBug={onReportBug} />
+      <Sidebar user={currentUser} categories={cats} onNavigate={onNavigate} onReportBug={onReportBug} openReports={openReports} />
     </MemoryRouter>,
   );
   return { onNavigate, onReportBug };
@@ -69,6 +70,16 @@ describe("Sidebar", () => {
     renderSidebar({ currentUser: admin });
     expect(within(nav()).getByRole("link", { name: "Review queue" })).toHaveAttribute("href", "/review-queue");
     expect(within(nav()).getByRole("link", { name: "Administration" })).toHaveAttribute("href", "/admin");
+  });
+
+  it("links administrators to waiting reports, and shows no badge at zero", () => {
+    renderSidebar({ currentUser: admin });
+    expect(within(nav()).queryByRole("link", { name: /open report/ })).not.toBeInTheDocument();
+    cleanup();
+    renderSidebar({ currentUser: admin, openReports: 3 });
+    const badge = within(nav()).getByRole("link", { name: /open report/ });
+    expect(badge).toHaveTextContent("3");
+    expect(badge).toHaveAttribute("href", "/admin?tab=reports");
   });
 
   it("marks the parent list active on a detail page", () => {

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 
 import { apiFetch } from "../../api/client";
 import { NotificationProvider } from "../../notifications/NotificationContext";
@@ -9,11 +10,13 @@ vi.mock("../../api/client", () => ({
   apiFetch: vi.fn(),
 }));
 
-function renderView() {
+function renderView(path = "/admin") {
   return render(
-    <NotificationProvider>
-      <AdminView />
-    </NotificationProvider>,
+    <MemoryRouter initialEntries={[path]}>
+      <NotificationProvider>
+        <AdminView />
+      </NotificationProvider>
+    </MemoryRouter>,
   );
 }
 
@@ -25,6 +28,14 @@ describe("AdminView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(apiFetch).mockImplementation((path: string, options?: RequestInit) => {
+      if (path.startsWith("/bug-reports?")) {
+        return Promise.resolve({
+          items: [],
+          total: 0,
+          open_count: 0,
+          counts: { new: 0, in_progress: 0, fixed: 0, declined: 0 },
+        });
+      }
       if (path === "/admin/stats") {
         return Promise.resolve({
           total_users: 1,
@@ -304,5 +315,11 @@ describe("AdminView", () => {
       target: { value: "Role matches the source statement." },
     });
     expect(roleSubmit).toBeEnabled();
+  }, HEAVY_TEST_TIMEOUT);
+
+  it("opens the reports from a direct link", async () => {
+    renderView("/admin?tab=reports");
+    expect(await screen.findByRole("heading", { name: "Bug Reports" }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByText("No reports for this selection")).toBeInTheDocument();
   }, HEAVY_TEST_TIMEOUT);
 });

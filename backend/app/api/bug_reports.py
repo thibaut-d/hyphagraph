@@ -4,11 +4,12 @@ Bug report API.
   GET  /bug-reports/captcha      — math CAPTCHA for anonymous reporters
   POST /bug-reports               — submit a report (auth optional)
   GET  /bug-reports               — list all reports (superuser only)
+  PATCH /bug-reports/{id}         — status and internal note (superuser only)
 """
 from typing import Literal, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Request, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -21,7 +22,11 @@ from app.schemas.bug_report import (
     BugReportUpdate,
     CaptchaChallenge,
 )
-from app.services.bug_report_service import BugReportService, captcha_rejected
+from app.services.bug_report_service import (
+    BugReportService,
+    captcha_rejected,
+    notify_new_report,
+)
 from app.utils.rate_limit import limiter
 
 router = APIRouter(prefix="/bug-reports", tags=["bug-reports"])
@@ -42,6 +47,7 @@ def get_captcha():
 async def submit_bug_report(
     request: Request,
     payload: BugReportCreate,
+    background: BackgroundTasks,
     current_user: Optional[User] = Depends(get_optional_current_user),
     service: BugReportService = Depends(_get_service),
 ):
@@ -59,9 +65,12 @@ async def submit_bug_report(
         )
         if nonce is None:
             raise captcha_rejected()
-    return await service.create(
+    report = await service.create(
         payload, user_id=current_user.id if current_user else None, captcha_nonce=nonce
     )
+    # After the response: a slow or failing mail server never affects the reporter.
+    background.add_task(notify_new_report, report)
+    return report
 
 
 @router.get("", response_model=BugReportPage)
@@ -69,13 +78,15 @@ async def list_bug_reports(
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=100),
     kind: Optional[Literal["bug", "suggestion", "content", "unclassified"]] = None,
-    resolved: Optional[bool] = None,
+    report_status: Optional[Literal["open", "new", "in_progress", "fixed", "declined"]] = Query(
+        None, alias="status"
+    ),
     _: User = Depends(get_current_active_superuser),
     service: BugReportService = Depends(_get_service),
 ):
     """List reports with totals. Superuser only."""
     return await service.list_reports(
-        page=page, page_size=page_size, kind=kind, resolved=resolved
+        page=page, page_size=page_size, kind=kind, report_status=report_status
     )
 
 
@@ -86,9 +97,5 @@ async def update_bug_report(
     current_user: User = Depends(get_current_active_superuser),
     service: BugReportService = Depends(_get_service),
 ):
-    """Update a bug report (e.g. mark resolved). Superuser only."""
-    return await service.resolve(
-        report_id=report_id,
-        resolved=payload.resolved,
-        admin_id=current_user.id,
-    )
+    """Set the handling status or the internal note. Superuser only."""
+    return await service.follow_up(report_id, payload, admin_id=current_user.id)

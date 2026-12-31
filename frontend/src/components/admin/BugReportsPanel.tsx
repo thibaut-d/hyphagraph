@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import {
   Alert,
   Button,
@@ -15,11 +15,13 @@ import {
 
 import {
   listBugReports,
-  setBugReportResolved,
+  updateBugReport,
   type BugReportFilters,
   type BugReportPage,
   type BugReportRead,
+  type ReportStatus,
 } from "../../api/bugReport";
+import { OpenReportsContext } from "../report/openReports";
 import { usePageErrorHandler } from "../../hooks/usePageErrorHandler";
 
 const KINDS = {
@@ -29,14 +31,21 @@ const KINDS = {
   unclassified: "Unclassified",
 } as const;
 type Kind = keyof typeof KINDS;
-type State = "open" | "resolved";
+
+const STATUSES = {
+  new: { label: "New", color: "warning" },
+  in_progress: { label: "In progress", color: "info" },
+  fixed: { label: "Fixed", color: "success" },
+  declined: { label: "Not planned", color: "default" },
+} as const;
+type Changes = Parameters<typeof updateBugReport>[1];
 
 const PAGE_SIZE = 25;
 
 export function BugReportsPanel() {
   const handlePageError = usePageErrorHandler();
   const [kind, setKind] = useState<Kind | "all">("all");
-  const [state, setState] = useState<State | "all">("open");
+  const [state, setState] = useState<ReportStatus | "open" | "all">("open");
   const [page, setPage] = useState(0);
   const [data, setData] = useState<BugReportPage | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +57,7 @@ export function BugReportsPanel() {
       page: page + 1,
       page_size: PAGE_SIZE,
       kind: kind === "all" ? undefined : kind,
-      resolved: state === "all" ? undefined : state === "resolved",
+      status: state === "all" ? undefined : state,
     };
     listBugReports(filters)
       .then((result) => {
@@ -66,16 +75,18 @@ export function BugReportsPanel() {
     };
   }, [page, kind, state, version, handlePageError]);
 
-  const toggle = useCallback(
-    async (report: BugReportRead) => {
+  const refreshOpenReports = useContext(OpenReportsContext);
+  const update = useCallback(
+    async (id: string, changes: Changes) => {
       try {
-        await setBugReportResolved(report.id, !report.resolved);
+        await updateBugReport(id, changes);
         setVersion((v) => v + 1);
+        refreshOpenReports();
       } catch (err) {
         setError(handlePageError(err, "Failed to update report").userMessage);
       }
     },
-    [handlePageError],
+    [handlePageError, refreshOpenReports],
   );
 
   return (
@@ -113,28 +124,35 @@ export function BugReportsPanel() {
           label="Status"
           value={state}
           onChange={(e) => {
-            setState(e.target.value as State | "all");
+            setState(e.target.value as ReportStatus | "open" | "all");
             setPage(0);
           }}
           sx={{ minWidth: 130 }}
         >
           <MenuItem value="all">All</MenuItem>
           <MenuItem value="open">Open</MenuItem>
-          <MenuItem value="resolved">Resolved</MenuItem>
+          {Object.entries(STATUSES).map(([value, { label }]) => (
+            <MenuItem key={value} value={value}>
+              {label}
+            </MenuItem>
+          ))}
         </TextField>
-        {data && (
-          <>
-            <Chip label={`Open: ${data.open_count}`} color="warning" size="small" />
-            <Chip label={`Resolved: ${data.resolved_count}`} color="success" size="small" />
-          </>
-        )}
+        {data &&
+          Object.entries(STATUSES).map(([value, { label, color }]) => (
+            <Chip
+              key={value}
+              label={`${label}: ${data.counts[value as ReportStatus]}`}
+              color={color}
+              size="small"
+            />
+          ))}
       </Stack>
       {!data && !error && <Typography>Loading…</Typography>}
       {data && (
         <>
           <Stack divider={<Divider />}>
             {data.items.map((report) => (
-              <Report key={report.id} report={report} toggle={toggle} />
+              <Report key={report.id} report={report} update={update} />
             ))}
           </Stack>
           {!data.items.length && (
@@ -156,11 +174,18 @@ export function BugReportsPanel() {
 
 function Report({
   report,
-  toggle,
+  update,
 }: {
   report: BugReportRead;
-  toggle: (report: BugReportRead) => void;
+  update: (id: string, changes: Changes) => Promise<void>;
 }) {
+  const [note, setNote] = useState(report.internal_note ?? "");
+  const [saving, setSaving] = useState(false);
+  const save = async (changes: Changes) => {
+    setSaving(true);
+    await update(report.id, changes);
+    setSaving(false);
+  };
   // Older rows were stored without checking the address scheme.
   const link = report.page_url && /^https?:\/\//.test(report.page_url) ? report.page_url : null;
   const subject = [report.subject_type, report.subject_id, report.subject_version]
@@ -172,8 +197,8 @@ function Report({
         <Chip size="small" label={KINDS[report.kind ?? "unclassified"]} />
         <Chip
           size="small"
-          label={report.resolved ? "Resolved" : "Open"}
-          color={report.resolved ? "success" : "warning"}
+          label={STATUSES[report.status].label}
+          color={STATUSES[report.status].color}
         />
         <Typography variant="body2" color="text.secondary">
           {new Date(report.created_at).toLocaleString()} ·{" "}
@@ -211,9 +236,38 @@ function Report({
           {report.user_agent}
         </Typography>
       )}
-      <Button size="small" sx={{ alignSelf: "start" }} onClick={() => toggle(report)}>
-        {report.resolved ? "Reopen" : "Mark as resolved"}
-      </Button>
+      <Stack direction="row" gap={2} flexWrap="wrap" alignItems="start" mt={1}>
+        <TextField
+          select
+          size="small"
+          label="Status"
+          value={report.status}
+          disabled={saving}
+          onChange={(e) => save({ status: e.target.value as ReportStatus })}
+          sx={{ minWidth: 150 }}
+        >
+          {Object.entries(STATUSES).map(([value, { label }]) => (
+            <MenuItem key={value} value={value}>
+              {label}
+            </MenuItem>
+          ))}
+        </TextField>
+        <TextField
+          multiline
+          size="small"
+          label="Internal note"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          slotProps={{ htmlInput: { maxLength: 4000 } }}
+          sx={{ flex: "1 1 240px" }}
+        />
+        <Button
+          disabled={saving || note.trim() === (report.internal_note ?? "")}
+          onClick={() => save({ internal_note: note })}
+        >
+          Save note
+        </Button>
+      </Stack>
     </Stack>
   );
 }

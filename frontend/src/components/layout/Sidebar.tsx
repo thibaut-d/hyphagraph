@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import {
   Box,
   Button,
+  Chip,
   Collapse,
   Divider,
   IconButton,
@@ -34,6 +35,8 @@ interface SidebarProps {
   /** Called after any navigation (closes the temporary drawer). */
   onNavigate?: () => void;
   onReportBug: () => void;
+  /** Reports waiting for an administrator */
+  openReports?: number;
 }
 
 const ITEM_HEIGHT = 44;
@@ -104,7 +107,7 @@ function NavLinkItem({
   );
 }
 
-export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarProps) {
+export function Sidebar({ user, categories, onNavigate, onReportBug, openReports = 0 }: SidebarProps) {
   const location = useLocation();
   const { t, i18n } = useTranslation();
   const sections = visibleSections(user);
@@ -155,6 +158,20 @@ export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarPr
                   {categoriesOpen ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
                 </IconButton>
               </Tooltip>
+            ) : item.path === "/admin" && openReports > 0 ? (
+              <Chip
+                clickable
+                component={RouterLink}
+                to="/admin?tab=reports"
+                onClick={onNavigate}
+                size="small"
+                color="warning"
+                label={openReports}
+                aria-label={t("bug_report.open_count", {
+                  count: openReports,
+                  defaultValue: "{{count}} open reports",
+                })}
+              />
             ) : undefined
           }
         />

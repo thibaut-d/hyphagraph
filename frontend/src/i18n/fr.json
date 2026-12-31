@@ -2783,6 +2783,8 @@
   },
   "bug_report": {
     "content_action": "Signaler une erreur",
+    "open_count_one": "{{count}} signalement ouvert",
+    "open_count_other": "{{count}} signalements ouverts",
     "about": "À propos de :",
     "kind_label": "De quoi s’agit-il ?",
     "kind_bug": "Bug",

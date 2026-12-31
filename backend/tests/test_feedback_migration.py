@@ -1,4 +1,4 @@
-"""Reports received before 066 survive the migration both ways."""
+"""Reports already received survive migrations 066 and 067 both ways."""
 
 from pathlib import Path
 
@@ -19,8 +19,8 @@ def test_existing_reports_survive_upgrade_and_downgrade(
     config.set_main_option("script_location", str(Path(__file__).parents[1] / "alembic"))
     engine = sa.create_engine(f"sqlite:///{database}", poolclass=sa.pool.NullPool)
     with engine.begin() as db:
-        db.exec_driver_sql("CREATE TABLE bug_reports (id TEXT PRIMARY KEY, message TEXT)")
-        db.exec_driver_sql("INSERT INTO bug_reports VALUES ('a', 'first'), ('b', 'second')")
+        db.exec_driver_sql("CREATE TABLE bug_reports (id TEXT PRIMARY KEY, message TEXT, resolved BOOLEAN)")
+        db.exec_driver_sql("INSERT INTO bug_reports VALUES ('a', 'first', 0), ('b', 'second', 1)")
     before = {c["name"] for c in sa.inspect(engine).get_columns("bug_reports")}
 
     command.stamp(config, "065_join_field_checks")
@@ -31,6 +31,11 @@ def test_existing_reports_survive_upgrade_and_downgrade(
         db.exec_driver_sql("UPDATE bug_reports SET captcha_nonce = 'n' WHERE id = 'a'")
     with pytest.raises(sa.exc.IntegrityError), engine.begin() as db:
         db.exec_driver_sql("UPDATE bug_reports SET captcha_nonce = 'n' WHERE id = 'b'")
+
+    command.upgrade(config, "067_report_followup")
+    with engine.connect() as db:
+        rows = db.exec_driver_sql("SELECT id, status, internal_note FROM bug_reports").all()
+        assert sorted(rows) == [("a", "new", None), ("b", "fixed", None)]
 
     command.downgrade(config, "065_join_field_checks")
     assert {c["name"] for c in sa.inspect(engine).get_columns("bug_reports")} == before

@@ -2,11 +2,12 @@ from datetime import datetime
 from uuid import UUID
 from typing import Literal, Optional
 
-from pydantic import EmailStr, Field
+from pydantic import EmailStr, Field, model_validator
 
 from app.schemas.base import Schema
 
 ReportKind = Literal["bug", "suggestion", "content"]
+ReportStatus = Literal["new", "in_progress", "fixed", "declined"]
 
 
 class CaptchaChallenge(Schema):
@@ -59,6 +60,8 @@ class BugReportRead(Schema):
     page_url: Optional[str] = None
     user_agent: Optional[str] = None
     created_at: datetime
+    status: ReportStatus
+    internal_note: Optional[str] = None
     resolved: bool = False
     resolved_at: Optional[datetime] = None
     resolved_by: Optional[UUID] = None
@@ -69,11 +72,18 @@ class BugReportPage(Schema):
 
     items: list[BugReportRead]
     total: int
-    open_count: int
-    resolved_count: int
+    open_count: int  # new and in progress
+    counts: dict[ReportStatus, int]
 
 
 class BugReportUpdate(Schema):
-    """Payload for updating a bug report (admin only)."""
+    """Handling of a report (admin only). Omitted fields keep their value."""
 
-    resolved: bool
+    status: Optional[ReportStatus] = None
+    internal_note: Optional[str] = Field(None, max_length=4000)
+
+    @model_validator(mode="after")
+    def _changes_something(self) -> "BugReportUpdate":
+        if self.status is None and "internal_note" not in self.model_fields_set:
+            raise ValueError("Provide a status or an internal note")
+        return self

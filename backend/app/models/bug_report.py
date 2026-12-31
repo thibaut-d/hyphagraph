@@ -45,6 +45,13 @@ class BugReport(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+    # new | in_progress | fixed | declined
+    status: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="new", default="new", index=True
+    )
+    # For administrators only, never sent to the reporter
+    internal_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # True when the status is fixed or declined. Written with the status by BugReportService.
     resolved: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default="false", default=False
     )
