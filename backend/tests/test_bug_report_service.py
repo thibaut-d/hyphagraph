@@ -282,21 +282,37 @@ def mail_enabled(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_notification_omits_what_the_reporter_wrote(client, mail_enabled):
+async def test_notification_carries_the_report_but_not_the_address(client, mail_enabled):
+    message = 'Dose <b>fausse</b> & "unité"\nligne 2'
     payload = await anonymous(
         client,
         kind="content",
+        message=message,
         contact_email="doctor@example.com",
-        subject={"type": "consultation", "id": "x", "title": "Private title"},
+        page_url="https://example.com/?a=1&b=<i>",
+        subject={"type": "consultation", "id": "x", "title": "Titre <script>"},
     )
     with patch(SEND, AsyncMock(return_value=True)) as send:
         response = await client.post(URL, json=payload)
     send.assert_awaited_once()
-    assert send.await_args.args[0] == "admin@example.com"
-    sent = " ".join(send.await_args.args)
-    assert "https://example.com/admin?tab=reports" in sent and response.json()["id"] in sent
-    for private in (MESSAGE, "doctor@example.com", "Private title"):
-        assert private not in sent
+    to, subject, html, text = send.await_args.args
+    assert to == "admin@example.com"
+    for expected in (
+        message,
+        "Contenu inexact",
+        "Titre <script>",
+        "https://example.com/?a=1&b=<i>",
+        "Réponse : souhaitée",
+        response.json()["id"],
+        "https://example.com/admin?tab=reports",
+    ):
+        assert expected in text
+    assert "Dose &lt;b&gt;fausse&lt;/b&gt; &amp; &quot;unité&quot;\nligne 2" in html
+    assert "Titre &lt;script&gt;" in html
+    for markup in ("<b>", "<i>", "<script>"):
+        assert markup not in html
+    assert message not in subject
+    assert "doctor@example.com" not in " ".join(send.await_args.args)
 
 
 @pytest.mark.asyncio

@@ -17,6 +17,7 @@ import secrets
 import time
 from base64 import urlsafe_b64decode, urlsafe_b64encode
 from datetime import datetime, timedelta, timezone
+from html import escape
 from typing import get_args
 from uuid import UUID
 
@@ -231,7 +232,10 @@ class BugReportService:
 
 
 async def notify_new_report(report: BugReportRead) -> None:
-    """Tell the administrator a report arrived. The message and contact stay on the site."""
+    """Email the report to the administrator.
+
+    The contact address stays on the site: a copy in a mailbox would outlive CONTACT_RETENTION.
+    """
     if not settings.EMAIL_ENABLED:
         return
     if not settings.ADMIN_EMAIL:
@@ -241,9 +245,22 @@ async def notify_new_report(report: BugReportRead) -> None:
         report.kind or "", "Non classé"
     )
     url = f"{settings.FRONTEND_URL.rstrip('/')}/admin?tab=reports"
-    text = f"Type : {kind}\nRéférence : {report.id}\n\nOuvrir les signalements : {url}"
+    details = [("Type", kind)]
+    if report.subject_title:
+        details.append(("À propos de", report.subject_title))
+    if report.page_url:
+        details.append(("Page", report.page_url))
+    if report.contact_email:
+        details.append(("Réponse", "souhaitée, adresse dans les signalements"))
+    details.append(("Référence", str(report.id)))
+    text = "\n".join(
+        [report.message, "", *(f"{name} : {value}" for name, value in details)]
+        + ["", f"Ouvrir les signalements : {url}"]
+    )
+    # Anyone can write a report: nothing in it may become markup in the email.
     html = (
-        f"<p>Type : {kind}<br>Référence : {report.id}</p>"
+        f'<p style="white-space: pre-wrap">{escape(report.message)}</p>'
+        f"<p>{'<br>'.join(f'{name} : {escape(value)}' for name, value in details)}</p>"
         f'<p><a href="{url}">Ouvrir les signalements</a></p>'
     )
     if not await send_email(
