@@ -67,7 +67,7 @@ export function SourceMetadataSection({
         subtitle={
           <Stack spacing={0.75} component="span" sx={{ display: "flex" }}>
             <Box component="span" sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
-              <Chip label={source.kind} size="small" />
+              <Chip label={t(`sources.source_kind.${source.kind}`, source.kind)} size="small" />
               {source.year && <Chip label={source.year} size="small" variant="outlined" />}
               {source.origin && <span>{source.origin}</span>}
             </Box>

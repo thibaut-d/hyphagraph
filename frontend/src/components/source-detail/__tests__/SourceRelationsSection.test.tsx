@@ -70,9 +70,9 @@ describe("SourceRelationsSection", () => {
   });
 
   it.each([
-    ["fr", "Énoncé", "Votre sélection · Énoncé", "Soutient", "Neutre"],
-    ["en", "Statement", "Your selection · Statement", "Supports", "Neutral"],
-  ])("localizes the other kind without changing targets or filters in %s", async (language, label, title, supports, neutral) => {
+    ["fr", "Énoncé", "Votre sélection · Énoncé", "Soutient", "Neutre", "Effet thérapeutique étudié"],
+    ["en", "Statement", "Your selection · Statement", "Supports", "Neutral", "Treats"],
+  ])("localizes the other kind without changing targets or filters in %s", async (language, label, title, supports, neutral, treats) => {
     await i18n.changeLanguage(language);
     const target = makeRelation({ kind: "other", direction: null, notes: "HAS · R.106" });
     render(
@@ -95,7 +95,7 @@ describe("SourceRelationsSection", () => {
 
     fireEvent.click(screen.getByRole("button", { name: supports }));
     expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "treats" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: treats })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: neutral }));
     expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", "/relations/relation-1");
     expect(target.kind).toBe("other");
@@ -135,7 +135,7 @@ describe("SourceRelationsSection", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("link", { name: "treats" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Treats" })).toHaveAttribute(
       "href",
       "/relations/relation-1",
     );
@@ -244,7 +244,7 @@ describe("SourceRelationsSection", () => {
     expect(screen.getAllByText("1 Contradicts").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("1 Neutral").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("Filter relations")).toBeInTheDocument();
-    expect(screen.getAllByText("prevents").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Prevents").length).toBeGreaterThanOrEqual(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Contradicts" }));
 
