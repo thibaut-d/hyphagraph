@@ -2,10 +2,11 @@ import { useMediaQuery, useTheme } from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
 import { ClinicalList, ClinicalReturn } from './ClinicalList';
 import { clinicalListOrigin } from './discoveryLinks';
+import { focusClinicalHeading, useClinicalTitle } from './useClinicalTitle';
 import { clinicalPriority } from './questionOrder';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import Open from '@mui/icons-material/OpenInNewRounded';
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { areas, discoveryPath, type Language } from './discovery';
 import {
   clinicalAreaPath,
@@ -309,6 +310,25 @@ function qualifiedPhrase(query: string) {
     requireUrinary: Boolean(menstrual),
   };
 }
+
+// Suggest only complete expressions. Never silently drop age, negations or other qualifiers.
+const reformulations = [
+  {
+    expressions: ['douleurs partout fatigue', 'mal partout fatigue', 'pain everywhere fatigue'],
+    fr: 'douleurs diffuses',
+    en: 'widespread pain',
+  },
+  {
+    expressions: ['mal de dos reprise travail', 'mal de dos reprise du travail', 'backache returning to work'],
+    fr: 'lombalgie travail',
+    en: 'back pain work',
+  },
+  {
+    expressions: ['courrier centre douleur', 'courrier centre de la douleur', 'pain clinic referral letter'],
+    fr: 'formulaire',
+    en: 'pain clinic referral',
+  },
+];
 
 // Keep the decision visible for searches that mention the clinical situation
 // or a type of exercise. Exact scientific searches still have their own list.
@@ -641,7 +661,26 @@ export function PracticeMatches({
     scores.set(c.id, exact ? 0 : includes(subject) ? 1 : 2);
     return true;
   });
-  if (!matches.length) return null;
+  if (!matches.length) {
+    const alternative = reformulations.find((entry) => entry.expressions.includes(query))?.[lang];
+    return (
+      <div>
+        <p role="status">
+          {lang === 'fr'
+            ? 'Aucune question pratique avec tous ces mots.'
+            : 'No clinical question matches all these words.'}
+        </p>
+        {alternative && (
+          <Link
+            to={'/?' + new URLSearchParams({ mode: 'physician', q: alternative })}
+            style={{ display: 'inline-block', paddingBlock: 10 }}
+          >
+            {lang === 'fr' ? 'Essayer « ' + alternative + ' »' : 'Try “' + alternative + '”'}
+          </Link>
+        )}
+      </div>
+    );
+  }
   return (
     <section data-practice-search="">
       <ClinicalList
@@ -804,21 +843,13 @@ export default function PracticeGuide({
   children,
 }: Props) {
   const fr = lang === 'fr';
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const adjustRef = useRef<HTMLHeadingElement>(null);
   const typeRef = useRef<HTMLHeadingElement>(null);
-  function jump(heading: HTMLHeadingElement | null) {
-    heading?.focus({ preventScroll: true });
-    heading?.scrollIntoView?.({ block: 'start' });
-  }
   const need = needs.find((n) => n.id === facet);
   const card = data.readings.find((c) => c.id === facet && c.area === area);
-  const { key, hash, search, state } = useLocation();
+  const { search, state } = useLocation();
   const origin = { first, list: clinicalListOrigin(new URLSearchParams(search), state) };
-  const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
-  useLayoutEffect(() => {
-    if (card && mobile && !hash && !state?.clinicalSource) jump(titleRef.current);
-  }, [card, key, hash, mobile, state]);
+  const titleRef = useClinicalTitle(card?.id);
   const parent = first && card ? needs.find((n) => n.id === card.need) : undefined;
   const exercise = card && (exercisePart(card) || card.id === exerciseId);
   const list = allQuestions.filter(
@@ -889,10 +920,10 @@ export default function PracticeGuide({
               </div>
               {more.length > 0 && (
                 <div className={css.jump}>
-                  <button type="button" onClick={() => jump(adjustRef.current)}>
+                  <button type="button" onClick={() => focusClinicalHeading(adjustRef.current)}>
                     {fr ? 'Effort et tolérance' : 'Effort and tolerance'} ↓
                   </button>
-                  <button type="button" onClick={() => jump(typeRef.current)}>
+                  <button type="button" onClick={() => focusClinicalHeading(typeRef.current)}>
                     {fr ? 'Types d’exercice' : 'Exercise types'} ↓
                   </button>
                 </div>

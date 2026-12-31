@@ -39,6 +39,10 @@ export function discoveryOrigin(params: URLSearchParams) {
   return { ...(q ? { q } : {}), ...selection };
 }
 
+export function hasPracticeOrigin(params: URLSearchParams) {
+  return params.get('goal') === 'practice' && !!params.get('area') && !!params.get('facet');
+}
+
 // A study reached from a practice card is a detour. Its public URL identifies
 // the card, while the originating list and its scroll key stay in router state.
 export function clinicalListOrigin(
@@ -47,9 +51,7 @@ export function clinicalListOrigin(
 ) {
   if (
     params.get('mode') !== 'physician' ||
-    params.get('goal') !== 'practice' ||
-    !params.get('area') ||
-    !params.get('facet') ||
+    !hasPracticeOrigin(params) ||
     typeof state?.clinicalList !== 'string'
   )
     return;

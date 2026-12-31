@@ -106,7 +106,7 @@ export function ClinicalList({
     Array.from(params.keys()).some((k) => k.startsWith('clinical'));
   const clinicalList = (linksToList ? origin : publicReadingParams(params)).toString();
   function navigation(id: string) {
-    if (hash || id.startsWith('consultation-')) {
+    if (hash) {
       return { onClick: onChoose, state: linksToList ? { clinicalList } : undefined };
     }
     return {

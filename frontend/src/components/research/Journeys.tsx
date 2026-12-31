@@ -8,7 +8,7 @@ import { SectionCard } from '../ui';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { originalPassage } from './readingTrail';
 import { physicianSelection } from './physicianLinks';
-import { discoverySelection, publicReadingParams } from './discoveryLinks';
+import { clinicalListOrigin, discoverySelection, publicReadingParams } from './discoveryLinks';
 import { ReadingNotice } from './ReadingNotice';
 import { listPhysicianExamples, listTopicCards } from '../../api/physicianExamples';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
@@ -26,7 +26,7 @@ export function ReadingModes({ selection }: { selection?: StudyReading }) {
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
   return (
     <Tabs
       variant="fullWidth"
@@ -63,7 +63,10 @@ export function ReadingModes({ selection }: { selection?: StudyReading }) {
             next.set('view', 'question');
           }
         }
-        navigate({ search: readingDestination(next).toString(), hash });
+        navigate(
+          { search: readingDestination(next).toString(), hash },
+          { state: clinicalListOrigin(mode === 'physician' ? next : params, state) },
+        );
       }}
     >
       <Tab value="physician" label={t('journeys.physician')} />

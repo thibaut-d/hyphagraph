@@ -752,7 +752,7 @@
     "filtered_one": "{{count}} question sur {{total}}",
     "filtered_other": "{{count}} questions sur {{total}}",
     "noneFiltered": "Aucune question dans cette liste pour ce filtre. Essayez un autre terme ou effacez le filtre.",
-    "label": "Rechercher un sujet ou un besoin",
+    "label": "Questions de consultation",
     "example": "Lombalgie, SII, orienter…",
     "intro": "Explorez les recommandations par besoin et les études par sujet. Ces lectures ne permettent pas de décider de soins individuels.",
     "paths": "Exercices HAS par besoin",
@@ -1292,6 +1292,9 @@
     "error_title_generic": "Erreur"
   },
   "search": {
+    "keywords": "Mots-clés sans nom ni détail identifiant.",
+    "tryQuestions": "Chercher ces mots dans les questions de consultation",
+    "tryCorpus": "Chercher ces mots dans les articles, concepts et relations",
     "title": "Recherche",
     "placeholder": "Rechercher des entités, publications, preuves...",
     "no_results": "Aucun résultat trouvé",
@@ -1783,8 +1786,8 @@
   },
   "global_search": {
     "label": "Recherche",
-    "placeholder": "Entités, publications, preuves...",
-    "aria_label": "Rechercher dans la base de connaissances",
+    "placeholder": "Articles, concepts, relations…",
+    "aria_label": "Rechercher des articles, concepts et relations",
     "press_enter": "Appuyez sur Entrée pour rechercher tous les résultats"
   },
   "profile": {
@@ -1890,7 +1893,7 @@
     "inspect_disagreements_desc": "Suivre les points où les sources divergent, pour que les contradictions restent visibles au lieu d'être moyennées.",
     "open_disagreements": "Voir les désaccords",
     "cta_about": "Pourquoi {{brand}} ?",
-    "patients_link": "Vous vivez avec une douleur chronique ? Une présentation simple →"
+    "patients_link": "Patients et proches · Comprendre le site →"
   },
   "inferences": {
     "title": "Inférences calculées",

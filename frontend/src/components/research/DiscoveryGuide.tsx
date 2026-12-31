@@ -114,7 +114,7 @@ export function DiscoveryGuide({
     // Clinical navigation has already positioned the focused element.
     if (
       section.current?.querySelector(
-        '[data-clinical-back]:focus, [data-question]:focus, [data-practice-guide] h2:focus',
+        '[data-clinical-back]:focus, [data-question]:focus, [data-practice-guide] h2:focus, [data-consultation-title]:focus',
       )
     ) return;
     section.current?.focus({ preventScroll: true });

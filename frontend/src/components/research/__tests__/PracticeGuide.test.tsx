@@ -259,6 +259,51 @@ describe('Clinical decisions', () => {
     fireEvent.click(screen.getByText(/Retour aux questions/));
     expect(await screen.findByText('Douleur chronique et autres situations')).toBeVisible();
   });
+  it.each([
+    ['douleurs partout fatigue', 'douleurs diffuses'],
+    ['mal de dos reprise travail', 'lombalgie travail'],
+    ['courrier centre douleur', 'formulaire'],
+  ])('offers a deliberate reformulation for %s', (term, alternative) => {
+    const { container } = render(
+      <MemoryRouter>
+        <PracticeMatches term={term} lang="fr" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector('[data-question]')).toBeNull();
+    const href = screen.getByRole('link', { name: /Essayer/ }).getAttribute('href')!;
+    expect(new URL(href, 'https://example.test').searchParams.get('q')).toBe(alternative);
+    expect(searchIds(alternative, 'fr').length).toBeGreaterThan(0);
+  });
+
+  it.each(['mal de dos reprise travail enceinte', 'courrier centre douleur enfant',
+    'douleurs partout sans fatigue'])('does not discard qualifiers for %s', (term) => {
+    render(
+      <MemoryRouter>
+        <PracticeMatches term={term} lang="fr" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('link', { name: /Essayer/ })).toBeNull();
+  });
+
+  it.each([
+    ['widespread pain', 'fibromyalgia'],
+    ['back pain work', 'back-pain-return-to-work'],
+    ['pain clinic referral', 'consultation-06'],
+  ])('the English suggestion %s leads to the relevant question', (term, expected) => {
+    expect(searchIds(term, 'en').some((id) => id?.startsWith(expected))).toBe(true);
+  });
+
+  it('offers the local wording for a referral even if the request was in French', () => {
+    render(
+      <MemoryRouter>
+        <PracticeMatches term="courrier centre douleur" lang="en" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: /Try/ })).toHaveAttribute(
+      'href', '/?mode=physician&q=pain+clinic+referral',
+    );
+  });
+
   function searchIds(term: string, lang: 'fr' | 'en', theme = '') {
     const { container, unmount } = render(
       <MemoryRouter initialEntries={['/?mode=physician&clinicalTheme=' + theme]}>

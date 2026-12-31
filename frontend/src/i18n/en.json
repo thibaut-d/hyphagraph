@@ -752,7 +752,7 @@
     "filtered_one": "{{count}} question of {{total}}",
     "filtered_other": "{{count}} questions of {{total}}",
     "noneFiltered": "No questions in this list match the filter. Try another term or clear the filter.",
-    "label": "Search by topic or clinical task",
+    "label": "Clinical questions",
     "example": "Back pain, IBS, referral…",
     "intro": "Explore guidance by clinical task and studies by topic. These readings cannot guide individual care.",
     "paths": "HAS exercises by clinical task",
@@ -1292,6 +1292,9 @@
     "error_title_generic": "Error"
   },
   "search": {
+    "keywords": "Keywords only. Omit names and identifying details.",
+    "tryQuestions": "Search clinical questions with these words",
+    "tryCorpus": "Search papers, concepts and relations with these words",
     "title": "Search",
     "placeholder": "Search entities, publications, and evidence...",
     "no_results": "No results found",
@@ -1783,8 +1786,8 @@
   },
   "global_search": {
     "label": "Search",
-    "placeholder": "Entities, publications, evidence...",
-    "aria_label": "Search the knowledge base",
+    "placeholder": "Papers, concepts, relations…",
+    "aria_label": "Search papers, concepts and relations",
     "press_enter": "Press Enter to search all results"
   },
   "profile": {
@@ -1890,7 +1893,7 @@
     "inspect_disagreements_desc": "Follow where sources diverge so contradiction stays visible instead of being averaged away.",
     "open_disagreements": "Open disagreement views",
     "cta_about": "Why {{brand}}?",
-    "patients_link": "Living with chronic pain? A simple introduction →"
+    "patients_link": "Patients and families · How to use this site →"
   },
   "inferences": {
     "title": "Computed Inferences",

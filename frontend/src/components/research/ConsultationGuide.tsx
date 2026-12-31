@@ -5,6 +5,7 @@ import Assignment from '@mui/icons-material/AssignmentOutlined';
 import { areas, discoveryPath, type Language } from './discovery';
 import { ConsultationSources } from './ConsultationSources';
 import { ClinicalList, ClinicalReturn } from './ClinicalList';
+import { useClinicalTitle } from './useClinicalTitle';
 import readings from './consultationReadings.json';
 import styles from './DiscoveryGuide.module.css';
 
@@ -46,6 +47,7 @@ export function ConsultationGuide({ lang, physician, area, facet }: { facet: str
   const start = discoveryPath(physician);
   const items = readings.filter((item) => !area || item.area === area);
   const card = items.find((item) => item.id === facet);
+  const titleRef = useClinicalTitle(physician ? card?.id : undefined);
   const step = steps.find((s) => s.key === facet);
   const selection = items.filter((item) => !step || item.need === step.key);
   const heading = label(lang, physician);
@@ -90,7 +92,9 @@ export function ConsultationGuide({ lang, physician, area, facet }: { facet: str
         </nav>
         {card && physician && <ClinicalReturn lang={lang} />}
         <div className={styles.current}>
-          <h2>{card?.question[lang] ?? step?.[lang] ?? heading}</h2>
+          <h2 ref={titleRef} tabIndex={card ? -1 : undefined} data-consultation-title={card?.id}>
+            {card?.question[lang] ?? step?.[lang] ?? heading}
+          </h2>
         </div>
       </div>
       {card ? (

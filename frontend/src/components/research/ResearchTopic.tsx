@@ -3,7 +3,12 @@ import { DocumentMemory, type Snapshot } from './documentMemory';
 import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { physicianSelection } from './physicianLinks';
-import { clinicalListOrigin, discoveryOrigin, publicReadingParams } from './discoveryLinks';
+import {
+  clinicalListOrigin,
+  discoveryOrigin,
+  hasPracticeOrigin,
+  publicReadingParams,
+} from './discoveryLinks';
 import { readingDestination } from './discovery';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
@@ -61,13 +66,15 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const [params] = useSearchParams();
   const q = params.get('q');
   const discovery = discoveryOrigin(params);
+  // A study can be read in either space. Its practice card only exists in physician mode.
+  const practiceOrigin = hasPracticeOrigin(params);
   const returnPath = readingDestination(
     new URLSearchParams({
       ...(discovery ?? { ...(q ? { q } : {}), ...physicianSelection(params) }),
-      ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
+      ...(practiceOrigin || params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
     }),
   );
-  const clinicalOrigin = clinicalListOrigin(params, useLocation().state);
+  const clinicalOrigin = clinicalListOrigin(returnPath, useLocation().state);
   const researchDetail =
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
   // Start the one matching bundle alongside the API. UUID search results and
