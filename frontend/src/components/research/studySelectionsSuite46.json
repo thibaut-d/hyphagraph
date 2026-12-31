@@ -627,7 +627,7 @@
       ],
       "results": [
         {
-          "claim": "8697db0f1e3e4578",
+          "claim": "0de83b44f7f2e377",
           "relation": "15dacf9f-d37b-4d9a-91b7-3a43a003ea4c",
           "revision": "9f78bce1-10d5-4492-b6f3-7c81ab155e23",
           "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
@@ -665,7 +665,7 @@
           "i2": null
         },
         {
-          "claim": "1557694bdd248bb2",
+          "claim": "f49ab34bf1c84e86",
           "relation": "0c7a35db-4a85-42d8-a039-d6c62a01b910",
           "revision": "5413bcbd-084b-493f-831c-7d3c157759d9",
           "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
@@ -865,7 +865,7 @@
           "i2": 64.9
         },
         {
-          "claim": "dcc6fd42c5d76905",
+          "claim": "79a0ef1b2fc2c1e8",
           "relation": "d2487799-e1ed-44e2-8db8-f1f6a1bac75c",
           "revision": "93b8adb2-3c69-46ce-811b-0c008e0abb59",
           "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
