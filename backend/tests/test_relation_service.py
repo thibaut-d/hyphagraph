@@ -5,6 +5,7 @@ Tests relation CRUD with role management and source_id immutability.
 Uses scientifically accurate fibromyalgia/chronic pain test data.
 """
 import pytest
+from datetime import datetime, timezone
 from uuid import uuid4
 from sqlalchemy import update
 from fastapi import HTTPException
@@ -12,6 +13,7 @@ from fastapi import HTTPException
 from app.models.entity import Entity
 from app.models.entity_term import EntityTerm
 from app.models.entity_revision import EntityRevision
+from app.models.relation_revision import RelationRevision
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
 from app.services.entity_service import EntityService
@@ -197,6 +199,40 @@ class TestRelationService:
             assert roles[drug.id].display_names == {"fr": "Duloxétine", "en": "Duloxetine"}
             assert roles[drug.id].entity_slug == ScientificEntities.DULOXETINE["slug"]
             assert "display_names" not in roles[condition.id].model_dump()
+
+    async def test_list_all_names_participants_and_pages_a_batch_once(self, db_session):
+        """Rows sharing a timestamp appear once across pages, with their display names."""
+        relation_service = RelationService(db_session)
+        source = await SourceService(db_session).create(
+            SourceWrite(kind="study", title="Batch", url="https://example.com/batch")
+        )
+        entity_service = EntityService(db_session)
+        drug = await entity_service.create(EntityWrite(slug="duloxetine"))
+        pain = await entity_service.create(EntityWrite(slug="chronic-pain"))
+        db_session.add(EntityTerm(entity_id=drug.id, term="Duloxétine", language="fr", is_display_name=True))
+        created = [
+            await relation_service.create(RelationWrite(
+                source_id=str(source.id), kind="treats", direction="supports",
+                roles=[
+                    RoleWrite(role_type="agent", entity_id=str(drug.id)),
+                    RoleWrite(role_type="target", entity_id=str(pain.id)),
+                ],
+            ))
+            for _ in range(5)
+        ]
+        await db_session.execute(
+            update(RelationRevision).values(created_at=datetime(2026, 12, 31, tzinfo=timezone.utc))
+        )
+        await db_session.commit()
+
+        pages = [await relation_service.list_all(limit=2, offset=offset) for offset in (0, 2, 4)]
+
+        items = [item for page in pages for item in page.items]
+        assert [item.id for item in items] == sorted(relation.id for relation in created)
+        for item in items:
+            roles = {role.entity_id: role for role in item.roles}
+            assert roles[drug.id].display_names == {"fr": "Duloxétine"}
+            assert roles[pain.id].entity_slug == "chronic-pain"
 
     async def test_update_relation(self, db_session):
         """Test updating a relation."""

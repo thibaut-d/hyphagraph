@@ -166,7 +166,8 @@ class RelationService:
             )
             .where(canonical_relation_predicate())
             .options(selectinload(RelationRevision.roles))
-            .order_by(RelationRevision.created_at.desc())
+            # A batch shares one timestamp: the id keeps pages from overlapping.
+            .order_by(RelationRevision.created_at.desc(), Relation.id)
             .limit(limit)
             .offset(offset)
         )
@@ -190,6 +191,7 @@ class RelationService:
             for relation, revision, source_title, source_year in rows
         ]
 
+        await self._attach_role_names(items, entity_ids)
         await attach_passages(self.db, items)
         return PaginatedResponse(
             items=items,
@@ -197,6 +199,12 @@ class RelationService:
             limit=limit,
             offset=offset,
         )
+
+    async def _attach_role_names(self, items: list[RelationRead], entity_ids: set[UUID]) -> None:
+        names = await load_display_names(self.db, entity_ids)
+        for item in items:
+            for role in item.roles:
+                role.display_names = names.get(role.entity_id, {})
 
     async def list_by_source(self, source_id: str | UUID) -> list[RelationRead]:
         """List all relations for a source with their current revisions."""
@@ -230,10 +238,7 @@ class RelationService:
             relation_to_read(relation, revision, entity_slug_map=entity_slug_map)
             for relation, revision in revisions
         ]
-        names = await load_display_names(self.db, entity_ids)
-        for item in items:
-            for role in item.roles:
-                role.display_names = names.get(role.entity_id, {})
+        await self._attach_role_names(items, entity_ids)
         await attach_passages(self.db, items)
         return items
 
