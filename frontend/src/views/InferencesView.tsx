@@ -74,35 +74,37 @@ function getScoreDirection(score: number | null): ScoreDirectionFilter {
   return "mixed";
 }
 
-function formatScoreDirectionLabel(direction: ScoreDirectionFilter) {
-  switch (direction) {
-    case "supports":
-      return "Support-leaning";
-    case "contradicts":
-      return "Contradiction-leaning";
-    case "mixed":
-      return "Mixed / balanced";
-    case "no_data":
-      return "No score";
-    default:
-      return "All directions";
-  }
+const DIRECTION_LABELS: Record<ScoreDirectionFilter, [key: string, fallback: string]> = {
+  all: ["inferences.direction_all", "All directions"],
+  supports: ["inferences.direction_supports", "Support-leaning"],
+  contradicts: ["inferences.direction_contradicts", "Contradiction-leaning"],
+  mixed: ["inferences.direction_mixed", "Mixed / balanced"],
+  no_data: ["inferences.direction_no_data", "No score"],
+};
+
+function useDirectionLabel() {
+  const { t } = useTranslation();
+  return (direction: ScoreDirectionFilter) => {
+    const [key, fallback] = DIRECTION_LABELS[direction] ?? DIRECTION_LABELS.all;
+    return t(key, fallback);
+  };
 }
 
 function ScoreDirectionChip({ score }: { score: number | null }) {
   const direction = getScoreDirection(score);
+  const label = useDirectionLabel()(direction);
 
   if (direction === "supports") {
-    return <Chip icon={<TrendingUpIcon />} color="success" label="Support-leaning" size="small" />;
+    return <Chip icon={<TrendingUpIcon />} color="success" label={label} size="small" />;
   }
   if (direction === "contradicts") {
-    return <Chip icon={<TrendingDownIcon />} color="error" label="Contradiction-leaning" size="small" />;
+    return <Chip icon={<TrendingDownIcon />} color="error" label={label} size="small" />;
   }
   if (direction === "mixed") {
-    return <Chip icon={<TrendingFlatIcon />} color="warning" label="Mixed / balanced" size="small" />;
+    return <Chip icon={<TrendingFlatIcon />} color="warning" label={label} size="small" />;
   }
 
-  return <Chip icon={<TrendingFlatIcon />} label="No score" size="small" variant="outlined" />;
+  return <Chip icon={<TrendingFlatIcon />} label={label} size="small" variant="outlined" />;
 }
 
 function ConfidenceChip({ confidence }: { confidence: number }) {
@@ -131,6 +133,7 @@ function DisagreementChip({ disagreement }: { disagreement: number }) {
 
 export default function InferencesView() {
   const { t, i18n } = useTranslation();
+  const directionLabel = useDirectionLabel();
   const [items, setItems] = useState<EntityWithInferences[]>([]);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -309,7 +312,7 @@ export default function InferencesView() {
               "Scan computed role-level readings across entities in one index. Each row shows the role, score direction, confidence, disagreement, and evidence count behind that reading."
             )}
             <Box component="span" sx={{ display: "block", mt: 0.5 }}>
-              {total > 0
+              {total > 0 && !awaitingFirstRows
                 ? t("inferences.showing", {
                     defaultValue: "{{rows}} rows built from {{entities}} loaded entities out of {{total}} total entities.",
                     rows: filteredRows.length,
@@ -402,7 +405,7 @@ export default function InferencesView() {
                 {(["all", "supports", "mixed", "contradicts", "no_data"] as ScoreDirectionFilter[]).map(
                   (direction) => (
                     <MenuItem key={direction} value={direction}>
-                      {formatScoreDirectionLabel(direction)}
+                      {directionLabel(direction)}
                     </MenuItem>
                   ),
                 )}
