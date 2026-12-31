@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import type { TFunction } from "i18next";
 import { Box, Button, Link, List, ListItem, Stack, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
@@ -16,43 +15,16 @@ import {
 } from "../components/ui";
 import { listRelations } from "../api/relations";
 import type { RelationRead } from "../types/relation";
-import { formatClaimStatement, formatQualifier, participantName } from "../utils/claimPresentation";
+import { formatClaimStatement, participantName } from "../utils/claimPresentation";
+import { isComparator, relationContext } from "../utils/relationContext";
+import { RelationFilters } from "../components/relations/RelationFilters";
 
 const PAGE_SIZE = 50;
-const COMPARATOR_ROLES = ["control_group", "comparator", "comparison_group"];
-const CONTEXT_KEYS = ["dosage", "comparator", "outcome_measure", "population", "timeframe"];
-
-/** What tells two readings of the same statement apart: analysis, dose, comparator, measure. */
-function relationContext(relation: RelationRead, t: TFunction, language: string) {
-  const scope = Object.entries(relation.scope ?? {}).filter(
-    (entry): entry is [string, string | number] =>
-      typeof entry[1] === "number" || (typeof entry[1] === "string" && entry[1].trim() !== ""),
-  );
-  const comparators = relation.roles
-    .filter((role) => COMPARATOR_ROLES.includes(role.role_type))
-    .map((role) => participantName(role, language));
-
-  const rows = scope
-    .filter(([key]) => key.startsWith("subgroup."))
-    .map(([key, value]) => {
-      // "subgroup.target.severity" reads "sévérité: grave"; "subgroup.analysis" is already a sentence.
-      const name = key.split(".").slice(1).pop() ?? key;
-      const text = String(value);
-      return { key, label: "subgroup", value: name === "analysis" ? text : formatQualifier({ key: name, value: text }, t) };
-    });
-  for (const key of CONTEXT_KEYS) {
-    const written = scope.find(([name]) => name === key)?.[1];
-    const value = written ?? (key === "comparator" ? comparators.join(", ") : "");
-    if (value !== "") rows.push({ key, label: key, value: String(value) });
-  }
-  return rows;
-}
-
 function RelationItem({ relation }: { relation: RelationRead }) {
   const { t, i18n } = useTranslation();
   const language = i18n.language;
   // Comparators are listed in the context, not as a party to the statement.
-  const participants = relation.roles.filter((role) => !COMPARATOR_ROLES.includes(role.role_type));
+  const participants = relation.roles.filter((role) => !isComparator(role));
   const statement = participants.length > 0
     ? formatClaimStatement({ kind: relation.kind || "other", participants, qualifiers: [] }, t, language)
     : t("relation.untitled", "Untitled relation");
@@ -73,9 +45,9 @@ function RelationItem({ relation }: { relation: RelationRead }) {
           </Typography>
         )}
       </Stack>
-      {relationContext(relation, t, language).map(({ key, label, value }) => (
-        <Typography key={key} variant="body2">
-          <Box component="span" sx={{ color: "text.secondary" }}>{t(`relations.context_${label}`)}{" · "}</Box>
+      {relationContext(relation, t, language).map(({ row, value }) => (
+        <Typography key={row} variant="body2">
+          <Box component="span" sx={{ color: "text.secondary" }}>{t(`relations.context_${row}`)}{" · "}</Box>
           <span>{value}</span>
         </Typography>
       ))}
@@ -92,7 +64,13 @@ function RelationItem({ relation }: { relation: RelationRead }) {
 }
 
 export default function RelationsView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // The filters live in the address, so a filtered list can be shared and reopened.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const entityId = searchParams.get("entity") ?? "";
+  const kind = searchParams.get("kind") ?? "";
+  const [picked, setPicked] = useState<{ id: string; label: string } | null>(null);
+  const latestRequest = useRef(0);
   const [relations, setRelations] = useState<RelationRead[]>([]);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -101,10 +79,14 @@ export default function RelationsView() {
   const [error, setError] = useState<string | null>(null);
 
   const loadRelations = useCallback(async (from: number) => {
+    const request = ++latestRequest.current;
     setIsLoading(true);
     setError(null);
+    if (from === 0) setRelations([]);
     try {
-      const response = await listRelations(PAGE_SIZE, from);
+      const response = await listRelations(PAGE_SIZE, from, { entityId, kind });
+      // A slower answer to earlier filters must not replace the current list.
+      if (request !== latestRequest.current) return;
       const next = from + response.items.length;
       setRelations((current) => {
         if (from === 0) return response.items;
@@ -116,15 +98,41 @@ export default function RelationsView() {
       setOffset(next);
       setHasMore(response.items.length > 0 && next < response.total);
     } catch (err) {
+      if (request !== latestRequest.current) return;
       setError(err instanceof Error ? err.message : t("common.error", "An error occurred"));
     } finally {
-      setIsLoading(false);
+      if (request === latestRequest.current) setIsLoading(false);
     }
-  }, [t]);
+  }, [t, entityId, kind]);
 
   useEffect(() => {
     void loadRelations(0);
   }, [loadRelations]);
+
+  const setFilter = (key: "entity" | "kind", value: string) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    });
+  };
+  const clearFilters = () => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete("entity");
+      next.delete("kind");
+      return next;
+    });
+  };
+
+  // A shared link only carries the id: read the name from the rows it returns.
+  const entityRole = relations.flatMap((relation) => relation.roles).find((role) => role.entity_id === entityId);
+  const entityLabel = picked?.id === entityId
+    ? picked.label
+    : entityRole
+      ? participantName(entityRole, i18n.language)
+      : t("relations.filter_entity_selected", "Selected entity");
 
   const header = (
     <PageHeader
@@ -181,7 +189,11 @@ export default function RelationsView() {
         ) : error ? (
           <ErrorState message={error} onRetry={() => void loadRelations(0)} />
         ) : (
-          <EmptyState title={t("relations.no_data", "No relations")} />
+          <EmptyState
+            title={entityId || kind
+              ? t("relations.no_match", "No relation matches these filters")
+              : t("relations.no_data", "No relations")}
+          />
         )}
       </SectionCard>
     );
@@ -190,6 +202,16 @@ export default function RelationsView() {
   return (
     <>
       {header}
+      <RelationFilters
+        entity={entityId ? { id: entityId, label: entityLabel } : null}
+        kind={kind}
+        onEntityChange={(entity) => {
+          setPicked(entity);
+          setFilter("entity", entity?.id ?? "");
+        }}
+        onKindChange={(value) => setFilter("kind", value)}
+        onClear={clearFilters}
+      />
       {body}
     </>
   );

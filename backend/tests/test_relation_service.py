@@ -259,6 +259,39 @@ class TestRelationService:
         assert roles[drug.id].display_names == {"fr": "Duloxétine"}
         assert roles[pain.id].entity_slug == "chronic-pain"
 
+    async def test_list_all_filters_by_entity_and_kind(self, db_session):
+        """Filters combine, count only what matches and ignore replaced revisions."""
+        relation_service = RelationService(db_session)
+        entity_service = EntityService(db_session)
+        source = await SourceService(db_session).create(
+            SourceWrite(kind="study", title="Filters", url="https://example.com/filters")
+        )
+        drug, pain, nausea = [
+            await entity_service.create(EntityWrite(slug=slug)) for slug in ("duloxetine", "chronic-pain", "nausea")
+        ]
+
+        def payload(kind, agent, target):
+            return RelationWrite(source_id=str(source.id), kind=kind, direction="supports", roles=[
+                RoleWrite(role_type="agent", entity_id=str(agent.id)),
+                RoleWrite(role_type="target", entity_id=str(target.id)),
+            ])
+
+        treats = await relation_service.create(payload("treats", drug, pain))
+        causes = await relation_service.create(payload("causes", drug, nausea))
+        revised = await relation_service.create(payload("associated_with", pain, drug))
+        await relation_service.update(revised.id, payload("associated_with", pain, nausea))
+
+        async def found(**filters):
+            page = await relation_service.list_all(**filters)
+            assert page.total == len(page.items)
+            return {item.id for item in page.items}
+
+        assert await found(entity_id=drug.id) == {treats.id, causes.id}
+        assert await found(entity_id=nausea.id) == {causes.id, revised.id}
+        assert await found(kind="causes") == {causes.id}
+        assert await found(entity_id=drug.id, kind="treats") == {treats.id}
+        assert await found(entity_id=uuid4()) == set()
+
     async def test_update_relation(self, db_session):
         """Test updating a relation."""
         # Arrange

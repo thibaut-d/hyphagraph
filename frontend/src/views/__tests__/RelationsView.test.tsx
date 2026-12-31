@@ -1,12 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 import RelationsView from "../RelationsView";
 import * as relationsApi from "../../api/relations";
+import * as searchApi from "../../api/search";
 import type { RelationRead } from "../../types/relation";
 
 vi.mock("../../api/relations");
+vi.mock("../../api/search", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../api/search")>()),
+  getSuggestions: vi.fn(),
+}));
 vi.mock("../../components/ExportMenu", () => ({
   ExportMenu: () => <div>Export Relations</div>,
 }));
@@ -19,9 +24,9 @@ vi.mock("react-i18next", async (importOriginal) => {
   return { ...actual, useTranslation: () => ({ t, i18n: instance }) };
 });
 
-function renderView() {
+function renderView(address = "/relations") {
   return render(
-    <MemoryRouter initialEntries={["/relations"]}>
+    <MemoryRouter initialEntries={[address]}>
       <RelationsView />
     </MemoryRouter>,
   );
@@ -67,8 +72,7 @@ describe("RelationsView", () => {
 
     const link = await screen.findByRole("link", { name: "prégabaline · effet étudié sur douleur chronique" });
     expect(link).toHaveAttribute("href", "/relations/rel-1");
-    expect(screen.getByText("Arnold 2008; Pregabalin 300 mg/day")).toBeInTheDocument();
-    expect(screen.getByText("sévérité: grave")).toBeInTheDocument();
+    expect(screen.getByText("Arnold 2008; Pregabalin 300 mg/day ; sévérité: grave")).toBeInTheDocument();
     expect(screen.getByText("Placebo or sham")).toBeInTheDocument();
     expect(screen.getByText("Adults with fibromyalgia")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Trial A (2024)" })).toHaveAttribute("href", "/sources/source-1");
@@ -107,7 +111,7 @@ describe("RelationsView", () => {
 
     await waitFor(() => expect(screen.getAllByRole("link", { name: /prégabaline/ })).toHaveLength(2));
     expect(first).toBeInTheDocument();
-    expect(relationsApi.listRelations).toHaveBeenLastCalledWith(50, 1);
+    expect(relationsApi.listRelations).toHaveBeenLastCalledWith(50, 1, { entityId: "", kind: "" });
     expect(screen.queryByRole("button", { name: "Charger plus" })).not.toBeInTheDocument();
   });
 
@@ -120,6 +124,59 @@ describe("RelationsView", () => {
 
     expect(await screen.findByText("Service indisponible")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /prégabaline/ })).toBeInTheDocument();
+  });
+
+  it("filters by an entity found by its French name, then clears", async () => {
+    vi.mocked(searchApi.getSuggestions).mockResolvedValue({
+      query: "prégab",
+      suggestions: [
+        { id: "e1", type: "entity", label: "Prégabaline", secondary: "→ pregabalin" },
+        { id: "e1", type: "entity", label: "Prégabaline (PGB)", secondary: "→ pregabalin" },
+      ],
+    });
+    renderView();
+    await screen.findByRole("link", { name: /prégabaline/ });
+
+    const field = screen.getByRole("combobox", { name: "Entité" });
+    act(() => field.focus());
+    fireEvent.change(field, { target: { value: "prégab" } });
+    const option = await screen.findByRole("option", { name: "Prégabaline" }, { timeout: 5000 });
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    fireEvent.click(option);
+
+    await waitFor(() =>
+      expect(relationsApi.listRelations).toHaveBeenLastCalledWith(50, 0, { entityId: "e1", kind: "" }));
+    expect(field).toHaveValue("Prégabaline");
+
+    fireEvent.click(screen.getByRole("button", { name: "Effacer les filtres" }));
+    await waitFor(() =>
+      expect(relationsApi.listRelations).toHaveBeenLastCalledWith(50, 0, { entityId: "", kind: "" }));
+    expect(field).toHaveValue("");
+  });
+
+  it("opens a shared filtered address with the names of its filters", async () => {
+    renderView("/relations?entity=e1&kind=treats");
+
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Entité" })).toHaveValue("prégabaline"));
+    expect(relationsApi.listRelations).toHaveBeenCalledWith(50, 0, { entityId: "e1", kind: "treats" });
+    expect(screen.getByRole("combobox", { name: "Type de relation" })).toHaveTextContent("Effet étudié");
+    expect(searchApi.getSuggestions).not.toHaveBeenCalled();
+  });
+
+  it("ignores a slow answer to filters that were replaced", async () => {
+    const page = await vi.mocked(relationsApi.listRelations)();
+    let answerFirst: (value: typeof page) => void = () => {};
+    vi.mocked(relationsApi.listRelations)
+      .mockImplementationOnce(() => new Promise((resolve) => { answerFirst = resolve; }))
+      .mockResolvedValueOnce({ ...page, items: [], total: 0 });
+    renderView();
+
+    fireEvent.mouseDown(screen.getByRole("combobox", { name: "Type de relation" }));
+    fireEvent.click(await screen.findByRole("option", { name: "Prévention" }));
+    expect(await screen.findByText("Aucune relation ne correspond à ces filtres")).toBeInTheDocument();
+    await act(async () => answerFirst(page));
+
+    expect(screen.queryByRole("link", { name: /prégabaline/ })).not.toBeInTheDocument();
   });
 
   it("does not flash the empty state before the first fetch resolves", () => {

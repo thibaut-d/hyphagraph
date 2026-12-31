@@ -146,12 +146,32 @@ class RelationService:
         await attach_passages(self.db, [result])
         return result
 
-    async def list_all(self, limit: int = 50, offset: int = 0) -> PaginatedResponse[RelationRead]:
+    async def list_all(
+        self,
+        limit: int = 50,
+        offset: int = 0,
+        *,
+        entity_id: UUID | None = None,
+        kind: str | None = None,
+    ) -> PaginatedResponse[RelationRead]:
+        """List current relations, optionally those naming an entity in any role or of one kind."""
+        conditions = [canonical_relation_predicate()]
+        if entity_id is not None:
+            conditions.append(
+                RelationRevision.id.in_(
+                    select(RelationRoleRevision.relation_revision_id).where(
+                        RelationRoleRevision.entity_id == entity_id
+                    )
+                )
+            )
+        if kind is not None:
+            conditions.append(RelationRevision.kind == kind)
+
         count_stmt = (
             select(func.count())
             .select_from(Relation)
             .join(RelationRevision, Relation.id == RelationRevision.relation_id)
-            .where(canonical_relation_predicate())
+            .where(*conditions)
         )
         total_result = await self.db.execute(count_stmt)
         total = total_result.scalar() or 0
@@ -165,7 +185,7 @@ class RelationService:
                 & (SourceRevision.is_current == True)
                 & (SourceRevision.status == "confirmed"),
             )
-            .where(canonical_relation_predicate())
+            .where(*conditions)
             .options(selectinload(RelationRevision.roles))
             # A batch shares one timestamp: the id keeps pages from overlapping.
             .order_by(RelationRevision.created_at.desc(), Relation.id)
