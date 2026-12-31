@@ -332,3 +332,120 @@ def test_within_group_finding_counts_at_half_weight():
     [claim] = compute_claim_inferences([within, between], {a: 1.0, b: 1.0})
     assert claim.coverage == pytest.approx(0.8 + 0.8 * WITHIN_GROUP_FACTOR)
     assert claim.within_group_count == 1
+
+
+# Before/after comparisons (CANN-COMPARATEUR-INITIAL). Wordings recorded on real relations.
+
+OWN_STATE_TEXTS = [
+    "baseline",
+    "Within-arm baseline",
+    "Pre-treatment baseline (single-group pre-post design, no control arm)",
+    "Baseline before treatment (within-group pre/post change, no control)",
+    "Baseline of the same placebo arms (no untreated control)",
+    "Baseline (within sham arms)",
+    "baseline, within arm",
+    "each dog's own baseline",
+    "same patients at baseline",
+    "Pretreatment values within the same arm",
+    "Preoperative AMH of the same women (within 1 month before surgery)",
+    "Pre-treatment (within-group)",
+    "before treatment",
+    "Before-and-after within the training group",
+    "the patients' own state before implantation",
+    "same patients before intrathecal baclofen",
+    "6 months before treatment",
+    "Initial assessment, both arms",
+    "None (within-arm change from baseline)",
+    "None: within-group pre- vs post-intervention change (no control comparison)",
+]
+
+
+@pytest.mark.parametrize("text", OWN_STATE_TEXTS)
+def test_own_state_before_treatment_is_not_another_treatment(text):
+    from app.services.inference.claims import comparator_category, comparator_texts, is_within_group
+
+    rel = _with(ssris_treat_pain(), scope={"comparator": text}, assertion="Pain was lower with SSRIs.")
+    assert comparator_category(rel) == "unspecified"
+    assert comparator_texts(rel) == []
+    assert is_within_group(rel) is True
+
+
+@pytest.mark.parametrize("text", ["none", "None (single-arm pooled proportion)", "none, observational studies"])
+def test_no_comparator_is_not_another_treatment_nor_a_before_after_change(text):
+    from app.services.inference.claims import comparator_category, comparator_texts, is_within_group
+
+    rel = _with(ssris_treat_pain(), scope={"comparator": text}, assertion="Pain improved in 60% of patients.")
+    assert comparator_category(rel) == "unspecified"
+    assert comparator_texts(rel) == []
+    assert is_within_group(rel) is False
+
+
+@pytest.mark.parametrize("text, category", [
+    ("No pretreatment (standard IVF/ICSI protocol only)", "active"),
+    ("GnRH agonist pretreatment before IVF", "active"),
+    ("Progestins before IVF", "active"),
+    ("saline before incision", "active"),
+    ("Noneducational interventions", "active"),
+    ("Same background treatment without TGP", "active"),
+    ("Pre-treatment values or control diet", "active"),
+    ("Normal diet or the same patients before LFD", "active"),
+    ("placebo and baseline", "active"),
+    ("Within-group change modelled against zero dose", "active"),
+    ("placebo pre-treatment", "placebo"),
+])
+def test_other_treatments_and_mixed_comparators_keep_their_category(text, category):
+    from app.services.inference.claims import comparator_category, is_within_group
+
+    rel = _with(ssris_treat_pain(), scope={"comparator": text}, assertion="SSRIs reduced pain.")
+    assert comparator_category(rel) == category
+    assert is_within_group(rel) is False
+
+
+def test_before_after_finding_leaves_the_active_claim_and_counts_half():
+    from app.services.inference.claims import WITHIN_GROUP_FACTOR
+
+    a, b = uuid4(), uuid4()
+    claims = compute_claim_inferences(
+        [
+            _with(ssris_treat_pain(source=a), scope={"comparator": "baseline"}, assertion="Pain was lower."),
+            _with(ssris_treat_pain(source=b), scope={"comparator": "usual care"}, assertion="Pain was lower."),
+        ],
+        {a: 1.0, b: 1.0},
+    )
+    by_category = {c.comparator_category: c for c in claims}
+    assert set(by_category) == {"active", "unspecified"}
+    assert by_category["active"].comparator_texts == ["usual care"]
+    assert by_category["active"].source_count == 1
+    assert by_category["unspecified"].within_group_count == 1
+    assert by_category["unspecified"].coverage == pytest.approx(0.8 * WITHIN_GROUP_FACTOR)
+
+
+def test_control_entity_wins_over_a_baseline_text():
+    from app.services.inference.claims import comparator_category, is_within_group
+
+    rel = relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", PLACEBO)])
+    rel = _with(rel, scope={"comparator": "baseline"}, assertion="SSRIs reduced pain.")
+    assert comparator_category(rel) == "placebo"
+    assert is_within_group(rel) is False
+
+
+def test_baseline_text_outside_treatment_kinds_changes_nothing():
+    from app.services.inference.claims import comparator_category, is_within_group
+
+    rel = relation("causes", [("agent", SSRIS), ("target", PAIN)])
+    rel = _with(rel, scope={"comparator": "baseline"}, assertion="Pain was higher.")
+    assert comparator_category(rel) == "unspecified"
+    assert is_within_group(rel) is False
+
+
+def test_long_repetitive_comparator_is_read_quickly():
+    """Free text from imports must not make a request hang (regex backtracking)."""
+    import time
+
+    from app.services.inference.claims import comparator_category
+
+    started = time.perf_counter()
+    for text in ("the patients' own " * 2000 + "x", "own own " * 3000 + "x", "pre-a " * 3000 + "x",
+                 "pre-treatment " + "of the same x " * 2000, "None " + "before " * 3000):
+        comparator_category(_with(ssris_treat_pain(), scope={"comparator": text}))
+    assert time.perf_counter() - started < 5

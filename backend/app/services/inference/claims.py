@@ -19,11 +19,12 @@ Background, methodology and hypothesis statements stay attached to the claim as
 context but weigh 0: an introduction sentence is not evidence. The comparator
 entities (control_group) are reported; only their type is part of the key. When a
 treatment finding has no control_group entity, the comparator written as free text at
-extraction (scope "comparator", e.g. "usual care") sets the type instead.
+extraction (scope "comparator", e.g. "usual care") sets the type instead. "Baseline" or
+"none" is not another treatment: the type stays unspecified.
 
 A finding that only reports a change inside one group ("the X group improved after
-treatment") does not compare X with its control: it counts at half weight
-(WITHIN_GROUP_FACTOR) and is flagged.
+treatment"), or whose recorded comparator is the patients' own baseline, does not compare
+X with its control: it counts at half weight (WITHIN_GROUP_FACTOR) and is flagged.
 """
 from __future__ import annotations
 
@@ -121,17 +122,86 @@ def _specific_comparator_parts(text: str) -> list[str]:
     return parts
 
 
+# "None (single-arm ...)": the text says that there is no comparator.
+_NO_COMPARATOR_RE = re.compile(r"^none\b", re.I)
+# The same patients before the treatment ("baseline", "pre-treatment values", "same patients
+# before surgery"). Anchored at the start: "GnRH agonist pretreatment before IVF", "saline
+# before incision" and "No pretreatment" name another treatment and must not match.
+_OWN_STATE_LEAD_RE = re.compile(
+    r"the|their|its|each|own|same|just|at|in|of|recalled|patients?'?|participants?|subjects?|women|men|children"
+    r"|state|values?|scores?|levels?|period|\d+(-minute)?|minutes?|hours?|days?|weeks?|months?|years?"
+    r"|(within|pre)-?\w+|\w+'s",
+    re.I,
+)
+_BASELINE_OR_BEFORE_RE = re.compile(r"(baseline|before)\b", re.I)
+_PRE_VALUES_RE = re.compile(
+    r"""pre-?\s?(treatment|operative|drug|intervention|session|training)\s+(values?|scores?|levels?|period|state)\b
+    |pre-?\s?(treatment|operative)\s.*\b(in|of)\s+the\s+same\s+(patients|participants|women|subjects)\b
+    |their\s+own\s+pre-?\s?operative\s+(values|levels)\b
+    |initial\s+assessment\b""",
+    re.I | re.X,
+)
+
+
+def _starts_with_own_state(bare: str) -> bool:
+    """"baseline" or "before ..." reached through words about the same patients only. Read
+    word by word: one pattern for the whole phrase backtracks exponentially."""
+    after_own = False
+    for word in re.split(r"[\s,]+", bare):
+        if _BASELINE_OR_BEFORE_RE.match(word):
+            return True
+        if not (after_own or _OWN_STATE_LEAD_RE.fullmatch(word)):
+            break
+        after_own = word.lower() == "own"  # "own knowledge before the back school"
+    return bool(_PRE_VALUES_RE.match(bare))
+
+
+# Said in brackets or after "None": the change is inside one group.
+_WITHIN_GROUP_HINT_RE = re.compile(
+    r"\bbaseline\b|\bwithin[- ](?:the\s+)?(?:arm|group|same|intervention)|\bpre-?\s?(?:(?:vs\.?|to|and)\s+)?-?post\b"
+    r"|\bbefore\s+(?:vs\.?|versus|and)\s+after\b",
+    re.I,
+)
+# "pre-treatment values or control diet": a real comparator is also named.
+_JOINED_COMPARATOR_RE = re.compile(r"\s(?:and|or|plus|vs\.?|versus|between)\s", re.I)
+
+
+def _own_state_or_none(text: str) -> str | None:
+    """"own_state" when the comparator is the same patients before treatment, "none" when
+    the text says that there is no comparator, None when it names something else.
+    Mixed or unclear wordings give None and keep the general reading."""
+    bare = re.sub(r"\([^)]*\)", " ", text).strip(" .")
+    if _NO_COMPARATOR_RE.match(bare):
+        return "own_state" if _WITHIN_GROUP_HINT_RE.search(text) else "none"
+    if _JOINED_COMPARATOR_RE.search(bare):
+        return None
+    if _starts_with_own_state(bare):
+        return "own_state"
+    # "Pre-treatment" alone could be a drug given first: the brackets must say otherwise.
+    if re.fullmatch(r"pre-?\s?treatment", bare, re.I) and _WITHIN_GROUP_HINT_RE.search(text):
+        return "own_state"
+    return None
+
+
+def _free_text_comparator(relation: RelationRead) -> str | None:
+    """The comparator written as free text on a treatment finding without a control_group
+    entity, whatever it says."""
+    if relation.kind not in TEXT_COMPARATOR_KINDS:
+        return None
+    if any(role.role_type in COMPARATOR_ROLES for role in relation.roles or []):
+        return None
+    text = (relation.scope or {}).get("comparator")
+    return text.strip() if isinstance(text, str) and text.strip() else None
+
+
 def comparator_texts(relation: RelationRead) -> list[str]:
     """The free-text comparator of a treatment finding without a control_group entity,
-    when it names something; [] otherwise."""
-    if relation.kind not in TEXT_COMPARATOR_KINDS:
+    when it names something to compare with; [] otherwise. The patients' own state before
+    treatment is not another treatment."""
+    text = _free_text_comparator(relation)
+    if text is None or _own_state_or_none(text) or not _specific_comparator_parts(text):
         return []
-    if any(role.role_type in COMPARATOR_ROLES for role in relation.roles or []):
-        return []
-    text = (relation.scope or {}).get("comparator")
-    if not isinstance(text, str) or not _specific_comparator_parts(text):
-        return []
-    return [text.strip()]
+    return [text]
 
 
 def comparator_category(relation: RelationRead) -> str:
@@ -191,7 +261,11 @@ _BETWEEN_GROUP_RE = re.compile(
 
 def is_within_group(relation: RelationRead) -> bool:
     """The finding reports a change inside one group (before/after), not a comparison
-    with the control: "the Ba-Duan-Jin group showed significant improvement in pain"."""
+    with the control: "the Ba-Duan-Jin group showed significant improvement in pain".
+    A recorded comparator that is the patients' own baseline settles it."""
+    comparator = _free_text_comparator(relation)
+    if comparator is not None and _own_state_or_none(comparator) == "own_state":
+        return True
     text = (relation.evidence_context or {}).get("assertion_text") or ""
     return bool(_WITHIN_GROUP_RE.search(text)) and not _BETWEEN_GROUP_RE.search(text)
 

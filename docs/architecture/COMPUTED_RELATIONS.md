@@ -34,7 +34,14 @@ Consequences:
 - Every relation asserting the same claim, from any source, adds up in **one** score.
 - Different outcomes (pain vs depression), efficacy vs adverse effects (`treats` vs `causes`),
   or different disease contexts are **different claims**: they are never mixed.
-- The comparator (`control_group`) is reported with the claim but is not part of its key.
+- The exact comparator is reported with the claim. Only its category enters the key: `placebo`
+  (inactive control), `active` (another treatment) or `unspecified`. It comes from the
+  `control_group` entities or, for treatment kinds without one, from the text of `scope.comparator`.
+- A text comparator that is the same patients before treatment ("baseline", "pre-treatment values",
+  "same patients before surgery") or that says "none" is not another treatment: the category stays
+  `unspecified`. A baseline comparator also marks the finding as a within-group change, counted at half
+  weight. Mixed or unclear wordings ("pre-treatment values or control diet") and earlier drug
+  regimens ("GnRH agonist pretreatment before IVF") keep the general reading.
 - The claim id is a stable hash of the key (`claim_id`, 16 hex chars).
 - **Subgroup qualifiers** are part of the key. When graph consolidation splits a compound
   entity into its head (`abdominal-pain` → `pain` + location `abdominal`,
