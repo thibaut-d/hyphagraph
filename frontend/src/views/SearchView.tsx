@@ -20,6 +20,7 @@ import {
   SearchResult,
   SearchResultType,
   type RelationSearchResult,
+  type SearchResponse,
 } from "../api/search";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { entityPath } from "../utils/entityPath";
@@ -42,6 +43,7 @@ export function SearchView() {
   const [entityCount, setEntityCount] = useState(0);
   const [sourceCount, setSourceCount] = useState(0);
   const [relationCount, setRelationCount] = useState(0);
+  const [equivalents, setEquivalents] = useState<SearchResponse["equivalents"]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -71,6 +73,7 @@ export function SearchView() {
         });
 
         setCompletedQuery(searchQuery.trim());
+        setEquivalents(response.equivalents);
         setResults(response.results);
         setTotal(response.total);
         setEntityCount(response.entity_count);
@@ -216,6 +219,20 @@ export function SearchView() {
             )}
           </Stack>
         </SectionCard>
+
+        {!loading && !error && query.trim() && completedQuery === query.trim() && equivalents.length > 0 && (
+          <Typography variant="body2" color="text.secondary" data-search-equivalents="">
+            {equivalents
+              .map(({ term, names }) =>
+                t("search.also_searched", "“{{term}}”, also searched in publications and relations as: {{names}}", {
+                  term,
+                  names: names.join(", "),
+                  interpolation: { escapeValue: false },
+                })
+              )
+              .join(" · ")}
+          </Typography>
+        )}
 
         {loading && (
           <SectionCard>

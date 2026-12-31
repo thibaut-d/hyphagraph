@@ -1331,6 +1331,7 @@
   "search": {
     "keywords": "Keywords only. Omit names and identifying details.",
     "tryQuestions": "Search clinical questions with these words",
+    "also_searched": "“{{term}}”, also searched in publications and relations as: {{names}}",
     "tryCorpus": "Search papers, concepts and relations with these words",
     "title": "Search",
     "placeholder": "Search entities, publications, and evidence...",

@@ -128,6 +128,8 @@ async def db_session() -> AsyncSession:
         echo=False,
         poolclass=StaticPool,  # Required for in-memory SQLite
         connect_args={"check_same_thread": False},  # Allow multi-threaded access
+        # Read as PostgreSQL jsonb text, which decodes accents
+        json_serializer=lambda value: json.dumps(value, ensure_ascii=False),
     )
 
     # Enable foreign keys and create all tables

@@ -8,7 +8,7 @@ Provides:
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
 from app.api.service_dependencies import get_search_service
 from app.schemas.search import (
@@ -24,7 +24,7 @@ router = APIRouter(prefix="/search", tags=["search"])
 
 @router.post("/", response_model=SearchResponse)
 async def search(
-    filters: Annotated[SearchFilters, Depends()],
+    filters: Annotated[SearchFilters, Query()],
     service: SearchService = Depends(get_search_service),
 ):
     """
@@ -33,7 +33,11 @@ async def search(
     Intentionally unauthenticated: the site is publicly readable and search only
     returns current, confirmed revisions (same visibility as the public list endpoints).
 
-    Performs full-text search with relevance ranking across:
+    Every query word is required, in any order, whatever the case, accents or hyphens.
+    Sources and relations are also searched by the other recorded names of a concept
+    that the query names in full; `equivalents` lists the names used.
+
+    Relevance ranking covers:
     - **Entities**: slug, summary, terms/aliases
     - **Sources**: title, authors, origin
     - **Relations**: kind, notes
@@ -58,13 +62,14 @@ async def search(
     POST /api/search?query=paracetamol&types=entity&types=source&limit=10
     ```
     """
+    equivalents = await service.find_equivalents(filters.query)
     (
         results,
         total,
         entity_count,
         source_count,
         relation_count,
-    ) = await service.search(filters)
+    ) = await service.search(filters, equivalents)
 
     return SearchResponse(
         query=filters.query,
@@ -75,12 +80,13 @@ async def search(
         entity_count=entity_count,
         source_count=source_count,
         relation_count=relation_count,
+        equivalents=equivalents,
     )
 
 
 @router.post("/suggestions", response_model=SearchSuggestionsResponse)
 async def get_suggestions(
-    request: Annotated[SearchSuggestionRequest, Depends()],
+    request: Annotated[SearchSuggestionRequest, Query()],
     service: SearchService = Depends(get_search_service),
 ):
     """
@@ -88,11 +94,12 @@ async def get_suggestions(
 
     Intentionally unauthenticated (public read access, confirmed revisions only).
 
-    Provides fast typeahead suggestions based on prefix matching:
-    - **Entities**: Matches entity slugs starting with the query
-    - **Sources**: Matches source titles starting with the query
+    Provides fast typeahead suggestions. Every typed word must start a word of:
+    - **Entities**: the slug or a recorded term
+    - **Sources**: the title
 
     Suggestions are ordered by:
+    - Labels starting with the whole query first
     - Entities: Alphabetically by slug
     - Sources: By year (descending), then title
 

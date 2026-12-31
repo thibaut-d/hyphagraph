@@ -1331,6 +1331,7 @@
   "search": {
     "keywords": "Mots-clés sans nom ni détail identifiant.",
     "tryQuestions": "Chercher ces mots dans les questions de consultation",
+    "also_searched": "« {{term}} », recherché aussi dans les publications et relations comme : {{names}}",
     "tryCorpus": "Chercher ces mots dans les articles, concepts et relations",
     "title": "Recherche",
     "placeholder": "Rechercher des entités, publications, preuves...",
