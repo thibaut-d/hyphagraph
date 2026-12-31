@@ -35,19 +35,20 @@ Quelques notices ont été vérifiées à la main, équipe et sujet à l'appui.
 
 ## Fichiers
 
-- `register.csv` : 1 895 notices retenues, avec le motif d'attribution. `state` vaut
-  `created` (1 792) ou `existing` (103, déjà sur le site et laissées intactes).
-- `excluded.csv` : 1 738 notices écartées car hors douleur, sans auteur membre, ou homonymes
+- `register.csv` : 1 901 notices retenues, avec le motif d'attribution. `state` vaut
+  `created` (1 798) ou `existing` (103, déjà sur le site et laissées intactes). Quatre lignes
+  portent une double attribution Eschalier|Caussade.
+- `excluded.csv` : 1 789 notices écartées car hors douleur, sans auteur membre, ou homonymes
   tranchés contre l'appartenance.
-- `undecided.csv` : 686 notices homonymes non tranchées, donc non importées. Cinq d'entre elles
+- `undecided.csv` : 625 notices homonymes non tranchées, donc non importées. Cinq d'entre elles
   sont déjà sur le site au nom d'un autre membre coauteur (8764329, 9535995, 11531168, 11770008
   sous Eschalier ; 11166472 sous Bouhassira et Attal) : seul le crédit reste ouvert, pas le contenu.
 - `people.csv` : les 56 personnes, leur cercle et leur volume retenu.
 - `deferrals.csv` : une ligne par source à résumé (1 602), avec le lot de rédaction, le nombre
   de relations retenues et, pour chaque résultat laissé hors du graphe, son motif. 223 sources
   n'ont donné aucune relation : protocoles, revues narratives, consensus sans recommandation
-  chiffrée, articles de méthode et lettres de chimie. Les lots `g57` (FA-4) et `g58` (FA-5)
-  ajoutent 5 et 3 lignes. Les contradictions chiffrées rencontrées
+  chiffrée, articles de méthode et lettres de chimie. Les lots `g57` (FA-4), `g58` (FA-5) et
+  `g59` (FA-6) ajoutent 5, 3 et 6 lignes. Les contradictions chiffrées rencontrées
   dans les sources y figurent aussi, avec leurs valeurs concurrentes.
 
 ## FA-4 · homonymes douleur tranchés, 30 décembre 2026
@@ -71,7 +72,26 @@ sur les affiliations et les coauteurs imprimés dans PubMed, et sur l'ORCID quan
   autrichiennes signées Kühn), les quatre notices Joly (néphrologie à Necker et Synthélabo, alors
   que le membre exerce au Centre Jean Perrin de Clermont-Ferrand), les trois notices Picard
   (Université de Montréal, Phytronix Québec) et la notice Duclos de 1968.
-- **18 restent indécises** : notices anciennes dont PubMed n'imprime ni prénom complet ni
+- **FA-6, 31 décembre** : passe sur le cercle `membre`, où le périmètre est *toutes* les
+  publications et pas seulement celles sur la douleur. Les 67 notices indécises de ce cercle ont
+  été tranchées à 61. **10 retenues pour François Caussade** : 6 importées (7628824, 7954914,
+  8057285, 8098641, 8487256, 9031754), toutes aux Laboratoires UPSA ou chez Carpibem à
+  Rueil-Malmaison, affiliation prouvée par les trois notices retenues en FA-5 ; et 4 déjà au
+  registre sous Eschalier (8764329, 9535995, 11531168, 11770008), dont la ligne porte désormais
+  l'attribution double. **51 écartées** : les 23 notices Van Landeghem (A. A. van Landeghem,
+  chimie clinique aux Pays-Bas de 1981 à 1999 ; A. Van Landeghem, imagerie à Gand de 2010 à 2013),
+  les 20 notices Tixier (L. Tixier, pédiatrie parisienne de 1946 à 1963 ; L. Tixier,
+  anatomopathologie à Clermont-Ferrand et Lyon), les 3 notices Chausse (P. Chausse, LAPSCO et
+  météorologie physique), les 4 notices Ducki (S. Ducki, hygiène hospitalière à Nancy puis
+  Grenoble) et 20800217 (R. Eschalier, cardiologie à Vichy). Lionel Tixier, Patrice Chausse et
+  Alban Van Landeghem n'ont aucune publication sous leur patronyme, ce qui rend l'identification
+  d'une autre personne décisive. **6 notices de membres restent indécises** : les deux notices
+  Eschalier sans affiliation ni coauteur partagé (7194072 en 1980, 21549908 en 2011 ; vérifié,
+  aucune autre cosignature avec Perriot, Gachon ou Payard dans PubMed) et les quatre notices
+  Bouhassira du laboratoire de Steriade à l'Université Laval (1988-1990) : le même initiale et un
+  champ voisin, mais ses notices prouvées de ces années sont toutes à l'INSERM U161 à Paris avec
+  Le Bars et Villanueva, sans coauteur commun. Non forcées dans un sens ou dans l'autre.
+- **18 restaient indécises après FA-5** : notices anciennes dont PubMed n'imprime ni prénom complet ni
   affiliation et dont aucun coauteur n'est partagé, par exemple les deux notices Bockaert de 1987
   et 1990, vraisemblablement les siennes au vu du sujet et des équipes, mais sans preuve au sens
   de la règle.
