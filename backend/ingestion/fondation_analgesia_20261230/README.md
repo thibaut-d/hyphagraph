@@ -35,20 +35,23 @@ Quelques notices ont été vérifiées à la main, équipe et sujet à l'appui.
 
 ## Fichiers
 
-- `register.csv` : 1 901 notices retenues, avec le motif d'attribution. `state` vaut
-  `created` (1 798) ou `existing` (103, déjà sur le site et laissées intactes). Quatre lignes
-  portent une double attribution Eschalier|Caussade.
-- `excluded.csv` : 1 789 notices écartées car hors douleur, sans auteur membre, ou homonymes
+- `register.csv` : 1 905 notices retenues, avec le motif d'attribution. `state` vaut
+  `created` (1 802) ou `existing` (103, déjà sur le site et laissées intactes). Quatre lignes
+  portent une double attribution Eschalier|Caussade et une cinquième (11166472) porte
+  Bouhassira|Attal|Benhaiem.
+- `excluded.csv` : 1 794 notices écartées car hors douleur, sans auteur membre, ou homonymes
   tranchés contre l'appartenance.
-- `undecided.csv` : 625 notices homonymes non tranchées, donc non importées. Cinq d'entre elles
-  sont déjà sur le site au nom d'un autre membre coauteur (8764329, 9535995, 11531168, 11770008
-  sous Eschalier ; 11166472 sous Bouhassira et Attal) : seul le crédit reste ouvert, pas le contenu.
+- `undecided.csv` : 615 notices homonymes non tranchées, donc non importées. 607 d'entre elles
+  échouent au test douleur enregistré et sortent donc du périmètre de leur cercle
+  (conseil, lauréats, experts cités), quelle que soit l'identité : leur sort ne changera pas.
+  Restent 6 notices du cercle `membre`, où le périmètre est toutes les publications (FA-6), et
+  2 notices douleur de lauréats ou d'experts cités (FA-7).
 - `people.csv` : les 56 personnes, leur cercle et leur volume retenu.
 - `deferrals.csv` : une ligne par source à résumé (1 602), avec le lot de rédaction, le nombre
   de relations retenues et, pour chaque résultat laissé hors du graphe, son motif. 223 sources
   n'ont donné aucune relation : protocoles, revues narratives, consensus sans recommandation
-  chiffrée, articles de méthode et lettres de chimie. Les lots `g57` (FA-4), `g58` (FA-5) et
-  `g59` (FA-6) ajoutent 5, 3 et 6 lignes. Les contradictions chiffrées rencontrées
+  chiffrée, articles de méthode et lettres de chimie. Les lots `g57` (FA-4), `g58` (FA-5),
+  `g59` (FA-6) et `g60` (FA-7) ajoutent 5, 3, 6 et 4 lignes. Les contradictions chiffrées rencontrées
   dans les sources y figurent aussi, avec leurs valeurs concurrentes.
 
 ## FA-4 · homonymes douleur tranchés, 30 décembre 2026
@@ -91,10 +94,23 @@ sur les affiliations et les coauteurs imprimés dans PubMed, et sur l'ORCID quan
   Bouhassira du laboratoire de Steriade à l'Université Laval (1988-1990) : le même initiale et un
   champ voisin, mais ses notices prouvées de ces années sont toutes à l'INSERM U161 à Paris avec
   Le Bars et Villanueva, sans coauteur commun. Non forcées dans un sens ou dans l'autre.
-- **18 restaient indécises après FA-5** : notices anciennes dont PubMed n'imprime ni prénom complet ni
-  affiliation et dont aucun coauteur n'est partagé, par exemple les deux notices Bockaert de 1987
-  et 1990, vraisemblablement les siennes au vu du sujet et des équipes, mais sans preuve au sens
-  de la règle.
+- **FA-7, 31 décembre** : passe sur les 12 notices indécises des cercles `laureat` et `cite` qui
+  passent le test douleur enregistré. **5 retenues** : 16098664 et 19117776 (Marie Besson, pendant
+  sa bourse à la Pain Clinic du Bristol Royal Infirmary, étape de parcours confirmée par l'UNIGE
+  et l'EACPT ; la seconde par les coauteurs Pickering, Chizh et Brook), 2118945 et 2825909
+  (Joël Bockaert : Homburger cosigne 48 de ses notices et Premont 17, tous deux sur la première ;
+  la seconde est montpelliéraine, sur l'adénylate cyclase, et PubMed ne connaît aucun autre
+  Bockaert J), et 11166472, déjà sur le site sous Bouhassira et Attal, dont la ligne porte
+  désormais Benhaiem : PubMed ne compte que deux notices Benhaiem JM, toutes deux sur l'hypnose
+  clinique, et l'affiliation imprimée est le centre de la douleur d'Ambroise-Paré où il est
+  praticien attaché. **5 écartées** : 10672625 (Philip Kuhn, historien de la psychanalyse),
+  16001069 (Morgane Besson, Institut Pasteur) et les trois notices de radiologie tourangelle
+  signées M. Besson. **2 laissées indécises** : 10967647, note suisse isolée sur la fibromyalgie,
+  et 10740050, notice d'ophtalmologie pédiatrique parisienne, faute d'avoir pu identifier
+  positivement une autre personne.
+- **Attributions partagées propagées en base** : les cinq notices déjà importées sous un autre
+  patronyme (8764329, 9535995, 11531168, 11770008, 11166472) portent maintenant le second nom
+  dans `collection_people` de leur révision de source, et non plus seulement dans ce registre.
 
 Couverture : les 54 patronymes ont été recomptés contre PubMed (`Nom I[au]`). Les écarts sont des
 homonymes que la collecte n'avait pas à retenir ; aucune publication d'un membre identifié ne
