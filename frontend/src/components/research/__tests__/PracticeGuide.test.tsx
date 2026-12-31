@@ -137,8 +137,24 @@ describe('Clinical decisions', () => {
         }
       }
     }
-    expect(seen.size).toBe(42);
+    expect(seen.size).toBe(97);
     expect(seen).toEqual(new Set(Object.keys(resultLinks)));
+  });
+  it.each(['fr', 'en'] as const)('does not pool CBD and THC arms or cross indications in %s', (lang) => {
+    const fr = lang === 'fr';
+    const study = (term: string) => searchIds(term, lang).filter((id) =>
+      readings.some((card) => card.id === id && card.results?.length));
+    expect(study('dronabinol Parkinson')).toEqual([]);
+    expect(study('nabilone Parkinson')).toEqual(['chronic-pain-nabilone-parkinson']);
+    expect(study(fr ? 'CBD pur Dravet' : 'CBD alone Dravet'))
+      .toEqual(['chronic-pain-cannabis-dravet-tolerability']);
+    expect(study('THC CBD Dravet')).toEqual([]);
+    expect(study(fr ? 'CBD seul autisme' : 'CBD alone autism')).toEqual([]);
+    expect(study(fr ? 'CBD THC autisme' : 'CBD THC autism'))
+      .toEqual(['chronic-pain-cannabis-autism-behaviour']);
+    const dominant = 'chronic-pain-cannabis-older-adults-extracts';
+    expect(study('CBD dominant')).toContain(dominant);
+    expect(study(fr ? 'CBD seul' : 'CBD only')).not.toContain(dominant);
   });
   it.each(['fr', 'en'] as const)('shows both nabilone comparators and links to distinct results in %s', async (lang) => {
     const card = readings.find((c) => c.id === 'chronic-pain-nabilone-comparator')!;
@@ -470,10 +486,13 @@ describe('Clinical decisions', () => {
     const medical = fr ? 'cannabis médical' : 'medical cannabis';
     expect(searchIds(medical, lang).sort()).toEqual([
       'chronic-pain-cannabis-access',
+      'chronic-pain-cannabis-epilepsy-quality',
+      'chronic-pain-cannabis-insomnia-anxiety',
       'chronic-pain-cannabis-international',
       'chronic-pain-cannabis-label',
       'chronic-pain-cannabis-monitoring',
       'chronic-pain-cannabis-opioid-reduction',
+      'chronic-pain-cannabis-women-cardiovascular',
       'chronic-pain-medical-cannabis',
       'fibromyalgia-cannabis-thc',
     ]);
@@ -542,14 +561,16 @@ describe('Clinical decisions', () => {
     for (const theme of ['', 'chronic-pain']) {
       const condition = fr ? 'SEP' : 'MS';
       const spasticity = 'chronic-pain-dronabinol-spasticity';
-      expect(searchIds('THC ' + condition, lang, theme)).toEqual([ms, spasticity, countries]);
-      expect(searchIds(condition + ' THC/CBD', lang, theme)).toEqual([ms, spasticity, countries]);
-      expect(searchIds('CBD ' + condition, lang, theme)).toEqual([ms, countries]);
-      expect(searchIds(fr ? 'CBD seul SEP' : 'CBD alone MS', lang, theme)).toEqual([]);
-      expect(searchIds(fr ? 'CBD sans THC SEP' : 'MS CBD without THC', lang, theme)).toEqual([]);
+      // Hansen reports the global comparison of all four arms, including CBD alone.
+      const global = 'chronic-pain-cannabis-ms-cord-impression';
+      expect(searchIds('THC ' + condition, lang, theme)).toEqual([ms, spasticity, global, countries]);
+      expect(searchIds(condition + ' THC/CBD', lang, theme)).toEqual([ms, spasticity, global, countries]);
+      expect(searchIds('CBD ' + condition, lang, theme)).toEqual([ms, global, countries]);
+      expect(searchIds(fr ? 'CBD seul SEP' : 'CBD alone MS', lang, theme)).toEqual([global]);
+      expect(searchIds(fr ? 'CBD sans THC SEP' : 'MS CBD without THC', lang, theme)).toEqual([global]);
       expect(searchIds('cannabis USA', lang, theme)).toEqual([countries]);
       expect(searchIds(fr ? 'THC douleur neuropathique' : 'THC neuropathic pain', lang, theme))
-        .toEqual(['chronic-pain-medical-cannabis', safety]);
+        .toEqual(['chronic-pain-medical-cannabis', safety, global]);
       expect(searchIds(fr ? 'cannabis spasticité' : 'cannabis spasticity', lang, theme))
         .toEqual([ms, spasticity, countries]);
       expect(searchIds(fr ? 'accès cannabis médical' : 'medical cannabis access', lang, theme)[0])
@@ -1120,7 +1141,8 @@ describe('Clinical decisions', () => {
     const disease = lang === 'fr' ? 'SEP' : 'MS';
     const id = 'chronic-pain-cannabis-spasticity-ms';
     // The country comparison also covers MS spasticity in England and Spain.
-    const matches = [id, 'chronic-pain-dronabinol-spasticity', 'chronic-pain-cannabis-international'];
+    const matches = [id, 'chronic-pain-dronabinol-spasticity', 'chronic-pain-cannabis-ms-cord-impression',
+      'chronic-pain-cannabis-international'];
     expect(searchIds('cannabis ' + disease, lang)).toEqual(matches);
     expect(searchIds(disease + ' cannabis', lang, 'chronic-pain')).toEqual(matches);
     expect(searchIds('cannabis ' + disease, lang, 'fibromyalgia')).toEqual([]);
@@ -1287,8 +1309,14 @@ describe('Clinical decisions', () => {
         'chronic-pain-methadone-benzodiazepine',
       ]);
       expect(searchIds('éviter un surdosage', 'fr', theme)[0]).toBe('chronic-pain-child-tramadol-drops');
-      expect(searchIds('cannabis réduire opioïde', 'fr', theme))
-        .toEqual(['chronic-pain-cannabis-opioid-reduction']);
+      // The direct dose question stays first. The review also addresses
+      // why a change in symptom scores cannot establish opioid sparing.
+      expect(searchIds('cannabis réduire opioïde', 'fr', theme)).toEqual([
+        'chronic-pain-cannabis-opioid-reduction',
+        'chronic-pain-nabilone-dependence',
+      ]);
+      expect(readings.find((c) => c.id === 'chronic-pain-nabilone-dependence')?.caution.fr)
+        .toContain('ne prouve ni une abstinence durable ni la possibilité de réduire un traitement opioïde');
     }
   });
 
@@ -1362,7 +1390,8 @@ describe('Clinical decisions', () => {
       expect(match(fr ? 'codéine enfant' : 'codeine child')).toEqual([ingestion, apnoea]);
       expect(match('codeine childbearing')).toEqual([]);
       expect(match(fr ? 'agitation démence' : 'dementia agitation'))
-        .toEqual(['chronic-pain-dementia-agitation', 'chronic-pain-nabilone-parkinson']);
+        .toEqual(['chronic-pain-dementia-agitation', 'chronic-pain-nabilone-parkinson',
+          'chronic-pain-cannabis-dementia-observed-pain']);
       expect(match(fr ? 'eDOL résultats' : 'eDOL results')).toEqual(['chronic-pain-edol-review']);
       expect(match(fr ? 'eDOL utilité' : 'eDOL usefulness')).toEqual(['chronic-pain-edol-review']);
     }

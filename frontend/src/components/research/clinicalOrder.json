@@ -467,7 +467,18 @@
     "chronic-pain-dronabinol-nausea",
     "chronic-pain-dronabinol-appetite",
     "chronic-pain-cbd-sleep",
-    "chronic-pain-cannabinoids-adverse-events"
+    "chronic-pain-cannabinoids-adverse-events",
+    "chronic-pain-cannabis-pain-routes",
+    "chronic-pain-cannabis-advanced-cancer-confusion",
+    "chronic-pain-cannabis-ms-cord-impression",
+    "chronic-pain-cannabis-opioids-function",
+    "chronic-pain-cannabis-insomnia-lab",
+    "chronic-pain-cannabis-dravet-tolerability",
+    "chronic-pain-cannabis-chemotherapy-rescue",
+    "chronic-pain-cannabis-women-cardiovascular",
+    "chronic-pain-cannabis-insomnia-anxiety",
+    "chronic-pain-cannabis-older-adults-extracts",
+    "chronic-pain-cannabis-cancer-global-impression"
   ],
   "specialist": [
     "fibromyalgia-exercise-water",
@@ -495,6 +506,11 @@
     "bowel-dronabinol-ibs",
     "chronic-pain-nabilone-parkinson",
     "chronic-pain-cbd-anxiety",
-    "chronic-pain-nabilone-dependence"
+    "chronic-pain-nabilone-dependence",
+    "chronic-pain-cannabis-alzheimer-agitation",
+    "chronic-pain-cannabis-autism-behaviour",
+    "chronic-pain-cannabis-epilepsy-quality",
+    "chronic-pain-cannabis-glaucoma-blood-flow",
+    "chronic-pain-cannabis-dementia-observed-pain"
   ]
 }

@@ -23843,6 +23843,1973 @@
       ],
       "date": "2026-12-31",
       "revision": "fac6a9f7ae5bebf2f8bd9b39559f8455f9e6622c2159a0b504d9d1bbb76a9fa8"
+    },
+    {
+      "id": "chronic-pain-cannabis-pain-routes",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique. Le soulagement sous cannabis dépend-il de la voie d’administration ?",
+        "en": "In chronic pain, does relief from cannabis depend on how it is taken?"
+      },
+      "answer": {
+        "fr": "Des essais chez l’adulte suggèrent un soulagement avec le mélange THC et CBD en spray ou sous la langue, par rapport au placebo. Ces analyses par sous-groupes ne permettent pas de choisir entre les deux voies.",
+        "en": "Trials in adults suggest pain relief with a THC and CBD combination given by spray or under the tongue compared with placebo. These subgroup analyses cannot tell us which route to choose."
+      },
+      "action": {
+        "fr": "Pour le THC oral, le soulagement reste incertain et les nausées sont plus fréquentes que sous placebo. Le risque relatif est de 1,91, avec un intervalle de confiance à 95 % de 1,06 à 3,44.",
+        "en": "For oral THC, pain relief remains uncertain and nausea was more common than with placebo. The relative risk was 1.91, with a 95% confidence interval of 1.06 to 3.44."
+      },
+      "caution": {
+        "fr": "La synthèse ne montre pas de gain clair de capacités physiques sous THC, ni de mieux-être émotionnel sous THC ou THC et CBD. La confiance dans ces résultats est très faible.",
+        "en": "The review found no clear improvement in physical functioning with THC or emotional functioning with THC or THC plus CBD. Certainty for these outcomes was very low."
+      },
+      "sources": [
+        {
+          "title": "Zhao · Frontiers in Pharmacology · PMID 43047344",
+          "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1895235/full",
+          "edition": "2026",
+          "locator": {
+            "fr": "Méta-analyse en réseau, § 3.4.3 et 3.4.4, fonctionnement physique et émotionnel. § 3.6.2, douleur et nausées par voie, comparaisons au placebo.",
+            "en": "Network meta-analysis, sections 3.4.3 and 3.4.4, physical and emotional functioning. Section 3.6.2, pain relief and nausea by route versus placebo."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "43047344",
+          "sourceId": "f3c5f3ef-c3bf-4a96-823b-ab7a46936d62",
+          "relationId": "5e7463be-f40a-49d3-93dd-705d282f55a6",
+          "sourceRevision": "14cdf8d4-e3d4-40b6-ab10-e4b8564422f0",
+          "relationRevision": "f6c627d7-9153-4616-8028-37a5ddc558b0",
+          "formulation": "thc",
+          "product": {
+            "fr": "THC",
+            "en": "THC"
+          },
+          "outcome": {
+            "fr": "Capacités physiques",
+            "en": "Physical functioning"
+          },
+          "comparison": {
+            "fr": "Placebo · douleur chronique · estimation en réseau",
+            "en": "Placebo · chronic pain · network estimate"
+          },
+          "interpretation": {
+            "fr": "Amélioration incertaine. Confiance très faible.",
+            "en": "Improvement uncertain. Very low certainty."
+          },
+          "statistic": "SMD = 0.09, 95% CI: -0.10 to 0.29"
+        },
+        {
+          "pmid": "43047344",
+          "sourceId": "f3c5f3ef-c3bf-4a96-823b-ab7a46936d62",
+          "relationId": "018e766f-f654-4342-b448-a49e3e95958f",
+          "sourceRevision": "14cdf8d4-e3d4-40b6-ab10-e4b8564422f0",
+          "relationRevision": "1063cec5-dcf1-441b-a005-a64ef9d5a0f4",
+          "formulation": "thc",
+          "product": {
+            "fr": "THC",
+            "en": "THC"
+          },
+          "outcome": {
+            "fr": "Bien-être émotionnel",
+            "en": "Emotional functioning"
+          },
+          "comparison": {
+            "fr": "Placebo · douleur chronique · estimation en réseau",
+            "en": "Placebo · chronic pain · network estimate"
+          },
+          "interpretation": {
+            "fr": "Amélioration incertaine. Confiance très faible.",
+            "en": "Improvement uncertain. Very low certainty."
+          },
+          "statistic": "SMD = 0.12, 95% CI: -0.08 to 0.31"
+        },
+        {
+          "pmid": "43047344",
+          "sourceId": "f3c5f3ef-c3bf-4a96-823b-ab7a46936d62",
+          "relationId": "7ea29cab-2a59-4780-8025-4d6b077b0fca",
+          "sourceRevision": "14cdf8d4-e3d4-40b6-ab10-e4b8564422f0",
+          "relationRevision": "412bc728-f773-4286-ae2e-7b1d334e6b23",
+          "formulation": "combination",
+          "product": {
+            "fr": "THC + CBD",
+            "en": "THC + CBD"
+          },
+          "outcome": {
+            "fr": "Bien-être émotionnel",
+            "en": "Emotional functioning"
+          },
+          "comparison": {
+            "fr": "Placebo · douleur chronique · estimation en réseau",
+            "en": "Placebo · chronic pain · network estimate"
+          },
+          "interpretation": {
+            "fr": "Amélioration incertaine. Confiance très faible.",
+            "en": "Improvement uncertain. Very low certainty."
+          },
+          "statistic": "SMD = 0.06, 95% CI: -0.08 to 0.20"
+        },
+        {
+          "pmid": "43047344",
+          "sourceId": "f3c5f3ef-c3bf-4a96-823b-ab7a46936d62",
+          "relationId": "0fa0aae3-9c7f-40dc-9c3d-38fdfe6e9cf7",
+          "sourceRevision": "14cdf8d4-e3d4-40b6-ab10-e4b8564422f0",
+          "relationRevision": "afd91ec7-ba03-4178-91a1-72fed538dd34",
+          "formulation": "thc",
+          "product": {
+            "fr": "THC oral",
+            "en": "Oral THC"
+          },
+          "outcome": {
+            "fr": "Soulagement de la douleur",
+            "en": "Pain relief"
+          },
+          "comparison": {
+            "fr": "Placebo · douleur chronique · sous-groupe par voie",
+            "en": "Placebo · chronic pain · subgroup by route"
+          },
+          "interpretation": {
+            "fr": "Soulagement incertain par voie orale.",
+            "en": "Pain relief with oral THC remains uncertain."
+          },
+          "statistic": "SMD = -0.39, 95% CI: -0.87 to 0.09"
+        },
+        {
+          "pmid": "43047344",
+          "sourceId": "f3c5f3ef-c3bf-4a96-823b-ab7a46936d62",
+          "relationId": "4fed848e-7a1f-4e2d-a30e-498bbc54257f",
+          "sourceRevision": "14cdf8d4-e3d4-40b6-ab10-e4b8564422f0",
+          "relationRevision": "a9c1a6b3-001e-46f9-96d4-90ba9e63a1d8",
+          "formulation": "combination",
+          "product": {
+            "fr": "THC + CBD en spray",
+            "en": "THC + CBD spray"
+          },
+          "outcome": {
+            "fr": "Soulagement de la douleur",
+            "en": "Pain relief"
+          },
+          "comparison": {
+            "fr": "Placebo · douleur chronique · sous-groupe par voie",
+            "en": "Placebo · chronic pain · subgroup by route"
+          },
+          "interpretation": {
+            "fr": "Signal de soulagement face au placebo. Les voies ne sont pas comparées entre elles.",
+            "en": "Possible relief versus placebo. Routes were not compared head to head."
+          },
+          "statistic": "SMD = -0.25, 95% CI: -0.47 to -0.03"
+        },
+        {
+          "pmid": "43047344",
+          "sourceId": "f3c5f3ef-c3bf-4a96-823b-ab7a46936d62",
+          "relationId": "4b86e974-952e-4ff0-8d39-5330a8e72248",
+          "sourceRevision": "14cdf8d4-e3d4-40b6-ab10-e4b8564422f0",
+          "relationRevision": "d21682b7-f0df-4cdb-b8ca-45467d65544c",
+          "formulation": "combination",
+          "product": {
+            "fr": "THC + CBD sous la langue",
+            "en": "Sublingual THC + CBD"
+          },
+          "outcome": {
+            "fr": "Soulagement de la douleur",
+            "en": "Pain relief"
+          },
+          "comparison": {
+            "fr": "Placebo · douleur chronique · sous-groupe par voie",
+            "en": "Placebo · chronic pain · subgroup by route"
+          },
+          "interpretation": {
+            "fr": "Signal de soulagement face au placebo. Les voies ne sont pas comparées entre elles.",
+            "en": "Possible relief versus placebo. Routes were not compared head to head."
+          },
+          "statistic": "SMD = -0.56, 95% CI: -1.10 to -0.03"
+        },
+        {
+          "pmid": "43047344",
+          "sourceId": "f3c5f3ef-c3bf-4a96-823b-ab7a46936d62",
+          "relationId": "6235a107-cc9f-458f-8817-bddc009a9b8a",
+          "sourceRevision": "14cdf8d4-e3d4-40b6-ab10-e4b8564422f0",
+          "relationRevision": "59091e77-d3e2-4925-94bf-44f416835a73",
+          "formulation": "thc",
+          "product": {
+            "fr": "THC oral",
+            "en": "Oral THC"
+          },
+          "outcome": {
+            "fr": "Risque de nausées",
+            "en": "Risk of nausea"
+          },
+          "comparison": {
+            "fr": "Placebo · douleur chronique · sous-groupe par voie",
+            "en": "Placebo · chronic pain · subgroup by route"
+          },
+          "interpretation": {
+            "fr": "Nausées plus fréquentes sous THC oral.",
+            "en": "Nausea more common with oral THC."
+          },
+          "statistic": "RR = 1.91, 95% CI: 1.06 to 3.44"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "cc948b4e799f1e1bacca423eff8b31372327fe7eac5ef3fa4a68109c8d5055ee"
+    },
+    {
+      "id": "chronic-pain-cannabis-advanced-cancer-confusion",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Cancer avancé. Une huile associant THC et CBD apaise-t-elle l’anxiété et à quels risques expose-t-elle ?",
+        "en": "In advanced cancer, does an oil combining THC and CBD ease anxiety, and what are the risks?"
+      },
+      "answer": {
+        "fr": "Dans un essai de 28 jours, anxiété, dépression et stress ont un peu diminué dans les deux groupes, sans différence démontrée entre huile THC et CBD à parts égales et placebo.",
+        "en": "In a 28-day trial, anxiety, depression and stress eased slightly in both groups. There was no clear difference between oil containing equal parts THC and CBD and placebo."
+      },
+      "action": {
+        "fr": "La confusion a été signalée par 26 personnes sur 69 sous huile active contre 12 sur 72 sous placebo. Un sentiment exagéré de bien-être était aussi plus fréquent (10 sur 69 contre 2 sur 72).",
+        "en": "Confusion was reported by 26 of 69 people receiving the active oil and 12 of 72 receiving placebo. An exaggerated sense of well-being was also more frequent (10 of 69 versus 2 of 72)."
+      },
+      "caution": {
+        "fr": "Les effets nouveaux ou aggravés étaient recherchés à chaque visite. Pour la somnolence, les vertiges, les nausées et l’évolution des doses d’opioïdes, l’essai ne permet pas de conclure à une différence.",
+        "en": "Participants were asked about new or worsening symptoms at each visit. The trial found no clear difference in drowsiness, dizziness, nausea or changes in opioid dose."
+      },
+      "sources": [
+        {
+          "title": "Hardy · Supportive Care in Cancer · PMID 40705150",
+          "url": "https://link.springer.com/article/10.1007/s00520-025-09763-5",
+          "edition": "2025",
+          "locator": {
+            "fr": "Résultats, consommation d’opioïdes et symptômes psychologiques, tableaux supplémentaires 2 et 4. Tableau 3, effets indésirables recherchés pendant l’essai.",
+            "en": "Results, opioid use and psychological symptoms, supplementary tables 2 and 4. Table 3, solicited adverse events across study visits."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "56a00c4b-ab4c-4584-90df-89bd303f6188",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "e187c073-fc34-44d2-bc00-8d03989040c0",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Dose d’opioïde en hausse, stable ou en baisse",
+            "en": "Opioid dose increased, unchanged or decreased"
+          },
+          "comparison": {
+            "fr": "Huile placebo · soins palliatifs dans les deux groupes · 28 jours",
+            "en": "Placebo oil · palliative care in both groups · 28 days"
+          },
+          "interpretation": {
+            "fr": "Pas de différence nette dans la répartition des trois évolutions.",
+            "en": "No clear difference in the proportions with each of the three outcomes."
+          },
+          "statistic": null
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "f3b26525-4977-44e6-89df-2bf66cc53d7b",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "eafc5eb6-f918-41d0-85b0-46dba40b357c",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Symptômes dépressifs (DASS)",
+            "en": "Depressive symptoms (DASS)"
+          },
+          "comparison": {
+            "fr": "Huile placebo · soins palliatifs dans les deux groupes · 28 jours",
+            "en": "Placebo oil · palliative care in both groups · 28 days"
+          },
+          "interpretation": {
+            "fr": "Légère amélioration dans les deux groupes sans écart net entre eux.",
+            "en": "Small improvement in both groups, with no clear difference between them."
+          },
+          "statistic": null
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "17aa6934-52a9-4ec9-b74b-c87d26cbc6b5",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "6138fbef-03da-491d-ae52-23156bb516aa",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Anxiété (DASS)",
+            "en": "Anxiety (DASS)"
+          },
+          "comparison": {
+            "fr": "Huile placebo · soins palliatifs dans les deux groupes · 28 jours",
+            "en": "Placebo oil · palliative care in both groups · 28 days"
+          },
+          "interpretation": {
+            "fr": "Légère amélioration dans les deux groupes sans écart net entre eux.",
+            "en": "Small improvement in both groups, with no clear difference between them."
+          },
+          "statistic": null
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "ef396e61-5616-4311-8c8a-7ca2a42f3971",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "f8877997-02ad-431c-9796-75d16cabbc3b",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Stress (DASS)",
+            "en": "Stress (DASS)"
+          },
+          "comparison": {
+            "fr": "Huile placebo · soins palliatifs dans les deux groupes · 28 jours",
+            "en": "Placebo oil · palliative care in both groups · 28 days"
+          },
+          "interpretation": {
+            "fr": "Légère amélioration dans les deux groupes sans écart net entre eux.",
+            "en": "Small improvement in both groups, with no clear difference between them."
+          },
+          "statistic": null
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "41506419-7575-4255-82ff-4ed3738c89ec",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "79e7fb59-6857-4d91-85ba-f51fc9cdbed6",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "État confusionnel",
+            "en": "Confusion"
+          },
+          "comparison": {
+            "fr": "Huile placebo · cancer avancé · signes nouveaux ou aggravés recherchés à 8 visites de J2 à J28",
+            "en": "Placebo oil · advanced cancer · new or worsening symptoms assessed at 8 visits from day 2 to day 28"
+          },
+          "interpretation": {
+            "fr": "Signalé plus souvent sous huile active.",
+            "en": "Reported more often with the active oil."
+          },
+          "statistic": "26/69 (37.7%) vs 12/72 (16.7%), p = 0.005"
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "3ed19c54-363e-4df2-8dc7-2e6677af00cf",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "50cabb17-4963-4620-b179-afc1159ccecc",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Sentiment exagéré de bien-être",
+            "en": "Exaggerated sense of well-being"
+          },
+          "comparison": {
+            "fr": "Huile placebo · cancer avancé · signes nouveaux ou aggravés recherchés à 8 visites de J2 à J28",
+            "en": "Placebo oil · advanced cancer · new or worsening symptoms assessed at 8 visits from day 2 to day 28"
+          },
+          "interpretation": {
+            "fr": "Signalé plus souvent sous huile active.",
+            "en": "Reported more often with the active oil."
+          },
+          "statistic": "10/69 (14.5%) vs 2/72 (2.8%), p = 0.01"
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "5c3d32e5-8df6-4748-be65-6a38fad4b7d0",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "6ff0a531-c87e-42d5-a91b-5531abe842bc",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Somnolence",
+            "en": "Drowsiness"
+          },
+          "comparison": {
+            "fr": "Huile placebo · cancer avancé · signes nouveaux ou aggravés recherchés à 8 visites de J2 à J28",
+            "en": "Placebo oil · advanced cancer · new or worsening symptoms assessed at 8 visits from day 2 to day 28"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "34/69 (49.3%) vs 28/72 (38.9%), p = 0.21"
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "b198037e-51fe-4a10-a64d-4f278ee09ee0",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "d19a07a7-9a0e-4531-b367-500c5be0c83a",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Vertiges",
+            "en": "Dizziness"
+          },
+          "comparison": {
+            "fr": "Huile placebo · cancer avancé · signes nouveaux ou aggravés recherchés à 8 visites de J2 à J28",
+            "en": "Placebo oil · advanced cancer · new or worsening symptoms assessed at 8 visits from day 2 to day 28"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "25/69 (36.2%) vs 26/72 (36.1%), p = 0.99"
+        },
+        {
+          "pmid": "40705150",
+          "sourceId": "1eb38b7a-5f9f-41c1-843f-1ec985599c23",
+          "relationId": "24184df3-c03a-44a0-b91a-3fbb0e3f6a9a",
+          "sourceRevision": "bb5d55ff-9a96-4a62-9b4d-efc065123804",
+          "relationRevision": "ac3651f5-8876-4abc-abc2-7c93b506f7ef",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD à parts égales",
+            "en": "Equal parts THC and CBD in oil"
+          },
+          "outcome": {
+            "fr": "Nausées",
+            "en": "Nausea"
+          },
+          "comparison": {
+            "fr": "Huile placebo · cancer avancé · signes nouveaux ou aggravés recherchés à 8 visites de J2 à J28",
+            "en": "Placebo oil · advanced cancer · new or worsening symptoms assessed at 8 visits from day 2 to day 28"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "31/69 (44.9%) vs 24/72 (33.3%), p = 0.16"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "55f0afadd082daf25cf6bd82cb75466f0d992c0bfd5a84fb7f4b5ce0b7f8f534"
+    },
+    {
+      "id": "chronic-pain-cannabis-alzheimer-agitation",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Maladie d’Alzheimer en établissement. Le spray de cannabis THC et CBD réduit-il l’agitation ?",
+        "en": "Can a THC and CBD cannabis spray reduce agitation in care home residents with Alzheimer’s disease?"
+      },
+      "answer": {
+        "fr": "L’essai britannique STAND ne l’établit pas. Chez 29 résidents présentant une agitation importante, les scores ont baissé dans les deux groupes, sous nabiximols comme sous placebo.",
+        "en": "The UK STAND trial does not establish this. In 29 residents with substantial agitation, scores fell in both the nabiximols and placebo groups."
+      },
+      "action": {
+        "fr": "À quatre semaines, l’écart ajusté sur l’échelle d’agitation est de +6,77 points sous spray par rapport au placebo. L’intervalle de confiance à 95 % va de −6,71 à +20,25. Il reste compatible avec une amélioration ou une aggravation.",
+        "en": "At four weeks the adjusted difference on the agitation scale was +6.77 points for the spray versus placebo. The 95% confidence interval ranged from −6.71 to +20.25, consistent with either improvement or worsening."
+      },
+      "caution": {
+        "fr": "Pas d’écart net non plus sur les autres symptômes neuropsychiatriques à quatre semaines ni sur l’agitation quatre semaines après l’arrêt. Cet essai testait surtout la faisabilité.",
+        "en": "Other neuropsychiatric symptoms at four weeks and agitation four weeks after stopping showed no clear difference either. This study mainly assessed feasibility."
+      },
+      "sources": [
+        {
+          "title": "Albertyn · Age and Ageing · PMID 40479610",
+          "url": "https://academic.oup.com/ageing/article/54/6/afaf149/8158002",
+          "edition": "2025",
+          "locator": {
+            "fr": "Essai STAND. Tableau 3, lignes CMAI aux semaines 4 et 8 et NPI-NH à la semaine 4. Analyses ajustées de critères secondaires.",
+            "en": "STAND trial. Table 3, CMAI at weeks 4 and 8 and NPI-NH at week 4. Adjusted analyses of secondary outcomes."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "40479610",
+          "sourceId": "808c9573-c7f4-4c8b-a1df-731769d096fd",
+          "relationId": "774d25f3-b771-44d5-b710-660594e8ff57",
+          "sourceRevision": "122042bb-7350-41b6-8190-069a06b1a790",
+          "relationRevision": "c78862ce-721d-43b2-95d5-97f30012e442",
+          "formulation": "combination",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "outcome": {
+            "fr": "Agitation (score CMAI)",
+            "en": "Agitation (CMAI score)"
+          },
+          "comparison": {
+            "fr": "Placebo · 29 résidents · écart ajusté en fin de traitement à 4 semaines",
+            "en": "Placebo · 29 residents · adjusted difference at treatment end, week 4"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "6.77 (95% CI -6.71 to 20.25; Cohen's d = 0.23)"
+        },
+        {
+          "pmid": "40479610",
+          "sourceId": "808c9573-c7f4-4c8b-a1df-731769d096fd",
+          "relationId": "7127fa4a-19a7-4721-831c-9226a4a728b6",
+          "sourceRevision": "122042bb-7350-41b6-8190-069a06b1a790",
+          "relationRevision": "787c71b5-69b8-4436-ad31-48e36c1a83ee",
+          "formulation": "combination",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "outcome": {
+            "fr": "Agitation (score CMAI)",
+            "en": "Agitation (CMAI score)"
+          },
+          "comparison": {
+            "fr": "Placebo · 29 résidents · écart ajusté à 8 semaines, 4 après l’arrêt",
+            "en": "Placebo · 29 residents · adjusted difference at week 8, four weeks after stopping"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "2.43 (95% CI -11.23 to 16.10)"
+        },
+        {
+          "pmid": "40479610",
+          "sourceId": "808c9573-c7f4-4c8b-a1df-731769d096fd",
+          "relationId": "311ff479-c1b8-4f95-858f-9f877ea00edd",
+          "sourceRevision": "122042bb-7350-41b6-8190-069a06b1a790",
+          "relationRevision": "0821dce7-eac9-46ae-8572-71b59d9cac36",
+          "formulation": "combination",
+          "product": {
+            "fr": "Nabiximols (THC + CBD)",
+            "en": "Nabiximols (THC + CBD)"
+          },
+          "outcome": {
+            "fr": "Symptômes neuropsychiatriques (NPI-NH)",
+            "en": "Neuropsychiatric symptoms (NPI-NH)"
+          },
+          "comparison": {
+            "fr": "Placebo · 29 résidents · écart ajusté en fin de traitement à 4 semaines",
+            "en": "Placebo · 29 residents · adjusted difference at treatment end, week 4"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "3.15 (95% CI -9.46 to 15.76)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "b47d609319e49d1571721c6e5c5600ec548a3376eb0993069747434b1fe65139"
+    },
+    {
+      "id": "chronic-pain-cannabis-ms-cord-impression",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Sclérose en plaques ou lésion médullaire. Les patients se sentent-ils globalement mieux sous THC, CBD ou les deux ?",
+        "en": "With multiple sclerosis or spinal cord injury, do patients feel better overall with THC, CBD or both?"
+      },
+      "answer": {
+        "fr": "Après six semaines de traitement, les patients n’ont pas rapporté d’amélioration globale clairement différente selon le groupe. L’essai comparait le THC, le CBD, leur association et un placebo.",
+        "en": "After six weeks of treatment, patients’ overall ratings of change did not differ clearly between groups. The trial compared THC, CBD, their combination and placebo."
+      },
+      "action": {
+        "fr": "Les 134 adultes inclus au Danemark avaient des douleurs neuropathiques, une raideur musculaire involontaire ou les deux. La question portait sur leur ressenti global, au-delà de chacun de ces symptômes.",
+        "en": "The 134 adults enrolled in Denmark had nerve pain, involuntary muscle stiffness or both. This question concerned their overall impression of change beyond each individual symptom."
+      },
+      "caution": {
+        "fr": "La comparaison portait sur les quatre groupes ensemble. Seules 15 personnes avaient une lésion médullaire. Ce résultat ne démontre ni l’équivalence des produits ni un effet propre à cette lésion.",
+        "en": "The analysis tested the four groups together. Only 15 people had a spinal cord injury. This finding establishes neither equivalence between products nor a specific effect in spinal cord injury."
+      },
+      "sources": [
+        {
+          "title": "Hansen · Pharmaceuticals · PMID 37630995",
+          "url": "https://www.mdpi.com/1424-8247/16/8/1079",
+          "edition": "2023",
+          "locator": {
+            "fr": "§ 2.6, critères secondaires. Figure 2, impression globale du patient (PGIC), test de Kruskal-Wallis sur les quatre groupes, p = 0,82. Tableau 1, répartition des diagnostics.",
+            "en": "Section 2.6, secondary outcomes. Figure 2, Patient Global Impression of Change (PGIC), four-group Kruskal–Wallis test, p = 0.82. Table 1, diagnostic groups."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "37630995",
+          "sourceId": "885c2081-b4d8-4032-8a74-0c2badeb8572",
+          "relationId": "52502e16-3bfa-4149-9ea4-83af80a90e92",
+          "sourceRevision": "71d50533-5831-4b96-b4bd-3de830e3e63d",
+          "relationRevision": "7550df32-4ee4-4b23-95ed-dab5e1a54d01",
+          "formulation": "dronabinol",
+          "product": {
+            "fr": "Dronabinol (THC naturel)",
+            "en": "Dronabinol (natural THC)"
+          },
+          "outcome": {
+            "fr": "Impression globale de changement (PGIC)",
+            "en": "Patient Global Impression of Change (PGIC)"
+          },
+          "comparison": {
+            "fr": "THC, CBD, association et placebo · 134 adultes · 6 semaines",
+            "en": "THC, CBD, combination and placebo · 134 adults · 6 weeks"
+          },
+          "interpretation": {
+            "fr": "Pas d’écart net. Même test global pour les quatre groupes (p = 0,82).",
+            "en": "No clear difference. One overall test across all four groups (p = 0.82)."
+          },
+          "statistic": null
+        },
+        {
+          "pmid": "37630995",
+          "sourceId": "885c2081-b4d8-4032-8a74-0c2badeb8572",
+          "relationId": "b331b169-eb15-4af1-ac1b-4b1ff91a8cce",
+          "sourceRevision": "71d50533-5831-4b96-b4bd-3de830e3e63d",
+          "relationRevision": "8ffdcfb7-cb86-4218-b071-051792622106",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD de synthèse",
+            "en": "Synthetic CBD"
+          },
+          "outcome": {
+            "fr": "Impression globale de changement (PGIC)",
+            "en": "Patient Global Impression of Change (PGIC)"
+          },
+          "comparison": {
+            "fr": "THC, CBD, association et placebo · 134 adultes · 6 semaines",
+            "en": "THC, CBD, combination and placebo · 134 adults · 6 weeks"
+          },
+          "interpretation": {
+            "fr": "Pas d’écart net. Même test global pour les quatre groupes (p = 0,82).",
+            "en": "No clear difference. One overall test across all four groups (p = 0.82)."
+          },
+          "statistic": null
+        },
+        {
+          "pmid": "37630995",
+          "sourceId": "885c2081-b4d8-4032-8a74-0c2badeb8572",
+          "relationId": "68560ceb-e29b-496c-acbc-5df83d7f13a7",
+          "sourceRevision": "71d50533-5831-4b96-b4bd-3de830e3e63d",
+          "relationRevision": "8056b52c-6ad0-46c8-9c0d-85bcb564a577",
+          "formulation": "combination",
+          "product": {
+            "fr": "Dronabinol + CBD de synthèse",
+            "en": "Dronabinol + synthetic CBD"
+          },
+          "outcome": {
+            "fr": "Impression globale de changement (PGIC)",
+            "en": "Patient Global Impression of Change (PGIC)"
+          },
+          "comparison": {
+            "fr": "THC, CBD, association et placebo · 134 adultes · 6 semaines",
+            "en": "THC, CBD, combination and placebo · 134 adults · 6 weeks"
+          },
+          "interpretation": {
+            "fr": "Pas d’écart net. Même test global pour les quatre groupes (p = 0,82).",
+            "en": "No clear difference. One overall test across all four groups (p = 0.82)."
+          },
+          "statistic": null
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "77db6f30deb3cde449c6bad43f93730679b23d74682c4bbb842c3ab30bd0f24e"
+    },
+    {
+      "id": "chronic-pain-cannabis-opioids-function",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur cancéreuse sous opioïdes. L’ajout de cannabis permet-il de mieux fonctionner au quotidien ?",
+        "en": "For cancer pain treated with opioids, does adding cannabis improve everyday functioning?"
+      },
+      "answer": {
+        "fr": "Dans une revue sur la douleur chronique, un seul essai a renseigné les capacités physiques et le bien-être émotionnel. L’ajout de cannabis aux opioïdes a probablement peu ou pas modifié ces deux dimensions par rapport au placebo.",
+        "en": "In a chronic pain review, only one trial reported physical functioning and emotional well-being. Adding cannabis to opioids probably made little or no difference to either outcome compared with placebo."
+      },
+      "action": {
+        "fr": "Cet essai de deux semaines concernait 177 personnes avec une douleur liée au cancer. Il comportait trois groupes recevant un extrait associant THC et CBD, un extrait de THC ou un placebo.",
+        "en": "The two-week trial enrolled 177 people with cancer pain. Its three groups received a combined THC and CBD extract, a THC extract or placebo."
+      },
+      "caution": {
+        "fr": "La confiance dans ces résultats est modérée. Ils ne permettent pas de prédire une reprise d’activité à long terme ni de conclure pour les douleurs hors cancer.",
+        "en": "Certainty was moderate. These findings do not predict long-term return to activity or establish what happens in pain unrelated to cancer."
+      },
+      "sources": [
+        {
+          "title": "Noori · BMJ Open · PMID 34321302",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8319983/",
+          "edition": "2021",
+          "locator": {
+            "fr": "Résultats, « Other reported outcomes » et tableaux supplémentaires 9 et 10. Tableau des essais randomisés, ligne Johnson 2010, référence 44.",
+            "en": "Results, “Other reported outcomes” and supplementary tables 9 and 10. Randomised trial characteristics, Johnson 2010, reference 44."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "34321302",
+          "sourceId": "488077e4-c155-4db5-84c2-ba4858d6004f",
+          "relationId": "931a3752-f8f6-4fa2-85dc-a144d714ce57",
+          "sourceRevision": "55b2e9d7-bd80-4468-b1aa-ad61a08c968f",
+          "relationRevision": "04c1330c-3401-4284-9ec7-149579e16139",
+          "formulation": "unspecified",
+          "product": {
+            "fr": "Ajout de cannabis aux opioïdes (bras THC et bras THC + CBD)",
+            "en": "Cannabis added to opioids (THC and THC + CBD arms)"
+          },
+          "outcome": {
+            "fr": "Capacités physiques",
+            "en": "Physical functioning"
+          },
+          "comparison": {
+            "fr": "Opioïdes et placebo · douleur cancéreuse · un essai de 2 semaines",
+            "en": "Opioids and placebo · cancer pain · one 2-week trial"
+          },
+          "interpretation": {
+            "fr": "Probablement peu ou pas de changement. Confiance modérée.",
+            "en": "Probably little or no change. Moderate certainty."
+          },
+          "statistic": null
+        },
+        {
+          "pmid": "34321302",
+          "sourceId": "488077e4-c155-4db5-84c2-ba4858d6004f",
+          "relationId": "6b5292e2-e696-4ad1-907c-7d60865e36a1",
+          "sourceRevision": "55b2e9d7-bd80-4468-b1aa-ad61a08c968f",
+          "relationRevision": "fe1aea9a-e614-4af8-ba1b-afb8bf921922",
+          "formulation": "unspecified",
+          "product": {
+            "fr": "Ajout de cannabis aux opioïdes (bras THC et bras THC + CBD)",
+            "en": "Cannabis added to opioids (THC and THC + CBD arms)"
+          },
+          "outcome": {
+            "fr": "Bien-être émotionnel",
+            "en": "Emotional functioning"
+          },
+          "comparison": {
+            "fr": "Opioïdes et placebo · douleur cancéreuse · un essai de 2 semaines",
+            "en": "Opioids and placebo · cancer pain · one 2-week trial"
+          },
+          "interpretation": {
+            "fr": "Probablement peu ou pas de changement. Confiance modérée.",
+            "en": "Probably little or no change. Moderate certainty."
+          },
+          "statistic": null
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "ca16ccc022c1060680e97e1a873a1ea6952e4d7888a79fbd7c8735b728317ae0"
+    },
+    {
+      "id": "chronic-pain-cannabis-autism-behaviour",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Autisme. Un mélange de CBD et de THC purifiés réduit-il les comportements perturbateurs ?",
+        "en": "In autism, does a mixture of purified CBD and THC reduce disruptive behaviour?"
+      },
+      "answer": {
+        "fr": "Après douze semaines, le clinicien a jugé le comportement nettement ou très nettement amélioré chez 38 % des 45 participants sous mélange et 21 % des 47 sous placebo. Cet écart reste incertain (p = 0,08).",
+        "en": "After twelve weeks, clinicians rated behaviour as much or very much improved in 38% of 45 participants receiving the mixture and 21% of 47 on placebo. This difference remains uncertain (p = 0.08)."
+      },
+      "action": {
+        "fr": "Les questionnaires sur les difficultés à la maison, les interactions sociales et le stress des parents ne montrent pas non plus de différence nette entre ces deux groupes.",
+        "en": "Questionnaires on difficulties at home, social responsiveness and parental stress also showed no clear difference between these two groups."
+      },
+      "caution": {
+        "fr": "Les participants avaient de 5 à 21 ans. Le mélange contenait vingt parts de CBD pour une de THC. L’extrait de plante entière constituait un autre groupe de l’essai.",
+        "en": "Participants were aged 5 to 21. The mixture contained twenty parts CBD to one part THC. A separate trial group received a whole-plant extract."
+      },
+      "sources": [
+        {
+          "title": "Aran · Molecular Autism · PMID 33536055",
+          "url": "https://link.springer.com/article/10.1186/s13229-021-00420-2",
+          "edition": "2021",
+          "locator": {
+            "fr": "Résultats de la première période, impression clinique globale (CGI-I), figure 3. Tableau 4, colonne cannabinoïdes purifiés contre placebo, lignes HSQ-ASD, SRS-2 et APSI.",
+            "en": "First-period results, clinician global impression (CGI-I), Figure 3. Table 4, pure cannabinoids versus placebo column, HSQ-ASD, SRS-2 and APSI rows."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "33536055",
+          "sourceId": "9189efdd-af57-401a-a15a-ea4a0e351304",
+          "relationId": "f6f3ea5c-fb85-4928-9d28-847a09394fe3",
+          "sourceRevision": "020dd950-4f6a-4b7f-bd9b-916f77cdf086",
+          "relationRevision": "2c0d3f91-8f6f-4967-93ef-847e62009177",
+          "formulation": "combination",
+          "product": {
+            "fr": "CBD + THC purifiés (20 pour 1)",
+            "en": "Purified CBD + THC (20 to 1)"
+          },
+          "outcome": {
+            "fr": "Comportement nettement ou très nettement amélioré (CGI-I)",
+            "en": "Behaviour rated much or very much improved (CGI-I)"
+          },
+          "comparison": {
+            "fr": "Placebo · autisme · première période de 12 semaines",
+            "en": "Placebo · autism · first 12-week period"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "38% of 45 vs 21% of 47, p = 0.08"
+        },
+        {
+          "pmid": "33536055",
+          "sourceId": "9189efdd-af57-401a-a15a-ea4a0e351304",
+          "relationId": "06d2ee26-1a41-4a3b-915e-92aad3e573c4",
+          "sourceRevision": "020dd950-4f6a-4b7f-bd9b-916f77cdf086",
+          "relationRevision": "67db7b64-cca5-4222-83fd-b5c4dace1fd5",
+          "formulation": "combination",
+          "product": {
+            "fr": "CBD + THC purifiés (20 pour 1)",
+            "en": "Purified CBD + THC (20 to 1)"
+          },
+          "outcome": {
+            "fr": "Difficultés à la maison (HSQ-ASD), variation médiane",
+            "en": "Problems at home (HSQ-ASD), median change"
+          },
+          "comparison": {
+            "fr": "Placebo · autisme · première période de 12 semaines",
+            "en": "Placebo · autism · first 12-week period"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "-0.7 vs -0.5, p = 0.915"
+        },
+        {
+          "pmid": "33536055",
+          "sourceId": "9189efdd-af57-401a-a15a-ea4a0e351304",
+          "relationId": "a90c907d-3439-43f4-9770-959b6d857414",
+          "sourceRevision": "020dd950-4f6a-4b7f-bd9b-916f77cdf086",
+          "relationRevision": "3a192647-9a1b-4b02-9ecf-e3d16216a1b0",
+          "formulation": "combination",
+          "product": {
+            "fr": "CBD + THC purifiés (20 pour 1)",
+            "en": "Purified CBD + THC (20 to 1)"
+          },
+          "outcome": {
+            "fr": "Réactivité sociale (SRS-2), variation médiane",
+            "en": "Social responsiveness (SRS-2), median change"
+          },
+          "comparison": {
+            "fr": "Placebo · autisme · première période de 12 semaines",
+            "en": "Placebo · autism · first 12-week period"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "-8.2 vs -3.6, p = 0.801"
+        },
+        {
+          "pmid": "33536055",
+          "sourceId": "9189efdd-af57-401a-a15a-ea4a0e351304",
+          "relationId": "cfe6f2ed-113d-406c-96e5-6fcf55917332",
+          "sourceRevision": "020dd950-4f6a-4b7f-bd9b-916f77cdf086",
+          "relationRevision": "35b6155a-9d4d-48c0-880e-df9e98300ae6",
+          "formulation": "combination",
+          "product": {
+            "fr": "CBD + THC purifiés (20 pour 1)",
+            "en": "Purified CBD + THC (20 to 1)"
+          },
+          "outcome": {
+            "fr": "Stress parental (APSI), variation médiane",
+            "en": "Parenting stress (APSI), median change"
+          },
+          "comparison": {
+            "fr": "Placebo · autisme · première période de 12 semaines",
+            "en": "Placebo · autism · first 12-week period"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "-4.9 vs -1.5, p = 0.513"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "ea39fcb2d73fc408082c3d80890f7e9f82408189f3ad3f5cd89d860f248072e2"
+    },
+    {
+      "id": "chronic-pain-cannabis-insomnia-lab",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Insomnie. Le sommeil ressenti sous cannabis correspond-il aux enregistrements en laboratoire ?",
+        "en": "In insomnia, do perceived sleep improvements with cannabis match laboratory recordings?"
+      },
+      "answer": {
+        "fr": "Les deux mesures ne concordent pas entièrement. Sous extrait sublingual ZTL-101 associant THC, CBN et CBD, les participants ont décrit moins d’insomnie que sous placebo. En laboratoire, la durée de sommeil n’a pas augmenté de façon démontrée.",
+        "en": "The measures did not fully agree. Participants reported less severe insomnia with ZTL-101, a sublingual extract containing THC, CBN and CBD, than with placebo. Laboratory recordings showed no clear increase in sleep duration."
+      },
+      "action": {
+        "fr": "En moyenne, la durée enregistrée différait de −3,5 minutes, avec un intervalle de confiance à 95 % allant de −38,9 à +31,9 minutes. Les délais d’endormissement, les temps d’éveil nocturne et la part du temps au lit passée à dormir restaient incertains.",
+        "en": "The mean difference in recorded sleep time was −3.5 minutes, with a 95% confidence interval from −38.9 to +31.9 minutes. Differences in time to fall asleep, time awake during the night and the proportion of time in bed spent asleep were also uncertain."
+      },
+      "caution": {
+        "fr": "Seules 23 personnes ont terminé cet essai croisé de deux semaines par période. Chaque méthode mesure un aspect différent du sommeil.",
+        "en": "Only 23 people completed this crossover trial of two weeks per period. The methods capture different aspects of sleep."
+      },
+      "sources": [
+        {
+          "title": "Walsh · Sleep · PMID 34115851",
+          "url": "https://academic.oup.com/sleep/article/44/11/zsab149/6296857",
+          "edition": "2021",
+          "locator": {
+            "fr": "Tableau 2, score d’insomnie ISI, puis résultats « PSG measures ». Polysomnographie, lignes SOL, WASO, TST et SE, distinctes du journal de sommeil et de l’actigraphie.",
+            "en": "Table 2, Insomnia Severity Index, then Results, “PSG measures”. Polysomnography, SOL, WASO, TST and SE, separate from the sleep diary and actigraphy."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "34115851",
+          "sourceId": "e722dea6-cf94-4cb4-846a-bbecb8993d12",
+          "relationId": "b83d7d76-43b5-46b1-8082-3a53714a5e3e",
+          "sourceRevision": "6bca04fb-6a0f-4092-a3db-02094801506d",
+          "relationRevision": "05d476d1-66b8-4524-8aed-c0cf6ca31223",
+          "formulation": "combination",
+          "product": {
+            "fr": "ZTL-101 sous la langue (THC + CBN + CBD)",
+            "en": "Sublingual ZTL-101 (THC + CBN + CBD)"
+          },
+          "outcome": {
+            "fr": "Délai d’endormissement",
+            "en": "Time to fall asleep"
+          },
+          "comparison": {
+            "fr": "Placebo · 2 semaines par période · enregistrement en laboratoire",
+            "en": "Placebo · 2 weeks per period · laboratory recording"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "0.42 min [95% CI -26.4 to 27.3], p = 0.9743"
+        },
+        {
+          "pmid": "34115851",
+          "sourceId": "e722dea6-cf94-4cb4-846a-bbecb8993d12",
+          "relationId": "123d0ed2-12f5-408c-b00f-9c7ef363c4d2",
+          "sourceRevision": "6bca04fb-6a0f-4092-a3db-02094801506d",
+          "relationRevision": "f3a9f354-79b5-421e-b571-a33834bc14d3",
+          "formulation": "combination",
+          "product": {
+            "fr": "ZTL-101 sous la langue (THC + CBN + CBD)",
+            "en": "Sublingual ZTL-101 (THC + CBN + CBD)"
+          },
+          "outcome": {
+            "fr": "Temps éveillé après l’endormissement",
+            "en": "Time awake after sleep onset"
+          },
+          "comparison": {
+            "fr": "Placebo · 2 semaines par période · enregistrement en laboratoire",
+            "en": "Placebo · 2 weeks per period · laboratory recording"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "15.1 min [95% CI -7.9 to 38.1], p = 0.1872"
+        },
+        {
+          "pmid": "34115851",
+          "sourceId": "e722dea6-cf94-4cb4-846a-bbecb8993d12",
+          "relationId": "d4057478-f814-4516-b456-2e6afbceb875",
+          "sourceRevision": "6bca04fb-6a0f-4092-a3db-02094801506d",
+          "relationRevision": "efe91c09-f8a4-45c1-b129-96100084834e",
+          "formulation": "combination",
+          "product": {
+            "fr": "ZTL-101 sous la langue (THC + CBN + CBD)",
+            "en": "Sublingual ZTL-101 (THC + CBN + CBD)"
+          },
+          "outcome": {
+            "fr": "Durée totale du sommeil",
+            "en": "Total sleep time"
+          },
+          "comparison": {
+            "fr": "Placebo · 2 semaines par période · enregistrement en laboratoire",
+            "en": "Placebo · 2 weeks per period · laboratory recording"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "-3.5 min [95% CI -38.9 to 31.9], p = 0.8396"
+        },
+        {
+          "pmid": "34115851",
+          "sourceId": "e722dea6-cf94-4cb4-846a-bbecb8993d12",
+          "relationId": "643a4f2f-5e82-4092-aab5-bae39e031654",
+          "sourceRevision": "6bca04fb-6a0f-4092-a3db-02094801506d",
+          "relationRevision": "c449a452-94c3-45eb-8581-ac38849f1bfd",
+          "formulation": "combination",
+          "product": {
+            "fr": "ZTL-101 sous la langue (THC + CBN + CBD)",
+            "en": "Sublingual ZTL-101 (THC + CBN + CBD)"
+          },
+          "outcome": {
+            "fr": "Part du temps au lit passée à dormir",
+            "en": "Proportion of time in bed spent asleep"
+          },
+          "comparison": {
+            "fr": "Placebo · 2 semaines par période · enregistrement en laboratoire",
+            "en": "Placebo · 2 weeks per period · laboratory recording"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "-2.4% [95% CI -8.4 to 3.6], p = 0.4124"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "a849c1486eafc93599827f12779431752d385bfe2a24a5d12032b65ea7311fd2"
+    },
+    {
+      "id": "chronic-pain-cannabis-dravet-tolerability",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Syndrome de Dravet. Quels effets indésirables ont été signalés sous CBD chez les enfants et adolescents ?",
+        "en": "In Dravet syndrome, what side effects were reported in children and adolescents taking CBD?"
+      },
+      "answer": {
+        "fr": "Dans cet essai du cannabidiol ajouté aux antiépileptiques, la somnolence concernait environ un quart des jeunes dans chacun des deux groupes CBD, contre 14 % sous placebo.",
+        "en": "In this trial of cannabidiol added to antiseizure medication, about a quarter of the young people in each CBD group experienced drowsiness, compared with 14% on placebo."
+      },
+      "action": {
+        "fr": "Dans l’ordre dose basse étudiée, dose haute puis placebo, les fréquences étaient de 17 %, 29 % et 17 % pour la baisse d’appétit, de 17 %, 26 % et 12 % pour la diarrhée et de 8 %, 22 % et 11 % pour la fatigue.",
+        "en": "In order of lower study dose, higher study dose and placebo, reported rates were 17%, 29% and 17% for decreased appetite, 17%, 26% and 12% for diarrhoea and 8%, 22% and 11% for fatigue."
+      },
+      "caution": {
+        "fr": "Ces fréquences observées sur quatorze semaines chez des jeunes de 2 à 18 ans ne prédisent pas la tolérance d’une huile de CBD en vente libre.",
+        "en": "These frequencies observed over fourteen weeks in participants aged 2 to 18 cannot predict the safety of a retail CBD oil."
+      },
+      "sources": [
+        {
+          "title": "Miller · JAMA Neurology · PMID 32119035",
+          "url": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2762458",
+          "edition": "2020",
+          "locator": {
+            "fr": "Tableau 2, premiers rangs par événement et note b. Analyse de sécurité, CBD10 (64), CBD20 (69) et placebo (65). Deux participants changent de groupe dans cette analyse.",
+            "en": "Table 2, overall rows for each event and footnote b. Safety analysis, CBD10 (64), CBD20 (69) and placebo (65). Two participants were reassigned for this analysis."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "c86687ed-cb10-4c8a-8f3b-7dacec3bc68b",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "81aa8ce8-989e-4bb8-88c4-40cd6e1cd8c7",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 10 mg/kg/j",
+            "en": "Purified CBD · 10 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Baisse d’appétit",
+            "en": "Decreased appetite"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "11/64 (17%) vs 11/65 (17%)"
+        },
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "66016c7a-8a67-4159-986d-a820c5c5294d",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "f985e273-9672-4378-af1c-1bbfc17542d0",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 20 mg/kg/j",
+            "en": "Purified CBD · 20 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Baisse d’appétit",
+            "en": "Decreased appetite"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "20/69 (29%) vs 11/65 (17%)"
+        },
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "e748e7e6-3bc3-4aed-b9ab-21df0a44aaa3",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "4c2ef3c5-4073-4a25-8acd-d6e70af579f6",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 10 mg/kg/j",
+            "en": "Purified CBD · 10 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Diarrhée",
+            "en": "Diarrhoea"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "11/64 (17%) vs 8/65 (12%)"
+        },
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "fc267059-ad38-45b5-bada-9afb79397d31",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "3bfd03a7-38e2-4e18-8e2b-cca513fbb482",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 20 mg/kg/j",
+            "en": "Purified CBD · 20 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Diarrhée",
+            "en": "Diarrhoea"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "18/69 (26%) vs 8/65 (12%)"
+        },
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "7b55d6ba-60d9-4a10-ad58-8f9427112ec4",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "b9147fee-3ec7-4fad-8db2-ce6c96334242",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 10 mg/kg/j",
+            "en": "Purified CBD · 10 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Somnolence",
+            "en": "Drowsiness"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "16/64 (25%) vs 9/65 (14%)"
+        },
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "8b2404b3-ad3c-4e15-8e37-5cc8ee0f903e",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "8a24c2f0-d91b-4444-b6b7-5f69e2862532",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 20 mg/kg/j",
+            "en": "Purified CBD · 20 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Somnolence",
+            "en": "Drowsiness"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "16/69 (23%) vs 9/65 (14%)"
+        },
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "435a2671-7ece-4579-838b-cc9b49ea8917",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "5115b8d3-6d65-4eeb-846a-025975640ce1",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 10 mg/kg/j",
+            "en": "Purified CBD · 10 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Fatigue",
+            "en": "Fatigue"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "5/64 (8%) vs 7/65 (11%)"
+        },
+        {
+          "pmid": "32119035",
+          "sourceId": "2d108de6-044a-4566-aba6-aae86bb2b1c5",
+          "relationId": "e0be4c47-5124-4970-89e4-500c985dd93d",
+          "sourceRevision": "4d38fec2-fe41-4a35-85cd-272b24ca2368",
+          "relationRevision": "ad3afcf4-7c55-4039-88db-e6cb2f757c01",
+          "formulation": "cbd",
+          "product": {
+            "fr": "CBD purifié · groupe étudié à 20 mg/kg/j",
+            "en": "Purified CBD · 20 mg/kg/day study group"
+          },
+          "outcome": {
+            "fr": "Fatigue",
+            "en": "Fatigue"
+          },
+          "comparison": {
+            "fr": "Placebo · syndrome de Dravet · en complément des antiépileptiques, 14 semaines",
+            "en": "Placebo · Dravet syndrome · added to antiseizure therapy for 14 weeks"
+          },
+          "interpretation": {
+            "fr": "Fréquences observées dans les groupes de sécurité.",
+            "en": "Observed frequencies in the safety groups."
+          },
+          "statistic": "15/69 (22%) vs 7/65 (11%)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "13bb8a7407d7d3e3affa78b83210d7a4ad41cdb23796280be022a51f5efa0689"
+    },
+    {
+      "id": "chronic-pain-cannabis-chemotherapy-rescue",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après chimiothérapie, le mélange THC et CBD réduit-il le besoin d’un médicament de secours contre les nausées ?",
+        "en": "After chemotherapy, does combining THC and CBD reduce the need for rescue medication for nausea?"
+      },
+      "answer": {
+        "fr": "Dans les cinq jours suivant la chimiothérapie, 20 personnes sur 71 sous THC et CBD ont pu se passer de médicament de secours contre les nausées ou vomissements, contre 7 sur 74 sous placebo. Toutes recevaient déjà une prévention.",
+        "en": "In the five days after chemotherapy, 20 of 71 people taking THC and CBD needed no rescue medication for nausea or vomiting, compared with 7 of 74 on placebo. All received preventive treatment."
+      },
+      "action": {
+        "fr": "Les vomissements étaient moins nombreux en moyenne (0,2 contre 0,5 par jour). La différence de proportion de personnes sans aucun vomissement ni haut-le-cœur restait incertaine (70 % contre 58 %).",
+        "en": "Vomiting was less frequent on average (0.2 versus 0.5 episodes daily). The difference in the proportion with no vomiting or retching remained uncertain (70% versus 58%)."
+      },
+      "caution": {
+        "fr": "Dans cet essai chez des personnes insuffisamment soulagées par la prévention habituelle, les nausées perturbaient moins le quotidien. Le même bénéfice restait incertain pour le retentissement des vomissements.",
+        "en": "In this trial of people with inadequate relief from standard prevention, nausea interfered less with daily life. A similar benefit for the impact of vomiting remained uncertain."
+      },
+      "sources": [
+        {
+          "title": "Grimison · Journal of Clinical Oncology · PMID 39151115",
+          "url": "https://researchnow-admin.flinders.edu.au/ws/portalfiles/portal/145919260/Grimison_Oral_P2024.pdf#page=6",
+          "edition": "2024",
+          "locator": {
+            "fr": "Cycle A, tableau 2, recours au traitement de secours et vomissements de 0 à 120 h. Tableau 3, retentissement sur la vie quotidienne, domaines nausées et vomissements du FLIE.",
+            "en": "Cycle A, Table 2, rescue medication and vomiting over 0–120 hours. Table 3, effect on daily life, FLIE nausea and vomiting domains."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "39151115",
+          "sourceId": "514e35fa-c820-4dc9-b60d-d16833ed3f59",
+          "relationId": "b87e29e0-d471-4e40-8b7b-2414d7241c52",
+          "sourceRevision": "6da42dfb-ca81-45f5-9a01-fa891272c65f",
+          "relationRevision": "abfdb766-8801-4f69-926c-8cf9923c49d9",
+          "formulation": "combination",
+          "product": {
+            "fr": "Gélules THC + CBD à parts égales",
+            "en": "Capsules with equal parts THC and CBD"
+          },
+          "outcome": {
+            "fr": "Absence de recours à un traitement de secours",
+            "en": "No rescue medication used"
+          },
+          "comparison": {
+            "fr": "Placebo · prévention antiémétique dans les deux groupes · 0 à 120 h après chimiothérapie",
+            "en": "Placebo · antiemetics in both groups · 0–120 hours after chemotherapy"
+          },
+          "interpretation": {
+            "fr": "Davantage de personnes se passent de traitement de secours.",
+            "en": "More people went without rescue medication."
+          },
+          "statistic": "20/71 (28%) vs 7/74 (9%), difference 19% (95% CI 6 to 31), P = .01"
+        },
+        {
+          "pmid": "39151115",
+          "sourceId": "514e35fa-c820-4dc9-b60d-d16833ed3f59",
+          "relationId": "045f3ffb-550b-4ca9-907e-9db5f5a4681d",
+          "sourceRevision": "6da42dfb-ca81-45f5-9a01-fa891272c65f",
+          "relationRevision": "5cefdba0-4633-41f0-ad7a-20b43db5ddc3",
+          "formulation": "combination",
+          "product": {
+            "fr": "Gélules THC + CBD à parts égales",
+            "en": "Capsules with equal parts THC and CBD"
+          },
+          "outcome": {
+            "fr": "Absence de vomissement ou de haut-le-cœur",
+            "en": "No vomiting or retching"
+          },
+          "comparison": {
+            "fr": "Placebo · prévention antiémétique dans les deux groupes · 0 à 120 h après chimiothérapie",
+            "en": "Placebo · antiemetics in both groups · 0–120 hours after chemotherapy"
+          },
+          "interpretation": {
+            "fr": "Pas de différence clairement établie.",
+            "en": "No clear difference established."
+          },
+          "statistic": "49/70 (70%) vs 43/74 (58%), difference 12% (95% CI -4 to 27), P = .14"
+        },
+        {
+          "pmid": "39151115",
+          "sourceId": "514e35fa-c820-4dc9-b60d-d16833ed3f59",
+          "relationId": "b4297912-ae1a-49d0-8a0a-35ab2f52f727",
+          "sourceRevision": "6da42dfb-ca81-45f5-9a01-fa891272c65f",
+          "relationRevision": "763c0ae3-bdca-44dc-85d3-c43735cda0f4",
+          "formulation": "combination",
+          "product": {
+            "fr": "Gélules THC + CBD à parts égales",
+            "en": "Capsules with equal parts THC and CBD"
+          },
+          "outcome": {
+            "fr": "Nombre moyen de vomissements par jour",
+            "en": "Mean number of vomiting episodes per day"
+          },
+          "comparison": {
+            "fr": "Placebo · prévention antiémétique dans les deux groupes · 0 à 120 h après chimiothérapie",
+            "en": "Placebo · antiemetics in both groups · 0–120 hours after chemotherapy"
+          },
+          "interpretation": {
+            "fr": "Moins de vomissements en moyenne.",
+            "en": "Fewer vomiting episodes on average."
+          },
+          "statistic": "0.2 vs 0.5, difference -0.3 (95% CI -0.6 to -0.1), P = .01"
+        },
+        {
+          "pmid": "39151115",
+          "sourceId": "514e35fa-c820-4dc9-b60d-d16833ed3f59",
+          "relationId": "52103c31-0293-49ba-8584-78945dbe833b",
+          "sourceRevision": "6da42dfb-ca81-45f5-9a01-fa891272c65f",
+          "relationRevision": "548a1e88-99ee-4110-ad64-841062771d00",
+          "formulation": "combination",
+          "product": {
+            "fr": "Gélules THC + CBD à parts égales",
+            "en": "Capsules with equal parts THC and CBD"
+          },
+          "outcome": {
+            "fr": "Retentissement des nausées sur la vie quotidienne",
+            "en": "Impact of nausea on daily life"
+          },
+          "comparison": {
+            "fr": "Placebo · cycle A · score FLIE de J6 à J8, plus élevé si moins de gêne",
+            "en": "Placebo · cycle A · FLIE on day 6, 7 or 8, higher scores mean less disruption"
+          },
+          "interpretation": {
+            "fr": "Les nausées gênaient moins le quotidien.",
+            "en": "Nausea interfered less with daily life."
+          },
+          "statistic": "67 vs 48, difference 19 (95% CI 9 to 28), P < .001"
+        },
+        {
+          "pmid": "39151115",
+          "sourceId": "514e35fa-c820-4dc9-b60d-d16833ed3f59",
+          "relationId": "f46b2927-8542-4dbd-8d43-a398ef9cf557",
+          "sourceRevision": "6da42dfb-ca81-45f5-9a01-fa891272c65f",
+          "relationRevision": "1bb7d5c6-62e5-4148-a1c8-b06335c8c82e",
+          "formulation": "combination",
+          "product": {
+            "fr": "Gélules THC + CBD à parts égales",
+            "en": "Capsules with equal parts THC and CBD"
+          },
+          "outcome": {
+            "fr": "Retentissement des vomissements sur la vie quotidienne",
+            "en": "Impact of vomiting on daily life"
+          },
+          "comparison": {
+            "fr": "Placebo · cycle A · score FLIE de J6 à J8, plus élevé si moins de gêne",
+            "en": "Placebo · cycle A · FLIE on day 6, 7 or 8, higher scores mean less disruption"
+          },
+          "interpretation": {
+            "fr": "Écart ajusté sur le score initial, bénéfice incertain.",
+            "en": "Difference adjusted for baseline score, benefit uncertain."
+          },
+          "statistic": "89 vs 84, difference 6, P = .11"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "a7d25ea8279adbc934132b0d854e856d706e0d74a71617d519f19f20ef25f882"
+    },
+    {
+      "id": "chronic-pain-cannabis-women-cardiovascular",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez les femmes, une autorisation de cannabis médical est-elle associée à davantage d’accidents cardiaques aigus ou d’AVC ?",
+        "en": "In women, is medical cannabis authorisation associated with more acute coronary events or strokes?"
+      },
+      "answer": {
+        "fr": "En Ontario, le résultat chez les femmes reste incertain. L’étude comparait les passages aux urgences ou hospitalisations pour syndrome coronarien aigu ou accident vasculaire cérébral chez des femmes autorisées à utiliser du cannabis médical et des témoins appariées.",
+        "en": "In Ontario the result for women was uncertain. Researchers compared emergency visits or hospital admissions for acute coronary syndrome or stroke in women authorised to use medical cannabis and matched controls."
+      },
+      "action": {
+        "fr": "Le rapport de risques instantanés ajusté était de 0,98. Son intervalle de confiance à 95 %, de 0,59 à 1,62, reste compatible avec un risque plus faible ou plus élevé.",
+        "en": "The adjusted hazard ratio was 0.98. Its 95% confidence interval of 0.59 to 1.62 is consistent with either lower or higher risk."
+      },
+      "caution": {
+        "fr": "Dans la cohorte entière, le risque était plus élevé chez les personnes autorisées. L’étude ne démontre ni une différence entre les sexes ni un lien causal. Une autorisation ne mesure pas la consommation réelle.",
+        "en": "In the full cohort, risk was higher in the authorised group. The study established neither a difference between sexes nor causality. Authorisation does not measure actual use."
+      },
+      "sources": [
+        {
+          "title": "Zongo · BMC Cardiovascular Disorders · PMID 34507536",
+          "url": "https://link.springer.com/article/10.1186/s12872-021-02229-6",
+          "edition": "2021",
+          "locator": {
+            "fr": "Tableau 4, femmes, critère principal combinant syndrome coronarien aigu et AVC. Résultats, interaction avec le sexe. Distinguer le critère secondaire plus large.",
+            "en": "Table 4, female subgroup, primary composite of acute coronary syndrome and stroke. Results, interaction with sex. Separate from the broader secondary outcome."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "34507536",
+          "sourceId": "faae13a2-165b-4914-957b-86e6d067d686",
+          "relationId": "aa3fe272-4cd2-4cb3-932d-a019930b65bd",
+          "sourceRevision": "c79df53e-b88d-40d6-8977-473d76962d3c",
+          "relationRevision": "df88b2a0-39cd-4750-b33c-9a6486a39448",
+          "formulation": "unspecified",
+          "product": {
+            "fr": "Autorisation de cannabis médical",
+            "en": "Medical cannabis authorisation"
+          },
+          "outcome": {
+            "fr": "Urgences ou hospitalisation pour syndrome coronarien aigu ou AVC",
+            "en": "Emergency care or admission for acute coronary syndrome or stroke"
+          },
+          "comparison": {
+            "fr": "Femmes témoins appariées sans autorisation · Ontario",
+            "en": "Matched women without authorisation · Ontario"
+          },
+          "interpretation": {
+            "fr": "Association incertaine chez les femmes. Pas de différence établie entre les sexes.",
+            "en": "Uncertain association in women. No clear difference between sexes."
+          },
+          "statistic": "aHR 0.98 (95% CI 0.59-1.62)"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "dbc90326d32e38dfcee55bf03c8f2caf82bde2c482905a1dff7b249c85b0d3bc"
+    },
+    {
+      "id": "chronic-pain-cannabis-epilepsy-quality",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Épilepsie résistante de l’enfant. Une baisse des crises sous cannabis médical signifie-t-elle une meilleure qualité de vie ?",
+        "en": "In children with drug-resistant epilepsy, do fewer seizures on medical cannabis mean better quality of life?"
+      },
+      "answer": {
+        "fr": "Dans un registre britannique, la fréquence des crises a diminué au moins de moitié chez 23 des 35 enfants. L’étude n’a toutefois pas établi d’amélioration nette du retentissement de l’épilepsie sur la vie quotidienne.",
+        "en": "In a UK registry, seizure frequency fell by at least half in 23 of 35 children. The study found no clear improvement in the impact of epilepsy on everyday life."
+      },
+      "action": {
+        "fr": "À un mois, chez les 22 enfants ayant deux évaluations, le score moyen de retentissement est passé de 26,8 à 24,4. Les comparaisons à trois et six mois portaient seulement sur 12 et 9 enfants.",
+        "en": "At one month, the mean impact score fell from 26.8 to 24.4 among the 22 children with paired assessments. Only 12 and 9 children contributed to the three- and six-month comparisons."
+      },
+      "caution": {
+        "fr": "Les produits variaient et aucun groupe témoin ne permettait d’isoler leur effet. Le petit nombre de réponses rend l’évolution de la qualité de vie incertaine.",
+        "en": "Products varied and there was no control group to isolate their effects. Few questionnaires were available, leaving changes in quality of life uncertain."
+      },
+      "sources": [
+        {
+          "title": "Erridge · Neuropediatrics · PMID 36539215",
+          "url": "https://spiral.imperial.ac.uk/server/api/core/bitstreams/fb7c18ac-813b-4320-9ba0-8db675011dbf/content#page=5",
+          "edition": "2023",
+          "locator": {
+            "fr": "Résultats, fréquence des crises, puis tableau 3, score IPES et effectifs avec évaluations appariées à 1, 3 et 6 mois.",
+            "en": "Results, seizure frequency, then Table 3, IPES scores and number with paired assessments at 1, 3 and 6 months."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "36539215",
+          "sourceId": "b286058b-6080-47a3-8e41-d1d2299a737d",
+          "relationId": "9c829748-30b7-4709-b489-9d0021a99100",
+          "sourceRevision": "b0ee9844-190c-4712-9458-08d9034409a5",
+          "relationRevision": "d86df73a-8bd7-4c27-b9ba-ca9484b6d055",
+          "formulation": "unspecified",
+          "product": {
+            "fr": "Produits à base de cannabis variés",
+            "en": "Various cannabis-based medicines"
+          },
+          "outcome": {
+            "fr": "Retentissement de l’épilepsie sur la vie quotidienne (IPES)",
+            "en": "Impact of epilepsy on everyday life (IPES)"
+          },
+          "comparison": {
+            "fr": "Avant puis après un mois · 22 enfants · sans témoin",
+            "en": "Baseline to one month · 22 children · no control group"
+          },
+          "interpretation": {
+            "fr": "Pas de changement net. Un score plus bas indique moins de difficultés.",
+            "en": "No clear change. A lower score means less difficulty."
+          },
+          "statistic": "26.8 ± 5.7 to 24.4 ± 9.3 at 1 month (n = 22), p = 0.103"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "28dfbb94695fb3c49811d59a278ebf0a83529c9aee7fe5c836bc9f64f1f95763"
+    },
+    {
+      "id": "chronic-pain-cannabis-insomnia-anxiety",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Insomnie. Que sait-on de l’anxiété après deux ans de suivi sous cannabis médical ?",
+        "en": "What happened to anxiety over two years in people taking medical cannabis for insomnia?"
+      },
+      "answer": {
+        "fr": "Dans un registre britannique de 211 adultes suivis pour insomnie, le score moyen d’anxiété a diminué. Les données manquantes rendent l’ampleur de cette amélioration incertaine.",
+        "en": "In a UK registry of 211 adults followed for insomnia, average anxiety scores fell. Missing data make the size of the improvement uncertain."
+      },
+      "action": {
+        "fr": "Le score moyen au questionnaire GAD-7 est passé de 10,41 à 7,36. À deux ans, les réponses manquaient pour 135 personnes sur 211, soit près de 64 %. Les chercheurs ont estimé statistiquement les valeurs manquantes.",
+        "en": "The average GAD-7 questionnaire score fell from 10.41 to 7.36. At two years, 135 of 211 people, nearly 64%, had missing responses. The researchers used statistical methods to estimate missing values."
+      },
+      "caution": {
+        "fr": "Sans groupe témoin, cette évolution ne peut pas être attribuée au cannabis. Les participants consultaient d’abord pour insomnie.",
+        "en": "Without a comparison group, the change cannot be attributed to cannabis. Insomnia was the main reason these participants sought care."
+      },
+      "sources": [
+        {
+          "title": "Koye · Neuropsychopharmacology Reports · PMID 42935025",
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/npr2.70180",
+          "edition": "2026",
+          "locator": {
+            "fr": "§ 3.4, résultats rapportés par les patients, score GAD-7. Figure 2B et légende de la figure 2, questionnaires manquants et imputation multiple à 24 mois.",
+            "en": "Section 3.4, patient-reported outcomes, GAD-7 score. Figure 2B and Figure 2 legend, missing questionnaires and multiple imputation at 24 months."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "42935025",
+          "sourceId": "d54feccc-aa7e-4213-bab1-d509726345bb",
+          "relationId": "6aa95835-87e6-4669-97ec-40d2f945b56f",
+          "sourceRevision": "e80b9b27-d598-497f-9ee1-2461ae8c0302",
+          "relationRevision": "e7641c72-0a4f-449b-9e8a-6502d550689d",
+          "formulation": "unspecified",
+          "product": {
+            "fr": "Produits à base de cannabis variés",
+            "en": "Various cannabis-based medicines"
+          },
+          "outcome": {
+            "fr": "Anxiété chez les adultes avec insomnie (GAD-7)",
+            "en": "Anxiety in adults with insomnia (GAD-7)"
+          },
+          "comparison": {
+            "fr": "Départ puis 24 mois · 211 adultes · sans témoin",
+            "en": "Baseline to 24 months · 211 adults · no control group"
+          },
+          "interpretation": {
+            "fr": "Baisse moyenne. Réponses manquantes estimées pour 135 personnes. Cause incertaine.",
+            "en": "Mean score fell. Missing responses estimated for 135 people. Cause uncertain."
+          },
+          "statistic": "10.41 ± 6.08 to 7.36 ± 5.91, p < 0.001"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "18e25b38677a92943daececcb9c41f974dcade5fe840bb3721a7966afe74bf2e"
+    },
+    {
+      "id": "chronic-pain-cannabis-older-adults-extracts",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique à partir de 65 ans. Un extrait de cannabis à dominante CBD soulage-t-il davantage que le dronabinol ?",
+        "en": "In people aged 65 or older with chronic pain, does a CBD-dominant cannabis extract provide more relief than dronabinol?"
+      },
+      "answer": {
+        "fr": "Dans un registre allemand, la douleur a davantage diminué avec les extraits contenant plus de CBD que de THC. Le traitement n’étant pas attribué au hasard, cette observation ne prouve pas leur supériorité.",
+        "en": "In a German registry, pain fell more with extracts containing more CBD than THC. Treatment was not assigned at random, so this observation cannot establish superiority."
+      },
+      "action": {
+        "fr": "Dans deux groupes appariés de 484 personnes chacun, la douleur moyenne sur 24 heures a baissé en 24 semaines de 33,1 mm sur une échelle de 100 mm sous extrait, contre 18,3 mm sous dronabinol.",
+        "en": "In two matched groups of 484 people each, average pain over 24 hours decreased over 24 weeks by 33.1 mm on a 100 mm scale with the extracts and 18.3 mm with dronabinol."
+      },
+      "caution": {
+        "fr": "Le score des caractéristiques neuropathiques a aussi davantage diminué (8,7 contre 3,5 points sur 35). L’extrait contenait du THC. L’étude ne permet pas d’isoler l’effet du CBD.",
+        "en": "The score for neuropathic features also fell more (8.7 versus 3.5 points out of 35). The extracts contained THC. The study could not isolate the effect of CBD."
+      },
+      "sources": [
+        {
+          "title": "Überall · Journal of Pain Research · PMID 41821925",
+          "url": "https://www.dovepress.com/care--a-retrospective-dual-cohort-24-week-real-world-study-from-the-ge-peer-reviewed-fulltext-article-JPR",
+          "edition": "2026",
+          "locator": {
+            "fr": "Étude CARE. Tableau 6, semaine 24, changements depuis le départ pour la douleur moyenne des 24 heures (API) et le profil de douleur (PDQ7). Cohortes A et B.",
+            "en": "CARE study. Table 6, week 24, changes from baseline in average 24-hour pain intensity (API) and pain phenotype (PDQ7). Cohorts A and B."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "41821925",
+          "sourceId": "55a4e1b2-0a0a-4827-9a27-2f8b01315974",
+          "relationId": "3c5d1462-2477-47ca-bdbd-b8806531ccf0",
+          "sourceRevision": "3e09e0c5-0a13-4dc4-8267-a077d277b4ab",
+          "relationRevision": "9d418322-8902-4947-9cb8-a1fdf29ded24",
+          "formulation": "cbd-dominant",
+          "product": {
+            "fr": "Extraits oraux à dominante CBD contenant du THC",
+            "en": "CBD-dominant oral extracts containing THC"
+          },
+          "outcome": {
+            "fr": "Douleur moyenne sur 24 h, variation sur 100 mm",
+            "en": "Average pain over 24 hours, change on a 100 mm scale"
+          },
+          "comparison": {
+            "fr": "Face au dronabinol (THC) · 65 ans et plus · 484 personnes par groupe à l’inclusion · 24 semaines",
+            "en": "Versus dronabinol (THC) · age 65 and over · 484 per group at baseline · 24 weeks"
+          },
+          "interpretation": {
+            "fr": "Baisse plus marquée sous extraits. Le registre ne prouve pas une supériorité.",
+            "en": "Larger decrease with extracts. Registry data cannot establish superiority."
+          },
+          "statistic": "-33.1 (17.2) vs -18.3 (18.4) mm, p < 0.001"
+        },
+        {
+          "pmid": "41821925",
+          "sourceId": "55a4e1b2-0a0a-4827-9a27-2f8b01315974",
+          "relationId": "b4cac12f-6dea-4493-802c-cf5276e24bca",
+          "sourceRevision": "3e09e0c5-0a13-4dc4-8267-a077d277b4ab",
+          "relationRevision": "9a4fac36-ec7b-40aa-a93e-cd9cffb4eae3",
+          "formulation": "cbd-dominant",
+          "product": {
+            "fr": "Extraits oraux à dominante CBD contenant du THC",
+            "en": "CBD-dominant oral extracts containing THC"
+          },
+          "outcome": {
+            "fr": "Caractéristiques neuropathiques, variation du score PDQ7 sur 35",
+            "en": "Neuropathic features, change in PDQ7 score out of 35"
+          },
+          "comparison": {
+            "fr": "Face au dronabinol (THC) · 65 ans et plus · 484 personnes par groupe à l’inclusion · 24 semaines",
+            "en": "Versus dronabinol (THC) · age 65 and over · 484 per group at baseline · 24 weeks"
+          },
+          "interpretation": {
+            "fr": "Baisse plus marquée sous extraits. Le registre ne prouve pas une supériorité.",
+            "en": "Larger decrease with extracts. Registry data cannot establish superiority."
+          },
+          "statistic": "-8.7 (5.1) vs -3.5 (3.6), p < 0.001"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "0ee82a8846e51a0268e5262cb73c2900bd26e7dc04eec212a098a2e493d94f47"
+    },
+    {
+      "id": "chronic-pain-cannabis-glaucoma-blood-flow",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Glaucome. Une variation du débit sanguin après prise de dronabinol indique-t-elle une protection de la vue ?",
+        "en": "In glaucoma, does a change in blood flow after dronabinol mean that eyesight is protected?"
+      },
+      "answer": {
+        "fr": "L’étude a mesuré la circulation sanguine à la tête du nerf optique après une prise unique. Elle ne permet pas de savoir si le dronabinol, une forme de THC, préserve la vue.",
+        "en": "The study measured blood flow at the optic nerve head after a single dose. It cannot tell us whether dronabinol, a form of THC, preserves vision."
+      },
+      "action": {
+        "fr": "Chez des personnes traitées pour un glaucome à angle ouvert, la variation moyenne était faible après 5 mg (−1,2 %) et sous placebo (−2,2 %). La hausse rapportée dans le titre concerne les 10 mg.",
+        "en": "In people treated for open-angle glaucoma, average changes were small after 5 mg (−1.2%) and placebo (−2.2%). The increase reported in the title concerns the 10 mg dose."
+      },
+      "caution": {
+        "fr": "Parmi les 23 personnes, 11 ont reçu 5 mg et 12 ont reçu 10 mg. Chacune a aussi reçu le placebo un autre jour. Le suivi du débit se comptait en heures.",
+        "en": "Of 23 participants, 11 received 5 mg and 12 received 10 mg. Each also received placebo on another day. Blood flow was followed for hours."
+      },
+      "sources": [
+        {
+          "title": "Lindner · Acta Ophthalmologica · PMID 40772417",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12888942/",
+          "edition": "2026",
+          "locator": {
+            "fr": "Méthodes, § 2.2 et 2.3. Résultats, § 3.1 et figure 2a, débit moyen à la tête du nerf optique (MA), distinguer les deux doses.",
+            "en": "Methods, sections 2.2 and 2.3. Results, section 3.1 and Figure 2a, mean optic nerve head blood flow (MA), separate doses."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "40772417",
+          "sourceId": "8e6a7691-fb5a-4403-be75-ef1b477ee054",
+          "relationId": "eebb091d-fe67-4eda-a0fa-4725b9c4e795",
+          "sourceRevision": "60ad1592-9b2a-4d7f-9a66-6171f8ef8f43",
+          "relationRevision": "d832a5ed-2a93-43a9-927c-6d4c6f11f1fd",
+          "formulation": "dronabinol",
+          "product": {
+            "fr": "Dronabinol (THC) · dose étudiée de 5 mg",
+            "en": "Dronabinol (THC) · 5 mg study dose"
+          },
+          "outcome": {
+            "fr": "Débit sanguin à la tête du nerf optique",
+            "en": "Blood flow at the optic nerve head"
+          },
+          "comparison": {
+            "fr": "Placebo · glaucome à angle ouvert · prise orale unique",
+            "en": "Placebo · open-angle glaucoma · single oral dose"
+          },
+          "interpretation": {
+            "fr": "Peu de variation à cette dose. Aucun bénéfice visuel démontré.",
+            "en": "Little change at this dose. No demonstrated benefit for vision."
+          },
+          "statistic": "-1.2 ± 15.2% vs -2.2 ± 7.9%"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "922dafda4395c006ac5779121b4dcb02005e5b867fa0691406d42822af0cfe1b"
+    },
+    {
+      "id": "chronic-pain-cannabis-dementia-observed-pain",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Démence sévère. Une huile associant THC et CBD diminue-t-elle les signes de douleur observés par les soignants ?",
+        "en": "In severe dementia, does an oil combining THC and CBD reduce signs of pain observed by care staff?"
+      },
+      "answer": {
+        "fr": "Un petit essai suisse n’a pas montré de diminution nette des signes de douleur sous huile associant une part de THC à deux parts de CBD, par rapport au placebo.",
+        "en": "A small Swiss trial found no clear reduction in signs of pain with an oil containing one part THC to two parts CBD compared with placebo."
+      },
+      "action": {
+        "fr": "Sur l’échelle d’observation DOLOPLUS-2, l’écart moyen était de −2,4 points. Les écarts variaient beaucoup d’une personne à l’autre (écart-type de 9,4 points, p = 0,27).",
+        "en": "On the DOLOPLUS-2 observational pain scale, the mean difference was −2.4 points. Differences varied widely between individuals (standard deviation 9.4 points, p = 0.27)."
+      },
+      "caution": {
+        "fr": "L’essai portait d’abord sur l’agitation. La douleur était un critère secondaire. Sur 25 personnes réparties au hasard, 19 ont terminé les deux périodes de huit semaines.",
+        "en": "The main outcome was agitation. Pain was a secondary outcome. Of 25 people randomly assigned to a treatment sequence, 19 completed both eight-week periods."
+      },
+      "sources": [
+        {
+          "title": "Bianchi · Age and Ageing · PMID 42613673",
+          "url": "https://academic.oup.com/ageing/article/55/8/afag239/8763877",
+          "edition": "2026",
+          "locator": {
+            "fr": "Méthodes, évaluation de la douleur. Résultats, critères secondaires, paragraphe Doloplus après le tableau 3. Différence entre les deux périodes chez les mêmes personnes.",
+            "en": "Methods, pain assessment. Results, secondary endpoints, Doloplus paragraph following Table 3. Within-person crossover difference."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "42613673",
+          "sourceId": "3e182d63-fbbd-4ecd-9737-b75a6f7d31bd",
+          "relationId": "2c046f46-7835-4932-bbec-3ddf2416e5c5",
+          "sourceRevision": "fcc86aa8-2871-4f60-8763-5dc438440ecf",
+          "relationRevision": "58261e21-8667-4458-9b73-608c1b2fbe30",
+          "formulation": "combination",
+          "product": {
+            "fr": "Huile THC + CBD (1 pour 2)",
+            "en": "THC + CBD oil (1 to 2)"
+          },
+          "outcome": {
+            "fr": "Signes de douleur en cas de démence sévère (DOLOPLUS-2)",
+            "en": "Observed pain in severe dementia (DOLOPLUS-2)"
+          },
+          "comparison": {
+            "fr": "Placebo · essai croisé · deux périodes de 8 semaines",
+            "en": "Placebo · crossover trial · two 8-week periods"
+          },
+          "interpretation": {
+            "fr": "Pas de différence claire sur ce critère secondaire.",
+            "en": "No clear difference on this secondary outcome."
+          },
+          "statistic": "-2.4 (SD 9.4), P = .27"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "ad03e2bdb9bcea9bb2c9c3941fbb76cdad189f2d9f6d84c3fd95556374c2d1a8"
+    },
+    {
+      "id": "chronic-pain-cannabis-cancer-global-impression",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Cancer. Quel extrait de cannabis améliore le plus le ressenti global des patients ?",
+        "en": "In cancer care, which cannabis extract improves patients’ overall impression of change the most?"
+      },
+      "answer": {
+        "fr": "Dans un essai canadien, aucun extrait ne s’est clairement distingué. Les patients ont essayé successivement trois extraits sous la langue et un placebo dans un ordre aléatoire, quatre jours par produit à chaque cycle.",
+        "en": "No extract clearly stood out in a Canadian trial. Patients tried three sublingual extracts and placebo in random order, for four days each per cycle."
+      },
+      "action": {
+        "fr": "Sur une échelle en sept niveaux, les écarts estimés par rapport au placebo étaient de +1,06 point pour l’extrait de THC, +1,06 pour celui à dominante CBD et +1,14 pour le mélange THC et CBD.",
+        "en": "On a seven-point scale, estimated differences from placebo were +1.06 points for the THC extract, +1.06 for the CBD-dominant extract and +1.14 for the THC and CBD combination."
+      },
+      "caution": {
+        "fr": "L’extrait à dominante CBD contenait aussi un peu de THC. L’amélioration ressentie concernait l’ensemble des symptômes, sans démontrer un soulagement spécifique de la douleur.",
+        "en": "The CBD-dominant extract also contained some THC. Ratings reflected overall symptom change and did not establish a specific effect on pain."
+      },
+      "sources": [
+        {
+          "title": "Hawley · Current Oncology · PMID 43237999",
+          "url": "https://www.mdpi.com/1718-7729/33/12/727",
+          "edition": "2026",
+          "locator": {
+            "fr": "Méthodes, composition des extraits et cycles. Tableau 1, coefficients du modèle sur l’impression globale de changement (PGIC), distincts du seuil individuel de réponse.",
+            "en": "Methods, extract composition and cycles. Table 1, pooled Patient Global Impression of Change (PGIC) model coefficients, separate from the individual response threshold."
+          }
+        }
+      ],
+      "studies": [],
+      "results": [
+        {
+          "pmid": "43237999",
+          "sourceId": "79af87a2-cb88-45a4-9a1d-186879ee0f10",
+          "relationId": "f375229a-f934-445d-94b2-87f06e96e42a",
+          "sourceRevision": "e9f979f5-d449-4da3-9c0d-7a98cd810205",
+          "relationRevision": "c4d6dad9-06e8-45bf-a5d0-6a94a3229b4d",
+          "formulation": "thc",
+          "product": {
+            "fr": "Extrait de THC sans CBD",
+            "en": "THC extract without CBD"
+          },
+          "outcome": {
+            "fr": "Impression globale de changement des symptômes du cancer (PGIC, 7 niveaux)",
+            "en": "Global impression of change in cancer symptoms (PGIC, 7 levels)"
+          },
+          "comparison": {
+            "fr": "Placebo · périodes de 4 jours par extrait · modèle sur l’ensemble des observations",
+            "en": "Placebo · 4 days per extract · pooled model"
+          },
+          "interpretation": {
+            "fr": "Écart favorable par rapport au placebo. Pas de conclusion spécifique sur la douleur.",
+            "en": "Difference favouring the extract over placebo. No pain-specific conclusion."
+          },
+          "statistic": "1.06 (95% CI 0.57-1.54), p < 0.001"
+        },
+        {
+          "pmid": "43237999",
+          "sourceId": "79af87a2-cb88-45a4-9a1d-186879ee0f10",
+          "relationId": "f5535b81-44e1-4c62-a693-286ad7e06a37",
+          "sourceRevision": "e9f979f5-d449-4da3-9c0d-7a98cd810205",
+          "relationRevision": "025103fd-4430-4686-9d1e-e438237c855d",
+          "formulation": "cbd-dominant",
+          "product": {
+            "fr": "Extrait à dominante CBD avec THC résiduel",
+            "en": "CBD-dominant extract with residual THC"
+          },
+          "outcome": {
+            "fr": "Impression globale de changement des symptômes du cancer (PGIC, 7 niveaux)",
+            "en": "Global impression of change in cancer symptoms (PGIC, 7 levels)"
+          },
+          "comparison": {
+            "fr": "Placebo · périodes de 4 jours par extrait · modèle sur l’ensemble des observations",
+            "en": "Placebo · 4 days per extract · pooled model"
+          },
+          "interpretation": {
+            "fr": "Écart favorable par rapport au placebo. Pas de conclusion spécifique sur la douleur.",
+            "en": "Difference favouring the extract over placebo. No pain-specific conclusion."
+          },
+          "statistic": "1.06 (95% CI 0.55-1.56), p < 0.001"
+        },
+        {
+          "pmid": "43237999",
+          "sourceId": "79af87a2-cb88-45a4-9a1d-186879ee0f10",
+          "relationId": "63435ac2-4662-4ff1-9550-cf430037f0f7",
+          "sourceRevision": "e9f979f5-d449-4da3-9c0d-7a98cd810205",
+          "relationRevision": "c0c20ab8-a90d-4f8d-8583-f4e3085b812d",
+          "formulation": "combination",
+          "product": {
+            "fr": "Extrait associant THC et CBD",
+            "en": "Combined THC and CBD extract"
+          },
+          "outcome": {
+            "fr": "Impression globale de changement des symptômes du cancer (PGIC, 7 niveaux)",
+            "en": "Global impression of change in cancer symptoms (PGIC, 7 levels)"
+          },
+          "comparison": {
+            "fr": "Placebo · périodes de 4 jours par extrait · modèle sur l’ensemble des observations",
+            "en": "Placebo · 4 days per extract · pooled model"
+          },
+          "interpretation": {
+            "fr": "Écart favorable par rapport au placebo. Pas de conclusion spécifique sur la douleur.",
+            "en": "Difference favouring the extract over placebo. No pain-specific conclusion."
+          },
+          "statistic": "1.14 (95% CI 0.62-1.65), p < 0.001"
+        }
+      ],
+      "date": "2026-12-31",
+      "revision": "73d455d326307be3f4f6873615d776ac20a14065224412c554747bcda4ff9f33"
     }
   ]
 }

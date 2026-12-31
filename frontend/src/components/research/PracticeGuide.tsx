@@ -34,6 +34,7 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'chronic-pain-cannabis-ms-cord-impression': 'neuropathic pain',
   'chronic-pain-opioid-mental-health-screening': 'souffrance psychique',
   'chronic-pain-pharmacy-burnout': 'burnout burn-out pharmacien pharmacienne pharmacist fatigue',
   'chronic-pain-benzodiazepine-withdrawal': 'BZD sevrage',
