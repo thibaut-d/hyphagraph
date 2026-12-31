@@ -35,18 +35,19 @@ Quelques notices ont été vérifiées à la main, équipe et sujet à l'appui.
 
 ## Fichiers
 
-- `register.csv` : 1 892 notices retenues, avec le motif d'attribution. `state` vaut
-  `created` (1 789) ou `existing` (103, déjà sur le site et laissées intactes).
-- `excluded.csv` : 1 716 notices écartées car hors douleur, sans auteur membre, ou homonymes
+- `register.csv` : 1 895 notices retenues, avec le motif d'attribution. `state` vaut
+  `created` (1 792) ou `existing` (103, déjà sur le site et laissées intactes).
+- `excluded.csv` : 1 738 notices écartées car hors douleur, sans auteur membre, ou homonymes
   tranchés contre l'appartenance.
-- `undecided.csv` : 711 notices homonymes non tranchées, donc non importées. Cinq d'entre elles
+- `undecided.csv` : 686 notices homonymes non tranchées, donc non importées. Cinq d'entre elles
   sont déjà sur le site au nom d'un autre membre coauteur (8764329, 9535995, 11531168, 11770008
   sous Eschalier ; 11166472 sous Bouhassira et Attal) : seul le crédit reste ouvert, pas le contenu.
 - `people.csv` : les 56 personnes, leur cercle et leur volume retenu.
 - `deferrals.csv` : une ligne par source à résumé (1 602), avec le lot de rédaction, le nombre
   de relations retenues et, pour chaque résultat laissé hors du graphe, son motif. 223 sources
   n'ont donné aucune relation : protocoles, revues narratives, consensus sans recommandation
-  chiffrée, articles de méthode et lettres de chimie. Le lot `g57` (FA-4) ajoute 5 lignes. Les contradictions chiffrées rencontrées
+  chiffrée, articles de méthode et lettres de chimie. Les lots `g57` (FA-4) et `g58` (FA-5)
+  ajoutent 5 et 3 lignes. Les contradictions chiffrées rencontrées
   dans les sources y figurent aussi, avec leurs valeurs concurrentes.
 
 ## FA-4 · homonymes douleur tranchés, 30 décembre 2026
@@ -60,8 +61,20 @@ sur les affiliations et les coauteurs imprimés dans PubMed, et sur l'ORCID quan
   pneumologue à Jichi), 26198018 (C. Mallet, orthopédie pédiatrique Robert-Debré), 28034443
   (N. Moreau, neurologie Pays d'Aix), 20627696 (N. Schinkel, CHU d'Angers), et sept notices de
   Marie-Jo, Marie Thérèse ou M. Besson sans lien avec la pharmacologie clinique genevoise.
-- **43 restent indécises** : ce sont des notices anciennes dont PubMed n'imprime ni prénom complet
-  ni affiliation, donc la règle d'identité ne peut pas trancher.
+- **43 restaient indécises** après la première passe. Une seconde passe (FA-5, 31 décembre) en a
+  tranché 25 de plus : **3 retenues** (1656018, 7996542, 10782691, François Caussade, membre, par
+  chaîne de coauteurs avec ses notices prouvées au laboratoire UPSA/Carpibem de Rueil-Malmaison)
+  et **22 écartées** sur une identification positive d'une autre personne : les 10 notices Kremer
+  (M. J. Kremer infirmier anesthésiste à Chicago, M. Kremer chirurgien à Bochum puis à Francfort,
+  et quatre notices de 1945 à 1982, jusqu'à 68 ans avant la première publication documentée de la
+  personne), quatre notices Kuhn (équipe new-yorkaise de Steinbrocker en 1953, trois notices
+  autrichiennes signées Kühn), les quatre notices Joly (néphrologie à Necker et Synthélabo, alors
+  que le membre exerce au Centre Jean Perrin de Clermont-Ferrand), les trois notices Picard
+  (Université de Montréal, Phytronix Québec) et la notice Duclos de 1968.
+- **18 restent indécises** : notices anciennes dont PubMed n'imprime ni prénom complet ni
+  affiliation et dont aucun coauteur n'est partagé, par exemple les deux notices Bockaert de 1987
+  et 1990, vraisemblablement les siennes au vu du sujet et des équipes, mais sans preuve au sens
+  de la règle.
 
 Couverture : les 54 patronymes ont été recomptés contre PubMed (`Nom I[au]`). Les écarts sont des
 homonymes que la collecte n'avait pas à retenir ; aucune publication d'un membre identifié ne
