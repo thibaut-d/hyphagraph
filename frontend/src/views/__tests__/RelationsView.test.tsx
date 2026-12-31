@@ -13,7 +13,9 @@ vi.mock("../../api/search", async (importOriginal) => ({
   getSuggestions: vi.fn(),
 }));
 vi.mock("../../components/ExportMenu", () => ({
-  ExportMenu: () => <div>Export Relations</div>,
+  ExportMenu: ({ buttonText, filterParams }: { buttonText: string; filterParams: Record<string, unknown> }) => (
+    <div data-testid="export" data-filters={JSON.stringify(filterParams)}>{buttonText}</div>
+  ),
 }));
 vi.mock("react-i18next", async (importOriginal) => {
   const actual = await importOriginal<typeof import("react-i18next")>();
@@ -76,7 +78,7 @@ describe("RelationsView", () => {
     expect(screen.getByText("Placebo or sham")).toBeInTheDocument();
     expect(screen.getByText("Adults with fibromyalgia")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Trial A (2024)" })).toHaveAttribute("href", "/sources/source-1");
-    expect(screen.getByText("Export Relations")).toBeInTheDocument();
+    expect(screen.getByText("Exporter les relations")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Création en lot" })).toHaveAttribute("href", "/relations/batch");
   });
 
@@ -161,6 +163,9 @@ describe("RelationsView", () => {
     expect(relationsApi.listRelations).toHaveBeenCalledWith(50, 0, { entityId: "e1", kind: "treats" });
     expect(screen.getByRole("combobox", { name: "Type de relation" })).toHaveTextContent("Effet étudié");
     expect(searchApi.getSuggestions).not.toHaveBeenCalled();
+    const exportMenu = screen.getByTestId("export");
+    expect(exportMenu).toHaveTextContent("Exporter cette sélection");
+    expect(JSON.parse(exportMenu.dataset.filters!)).toEqual({ entity_id: "e1", relation_kind: "treats" });
   });
 
   it("ignores a slow answer to filters that were replaced", async () => {

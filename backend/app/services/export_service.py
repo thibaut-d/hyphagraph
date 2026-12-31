@@ -11,6 +11,7 @@ import csv
 from io import StringIO
 from datetime import datetime
 from typing import Any, List, Literal
+from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from collections import defaultdict
 
@@ -27,7 +28,7 @@ from app.models.relation_role_revision import RelationRoleRevision
 from app.models.ui_category import UiCategory
 from app.schemas.filters import SourceFilters
 from app.schemas.export import EntityExportItem, RelationExportItem, RelationRoleExportItem, SourceExportItem
-from app.services.query_predicates import canonical_relation_predicate
+from app.services.query_predicates import canonical_relation_predicate, relation_filter_conditions
 from app.services.source_service import DOMAIN_KEYWORDS
 
 
@@ -268,6 +269,8 @@ class ExportService:
         *,
         include_metadata: bool,
         filters: SourceFilters,
+        entity_id: UUID | None = None,
+        relation_kind: str | None = None,
     ) -> list[RelationExportItem]:
         filtered_sources = self._build_filtered_source_query(filters).subquery()
         stmt = (
@@ -276,6 +279,7 @@ class ExportService:
             .join(filtered_sources, Relation.source_id == filtered_sources.c.id)
             .join(SourceRevision, SourceRevision.source_id == Relation.source_id)
             .where(canonical_relation_predicate())
+            .where(*relation_filter_conditions(entity_id=entity_id, kind=relation_kind))
             .where(SourceRevision.is_current == True)
             .where(SourceRevision.status == "confirmed")
         )
@@ -459,8 +463,10 @@ class ExportService:
         search: str | None = None,
         domain: list[str] | None = None,
         role: list[str] | None = None,
+        entity_id: UUID | None = None,
+        relation_kind: str | None = None,
     ) -> str:
-        """Export all relations with their roles."""
+        """Export relations with their roles; `kind` is the source's, `relation_kind` the relation's."""
         filters = SourceFilters(
             kind=kind,
             year_min=year_min,
@@ -474,6 +480,8 @@ class ExportService:
         relations_data = await self._load_relation_export_items(
             include_metadata=include_metadata,
             filters=filters,
+            entity_id=entity_id,
+            relation_kind=relation_kind,
         )
 
         # Format output
