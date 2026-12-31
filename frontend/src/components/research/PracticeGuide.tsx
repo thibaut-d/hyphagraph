@@ -661,8 +661,16 @@ export function PracticeMatches({
     scores.set(c.id, exact ? 0 : includes(subject) ? 1 : 2);
     return true;
   });
+  const alternative = reformulations.find((entry) => entry.expressions.includes(query))?.[lang];
+  const suggestion = alternative && (
+    <Link
+      to={'/?' + new URLSearchParams({ mode: 'physician', q: alternative })}
+      style={{ display: 'inline-block', paddingBlock: 10 }}
+    >
+      {lang === 'fr' ? 'Essayer « ' + alternative + ' »' : 'Try “' + alternative + '”'}
+    </Link>
+  );
   if (!matches.length) {
-    const alternative = reformulations.find((entry) => entry.expressions.includes(query))?.[lang];
     return (
       <div>
         <p role="status">
@@ -670,19 +678,13 @@ export function PracticeMatches({
             ? 'Aucune question pratique avec tous ces mots.'
             : 'No clinical question matches all these words.'}
         </p>
-        {alternative && (
-          <Link
-            to={'/?' + new URLSearchParams({ mode: 'physician', q: alternative })}
-            style={{ display: 'inline-block', paddingBlock: 10 }}
-          >
-            {lang === 'fr' ? 'Essayer « ' + alternative + ' »' : 'Try “' + alternative + '”'}
-          </Link>
-        )}
+        {suggestion}
       </div>
     );
   }
   return (
     <section data-practice-search="">
+      {suggestion}
       <ClinicalList
         lang={lang}
         items={matches}

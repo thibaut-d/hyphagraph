@@ -304,6 +304,19 @@ describe('Clinical decisions', () => {
     );
   });
 
+  it('keeps the existing hit and offers the referral wording alongside it', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <PracticeMatches term="pain clinic referral letter" lang="en" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector('[data-question="fibromyalgia-complex-care-support"]')).toBeVisible();
+    expect(screen.getByRole('link', { name: /Try/ })).toHaveAttribute(
+      'href', '/?mode=physician&q=pain+clinic+referral',
+    );
+    expect(screen.queryByText(/No clinical question/)).toBeNull();
+  });
+
   function searchIds(term: string, lang: 'fr' | 'en', theme = '') {
     const { container, unmount } = render(
       <MemoryRouter initialEntries={['/?mode=physician&clinicalTheme=' + theme]}>
