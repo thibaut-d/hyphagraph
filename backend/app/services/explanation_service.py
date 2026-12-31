@@ -21,6 +21,12 @@ from app.services.source_service import SourceService
 from app.utils.errors import SourceNotFoundException
 
 
+
+def _assertion_text(relation) -> str | None:
+    """The assertion recorded from the source, shown as the supporting statement."""
+    text = (relation.evidence_context or {}).get("assertion_text")
+    return text.strip() or None if isinstance(text, str) else None
+
 class ExplanationService:
     """Generates the explanation of one claim: summary, confidence factors,
     contradictions and the chain of sources behind the score."""
@@ -220,6 +226,7 @@ class ExplanationService:
                     relation_direction=evidence.direction,
                     relation_confidence=relation.confidence if relation.confidence is not None else 0.0,
                     relation_scope=relation.scope,
+                    relation_assertion=_assertion_text(relation),
                     relation_notes=relation.notes,
                     statement_kind=statement_kind(relation),
                     within_group=evidence.within_group,

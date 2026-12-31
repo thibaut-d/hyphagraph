@@ -55,6 +55,11 @@ export function OriginalPassage({
       />
     );
   const ref = transcriptionReference(relation);
+  // An AI-located candidate is only quoted where its document can be checked
+  // (studyReading.candidateLocation); here it is named so the two pages agree.
+  const candidate = ref?.article == null && ref?.article_candidate?.status === 'candidate'
+    ? ref.article_candidate
+    : null;
   if (ref)
     return (
       <Stack
@@ -62,7 +67,15 @@ export function OriginalPassage({
         sx={{ borderLeft: 3, borderColor: 'divider', pl: 1.5, overflowWrap: 'anywhere' }}
       >
         <Typography variant="body2">
-          {t(ref.ambiguous ? 'articleMatch.ambiguous' : 'abstractMatch.transcriptLimit')}
+          {ref.ambiguous
+            ? t('articleMatch.ambiguous')
+            : candidate
+              ? t('abstractMatch.transcriptCandidate', {
+                  where: candidate.label || candidate.block,
+                  kind: t(candidate.kind === 'row' ? 'abstractMatch.row' : 'abstractMatch.paragraph'),
+                  position: candidate.position,
+                })
+              : t('abstractMatch.transcriptLimit')}
         </Typography>
         <Box component="details" open={expanded} key={ref.relation_revision_id}>
           <Box

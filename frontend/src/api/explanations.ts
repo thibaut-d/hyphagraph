@@ -25,6 +25,7 @@ export interface SourceContribution {
   relation_direction: string;
   relation_confidence: number;
   relation_scope?: ScopeFilter | null;
+  relation_assertion?: string | null;  // assertion recorded from the source
   relation_notes?: Record<string, string> | null;
 
   statement_kind: string;  // finding | background | methodology | hypothesis

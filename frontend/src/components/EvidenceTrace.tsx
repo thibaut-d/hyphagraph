@@ -40,6 +40,14 @@ interface EvidenceTraceProps {
 }
 
 
+
+/** The assertion recorded from the source; extraction notes only when none was recorded. */
+function supportingStatement(source: SourceContribution): string | undefined {
+  if (source.relation_assertion) return source.relation_assertion;
+  const notes = source.relation_notes;
+  return notes ? notes["en"] || Object.values(notes)[0] || undefined : undefined;
+}
+
 export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
   const { t } = useTranslation();
   const [sortField, setSortField] = useState<SortField>("contribution");
@@ -169,9 +177,9 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
               </TableCell>
 
               <TableCell sx={{ maxWidth: 280 }}>
-                {source.relation_notes && (source.relation_notes["en"] || Object.values(source.relation_notes)[0]) ? (
-                  <Typography variant="body2" sx={{ fontStyle: "italic", color: "text.secondary" }}>
-                    "{source.relation_notes["en"] || Object.values(source.relation_notes)[0]}"
+                {supportingStatement(source) ? (
+                  <Typography variant="body2" lang="en" sx={{ fontStyle: "italic", color: "text.secondary" }}>
+                    "{supportingStatement(source)}"
                   </Typography>
                 ) : (
                   <Typography variant="body2" color="text.secondary">
@@ -182,7 +190,7 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
 
               <TableCell>
                 <Chip
-                  label={source.relation_kind}
+                  label={t(`extraction_preview.relation.relationType.${source.relation_kind}`, source.relation_kind)}
                   size="small"
                   variant="outlined"
                 />
