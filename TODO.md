@@ -96,7 +96,8 @@ reste utilisable à chaque entrée.
 - [x] **CANN-SRC-5 · 31 décembre 2026, 13 h 41 Paris · session sources cannabis.** 12 relations lues en texte intégral libre ajoutées à 5 sources (PMID 38504198, 34520280, 34695720, [40748522](https://algiagraph.com/sources/9cc8f20b-f2cd-4ab0-b224-6fca002cc114), [42671837](https://algiagraph.com/sources/d403e01a-8b71-464c-a924-9e6327dab5d5)). Aperçu annulé 12/12, sauvegarde `pre-cann-src-5`, relecture en base (1 977 relations dans la collection, 5 825 sources et 37 487 relations sur le site) et sur deux adresses publiques. [Registre](backend/ingestion/cannabis_medical_20261231/README.md). Les autres contradictions des 16 textes lus figurent dans l’article lui-même et restent reportées. Aucune relecture humaine.
 - [x] **CANN-SRC-6 · En ligne le 31 décembre 2026 à 16 h 13 Paris, CRÉNEAU DE DONNÉES RESTITUÉ · session sources cannabis.** 97 relations en texte intégral sur 17 sources, essai annulé puis publication 97/97. Relecture en base et sur l’API publique, 97 visibles et aucun écart de portée. Site 37 584 relations, collection 2 074 sur 360 sources. Les quatre contrôles de Pilotage (portée, comparateurs, mesures, gélule) sont appliqués, 97 constats distincts en simulation. Sauvegarde `hyphagraph-20261231T151311Z-pre-cann-src-6.dump`. [Registre](backend/ingestion/cannabis_medical_20261231/README.md). Aucune relecture humaine.
 - [x] **CANN-COMPARATEUR-INITIAL · En ligne le 31 décembre 2026 à 19 h 47 Paris, CRÉNEAU APPLICATION RESTITUÉ à Intégration · session sources cannabis.** `7109f223` sur `dc2177eb`, tag `demo-20261231-184610`, écritures rouvertes à 19 h 48 min 10 s, quatre verrous libres, trois services sains. `backend/app/services/inference/claims.py` ne lit plus « baseline », « avant traitement » ou « none » comme un autre traitement. Mesure avant livraison sur 37 584 relations : 869 reclassées (219 sources), dont 830 avant/après à demi-poids, 635 identifiants de constats remplacés, 652 créés, 80 conservés avec d’autres valeurs. Les 15 renvois de fiches concernés (`studySelectionsSuite22`, `27`, `46`, `49`, `55`, `57`, `72`) sont repointés et vérifiés sur l’API publique, et l’explication signée sur le biofeedback et la qualité de vie est signée de nouveau après relecture par IA. [Exemple à essayer](https://algiagraph.com/?mode=physician&topic=health-related-quality-of-life). Aucun schéma ni donnée modifiés, 40 tables identiques avant et après, 37 586 relations et 38 459 révisions. Sauvegarde `hyphagraph-20261231T184522Z-pre-comparateur-7109f223.dump`, restauration vérifiée. Tests : moteur 1 480 réussis ; interface 2 562, chacun réussi au moins une fois mais jamais tous dans une même exécution, machine saturée (10 échecs, 9 réussis au rejeu à charge réduite, le dixième était une attente périmée de `InferencesView.test.tsx`, corrigée). **Pour la prochaine livraison :** l’image de l’API a changé (`sha256:6145e5ed…`), le lanceur est `f881cb27` (branche `codex/comparateur-lanceur`, mode `release-engine`) et la base est `7109f223` (branche `codex/comparateur-initial`). Rien n’est poussé. **Limite :** les anciens liens `/claims/<id>` remplacés ne mènent plus à un constat. **Reste ouvert, séparé :** ajouter le rôle `control_group` à 220 effets indésirables du cannabis contre placebo, et afficher « avant/après » au lieu de « comparateur non précisé ».
-- [ ] **CANN-COMPARATEUR-AFFICHAGE · Préparé et testé (`ad9c23b1`, moteur 1 516 et interface 2 564 tests réussis en une exécution, types et compilation), PAS de créneau demandé · session sources cannabis.** Thibaut a demandé la préparation sans mise en ligne avant son accord. Branche locale `codex/comparateur-affichage` sur `7109f223`. (1) `backend/app/services/inference/claims.py` : un effet indésirable (`causes`) dont le comparateur écrit est un placebo et rien d’autre passe en « contre placebo ». Mesure sur 37 586 relations : 1 294 déplacées (287 sources, dont 189 relations cannabis), 960 identifiants de constats remplacés, 1 075 créés, 143 conservés avec d’autres valeurs, aucun modifié sans relation concernée. Aucune donnée réécrite. (2) Un constat dont tous les résultats portent sur un seul groupe affiche « résultat dans un seul groupe » au lieu de « comparateur non précisé » (777 constats). 61 renvois de fiches repointés et sept explications signées de nouveau après relecture par IA. Restent « non précisé » par prudence 33 relations cannabis (« placebo or active comparator », « raw counts only »…). À décider à part : comparateurs actifs écrits en texte sur les effets indésirables (« Danazol »), non lus par le moteur.
+- [x] **CANN-COMPARATEUR-AFFICHAGE · EN LIGNE sur algiagraph.com le 31 décembre 2026 à 20 h 11 Paris, accord de Thibaut, `demo-20261231-191017`. CRÉNEAU RENDU. Testé (`ad9c23b1`, moteur 1 516 et interface 2 564 tests réussis en une exécution, types et compilation) · session sources cannabis.** Sauvegarde `hyphagraph-20261231T190929Z-pre-comparateur-ad9c23b1.dump` restaurée sur une copie, 40 tables identiques avant et après, 67 contrôles publics sur 67. Lanceur `a79b0a42`. À essayer : [exemple Ba-Duan-Jin](https://algiagraph.com/entities/fibromyalgia/claims/2dd1e07912acf6f3), [galcanézumab](https://algiagraph.com/?mode=physician&topic=galcanezumab). Branche locale `codex/comparateur-affichage` sur `7109f223`. (1) `backend/app/services/inference/claims.py` : un effet indésirable (`causes`) dont le comparateur écrit est un placebo et rien d’autre passe en « contre placebo ». Mesure sur 37 586 relations : 1 294 déplacées (287 sources, dont 189 relations cannabis), 960 identifiants de constats remplacés, 1 075 créés, 143 conservés avec d’autres valeurs, aucun modifié sans relation concernée. Aucune donnée réécrite. (2) Un constat dont tous les résultats portent sur un seul groupe affiche « résultat dans un seul groupe » au lieu de « comparateur non précisé » (777 constats). 61 renvois de fiches repointés et sept explications signées de nouveau après relecture par IA. Restent « non précisé » par prudence 33 relations cannabis (« placebo or active comparator », « raw counts only »…). À décider à part : comparateurs actifs écrits en texte sur les effets indésirables (« Danazol »), non lus par le moteur.
+- [x] **CANN-COMPARATEUR-ACTIF · EN LIGNE sur algiagraph.com le 31 décembre 2026 à 21 h 12 Paris, accord de Thibaut, `demo-20261231-201201`. CRÉNEAU RENDU. Testé (`7d86554d`) · session sources cannabis.** Effets indésirables (`causes`) dont le comparateur n’est écrit qu’en texte : catégorie « autre traitement » seulement si chaque élément nomme un traitement reconnu, différent de celui étudié (`backend/app/services/inference/claims.py`). Branche locale `codex/comparateur-actif` sur `b7b37a67`. Sauvegarde `hyphagraph-20261231T201101Z-pre-comparateur-7d86554d.dump` restaurée sur une copie, 40 tables identiques avant et après, 16 contrôles publics sur 16. Lanceur `c59fa6ba`. À essayer : [neurectomie présacrée et constipation](https://algiagraph.com/entities/presacral-neurectomy/claims/802091081d30f7d4). **Pour PERS-01-LIVRAISON : `598221f2` part de `ad9c23b1` ; le reposer sur `46a6ba8a` (ACCUEIL-VISITE, en service depuis 21 h 15, contient `7d86554d`) avant livraison, sinon l’accueil et cette correction seraient retirés. Fusion simulée sans conflit.** Mesure sur 37 586 relations (relevé du 31 décembre, 19 h 06) : 371 reclassées (100 sources, 13 relations cannabis), 330 identifiants remplacés, 346 créés, 16 constats conservés avec d’autres valeurs ; 915 restent « non précisé ». 115 formulations acceptées relues par IA. 10 renvois de fiches repointés, aucune explication signée touchée. Moteur 1 553 tests réussis, types et compilation ; interface 2 565 sur 2 567, puis `useEvidenceRelations` réussi au rejeu et `ClinicalList` réussi 2 fois sur 2 avec un délai de 20 s (échoue aussi sur `b7b37a67` quand la machine est saturée : attente de 1 s trop courte).
 - [x] **CANN-SRC-4** [Chou, PMID 41429020](https://pubmed.ncbi.nlm.nih.gov/41429020/#abstract). Publié le 31 décembre à 13 h 35 min 08 s Paris sur `cb139a35` · `demo-20261231-123409`. Dans `backend/data/publication_passages.json`, deux repères FR/EN attribuent −1,59 point à la [nabilone](https://algiagraph.com/relations/2c3c5768-532a-4587-9686-d4d3f6828fc1) et −0,23 point au [dronabinol](https://algiagraph.com/relations/a9bd69d0-08c5-41fd-9cf1-ebf20ae29ce7), chacun contre placebo. [Vérification sur les originaux et tests](.temp/pm-analgesia-20270112/cannabis/suite/chou/remise.md). [Neuf résultats conservés](.temp/pm-analgesia-20270112/cannabis/suite/integration/paquet-chou/apres.json), seul le champ `passage` évolue sur les deux attendus. [Huit ouvertures publiques](.temp/pm-analgesia-20270112/cannabis/suite/integration/chou/live-after-1798720609520/rapport.json) à 13 h 38 min 45 s, Médecin et Chercheur, FR 390 px et EN 1 366 px. Notes visibles, liens à l’original, empreintes et révisions conformes.
 - [x] **CAN-CRÉNEAU · 31 décembre 2026 à 01 h 25 min 29 s Paris.** [A en ligne](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-cannabis-cbd) `7987cd1d34115574275ce91e26b417b99c8d3c80` sur `9858b2b2`, `demo-20261231-002440`. Écritures rouvertes à 01 h 26 min 04 s. [Visa](.temp/pm-analgesia-20270112/cannabis/visa-7987cd1d.json) et [recette](.temp/pm-analgesia-20270112/cannabis/integration/web-A/recette.json). Contrôle des 40 tables, 98 fichiers, huit préchauffages, trois services, 668 dossiers, 759 événements. Une ouverture EN de la fiche jeunes adultes a dépassé le délai lors de la série. Même seuil au second essai, fiche visible en 3 557 ms, inactivité réseau en 3 584 ms. Cause non établie. [Clôture](.temp/pm-analgesia-20270112/cannabis/integration/web-A/cloture.json) à 01 h 48 min 27 s, empreintes et quatre verrous conformes.
 - [x] **CAN-B-PROD · 31 décembre à 02 h 18 min 11 s Paris.** [Publié et observé](.temp/pm-analgesia-20270112/cannabis/integration/web-B/ouverture.json) `8fced7cd979cf4b5379fc17d14b34e9cacc47815` après A `7987cd1d`, `demo-20261231-011725`. [Repérer la composition](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-cannabis-label) et [CBD et grossesse](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-cbd-pregnancy). Écritures rouvertes à 02 h 18 min 43 s. 482 consultations, 1 230 renvois sur 673 adresses. [Visa du commit](.temp/pm-analgesia-20270112/cannabis/visa-8fced7cd.json) et [recette sur paquet exact](.temp/pm-analgesia-20270112/cannabis/integration/web-B/recette-copie.json). [Recette publique](.temp/pm-analgesia-20270112/cannabis/integration/web-B/recette.json) et [clôture](.temp/pm-analgesia-20270112/cannabis/integration/web-B/cloture.json) à 02 h 26 min 50 s. 38 visites, 158 renvois rendus, 18 listes, 10 expressions de contrôle et 22 titres. Les 30 étapes Médecin et Chercheur conservent les 113 questions de fibromyalgie dans le même ordre, ainsi que l’accès aux deux résultats d’acupuncture. 98 fichiers, 40 tables, API, 8 préchauffages et 3 services conformes. 668 dossiers, 759 événements et 78 modules de lecture inchangés. Sur mobile, défiler pour achever « En consultation » en français sur deux fiches, réponses et précautions visibles.
@@ -3648,6 +3649,101 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   elle-même sur ces deux notices en français, vérifiée par `efetch`. Le registre
   garde « Garcia-Larrea », la source garde sa graphie, aucune des deux n'est
   réécrite. L'écart de recherche qui en découle est traité en FA-9.
+
+- [ ] FA-10 · Majeur · Couverture du périmètre Analgesia par les questions de
+  l'accueil médecin. Relevé du 31 décembre 2026 sur `algiagraph.com`, build
+  `demo-20261231-172058` : 508 questions réparties en 11 thèmes, dont 211 sous
+  « Douleur chronique et autres situations ». Croisement avec les 6 978 relations
+  de la collection `fondation-analgesia-20261230`, par thème, en comparant le
+  poids de la collection, le poids du graphe entier et le nombre de questions :
+
+  | thème | relations Analgesia | graphe | part | questions |
+  |---|---|---|---|---|
+  | douleur neuropathique | 850 | 1 157 | 73 % | 18 |
+  | opioïdes et mésusage | 389 | 546 | 71 % | 74 |
+  | douleur postopératoire | 163 | 262 | 62 % | 1 |
+  | MEOPA et enfant | 27 | 54 | 50 % | 2 |
+  | neuromodulation | 213 | 590 | 36 % | 6 |
+  | arthrose | 96 | 278 | 35 % | 19 |
+  | migraine | 57 | 1 085 | 5 % | 35 |
+  | SII | 61 | 2 401 | 3 % | 23 |
+  | fibromyalgie | 98 | 4 464 | 2 % | 113 |
+  | endométriose | 54 | 2 501 | 2 % | 22 |
+
+  Lecture : là où la collection Analgesia fournit la majorité des preuves, la
+  couche de questions est la plus mince, et inversement. La fibromyalgie, où
+  Analgesia pèse 2 %, porte 113 questions ; la douleur neuropathique, où elle
+  pèse 73 %, en porte 18. Seuls les opioïdes et le mésusage, cœur du travail
+  d'addictovigilance de la Fondation, sont servis à hauteur des preuves.
+  Trous vérifiés par la recherche publique, preuves présentes mais aucune
+  question : névralgie post-zostérienne (32 relations Analgesia, 66 au graphe),
+  névralgie du trijumeau (13 / 16), emplâtre de lidocaïne (5 / 5).
+  Presque rien : stimulation du cortex moteur 1 question pour 49 relations,
+  rTMS 1 question pour 104, douleur postopératoire 1 pour 92.
+  Second point, de structure : la douleur neuropathique n'a pas de thème propre.
+  Elle est rangée dans « Douleur chronique et autres situations » avec les
+  opioïdes, le cancer, l'arthrose, la pédiatrie et la personne âgée, soit 211
+  des 508 questions sous une étiquette fourre-tout. Voir CONSULT-ACCUEIL, qui
+  relève déjà le problème d'entrée médecin.
+  Correctif proposé : rédiger les questions manquantes à partir des sources
+  Analgesia déjà lues, en priorité douleur neuropathique, douleur postopératoire
+  et neuromodulation, puis sortir la douleur neuropathique en thème propre.
+  Arbitrage éditorial à prendre avec Thibaut avant le 12 janvier : c'est le
+  périmètre de la Fondation qui est en jeu pour la réunion ANALGESIA.
+  Vérification attendue : chaque thème majoritairement Analgesia porte des
+  questions en rapport avec son volume de preuves, et les trois trous
+  ci-dessus ramènent au moins une question.
+
+  **Plan d'action arrêté avec Thibaut le 31 décembre 2026.** Cause racine établie
+  en remontant la chaîne de fabrication : les 442 lectures de pratique sont ancrées
+  sur des recommandations (HAS 456 citations, Assurance Maladie 110, NICE 76,
+  ANSM 40, SFEMC 34, SFETD 17) et 24 seulement portent un lien `studies` vers le
+  graphe. Les 11 thèmes du site reproduisent exactement les 33 documents de
+  `backend/ingestion/pain_guidance/sources.json`. Aucun ne porte sur la douleur
+  neuropathique : c'est pourquoi elle n'a pas de thème, et non un oubli de rédaction.
+  Mais les ancres de niveau recommandation sont déjà dans le graphe, apportées par
+  la collection Analgesia : 34332778 (French guidelines for neuropathic pain, update
+  and commentary, 9 relations), 38641202 (Evidence based recommendations, 12),
+  20402746 (EFNS 2010, 11), 30318260 (latest recommendations, 9), 40252663
+  (Lancet Neurology 2025, Soliman, Moisset et Attal, pharmacothérapie et
+  neuromodulation non invasive), 25034472 et 27866120 (Lefaucheur, rTMS et tDCS,
+  6 chacune), 17718686 (EFNS neurostimulation, 9). Aucune nouvelle ingestion PubMed
+  n'est nécessaire pour les phases 1 et 2.
+
+  - Phase 0, arbitrages. (a) Sortir la douleur neuropathique en thème propre, ou la
+    laisser dans « Douleur chronique et autres situations ». **Non tranché**, la
+    phase 1 est écrite sous le thème existant pour ne pas préjuger du découpage.
+    (b) Ancrer sur des recommandations publiées en revue plutôt que sur des
+    documents HAS. **Accepté**, précédent existant avec European Pain Federation
+    (9 citations) et International Headache Society (7).
+  - Phase 1, douleur neuropathique, environ 35 questions : repérage (DN4, examen
+    sensitif, place de l'ENMG), étiologies (diabète, zona et névralgie
+    post-zostérienne, post-AVC, sclérose en plaques, trijumeau, post-chirurgie,
+    chimio-induite), première ligne (duloxétine, prégabaline, gabapentine,
+    tricycliques), topiques (emplâtre de lidocaïne, capsaïcine), deuxième et
+    troisième ligne, orientation. Absorbe les trois trous à zéro question.
+  - Phase 2, neuromodulation, environ 10 questions, sur Lefaucheur et l'EFNS.
+    La rTMS est aujourd'hui classée sous Fibromyalgie. Conserver 34561393 comme
+    essai négatif du tDCS.
+  - Phase 3, douleur postopératoire, environ 10 questions. Ancres plus fragiles,
+    travaux primaires et non recommandations (37192204, 22560289, 26164589).
+    À reporter si aucun document de parcours chirurgical n'est disponible.
+  - Phase 4, contrôle : rejouer la mesure ci-dessus après chaque phase.
+
+  Vérification par lot : empreinte de révision et date Paris par question, chaque
+  source ouvre sur son passage avec son repère, bilingue FR/EN complet, tests
+  `PracticeGuide`, `PhysicianReading`, `physicianDiscovery` et `WorkbenchHome`,
+  puis recherche publique sur les trois trous.
+  Risques : environ 55 questions cliniques rédigées par IA sur un sujet où l'erreur
+  se paie, devant des auteurs des recommandations citées le 12 janvier ; une
+  relecture humaine reste à décider. La file de déploiement est partagée
+  (CANN-97-B, PERS-09) et ces lots s'y insèrent sans la court-circuiter.
+  Hypothèse non vérifiée : qu'aucun document HAS sur la douleur neuropathique
+  n'existe. Seule son absence de notre registre est constatée.
+
+- [ ] FA-10-P1 · Phase 1 de FA-10, douleur neuropathique. Lot de questions de
+  pratique sous le thème `chronic-pain`, ancré sur les recommandations ci-dessus.
+  En cours.
 
 ## Primary chronic pain guidance · 21 December 2026
 
