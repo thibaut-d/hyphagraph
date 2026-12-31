@@ -2518,6 +2518,7 @@
       "route": "voie",
       "dosage": "dose",
       "frequency": "fréquence",
+      "measure": "critère",
       "location": "localisation"
     },
     "breakdown_title": "Additionne",
@@ -2526,6 +2527,9 @@
     "part_subgroup": "{{name}}, {{detail}}",
     "overlap_hint": "Les revues portent largement sur les mêmes essais : elles forment ensemble un seul vote, où chacune pèse selon ce qu'elle rapporte (nombre d'études, évaluation du risque de biais, GRADE, méta-analyse). Les études parues après la dernière revue votent à part ; les plus anciennes, couvertes par les revues, sont indiquées sans voter.",
     "qualifier_value": {
+      "psychiatric adverse events": "événements indésirables psychiatriques",
+      "nervous system": "système nerveux",
+      "withdrawals due to adverse events": "arrêts de traitement pour événements indésirables",
       "serious": "grave",
       "severe": "sévère",
       "mild": "léger",
