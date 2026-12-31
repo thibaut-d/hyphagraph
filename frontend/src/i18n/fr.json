@@ -2604,6 +2604,7 @@
     "hide_detail": "Masquer",
     "part": {
       "aspect": "aspect",
+      "harm": "effet indésirable",
       "instrument": "mesure"
     },
     "part_counts": "{{studies}} ét. ({{supporting}} +, {{neutral}} =, {{contradicting}} −)",
