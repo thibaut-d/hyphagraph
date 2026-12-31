@@ -1950,6 +1950,11 @@
       "detail": "Detail"
     },
     "stat_rows": "Readings",
+    "direction_all": "All directions",
+    "direction_supports": "Support-leaning",
+    "direction_contradicts": "Contradiction-leaning",
+    "direction_mixed": "Mixed / balanced",
+    "direction_no_data": "No score",
     "stat_loading": "{{loading}} entities loading, {{errors}} failed",
     "stat_supports": "Support-leaning readings",
     "stat_contradicts": "Contradiction-leaning readings",
