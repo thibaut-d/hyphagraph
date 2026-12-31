@@ -1,0 +1,82 @@
+[
+  {
+    "pmcid": "PMC12271432",
+    "table": "tbl0001",
+    "row": 15,
+    "column": 2,
+    "spans": {
+      "arm": {
+        "where": "header",
+        "quote": "TEA+AA"
+      },
+      "visit": {
+        "where": "caption",
+        "quote": "Baseline"
+      },
+      "instrument": {
+        "where": "stub",
+        "quote": "NRS"
+      },
+      "unit": {
+        "where": "p14",
+        "quote": "0–10"
+      },
+      "outcome": {
+        "where": "stub",
+        "quote": "Pain"
+      }
+    }
+  },
+  {
+    "pmcid": "PMC12149192",
+    "table": "T1",
+    "row": 10,
+    "column": 2,
+    "spans": {
+      "arm": {
+        "where": "header",
+        "quote": "Control"
+      },
+      "instrument": {
+        "where": "stub",
+        "quote": "VAS"
+      },
+      "unit": {
+        "where": "p21",
+        "quote": "0–100"
+      },
+      "outcome": {
+        "where": "p21",
+        "quote": "pain severity"
+      }
+    }
+  },
+  {
+    "pmcid": "PMC10945396",
+    "table": "cns14335-tbl-0001",
+    "row": 7,
+    "column": 2,
+    "spans": {
+      "arm": {
+        "where": "header",
+        "quote": "TA"
+      },
+      "visit": {
+        "where": "caption",
+        "quote": "baseline"
+      },
+      "instrument": {
+        "where": "stub",
+        "quote": "VAS"
+      },
+      "unit": {
+        "where": "stub",
+        "quote": "mm"
+      },
+      "outcome": {
+        "where": "p7",
+        "quote": "pain score"
+      }
+    }
+  }
+]

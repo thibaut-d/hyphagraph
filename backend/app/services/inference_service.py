@@ -3,18 +3,29 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.repositories.relation_repo import RelationRepository
+from app.repositories.relation_repo import RelationRepository, RelationSelection
 from app.schemas.common_types import ScopeFilter
-from app.schemas.inference import ClaimInference, DomainReadingRead, InferenceDetailRead, InferenceRead
-from app.services.inference.claims import Claim, group_claims, load_source_designs, load_source_trust
-from app.services.inference.detail_views import build_inference_detail_read
+from app.schemas.inference import (
+    ClaimInference,
+    DomainReadingRead,
+    InferenceDetailRead,
+    InferenceRead,
+)
 from app.services.entity_subsumption_service import EntitySubsumptionService
+from app.services.inference.claims import (
+    Claim,
+    group_claims,
+    load_source_designs,
+    load_source_trust,
+)
+from app.services.inference.detail_views import build_inference_detail_read
 from app.services.inference.read_models import (
     build_domain_read,
     build_inference_read,
     build_rollup_read,
     matches_scope,
     relation_reads,
+    resolve_entity_slugs,
 )
 from app.services.inference.rollup import group_rollup_claims
 from app.services.source_service import SourceService
@@ -106,14 +117,34 @@ class InferenceService:
         entity_id: UUID,
         claim_id: str,
         scope_filter: Optional[ScopeFilter] = None,
+        *,
+        selection: RelationSelection | None = None,
     ) -> Claim | None:
         """One claim of the entity with its per-relation evidence (for explanations):
         one of its own claims, or one of its roll-up claims (subtypes and subgroups)."""
-        relations = await self._list_filtered_relations(entity_id, scope_filter)
+        if scope_filter is not None:
+            selection = None
+        if selection is not None and selection.comparator_slugs:
+            # A renamed comparator can move evidence between the placebo and active
+            # groups without changing any relation revision.
+            slugs = await resolve_entity_slugs(self.db, set(selection.comparator_slugs))
+            if any(slugs.get(k) != v for k, v in selection.comparator_slugs.items()):
+                selection = None
+        if selection is not None:
+            relations = await self.repo.list_by_entity(entity_id, selection=selection)
+            if not relations:
+                selection = None
+        if selection is None:
+            relations = await self._list_filtered_relations(entity_id, scope_filter)
         reads = await relation_reads(self.db, relations)
         source_trust = await load_source_trust(self.db, {r.source_id for r in reads})
         designs = await load_source_designs(self.db, {r.source_id for r in reads})
         own = next((c for c in group_claims(reads, source_trust, designs) if c.claim_id == claim_id), None)
+        if selection is not None and (
+            own is None or [e.relation.id for e in own.evidence] != selection.ordered_ids
+        ):
+            # A changed grouping requires the full reading, including possible roll-ups.
+            return await self.get_claim(entity_id, claim_id, scope_filter)
         if own is not None:
             return own
         descendants, descendant_relations = await self._descendant_relations(entity_id, scope_filter)

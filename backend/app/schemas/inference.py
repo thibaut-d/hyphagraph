@@ -1,8 +1,11 @@
-from uuid import UUID
 from typing import Optional
+from uuid import UUID
+
 from pydantic import Field
+
 from app.schemas.base import Schema
 from app.schemas.common_types import ScopeFilter
+from app.schemas.passage import PassageRead
 from app.schemas.relation import RelationRead
 from app.schemas.source import SourceRead
 
@@ -90,6 +93,36 @@ class InferenceRead(Schema):
     # The entity read together with its subtypes (is-a hierarchy) and subgroups, summed
     # with a per-part breakdown. Served by GET /inferences/entity/{ref}/rollups (empty here).
     rollup_claims: list[ClaimInference] = []
+
+
+class GraphRole(Schema):
+    entity_id: UUID
+    role_type: str
+    entity_slug: str | None = None
+
+
+class GraphEdge(Schema):
+    id: UUID
+    source_id: UUID
+    roles: list[GraphRole]
+    direction: str | None = None
+    scope: ScopeFilter | None = None
+    passage: PassageRead | None = None
+
+
+class TopicGraphRead(Schema):
+    """Navigation only. A compact edge cannot serve as documentary evidence."""
+    entity_id: UUID
+    snapshot: str
+    claim_inferences: list[ClaimInference]
+    relations_by_kind: dict[str, list[GraphEdge]]
+    study_rows: list[RelationRead]
+
+
+class GraphEvidenceRead(Schema):
+    entity_id: UUID
+    snapshot: str
+    rows: list[RelationRead]
 
 
 class EvidenceItemRead(RelationRead):

@@ -1,0 +1,43 @@
+{
+  "compilationSha256": "30f40678414642b92e875dae2e6357fde9e62970f7e2c6d1a64e3b7598bccf12",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "adverse-events",
+      "source": "European Medicines Agency (EMA)",
+      "edition": "EPAR · 2026",
+      "title": "Cosentyx (secukinumab)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/cosentyx",
+      "locator": "Overview · Risks · upper respiratory tract infections",
+      "scope": "context",
+      "statement": {
+        "fr": "L’EMA signale notamment des infections des voies respiratoires supérieures parmi les effets indésirables les plus fréquents du sécukinumab.",
+        "en": "The EMA lists upper respiratory tract infections among the most common side effects of secukinumab."
+      },
+      "limits": {
+        "fr": "Ce résumé réglementaire porte sur plusieurs indications. Il ne chiffre pas le risque de tout événement à 16 semaines dans ces deux comparaisons.",
+        "en": "This regulatory overview spans several indications. It does not quantify the risk of any event at 16 weeks in these two comparisons."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "regulatory"
+    },
+    {
+      "slug": "exercise-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+      "locator": "p. 16 · R.31",
+      "scope": "direct",
+      "statement": {
+        "fr": "Pour la fibromyalgie de l’adulte, la HAS recommande une activité physique progressive, choisie et bien tolérée. Elle décrit des bénéfices sur les capacités fonctionnelles, la fatigue et les activités quotidiennes.",
+        "en": "For adults with fibromyalgia, HAS recommends gradual, well-tolerated physical activity chosen by the person. It describes benefits for function, fatigue and everyday activities."
+      },
+      "limits": {
+        "fr": "Le retentissement global mesuré par le FIQ à 12 ou 48 semaines relève de la revue. La HAS ne donne pas ces écarts.",
+        "en": "The review measures overall impact with the FIQ at 12 or 48 weeks. HAS does not provide these estimates."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

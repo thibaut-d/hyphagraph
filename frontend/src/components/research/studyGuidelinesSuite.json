@@ -1,0 +1,44 @@
+{
+  "compilationSha256": "fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "migraine",
+      "source": "Agence européenne des médicaments (EMA)",
+      "edition": "RCP consulté le 27 décembre 2026",
+      "title": "AQUIPTA (atogépant) · Résumé des caractéristiques du produit",
+      "url": "https://www.ema.europa.eu/fr/documents/product-information/aquipta-epar-product-information_fr.pdf#page=6",
+      "locator": "§ 4.8 · p. 6 · Effets indésirables en prophylaxie",
+      "scope": "direct",
+      "statement": {
+        "fr": "En prévention, le résumé des caractéristiques du produit classe les nausées et la constipation parmi les effets indésirables les plus souvent rapportés.",
+        "en": "For prevention, the product information lists nausea and constipation among the most frequently reported adverse reactions."
+      },
+      "limits": {
+        "fr": "Cette information réglementaire décrit des fréquences. Elle ne fournit pas les deux risques relatifs de la revue pour la dose étudiée.",
+        "en": "This regulatory information describes frequencies. It does not provide the two risk ratios from the review for the studied dose."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "regulatory"
+    },
+    {
+      "slug": "temporomandibular-disorder",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances · références 14–16",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR estime que les données sur le soulagement de la douleur par les dispositifs intra-oraux, dont les gouttières de stabilisation, sont limitées.",
+        "en": "NIDCR describes limited evidence for pain relief with intraoral appliances, including stabilisation splints."
+      },
+      "limits": {
+        "fr": "Cette fiche aborde plusieurs dispositifs et ne distingue pas les résultats avant et après le seuil de trois mois.",
+        "en": "This information covers several devices and does not separate results by the three-month threshold."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    }
+  ]
+}

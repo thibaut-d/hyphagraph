@@ -1,0 +1,23 @@
+{
+  "title": "Card history",
+  "earlier": "Earlier publication",
+  "current": "Current publication",
+  "only": "No other publication is known for this card.",
+  "unavailable": "Earlier publication history is unavailable.",
+  "scope": "These publications draw on the same sources. Drafts and previous texts remain private.",
+  "changed": "Changes since the preceding edition in this list",
+  "unchanged": "Republished with no changes to the fields compared.",
+  "fields": {
+    "question": "question",
+    "scope": "scope",
+    "wording": "wording",
+    "limits": "limitations",
+    "entry": "physician pathway",
+    "origin": "preparation method"
+  },
+  "ai": "This edition was prepared with AI assistance.",
+  "author": "No AI assistance is recorded for this edition.",
+  "guidance": "Guidance cited in this edition",
+  "studies": "Graph findings selected for this edition",
+  "source": "View the source for finding"
+}

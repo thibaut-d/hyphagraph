@@ -1,0 +1,931 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+  "topics": [
+    {
+      "slug": "sf-36-mental-component-score",
+      "entity": "e7e26472-df10-44ae-81be-a0bf310f90ad",
+      "question": {
+        "fr": "Fibromyalgie — l’exercice modifie-t-il la santé mentale mesurée par le SF-36 au suivi ?",
+        "en": "Exercise in fibromyalgia — what are the results for sf-36 mental health?"
+      },
+      "answer": {
+        "fr": "Aucun écart net sur la composante mentale du SF-36 pour ces deux fenêtres de suivi.",
+        "en": "Neither follow-up window showed a clear difference on the mental component of SF-36."
+      },
+      "limits": {
+        "fr": "Les deux résultats reposent sur des ensembles d’essais différents. Les écarts standardisés ne mesurent pas la progression individuelle.",
+        "en": "Different sets of trials contribute to the two estimates. Standardised differences cannot track individual progress."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux résultats reposent sur des ensembles d’essais différents. Les écarts standardisés ne mesurent pas la progression individuelle.",
+          "en": "Different sets of trials contribute to the two estimates. Standardised differences cannot track individual progress."
+        },
+        {
+          "fr": "Au suivi jusqu’à 48 semaines, la valeur publiée est décentrée dans son intervalle. Valeur conservée sans correction.",
+          "en": "At 48 weeks the published estimate is off-centre in its interval. Retained as printed."
+        }
+      ],
+      "results": [
+        {
+          "claim": "df3b955d75f493d2",
+          "relation": "4c9fe4c6-5876-4d41-8dc1-0b2b02bd5817",
+          "revision": "370dcfe9-bd3d-47fd-9343-3c1717966887",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-8",
+          "position": 3,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "6bb2582ca3b1a233afc566bddd80aedd9c91e716c94e4952d3c8c6b86354e4b3",
+          "direction": "neutral",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.8 · tableau S2",
+            "en": "§ 3.8 · Table S2"
+          },
+          "comparator": {
+            "fr": "Interventions sans exercice",
+            "en": "Non-exercise controls"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 24 semaines",
+            "en": "Up to 24 weeks"
+          },
+          "finding": {
+            "fr": "SF-36 mental · différence moyenne standardisée de 0,23 (IC à 95 % de −0,13 à 0,6) · I² non rapporté pour cette estimation",
+            "en": "Mental SF-36 · standardised mean difference 0.23 (95% CI −0.13 to 0.6) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "df3b955d75f493d2",
+          "relation": "26167a8a-cc20-4aaf-8abe-ad208ab7343e",
+          "revision": "598040a6-9e44-49bb-bde8-4f76424c6422",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-8",
+          "position": 3,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "6bb2582ca3b1a233afc566bddd80aedd9c91e716c94e4952d3c8c6b86354e4b3",
+          "direction": "neutral",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.8 · tableau S2",
+            "en": "§ 3.8 · Table S2"
+          },
+          "comparator": {
+            "fr": "Interventions sans exercice",
+            "en": "Non-exercise controls"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 48 semaines",
+            "en": "Up to 48 weeks"
+          },
+          "finding": {
+            "fr": "SF-36 mental · différence moyenne standardisée de −0,07 (IC à 95 % de −0,32 à 0,3) · I² non rapporté pour cette estimation",
+            "en": "Mental SF-36 · standardised mean difference −0.07 (95% CI −0.32 to 0.3) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "circuit-based-exercise",
+      "entity": "c2236008-189b-4b7c-8c43-2ec666a151bf",
+      "question": {
+        "fr": "Fibromyalgie — quels effets des exercices en circuit sur l’anxiété et la santé physique ?",
+        "en": "Exercise in fibromyalgia — what are the results for circuit training?"
+      },
+      "answer": {
+        "fr": "La revue rapporte moins d’anxiété et de meilleurs scores de santé physique avec les exercices en circuit.",
+        "en": "The review reports less anxiety and better physical health scores with circuit training."
+      },
+      "limits": {
+        "fr": "Les deux résultats reposent sur des ensembles d’essais différents. Les écarts standardisés ne mesurent pas la progression individuelle.",
+        "en": "Different sets of trials contribute to the two estimates. Standardised differences cannot track individual progress."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux résultats reposent sur des ensembles d’essais différents. Les écarts standardisés ne mesurent pas la progression individuelle.",
+          "en": "Different sets of trials contribute to the two estimates. Standardised differences cannot track individual progress."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e1ef70dccc6bd055",
+          "relation": "766b690c-813f-46c0-b5a6-0694ceeed737",
+          "revision": "567b8b74-b47c-40d0-9769-e858ff5aa1b7",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-9",
+          "position": 2,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "3af99542e020b78fea7e8cfe3b7177e321949544258b4fdd20748f2848263faf",
+          "direction": "supports",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.9 · tableau S2",
+            "en": "§ 3.9 · Table S2"
+          },
+          "comparator": {
+            "fr": "Interventions sans exercice",
+            "en": "Non-exercise controls"
+          },
+          "timeframe": {
+            "fr": "Après intervention, durée variable",
+            "en": "Post-intervention, variable duration"
+          },
+          "finding": {
+            "fr": "Anxiété · différence moyenne standardisée de −0,37 (IC à 95 % de −0,5 à −0,24) · I² non rapporté pour cette estimation",
+            "en": "Anxiety · standardised mean difference −0.37 (95% CI −0.5 to −0.24) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0b13a7fbb435bf4a",
+          "relation": "aa0702b2-e000-46be-9c25-c75679080674",
+          "revision": "bb1c7c56-cf2f-477c-ac54-53e9796f520c",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-7",
+          "position": 2,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "324500a1862fae712a9fc01ff680074dcbbb1087b430246f6ca09836a06f2234",
+          "direction": "supports",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.7 · tableau S2",
+            "en": "§ 3.7 · Table S2"
+          },
+          "comparator": {
+            "fr": "Interventions sans exercice",
+            "en": "Non-exercise controls"
+          },
+          "timeframe": {
+            "fr": "Après intervention, durée variable",
+            "en": "Post-intervention, variable duration"
+          },
+          "finding": {
+            "fr": "Santé physique · différence moyenne standardisée de 0,5 (IC à 95 % de 0,32 à 0,69) · I² non rapporté pour cette estimation",
+            "en": "Physical health · standardised mean difference 0.5 (95% CI 0.32 to 0.69) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "exercise-movement-techniques",
+      "entity": "4d254e99-bdea-4317-a566-4b308591f0de",
+      "question": {
+        "fr": "Fibromyalgie — quels effets des techniques de mouvement sur l’anxiété et le retentissement global ?",
+        "en": "Exercise in fibromyalgia — what are the results for movement techniques?"
+      },
+      "answer": {
+        "fr": "Les scores d’anxiété et de retentissement global sont en moyenne plus faibles avec les techniques de mouvement.",
+        "en": "Anxiety and overall impact scores averaged lower with movement techniques."
+      },
+      "limits": {
+        "fr": "Les deux résultats reposent sur des ensembles d’essais différents. Les écarts standardisés ne mesurent pas la progression individuelle.",
+        "en": "Different sets of trials contribute to the two estimates. Standardised differences cannot track individual progress."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux résultats reposent sur des ensembles d’essais différents. Les écarts standardisés ne mesurent pas la progression individuelle.",
+          "en": "Different sets of trials contribute to the two estimates. Standardised differences cannot track individual progress."
+        }
+      ],
+      "results": [
+        {
+          "claim": "37aa005ccf3888f8",
+          "relation": "ab1466d4-a3d3-45c9-ad25-5f63f6f624ab",
+          "revision": "7e9365fc-6585-444d-b704-8e8a430570f0",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-9",
+          "position": 2,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "3af99542e020b78fea7e8cfe3b7177e321949544258b4fdd20748f2848263faf",
+          "direction": "supports",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.9 · tableau S2",
+            "en": "§ 3.9 · Table S2"
+          },
+          "comparator": {
+            "fr": "Interventions sans exercice",
+            "en": "Non-exercise controls"
+          },
+          "timeframe": {
+            "fr": "Après intervention, durée variable",
+            "en": "Post-intervention, variable duration"
+          },
+          "finding": {
+            "fr": "Anxiété · différence moyenne standardisée de −0,37 (IC à 95 % de −0,66 à −0,08) · I² non rapporté pour cette estimation",
+            "en": "Anxiety · standardised mean difference −0.37 (95% CI −0.66 to −0.08) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "56bdc3bbc8e8b465",
+          "relation": "6cede6c2-4801-47bc-bba8-aba46d2ac366",
+          "revision": "b8d88298-ba03-49aa-8cb9-dbbf9c75d092",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-6",
+          "position": 2,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "d4f173c0b331f2da6457735e13da9b4960ce8bff2f408973cc94534066d35696",
+          "direction": "supports",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.6 · tableau S2",
+            "en": "§ 3.6 · Table S2"
+          },
+          "comparator": {
+            "fr": "Interventions sans exercice",
+            "en": "Non-exercise controls"
+          },
+          "timeframe": {
+            "fr": "Après intervention, durée variable",
+            "en": "Post-intervention, variable duration"
+          },
+          "finding": {
+            "fr": "Retentissement global · différence moyenne standardisée de −0,32 (IC à 95 % de −0,48 à −0,15) · I² non rapporté pour cette estimation",
+            "en": "Overall impact · standardised mean difference −0.32 (95% CI −0.48 to −0.15) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "biofeedback",
+      "entity": "5b660184-1f19-49d4-aee0-baeef55d1dfe",
+      "question": {
+        "fr": "Fibromyalgie — le biofeedback réduit-il la douleur en fin de traitement et au suivi ?",
+        "en": "Does biofeedback reduce fibromyalgia pain at treatment end and follow-up?"
+      },
+      "answer": {
+        "fr": "Les comparaisons contrôlées suggèrent moins de douleur en fin de traitement. Au suivi, deux études donnent un résultat très imprécis.",
+        "en": "Controlled comparisons suggest less pain at treatment end. At follow-up two studies give a very imprecise result."
+      },
+      "limits": {
+        "fr": "Les résultats sont très hétérogènes. Une amélioration dans un groupe ne suffit pas à démontrer un effet du biofeedback.",
+        "en": "Results are highly heterogeneous. Improvement within a group cannot establish a biofeedback effect."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats sont très hétérogènes. Une amélioration dans un groupe ne suffit pas à démontrer un effet du biofeedback.",
+          "en": "Results are highly heterogeneous. Improvement within a group cannot establish a biofeedback effect."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5d1dafe983263a3a",
+          "relation": "43cf952a-0bf0-4662-9bb2-b9e798752042",
+          "revision": "e9669c64-2db0-4890-a1f6-0e0bf4cd7203",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 3,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "f9150972734f4a18fe85154b1a829fe3f8feba842da9f845e7b8ca973c3d6b23",
+          "direction": "supports",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3",
+            "en": "Table 3 · row 3"
+          },
+          "comparator": {
+            "fr": "Groupes témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Douleur · g de Hedges de 0,79 (IC à 95 % de 0,22 à 1,36) · I² = 79 %",
+            "en": "Pain · Hedges’ g 0.79 (95% CI 0.22 to 1.36) · I² = 79%"
+          },
+          "i2": 79
+        },
+        {
+          "claim": "5d1dafe983263a3a",
+          "relation": "7f2340ae-5e70-4107-b47b-d9118119844d",
+          "revision": "f9b93755-82b9-4b6a-8abb-2bbe4bf8e192",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 4,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "a038c767bee5b79b57be03832da220ee6f71c619288dd5dcaa6d741885597d0d",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4",
+            "en": "Table 3 · row 4"
+          },
+          "comparator": {
+            "fr": "Groupes témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, 1 semaine à 6 mois",
+            "en": "Last follow-up, 1 week to 6 months"
+          },
+          "finding": {
+            "fr": "Douleur · g de Hedges de 0,86 (IC à 95 % de −1,25 à 2,98) · I² = 94 %",
+            "en": "Pain · Hedges’ g 0.86 (95% CI −1.25 to 2.98) · I² = 94%"
+          },
+          "i2": 94
+        }
+      ]
+    },
+    {
+      "slug": "health-related-quality-of-life",
+      "entity": "e80fd10e-1af0-4f27-833c-4d6ccee1992d",
+      "question": {
+        "fr": "Fibromyalgie — le biofeedback améliore-t-il la qualité de vie liée à la santé ?",
+        "en": "Does biofeedback improve health-related quality of life in fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Le groupe traité s’améliore par rapport à son état initial. Face aux témoins, la différence reste incertaine.",
+        "en": "The treated group improved from baseline. The difference versus controls remains uncertain."
+      },
+      "limits": {
+        "fr": "Les résultats sont très hétérogènes. Une amélioration dans un groupe ne suffit pas à démontrer un effet du biofeedback.",
+        "en": "Results are highly heterogeneous. Improvement within a group cannot establish a biofeedback effect."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats sont très hétérogènes. Une amélioration dans un groupe ne suffit pas à démontrer un effet du biofeedback.",
+          "en": "Results are highly heterogeneous. Improvement within a group cannot establish a biofeedback effect."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3ca8e24498132dc6",
+          "relation": "aaf0396f-99f1-4439-ad35-a69c89df75ce",
+          "revision": "ead57bb4-0661-4273-8ffd-d94ce1d9ae3d",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 19,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "e55dcbf2135d32609dcafece28bdc1e96a35cf534eb421e8cc294496e9b5026f",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 19",
+            "en": "Table 3 · row 19"
+          },
+          "comparator": {
+            "fr": "Groupes témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Comparaison contrôlée · g de Hedges de 0,62 (IC à 95 % de −0,77 à 2,02) · I² = 93 %",
+            "en": "Controlled comparison · Hedges’ g 0.62 (95% CI −0.77 to 2.02) · I² = 93%"
+          },
+          "i2": 93
+        },
+        {
+          "claim": "3ca8e24498132dc6",
+          "relation": "4a66a089-bbb9-4f0e-a7d6-9a6f66d0c801",
+          "revision": "6f80541f-06a2-4ea1-b520-c5f8b28acc89",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 17,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "2c7bb7a74b2aaaeec0212f488b862037f59505e2765d157d35c6b571b7d613f3",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 17",
+            "en": "Table 3 · row 17"
+          },
+          "comparator": {
+            "fr": "Valeur initiale, groupe traité seul",
+            "en": "Baseline in treated group only"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Avant et après · g de Hedges de 2,05 (IC à 95 % de 0,40 à 3,69) · I² = 95 %",
+            "en": "Before and after · Hedges’ g 2.05 (95% CI 0.40 to 3.69) · I² = 95%"
+          },
+          "i2": 95
+        }
+      ]
+    },
+    {
+      "slug": "eeg-biofeedback",
+      "entity": "e2ce71d2-4052-4b36-8f6b-4a933df7bc3a",
+      "question": {
+        "fr": "Le biofeedback EEG réduit-il la douleur de la fibromyalgie ?",
+        "en": "Does EEG biofeedback reduce fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "Le groupe traité s’améliore par rapport à son état initial. Face aux témoins, la différence reste incertaine.",
+        "en": "The treated group improved from baseline. The difference versus controls remains uncertain."
+      },
+      "limits": {
+        "fr": "Les résultats sont très hétérogènes. Une amélioration dans un groupe ne suffit pas à démontrer un effet du biofeedback.",
+        "en": "Results are highly heterogeneous. Improvement within a group cannot establish a biofeedback effect."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats sont très hétérogènes. Une amélioration dans un groupe ne suffit pas à démontrer un effet du biofeedback.",
+          "en": "Results are highly heterogeneous. Improvement within a group cannot establish a biofeedback effect."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d09d36e6eb27eb0f",
+          "relation": "2ed6a31c-20b7-41b6-92a4-41c1d1ecf13f",
+          "revision": "2c55cd4f-dd07-4298-bc8f-2cbba5a4b9e9",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 29,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "8e00ab5199dab7a107e36563d048d1833df3484bf5999bebfe4aef28f03d75f9",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 29",
+            "en": "Table 3 · row 29"
+          },
+          "comparator": {
+            "fr": "Groupes témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Comparaison contrôlée · g de Hedges de 0,71 (IC à 95 % de −0,37 à 1,8) · I² = 86 %",
+            "en": "Controlled comparison · Hedges’ g 0.71 (95% CI −0.37 to 1.8) · I² = 86%"
+          },
+          "i2": 86
+        },
+        {
+          "claim": "d09d36e6eb27eb0f",
+          "relation": "875bdd6d-18c4-428d-aacd-fe578fa3a865",
+          "revision": "7b21fcb9-482d-4597-aafc-8a75e1d52ddc",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 27,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "195be456a1375fb627f335ae7518383d626510557ef78ad6705a9381aa0573a6",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 27",
+            "en": "Table 3 · row 27"
+          },
+          "comparator": {
+            "fr": "Valeur initiale, groupe traité seul",
+            "en": "Baseline in treated group only"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Avant et après · g de Hedges de 2,8 (IC à 95 % de 0,41 à 5,19) · I² = 96 %",
+            "en": "Before and after · Hedges’ g 2.8 (95% CI 0.41 to 5.19) · I² = 96%"
+          },
+          "i2": 96
+        }
+      ]
+    },
+    {
+      "slug": "fibromyalgia-impact-questionnaire",
+      "entity": "62198c57-6081-4daa-8cef-2bd08617df3a",
+      "question": {
+        "fr": "Fibromyalgie et stimulation magnétique répétée — que montre le critère « Retentissement de la fibromyalgie (FIQ/FIQR) » ?",
+        "en": "Fibromyalgia and repetitive magnetic stimulation — what was observed for Fibromyalgia impact (FIQ/FIQR)?"
+      },
+      "answer": {
+        "fr": "La revue rapporte un score moyen inférieur à celui des témoins à la fin du traitement et au suivi court.",
+        "en": "The review reports lower average scores than controls at treatment end and short follow-up."
+      },
+      "limits": {
+        "fr": "Les essais et les protocoles varient. Deux écarts standardisés ne démontrent pas un effet à long terme.",
+        "en": "Trials and protocols vary. Two standardised estimates do not establish long-term benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais et les protocoles varient. Deux écarts standardisés ne démontrent pas un effet à long terme.",
+          "en": "Trials and protocols vary. Two standardised estimates do not establish long-term benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9a8bb672699ee485",
+          "relation": "a0dced01-8d4b-4dc2-b60e-156deadf6bd9",
+          "revision": "13ae4260-b8ec-4e49-bad4-dc9cf50958d1",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot1-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "57094e086b0995aa9828d0aa532e47918a173bece5bb4ec01242c1872668ec71",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3.1. FIQ/FIQR · § 1",
+            "en": "3.3.1. FIQ/FIQR · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "Dernière séance",
+            "en": "Last session"
+          },
+          "finding": {
+            "fr": "Retentissement de la fibromyalgie (FIQ/FIQR) · différence moyenne standardisée de −0,700 (IC à 95 % de −1,173 à −0,228) · I² = 62,8 %",
+            "en": "Fibromyalgia impact (FIQ/FIQR) · standardised mean difference −0.700 (95% CI −1.173 to −0.228) · I² = 62.8%"
+          },
+          "i2": 62.8
+        },
+        {
+          "claim": "9a8bb672699ee485",
+          "relation": "aa6a7b4c-6449-4555-8572-01ea39a70efb",
+          "revision": "2f95caa1-ec8a-41f7-8edf-c052f33093e6",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot1-jcm-10-04669",
+          "position": 2,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "71011bcbc9b6a83e07670f7ac6bc2596f2022d349237fcd4811e5d1ee50ad614",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3.1. FIQ/FIQR · § 2",
+            "en": "3.3.1. FIQ/FIQR · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 1 mois après la dernière séance",
+            "en": "2 weeks to 1 month after last session"
+          },
+          "finding": {
+            "fr": "Retentissement de la fibromyalgie (FIQ/FIQR) · différence moyenne standardisée de −0,784 (IC à 95 % de −1,136 à −0,432) · I² = 0 %",
+            "en": "Fibromyalgia impact (FIQ/FIQR) · standardised mean difference −0.784 (95% CI −1.136 to −0.432) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "pain-interference",
+      "entity": "3acb39d2-b680-4a5f-a4a7-b69efdde205a",
+      "question": {
+        "fr": "Fibromyalgie et stimulation magnétique répétée — que montre le critère « Interférence de la douleur (BPI) » ?",
+        "en": "Fibromyalgia and repetitive magnetic stimulation — what was observed for Pain interference (BPI)?"
+      },
+      "answer": {
+        "fr": "La revue rapporte un score moyen inférieur à celui des témoins à la fin du traitement et au suivi court.",
+        "en": "The review reports lower average scores than controls at treatment end and short follow-up."
+      },
+      "limits": {
+        "fr": "Les essais et les protocoles varient. Deux écarts standardisés ne démontrent pas un effet à long terme.",
+        "en": "Trials and protocols vary. Two standardised estimates do not establish long-term benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais et les protocoles varient. Deux écarts standardisés ne démontrent pas un effet à long terme.",
+          "en": "Trials and protocols vary. Two standardised estimates do not establish long-term benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "27323584e459298d",
+          "relation": "a80c432b-1093-45b5-a1dc-aae0de616a41",
+          "revision": "f65bf076-0738-4cb9-a737-44941fd1b2d1",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot3-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "0f391ef275709e141027e43047f8eb899f914c478eff8c4503f869713099845a",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3.3. BPI Interference Subscale · § 1",
+            "en": "3.3.3. BPI Interference Subscale · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "Dernière séance",
+            "en": "Last session"
+          },
+          "finding": {
+            "fr": "Interférence de la douleur (BPI) · différence moyenne standardisée de −0,481 (IC à 95 % de −0,913 à −0,050) · I² = 0 %",
+            "en": "Pain interference (BPI) · standardised mean difference −0.481 (95% CI −0.913 to −0.050) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "27323584e459298d",
+          "relation": "52c6138a-bfa5-4e8b-a65d-f4803e61b0ae",
+          "revision": "6f72addf-f88e-4d3d-8dc4-bd7e2c1a1fb8",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot3-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "9f5995c3e6dc33461a5062a9a3d349e9370c6b5adc52ba1aedf6ca897c5490d2",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3.3. BPI Interference Subscale · § 1",
+            "en": "3.3.3. BPI Interference Subscale · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 1 mois après la dernière séance",
+            "en": "2 weeks to 1 month after last session"
+          },
+          "finding": {
+            "fr": "Interférence de la douleur (BPI) · différence moyenne standardisée de −0,562 (IC à 95 % de −0,962 à −0,163) · I² = 10,8 %",
+            "en": "Pain interference (BPI) · standardised mean difference −0.562 (95% CI −0.962 to −0.163) · I² = 10.8%"
+          },
+          "i2": 10.8
+        }
+      ]
+    },
+    {
+      "slug": "mcgill-pain-questionnaire",
+      "entity": "9b383eac-3229-4f01-8d10-242cd9372321",
+      "question": {
+        "fr": "Fibromyalgie et stimulation magnétique répétée — que montre le critère « Questionnaire de McGill » ?",
+        "en": "Fibromyalgia and repetitive magnetic stimulation — what was observed for McGill Pain Questionnaire?"
+      },
+      "answer": {
+        "fr": "La revue rapporte un score moyen inférieur à celui des témoins à la fin du traitement et au suivi court.",
+        "en": "The review reports lower average scores than controls at treatment end and short follow-up."
+      },
+      "limits": {
+        "fr": "Les essais et les protocoles varient. Deux écarts standardisés ne démontrent pas un effet à long terme.",
+        "en": "Trials and protocols vary. Two standardised estimates do not establish long-term benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais et les protocoles varient. Deux écarts standardisés ne démontrent pas un effet à long terme.",
+          "en": "Trials and protocols vary. Two standardised estimates do not establish long-term benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e82f300230645db1",
+          "relation": "db625f5a-f5b2-4117-bd1c-c164f936892d",
+          "revision": "ea41791b-9bbb-4fe7-aab1-2d1ae35b6c5e",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot4-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "f876cd3d0fb668949af71c9d5ff5d56e81a4b9c2298b503cd404e166e8edec97",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3.4. MPQ · § 1",
+            "en": "3.3.4. MPQ · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "Dernière séance",
+            "en": "Last session"
+          },
+          "finding": {
+            "fr": "Questionnaire de McGill · différence moyenne standardisée de −0,626 (IC à 95 % de −0,954 à −0,299) · I² = 0 %",
+            "en": "McGill Pain Questionnaire · standardised mean difference −0.626 (95% CI −0.954 to −0.299) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "e82f300230645db1",
+          "relation": "85d461c4-96ad-43f6-bb2d-19c8c8e08753",
+          "revision": "e2e04c48-f2b4-4131-9742-4d4ae46c6841",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot4-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "9f7708a4a2b7f5278a7402eb2a4e7675e9b420cbfb842d5941699a02e60c2292",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3.4. MPQ · § 1",
+            "en": "3.3.4. MPQ · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 1 mois après la dernière séance",
+            "en": "2 weeks to 1 month after last session"
+          },
+          "finding": {
+            "fr": "Questionnaire de McGill · différence moyenne standardisée de −0,701 (IC à 95 % de −1,002 à −0,400) · I² = 0 %",
+            "en": "McGill Pain Questionnaire · standardised mean difference −0.701 (95% CI −1.002 to −0.400) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "tender-points",
+      "entity": "6d971334-42fc-4b2b-881e-444693a1e08d",
+      "question": {
+        "fr": "Fibromyalgie et stimulation magnétique répétée — que montre le critère « Points douloureux » ?",
+        "en": "Fibromyalgia and repetitive magnetic stimulation — what was observed for Tender points?"
+      },
+      "answer": {
+        "fr": "Le nombre de points est plus faible dans le sous-groupe préfrontal face aux témoins. Le résultat moteur est incertain.",
+        "en": "Fewer tender points were reported versus controls in the prefrontal subgroup. The motor subgroup result is uncertain."
+      },
+      "limits": {
+        "fr": "Chaque sous-groupe est comparé aux témoins. La revue ne compare pas directement ces sites dans ces deux cellules.",
+        "en": "Each subgroup is compared with controls. These two cells do not directly compare stimulation sites."
+      },
+      "alerts": [
+        {
+          "fr": "Chaque sous-groupe est comparé aux témoins. La revue ne compare pas directement ces sites dans ces deux cellules.",
+          "en": "Each subgroup is compared with controls. These two cells do not directly compare stimulation sites."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8f59443c44a8c7ad",
+          "relation": "9bbdab7e-a5c5-4a0a-9a8f-c3c0ab68f25c",
+          "revision": "518d134c-9555-4191-bab2-a9a3fa18db04",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "jcm-10-04669-t003",
+          "position": 1,
+          "column": 7,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "4d67b6da5722668dd7d75ced5f24ec746bdb7a5ea2f7cae6720f384b3e0ad177",
+          "direction": "neutral",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1 · colonne 7",
+            "en": "Table 3 · row 1 · column 7"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "Dernière séance",
+            "en": "Last session"
+          },
+          "finding": {
+            "fr": "Cortex moteur primaire · différence moyenne standardisée de −0,623 (IC à 95 % de −1,328 à 0,082) · I² non rapporté pour cette estimation",
+            "en": "Primary motor cortex · standardised mean difference −0.623 (95% CI −1.328 to 0.082) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "aa8afbb22a0f2de9",
+          "relation": "71b826ce-05f6-45a4-9742-639b8950b4fe",
+          "revision": "88424069-39e3-4432-aa77-1a91433f0ed8",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "jcm-10-04669-t003",
+          "position": 2,
+          "column": 7,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "36e43326217ead4b0150e57807b422b26d4b915d096e82e72e7af334524ec6e9",
+          "direction": "neutral",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2 · colonne 7",
+            "en": "Table 3 · row 2 · column 7"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "Dernière séance",
+            "en": "Last session"
+          },
+          "finding": {
+            "fr": "Cortex préfrontal dorsolatéral · différence moyenne standardisée de −0,716 (IC à 95 % de −1,386 à −0,047) · I² non rapporté pour cette estimation",
+            "en": "Dorsolateral prefrontal cortex · standardised mean difference −0.716 (95% CI −1.386 to −0.047) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

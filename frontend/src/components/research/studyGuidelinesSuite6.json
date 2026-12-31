@@ -1,0 +1,42 @@
+{
+  "compilationSha256": "031e8951b90279248e6d5e21e1fa50872bc0d3875404d9d3c442e5cae9929e88",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "quality-of-life",
+      "source": "British Society of Gastroenterology (BSG)",
+      "edition": "2021",
+      "title": "British Society of Gastroenterology guidelines on the management of irritable bowel syndrome",
+      "url": "https://gut.bmj.com/content/70/7/1214",
+      "locator": "Gut 70 · Fibre and dietary therapies · Recommendations",
+      "scope": "context",
+      "statement": {
+        "fr": "La BSG envisage le régime pauvre en FODMAP en deuxième intention, avec suivi diététique et réintroduction selon la tolérance. Elle ne recommande pas le régime sans gluten pour ce syndrome.",
+        "en": "The BSG considers a low-FODMAP diet as a second-line option with dietitian supervision and reintroduction according to tolerance. It does not recommend a gluten-free diet for IBS."
+      },
+      "limits": {
+        "fr": "Les deux recommandations sont faibles et reposent sur des preuves de très faible qualité. Elles ne quantifient pas les écarts du score IBS-QOL.",
+        "en": "Both recommendations are weak and based on very low-quality evidence. They do not quantify differences in IBS-QOL scores."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "ibs-global-symptoms",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "direct",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Le NICE souligne la prise en compte des effets indésirables. Cette recommandation britannique précède la revue et ne démontre pas de supériorité entre classes.",
+        "en": "NICE highlights adverse effects. This UK guidance predates the review and does not establish superiority of one class over the other."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

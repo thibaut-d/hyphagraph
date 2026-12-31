@@ -27,7 +27,9 @@ function pickRoleEntity(
 }
 
 export function getRelationKey(relation: ExtractedRelation): string {
-  return [relation.relation_type, relation.text_span, roleSignature(relation)].join("||");
+  const context = relation.evidence_context;
+  return [relation.relation_type, relation.text_span, roleSignature(relation),
+    context?.statement_kind, context?.finding_polarity].join("||");
 }
 
 export function getRelationSubject(relation: ExtractedRelation): string {

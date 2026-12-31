@@ -1,12 +1,15 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor, act } from "@testing-library/react";
+import { render, screen, waitFor, act, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BrowserRouter } from "react-router-dom";
 import { GlobalSearch } from "../GlobalSearch";
 import * as searchApi from "../../api/search";
 
 // Mock the search API
-vi.mock("../../api/search");
+vi.mock("../../api/search", async (importOriginal) => ({
+  ...await importOriginal<typeof searchApi>(),
+  getSuggestions: vi.fn(),
+}));
 
 // Mock useNavigate
 const mockNavigate = vi.fn();
@@ -36,6 +39,27 @@ describe("GlobalSearch", () => {
   };
 
   const getInput = () => screen.getByRole("combobox", { name: /search/i });
+
+  it("clears stale options at 101 Unicode characters and submits the whole query", async () => {
+    const query = "é".repeat(99) + "🔎";
+    const suggest = vi.mocked(searchApi.getSuggestions).mockResolvedValue({
+      query,
+      suggestions: [{ id: "1", type: "entity", label: "Earlier result" }],
+    });
+    renderComponent();
+    const input = getInput();
+    fireEvent.change(input, { target: { value: query } });
+    expect(await screen.findByRole("option")).toHaveTextContent("Earlier result");
+    const longer = query + "a";
+    fireEvent.change(input, { target: { value: longer } });
+    expect(screen.queryByRole("option")).toBeNull();
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 350)); });
+    expect(suggest).toHaveBeenCalledTimes(1);
+    expect(suggest.mock.calls[0][0]).toBe(query);
+    expect(input).toHaveValue(longer);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(mockNavigate).toHaveBeenCalledWith("/search?q=" + encodeURIComponent(longer));
+  });
 
   it("renders search input field", () => {
     renderComponent();
@@ -246,13 +270,13 @@ describe("GlobalSearch", () => {
     });
   });
 
-  it("shows loading indicator while fetching suggestions", async () => {
-    let resolvePromise: (value: any) => void;
-    const promise = new Promise((resolve) => {
+  it("stops loading and ignores a late response when the input exceeds the limit", async () => {
+    let resolvePromise: (value: searchApi.SearchSuggestionsResponse) => void;
+    const promise = new Promise<searchApi.SearchSuggestionsResponse>((resolve) => {
       resolvePromise = resolve;
     });
 
-    vi.spyOn(searchApi, "getSuggestions").mockReturnValue(promise as any);
+    const suggest = vi.spyOn(searchApi, "getSuggestions").mockReturnValue(promise);
 
     renderComponent();
     const input = getInput();
@@ -265,10 +289,16 @@ describe("GlobalSearch", () => {
       expect(spinner).toBeInTheDocument();
     });
 
-    // Resolve the promise inside act() to flush resulting state updates
+    fireEvent.change(input, { target: { value: "a".repeat(101) } });
+    expect(suggest.mock.calls[0][3]?.aborted).toBe(true);
+    expect(screen.queryByRole("progressbar")).toBeNull();
     await act(async () => {
-      resolvePromise!({ query: "test", suggestions: [] });
+      resolvePromise!({
+        query: "test",
+        suggestions: [{ id: "2", type: "entity", label: "Late result" }],
+      });
     });
+    expect(screen.queryByRole("option")).toBeNull();
   });
 
   it("handles API errors gracefully", async () => {

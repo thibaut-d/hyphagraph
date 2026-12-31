@@ -1,0 +1,1111 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "3f77ca1691666048ef1177316939c32ac33fbaf02d1a0101e9e4bc9dc53842af",
+  "topics": [
+    {
+      "slug": "antioxidant-supplementation",
+      "entity": "9b6322e4-9019-480e-a968-7ba877d1001e",
+      "question": {
+        "fr": "Endométriose — quels effets de la supplémentation antioxydante sur la douleur ?",
+        "en": "Endometriosis — how does antioxidant supplementation affect pain?"
+      },
+      "answer": {
+        "fr": "Les deux douleurs diminuent en moyenne, avec forte hétérogénéité. Pour les règles douloureuses, retirer une étude rend le résultat incertain.",
+        "en": "Both pain measures fell on average with substantial heterogeneity. Removing one study makes menstrual pain results uncertain."
+      },
+      "limits": {
+        "fr": "Le texte parle de différences standardisées, les méthodes de différences moyennes. Unité à vérifier. Les sous-groupes du texte donnent des valeurs p sans intervalle.",
+        "en": "The text reports standardised differences but methods describe mean differences. Units need checking. Text subgroups give p values without intervals."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte parle de différences standardisées, les méthodes de différences moyennes. Unité à vérifier. Les sous-groupes du texte donnent des valeurs p sans intervalle.",
+          "en": "The text reports standardised differences but methods describe mean differences. Units need checking. Text subgroups give p values without intervals."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f04cb54c315cff77",
+          "relation": "a54102fb-7a3f-42b7-a894-18e9b1596fa2",
+          "revision": "e289b90c-8b57-4509-b311-572068cb60ff",
+          "source": "77ae8021-4beb-466f-94f4-c704e4836320",
+          "sourceRevision": "935180f4-1dd5-4ade-b76c-51c5e952e9b8",
+          "pmid": "41234925",
+          "pmcid": "PMC12605171",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "a8a5f7a0b9fec4fe784f06fe81b2c786e4d04873013309bf83de3182c3ed4a5f",
+          "excerpt": "8128a763cdff19beacd2cfa7990932b822ff7a513ae08a8b1f4d9795ba873827",
+          "direction": "neutral",
+          "author": "Zhong",
+          "year": "2025",
+          "locator": {
+            "fr": "Pelvic pain · ¶ 1",
+            "en": "Pelvic pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou absence de traitement",
+            "en": "Placebo or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne · écart publié (unité incertaine) de −2,68 (IC à 95 % de −3,64 à −1,72) · I² = 94 %",
+            "en": "Pelvic pain · reported difference (uncertain unit) −2.68 (95% CI −3.64 to −1.72) · I² = 94%"
+          },
+          "i2": 94
+        },
+        {
+          "claim": "f5cda2a7a7904c74",
+          "relation": "71de24a6-31fa-4772-b8c8-1719e8bd44d2",
+          "revision": "817fd3c3-5637-41b0-ae46-f78e64efa42f",
+          "source": "77ae8021-4beb-466f-94f4-c704e4836320",
+          "sourceRevision": "935180f4-1dd5-4ade-b76c-51c5e952e9b8",
+          "pmid": "41234925",
+          "pmcid": "PMC12605171",
+          "block": "sec18",
+          "position": 1,
+          "column": null,
+          "document": "a8a5f7a0b9fec4fe784f06fe81b2c786e4d04873013309bf83de3182c3ed4a5f",
+          "excerpt": "5d9402573d5b5601765398cf585acbcd4f7ec8a047651167f85a813b39df0f04",
+          "direction": "neutral",
+          "author": "Zhong",
+          "year": "2025",
+          "locator": {
+            "fr": "Dysmenorrhea · ¶ 1",
+            "en": "Dysmenorrhea · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou absence de traitement",
+            "en": "Placebo or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Dysménorrhée · écart publié (unité incertaine) de −1,77 (IC à 95 % de −3,19 à −0,35) · I² = 97 %",
+            "en": "Dysmenorrhoea · reported difference (uncertain unit) −1.77 (95% CI −3.19 to −0.35) · I² = 97%"
+          },
+          "i2": 97
+        }
+      ]
+    },
+    {
+      "slug": "vitamin-supplementation",
+      "entity": "75d8d9b2-ebe3-4e69-a3f9-fdc66a983181",
+      "question": {
+        "fr": "Endométriose — quels effets de la supplémentation vitaminique sur la douleur ?",
+        "en": "Endometriosis — how does vitamin supplementation affect pain?"
+      },
+      "answer": {
+        "fr": "Ce sous-groupe ne montre de différence nette pour aucune des deux douleurs.",
+        "en": "Neither pain outcome showed a clear difference in this subgroup."
+      },
+      "limits": {
+        "fr": "Le texte parle de différences standardisées, les méthodes de différences moyennes. Unité à vérifier. Les sous-groupes du texte donnent des valeurs p sans intervalle.",
+        "en": "The text reports standardised differences but methods describe mean differences. Units need checking. Text subgroups give p values without intervals."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte parle de différences standardisées, les méthodes de différences moyennes. Unité à vérifier. Les sous-groupes du texte donnent des valeurs p sans intervalle.",
+          "en": "The text reports standardised differences but methods describe mean differences. Units need checking. Text subgroups give p values without intervals."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a5ada8ee4529049a",
+          "relation": "36ea84c9-bcbc-4e74-9a6d-53c4e2dc20c0",
+          "revision": "145c3d77-0c40-43da-8b2b-4d20ebd2b559",
+          "source": "77ae8021-4beb-466f-94f4-c704e4836320",
+          "sourceRevision": "935180f4-1dd5-4ade-b76c-51c5e952e9b8",
+          "pmid": "41234925",
+          "pmcid": "PMC12605171",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "a8a5f7a0b9fec4fe784f06fe81b2c786e4d04873013309bf83de3182c3ed4a5f",
+          "excerpt": "5c159d99cff897ab2eb6583c6ed4c2e5a457a720443f3c3045eee440e49e9124",
+          "direction": "neutral",
+          "author": "Zhong",
+          "year": "2025",
+          "locator": {
+            "fr": "Pelvic pain · ¶ 1",
+            "en": "Pelvic pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou absence de traitement",
+            "en": "Placebo or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne · écart publié -3,04 (p = 0,23)",
+            "en": "Pelvic pain · reported difference -3.04 (p = 0.23)"
+          },
+          "i2": null
+        },
+        {
+          "claim": "eff04a7b37a05fc8",
+          "relation": "ed274423-7988-44f6-8ab0-bbf71dd61ebe",
+          "revision": "3efd316c-77a1-40d6-ab7d-56529d51922d",
+          "source": "77ae8021-4beb-466f-94f4-c704e4836320",
+          "sourceRevision": "935180f4-1dd5-4ade-b76c-51c5e952e9b8",
+          "pmid": "41234925",
+          "pmcid": "PMC12605171",
+          "block": "sec19",
+          "position": 1,
+          "column": null,
+          "document": "a8a5f7a0b9fec4fe784f06fe81b2c786e4d04873013309bf83de3182c3ed4a5f",
+          "excerpt": "1c7c7940ffdc37e22ef108a70500d71d94fe7865b38ddd1edb1bb9154a80a7f1",
+          "direction": "neutral",
+          "author": "Zhong",
+          "year": "2025",
+          "locator": {
+            "fr": "Dyspareunia · ¶ 1",
+            "en": "Dyspareunia · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou absence de traitement",
+            "en": "Placebo or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Dyspareunie · écart publié -2,53 (p = 0,27)",
+            "en": "Dyspareunia · reported difference -2.53 (p = 0.27)"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "combined-antioxidant-supplementation",
+      "entity": "0e460e2f-5e34-45a9-8965-1dab90f70d26",
+      "question": {
+        "fr": "Endométriose — quels effets de la combinaison d’antioxydants sur la douleur ?",
+        "en": "Endometriosis — how does combined antioxidant supplementation affect pain?"
+      },
+      "answer": {
+        "fr": "Le signal concerne la douleur pelvienne. L’écart sur la dyspareunie reste incertain.",
+        "en": "The signal concerns pelvic pain. Dyspareunia remains uncertain."
+      },
+      "limits": {
+        "fr": "Le texte parle de différences standardisées, les méthodes de différences moyennes. Unité à vérifier. Les sous-groupes du texte donnent des valeurs p sans intervalle.",
+        "en": "The text reports standardised differences but methods describe mean differences. Units need checking. Text subgroups give p values without intervals."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte parle de différences standardisées, les méthodes de différences moyennes. Unité à vérifier. Les sous-groupes du texte donnent des valeurs p sans intervalle.",
+          "en": "The text reports standardised differences but methods describe mean differences. Units need checking. Text subgroups give p values without intervals."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c8cb1188a856307c",
+          "relation": "36d7727d-104b-4439-8f19-e3e8cb7b106e",
+          "revision": "7c11b533-5060-40d3-b7dd-e5f3fcb28945",
+          "source": "77ae8021-4beb-466f-94f4-c704e4836320",
+          "sourceRevision": "935180f4-1dd5-4ade-b76c-51c5e952e9b8",
+          "pmid": "41234925",
+          "pmcid": "PMC12605171",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "a8a5f7a0b9fec4fe784f06fe81b2c786e4d04873013309bf83de3182c3ed4a5f",
+          "excerpt": "5c159d99cff897ab2eb6583c6ed4c2e5a457a720443f3c3045eee440e49e9124",
+          "direction": "neutral",
+          "author": "Zhong",
+          "year": "2025",
+          "locator": {
+            "fr": "Pelvic pain · ¶ 1",
+            "en": "Pelvic pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou absence de traitement",
+            "en": "Placebo or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne · écart publié -2,38 (p < 0,00001)",
+            "en": "Pelvic pain · reported difference -2.38 (p < 0.00001)"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b2b44d43855e8c17",
+          "relation": "0c5b6e98-b8c1-45d6-85c0-31283593a5f6",
+          "revision": "b6427dac-c510-47e8-ad87-f88796d2a4fe",
+          "source": "77ae8021-4beb-466f-94f4-c704e4836320",
+          "sourceRevision": "935180f4-1dd5-4ade-b76c-51c5e952e9b8",
+          "pmid": "41234925",
+          "pmcid": "PMC12605171",
+          "block": "sec19",
+          "position": 1,
+          "column": null,
+          "document": "a8a5f7a0b9fec4fe784f06fe81b2c786e4d04873013309bf83de3182c3ed4a5f",
+          "excerpt": "1c7c7940ffdc37e22ef108a70500d71d94fe7865b38ddd1edb1bb9154a80a7f1",
+          "direction": "neutral",
+          "author": "Zhong",
+          "year": "2025",
+          "locator": {
+            "fr": "Dyspareunia · ¶ 1",
+            "en": "Dyspareunia · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou absence de traitement",
+            "en": "Placebo or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Dyspareunie · écart publié -0,84 (p = 0,18)",
+            "en": "Dyspareunia · reported difference -0.84 (p = 0.18)"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "vitamin-e",
+      "entity": "b6b312df-cd5a-4e4f-ba28-059e87e71a16",
+      "question": {
+        "fr": "Endométriose — que montrent les essais de vitamine E sur les douleurs ?",
+        "en": "Endometriosis — what do vitamin E trials show for pain?"
+      },
+      "answer": {
+        "fr": "Douleur pelvienne plus faible, sans écart net pour les douleurs menstruelles.",
+        "en": "Lower pelvic pain without a clear menstrual pain difference."
+      },
+      "limits": {
+        "fr": "La revue mentionne trois études avec contraception hormonale associée sans les identifier clairement. Effet propre de la vitamine incertain.",
+        "en": "The review mentions three studies with hormonal contraception without clearly identifying them. The isolated vitamin effect is uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "La revue mentionne trois études avec contraception hormonale associée sans les identifier clairement. Effet propre de la vitamine incertain.",
+          "en": "The review mentions three studies with hormonal contraception without clearly identifying them. The isolated vitamin effect is uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4e5f50531fafe43b",
+          "relation": "df16ebc0-08f3-4713-9b61-a787884a91db",
+          "revision": "073e9687-746a-4af9-a5b2-0e1a7d0a5e62",
+          "source": "07989119-22d0-4969-967f-34919e260f91",
+          "sourceRevision": "303b2f97-2979-4e59-a0e7-4451afdc37d6",
+          "pmid": "40851946",
+          "pmcid": "PMC12369770",
+          "block": "sec16",
+          "position": 1,
+          "column": null,
+          "document": "a3eaa85e6bcb49f358fd8bb7ad3b78355af3261e4ad51e71a48abc79231c8fb4",
+          "excerpt": "d7a92801a6e12865dc150289db0a5eb366ab73e7b6dfa0521c13eb937734dff1",
+          "direction": "supports",
+          "author": "Pan",
+          "year": "2025",
+          "locator": {
+            "fr": "Pelvic pain · ¶ 1",
+            "en": "Pelvic pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 12 mois dans la revue",
+            "en": "8 weeks to 12 months across the review"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne · différence moyenne standardisée de −1,63 (IC à 95 % de −1,98 à −1,29) · I² = 0 %",
+            "en": "Pelvic pain · standardised mean difference −1.63 (95% CI −1.98 to −1.29) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "994a0504b57aa91d",
+          "relation": "4bfeb1bb-a2d7-42e9-b064-bbe78d076f20",
+          "revision": "7afc06d1-7350-4c96-9aff-91415083a6f1",
+          "source": "07989119-22d0-4969-967f-34919e260f91",
+          "sourceRevision": "303b2f97-2979-4e59-a0e7-4451afdc37d6",
+          "pmid": "40851946",
+          "pmcid": "PMC12369770",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "a3eaa85e6bcb49f358fd8bb7ad3b78355af3261e4ad51e71a48abc79231c8fb4",
+          "excerpt": "0a1522905d19848cb5aebbc0665de49b008d026758e8faae6482ea23710097d4",
+          "direction": "neutral",
+          "author": "Pan",
+          "year": "2025",
+          "locator": {
+            "fr": "Dysmenorrhea · ¶ 1",
+            "en": "Dysmenorrhea · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 12 mois dans la revue",
+            "en": "8 weeks to 12 months across the review"
+          },
+          "finding": {
+            "fr": "Dysménorrhée · différence moyenne standardisée de −0,23 (IC à 95 % de −0,52 à 0,07) · I² = 0 %",
+            "en": "Dysmenorrhoea · standardised mean difference −0.23 (95% CI −0.52 to 0.07) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "vitamin-d",
+      "entity": "03f103b1-d52c-40db-af0a-3fc670b9909d",
+      "question": {
+        "fr": "Endométriose — que montrent les essais de vitamine D sur les douleurs ?",
+        "en": "Endometriosis — what do vitamin D trials show for pain?"
+      },
+      "answer": {
+        "fr": "Aucune différence nette pour les deux douleurs. Les deux intervalles incluent zéro.",
+        "en": "Neither pain outcome showed a clear difference. Both intervals include zero."
+      },
+      "limits": {
+        "fr": "Deux essais par critère, avec des ensembles différents. Absence de preuve nette sans démonstration d’équivalence.",
+        "en": "Two trials per outcome with different trial sets. Inconclusive findings do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Deux essais par critère, avec des ensembles différents. Absence de preuve nette sans démonstration d’équivalence.",
+          "en": "Two trials per outcome with different trial sets. Inconclusive findings do not establish equivalence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1f3265d97fe9ebbf",
+          "relation": "ad0ff3ed-064c-4bae-b720-4332cdef08f8",
+          "revision": "e302e812-d20e-4e61-a22e-164abb8c786b",
+          "source": "07989119-22d0-4969-967f-34919e260f91",
+          "sourceRevision": "303b2f97-2979-4e59-a0e7-4451afdc37d6",
+          "pmid": "40851946",
+          "pmcid": "PMC12369770",
+          "block": "sec16",
+          "position": 1,
+          "column": null,
+          "document": "a3eaa85e6bcb49f358fd8bb7ad3b78355af3261e4ad51e71a48abc79231c8fb4",
+          "excerpt": "c2ccf60fe18b087ca3e1f934e12021bd9b23d2ecf9b888604121aaf0ff5bb5c1",
+          "direction": "neutral",
+          "author": "Pan",
+          "year": "2025",
+          "locator": {
+            "fr": "Pelvic pain · ¶ 1",
+            "en": "Pelvic pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 12 mois dans la revue",
+            "en": "8 weeks to 12 months across the review"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne · différence moyenne standardisée de 0,32 (IC à 95 % de −0,10 à 0,75) · I² = 0 %",
+            "en": "Pelvic pain · standardised mean difference 0.32 (95% CI −0.10 to 0.75) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "3b5d1180c2fe6603",
+          "relation": "501bb687-034f-464b-b9d3-0a481ed4cd6a",
+          "revision": "9a623384-c7cd-45e9-b905-fc16a479a937",
+          "source": "07989119-22d0-4969-967f-34919e260f91",
+          "sourceRevision": "303b2f97-2979-4e59-a0e7-4451afdc37d6",
+          "pmid": "40851946",
+          "pmcid": "PMC12369770",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "a3eaa85e6bcb49f358fd8bb7ad3b78355af3261e4ad51e71a48abc79231c8fb4",
+          "excerpt": "46a43743b3e1b9f99cf991f47d84a1e72862cd4b82cada84e3cee61266a2390b",
+          "direction": "neutral",
+          "author": "Pan",
+          "year": "2025",
+          "locator": {
+            "fr": "Dysmenorrhea · ¶ 1",
+            "en": "Dysmenorrhea · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 12 mois dans la revue",
+            "en": "8 weeks to 12 months across the review"
+          },
+          "finding": {
+            "fr": "Dysménorrhée · différence moyenne standardisée de −0,12 (IC à 95 % de −0,51 à 0,28) · I² = 0 %",
+            "en": "Dysmenorrhoea · standardised mean difference −0.12 (95% CI −0.51 to 0.28) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "progression-free-survival",
+      "entity": "90f4e6d1-389e-4c35-aa1b-1df4c10f784d",
+      "question": {
+        "fr": "Cancer de l’ovaire et endométriose associée — que montre la survie sans progression dans le carcinome à cellules claires ?",
+        "en": "Ovarian cancer with associated endometriosis — what does progression-free survival in clear cell carcinoma show?"
+      },
+      "answer": {
+        "fr": "Survie sans progression plus favorable avec endométriose dans l’ensemble et le sous-groupe asiatique, qui se recoupent.",
+        "en": "Progression-free survival was more favourable with endometriosis overall and in the overlapping Asian subset."
+      },
+      "limits": {
+        "fr": "Rapports bruts et ajustés regroupés. Les différences de stade et de prise en charge peuvent contribuer au résultat. Aucun effet protecteur établi.",
+        "en": "Crude and adjusted ratios pooled. Stage and care differences may contribute. No protective effect established."
+      },
+      "alerts": [
+        {
+          "fr": "Rapports bruts et ajustés regroupés. Les différences de stade et de prise en charge peuvent contribuer au résultat. Aucun effet protecteur établi.",
+          "en": "Crude and adjusted ratios pooled. Stage and care differences may contribute. No protective effect established."
+        }
+      ],
+      "results": [
+        {
+          "claim": "948b062d9f04d644",
+          "relation": "6ee806ab-3dfb-4484-b899-be57feea948b",
+          "revision": "dbdf1d6c-60f5-4800-a8a0-d9b06833c212",
+          "source": "cd52db41-18bf-46d1-be09-d025bc62a64a",
+          "sourceRevision": "686a82fc-375e-4628-b8a2-e1d0ec959e31",
+          "pmid": "35433452",
+          "pmcid": "PMC9008736",
+          "block": "s3_4",
+          "position": 2,
+          "column": null,
+          "document": "05b60cadf1aecf35593d90faa4efc071f46cf3a0ee0e5dc08f6b04101aaa5a91",
+          "excerpt": "a18d446f1c8fd96523c265fe3ca80f53ef1cb320e19bb2eadff061f393313bcd",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "Meta-Analysis and Subgroup Analysis · ¶ 2",
+            "en": "Meta-Analysis and Subgroup Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Même type de cancer sans endométriose associée",
+            "en": "Same cancer category without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Toutes régions · rapport de risques instantanés de 0,67 (IC à 95 % de 0,52 à 0,87) · I² = 40,2 %",
+            "en": "All regions · hazard ratio 0.67 (95% CI 0.52 to 0.87) · I² = 40.2%"
+          },
+          "i2": 40.2
+        },
+        {
+          "claim": "2855366a8fead667",
+          "relation": "8c35677a-2224-477b-af7e-540f74594150",
+          "revision": "8989f00c-122c-49b5-aff7-bd9a439d4786",
+          "source": "cd52db41-18bf-46d1-be09-d025bc62a64a",
+          "sourceRevision": "686a82fc-375e-4628-b8a2-e1d0ec959e31",
+          "pmid": "35433452",
+          "pmcid": "PMC9008736",
+          "block": "T4",
+          "position": 11,
+          "column": 5,
+          "document": "05b60cadf1aecf35593d90faa4efc071f46cf3a0ee0e5dc08f6b04101aaa5a91",
+          "excerpt": "e89297066a088491761455e74d9166bd3e7b3f905c979a2c88e2c5a3b6340a86",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 4 · ligne 11 · colonne 5",
+            "en": "Table 4 · row 11 · column 5"
+          },
+          "comparator": {
+            "fr": "Même type de cancer sans endométriose associée",
+            "en": "Same cancer category without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Asie · rapport de risques instantanés de 0,68 (IC à 95 % de 0,53 à 0,88) · I² = 47,9 %",
+            "en": "Asia · hazard ratio 0.68 (95% CI 0.53 to 0.88) · I² = 47.9%"
+          },
+          "i2": 47.9
+        }
+      ]
+    },
+    {
+      "slug": "ovarian-cancer",
+      "entity": "b38233f4-9491-498c-842a-141c7ca00070",
+      "question": {
+        "fr": "Cancer de l’ovaire et endométriose associée — que montre la survie globale par région ?",
+        "en": "Ovarian cancer with associated endometriosis — what does overall survival by region show?"
+      },
+      "answer": {
+        "fr": "Une meilleure survie globale est observée dans les deux régions pour les cancers épithéliaux, tous types histologiques confondus.",
+        "en": "Better overall survival was observed in both regions across epithelial cancer histologies."
+      },
+      "limits": {
+        "fr": "Rapports bruts et ajustés regroupés. Les différences de stade et de prise en charge peuvent contribuer au résultat. Aucun effet protecteur établi.",
+        "en": "Crude and adjusted ratios pooled. Stage and care differences may contribute. No protective effect established."
+      },
+      "alerts": [
+        {
+          "fr": "Rapports bruts et ajustés regroupés. Les différences de stade et de prise en charge peuvent contribuer au résultat. Aucun effet protecteur établi.",
+          "en": "Crude and adjusted ratios pooled. Stage and care differences may contribute. No protective effect established."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a0c372518fac39c6",
+          "relation": "75c627b8-83c9-48f7-818c-5ddb9b8e8b06",
+          "revision": "d8dd846c-eb92-4400-83f2-7fa1ab9a3e22",
+          "source": "cd52db41-18bf-46d1-be09-d025bc62a64a",
+          "sourceRevision": "686a82fc-375e-4628-b8a2-e1d0ec959e31",
+          "pmid": "35433452",
+          "pmcid": "PMC9008736",
+          "block": "T3",
+          "position": 3,
+          "column": 5,
+          "document": "05b60cadf1aecf35593d90faa4efc071f46cf3a0ee0e5dc08f6b04101aaa5a91",
+          "excerpt": "55273c28f6b4fb32d5d1671cac04682d2cd2632e6793d3bd80d5e5cb1fb5f3d1",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3 · colonne 5",
+            "en": "Table 3 · row 3 · column 5"
+          },
+          "comparator": {
+            "fr": "Même type de cancer sans endométriose associée",
+            "en": "Same cancer category without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Asie · rapport de risques instantanés de 0,57 (IC à 95 % de 0,43 à 0,76) · I² = 0 %",
+            "en": "Asia · hazard ratio 0.57 (95% CI 0.43 to 0.76) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "9fe08b902b9ef078",
+          "relation": "ad371537-b243-438b-83ff-63359596f9a3",
+          "revision": "7b3f1d95-56eb-4a7a-ad1c-a7ee1b798d2d",
+          "source": "cd52db41-18bf-46d1-be09-d025bc62a64a",
+          "sourceRevision": "686a82fc-375e-4628-b8a2-e1d0ec959e31",
+          "pmid": "35433452",
+          "pmcid": "PMC9008736",
+          "block": "T3",
+          "position": 4,
+          "column": 5,
+          "document": "05b60cadf1aecf35593d90faa4efc071f46cf3a0ee0e5dc08f6b04101aaa5a91",
+          "excerpt": "d15e3a17c9ce740a6c71ad7e1738fbf52c1d18368328ff7d6b5e5ffc49bdd9ce",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4 · colonne 5",
+            "en": "Table 3 · row 4 · column 5"
+          },
+          "comparator": {
+            "fr": "Même type de cancer sans endométriose associée",
+            "en": "Same cancer category without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Amérique · rapport de risques instantanés de 0,56 (IC à 95 % de 0,38 à 0,82) · I² = 0 %",
+            "en": "America · hazard ratio 0.56 (95% CI 0.38 to 0.82) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "epithelial-ovarian-cancer",
+      "entity": "869798a5-f2ad-44e9-8197-264b0c293786",
+      "question": {
+        "fr": "Cancer épithélial ovarien — le type à cellules claires est-il plus fréquent avec endométriose ?",
+        "en": "Epithelial ovarian cancer — was clear cell histology more frequent with endometriosis?"
+      },
+      "answer": {
+        "fr": "Parmi les cancers épithéliaux, la forme à cellules claires est plus fréquente avec endométriose dans les deux groupes d’études.",
+        "en": "Among epithelial cancers, clear cell histology was more frequent with endometriosis in both study groups."
+      },
+      "limits": {
+        "fr": "Les groupes sont définis par la qualité méthodologique des études (NOS). Ces proportions parmi les cancers ne mesurent pas le risque de développer un cancer.",
+        "en": "Groups reflect study quality (NOS). Proportions among cancers do not measure the risk of developing cancer."
+      },
+      "alerts": [
+        {
+          "fr": "Les groupes sont définis par la qualité méthodologique des études (NOS). Ces proportions parmi les cancers ne mesurent pas le risque de développer un cancer.",
+          "en": "Groups reflect study quality (NOS). Proportions among cancers do not measure the risk of developing cancer."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1492a713e8e39e4d",
+          "relation": "1265d7c0-ad8a-4cf6-9655-3607075db3a9",
+          "revision": "3934ad65-7ec6-406e-8061-e3afd454245d",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 45,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "b4e734ed8a0320c98dc80f28898804fc233f27f9a96627c610235b202b879225",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 45",
+            "en": "Table 4 · row 45"
+          },
+          "comparator": {
+            "fr": "Même type de cancer sans endométriose associée",
+            "en": "Same cancer category without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Au diagnostic",
+            "en": "At diagnosis"
+          },
+          "finding": {
+            "fr": "NOS ≥ 7 · risque relatif de 2,518 (IC à 95 % de 2,111 à 3,003) · I² = 29,68 %",
+            "en": "NOS ≥ 7 · risk ratio 2.518 (95% CI 2.111 to 3.003) · I² = 29.68%"
+          },
+          "i2": 29.68
+        },
+        {
+          "claim": "61453af2cb99863e",
+          "relation": "820bd28c-3236-41f9-8766-4109312877c5",
+          "revision": "faa9fba4-5f94-44fa-9231-175f1ba14e72",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 46,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "7e219d041a1e0fd36f1d582b7e28b5f37dcf3a9d9173bed4f273ced59da646e4",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 46",
+            "en": "Table 4 · row 46"
+          },
+          "comparator": {
+            "fr": "Même type de cancer sans endométriose associée",
+            "en": "Same cancer category without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Au diagnostic",
+            "en": "At diagnosis"
+          },
+          "finding": {
+            "fr": "NOS < 7 · risque relatif de 3,012 (IC à 95 % de 2,100 à 4,321) · I² = 0 %",
+            "en": "NOS < 7 · risk ratio 3.012 (95% CI 2.100 to 4.321) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "ovarian-endometrioma",
+      "entity": "5a1f6eed-2f99-498d-a1ae-edb70e078a34",
+      "question": {
+        "fr": "Endométriome avant FIV ou ICSI — quel effet de la chirurgie sur la grossesse clinique et la ponction ?",
+        "en": "Endometrioma before IVF or ICSI — what effect did surgery have on clinical pregnancy and retrieval?"
+      },
+      "answer": {
+        "fr": "Aucun écart net de grossesse clinique ni de nombre d’ovocytes recueillis.",
+        "en": "Neither clinical pregnancy nor oocyte yield showed a clear difference."
+      },
+      "limits": {
+        "fr": "Le texte imprime un tiret avant 0,43 pour les ovocytes. Signe lu comme négatif, à vérifier. L’intervalle inclut zéro dans les deux lectures.",
+        "en": "The text prints a dash before 0.43 for oocytes. Read as negative pending verification. The interval includes zero either way."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte imprime un tiret avant 0,43 pour les ovocytes. Signe lu comme négatif, à vérifier. L’intervalle inclut zéro dans les deux lectures.",
+          "en": "The text prints a dash before 0.43 for oocytes. Read as negative pending verification. The interval includes zero either way."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3eb298d7c7627ab1",
+          "relation": "c478afe6-fea4-437b-8d0b-dfa49c06e44b",
+          "revision": "8ae074e3-64be-440c-9eb4-76b70ad87789",
+          "source": "af8e6118-8784-400c-996a-fd8684cf3f98",
+          "sourceRevision": "d3b9732e-ab9b-45c7-bf8f-47ca89b70439",
+          "pmid": "29344847",
+          "pmcid": "PMC5849664",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "7f119b85b56bf4022d747707dd1438a55065465be828d5ba542199dcea856653",
+          "excerpt": "9d872411be6b59e20c13ea5e67baf4e7d0fbc154fab1222558d296638c3b86fb",
+          "direction": "neutral",
+          "author": "Nickkho-Amiry",
+          "year": "2018",
+          "locator": {
+            "fr": "Clinical pregnancy rate · ¶ 1",
+            "en": "Clinical pregnancy rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Endométriome non traité",
+            "en": "Untreated endometrioma"
+          },
+          "timeframe": {
+            "fr": "Par cycle de FIV ou ICSI",
+            "en": "Per IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Grossesse clinique · rapport de cotes de 1,08 (IC à 95 % de 0,80 à 1,45) · I² non vérifié pour cette estimation",
+            "en": "Clinical pregnancy · odds ratio 1.08 (95% CI 0.80 to 1.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6cc733e7dbb288a3",
+          "relation": "ae4e476f-d908-46c0-a551-072719d2aa1d",
+          "revision": "8b4edae8-ab1b-44ca-aed7-5075d8aab009",
+          "source": "af8e6118-8784-400c-996a-fd8684cf3f98",
+          "sourceRevision": "d3b9732e-ab9b-45c7-bf8f-47ca89b70439",
+          "pmid": "29344847",
+          "pmcid": "PMC5849664",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "7f119b85b56bf4022d747707dd1438a55065465be828d5ba542199dcea856653",
+          "excerpt": "79e906faabc04e5ec63a6605c5d8ebbeba0eae0d430308a1319070032835212e",
+          "direction": "neutral",
+          "author": "Nickkho-Amiry",
+          "year": "2018",
+          "locator": {
+            "fr": "Number of oocytes retrieved · ¶ 1",
+            "en": "Number of oocytes retrieved · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Endométriome non traité",
+            "en": "Untreated endometrioma"
+          },
+          "timeframe": {
+            "fr": "Par cycle de FIV ou ICSI",
+            "en": "Per IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Ovocytes recueillis · différence moyenne de −0,43 (IC à 95 % de −1,67 à 0,80) · I² non vérifié pour cette estimation",
+            "en": "Oocytes retrieved · mean difference −0.43 (95% CI −1.67 to 0.80) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "endometrioma-surgery",
+      "entity": "103ebd20-9830-404c-b775-76b819835669",
+      "question": {
+        "fr": "Endométriome avant FIV ou ICSI — quel effet de la chirurgie sur les besoins en gonadotrophines ?",
+        "en": "Endometrioma before IVF or ICSI — what effect did surgery have on gonadotrophin requirements?"
+      },
+      "answer": {
+        "fr": "Aucune différence nette pour les deux mesures de consommation.",
+        "en": "Neither measure of use showed a clear difference."
+      },
+      "limits": {
+        "fr": "Unité de dose absente du passage. Les renvois aux panneaux de la figure 2 sont décalés entre texte et légende.",
+        "en": "Dose unit absent from passage. Figure 2 panel references differ between text and legend."
+      },
+      "alerts": [
+        {
+          "fr": "Unité de dose absente du passage. Les renvois aux panneaux de la figure 2 sont décalés entre texte et légende.",
+          "en": "Dose unit absent from passage. Figure 2 panel references differ between text and legend."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0c7d0b2403f233d4",
+          "relation": "a64ff5f1-cba3-4d0d-a58b-67a5b1976139",
+          "revision": "63b583d6-0a9f-4c05-a187-4b0c6c6cb5dc",
+          "source": "af8e6118-8784-400c-996a-fd8684cf3f98",
+          "sourceRevision": "d3b9732e-ab9b-45c7-bf8f-47ca89b70439",
+          "pmid": "29344847",
+          "pmcid": "PMC5849664",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "7f119b85b56bf4022d747707dd1438a55065465be828d5ba542199dcea856653",
+          "excerpt": "23ebdcdcceed2943c316582b75abd4bc8cb4df1e7940ab2d38575a8cdac607bc",
+          "direction": "neutral",
+          "author": "Nickkho-Amiry",
+          "year": "2018",
+          "locator": {
+            "fr": "Gonadotropin usage · ¶ 1",
+            "en": "Gonadotropin usage · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Endométriome non traité",
+            "en": "Untreated endometrioma"
+          },
+          "timeframe": {
+            "fr": "Par cycle de FIV ou ICSI",
+            "en": "Per IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Nombre d’ampoules · différence moyenne de 1,31 (IC à 95 % de −3,87 à 6,50) · I² non vérifié pour cette estimation",
+            "en": "Ampoule count · mean difference 1.31 (95% CI −3.87 to 6.50) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a12076e53eff9e20",
+          "relation": "61e5eea6-01df-482c-903e-f36b8e7b04b7",
+          "revision": "6b1c9705-dd43-4dcd-98af-642e8aec8a02",
+          "source": "af8e6118-8784-400c-996a-fd8684cf3f98",
+          "sourceRevision": "d3b9732e-ab9b-45c7-bf8f-47ca89b70439",
+          "pmid": "29344847",
+          "pmcid": "PMC5849664",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "7f119b85b56bf4022d747707dd1438a55065465be828d5ba542199dcea856653",
+          "excerpt": "23ebdcdcceed2943c316582b75abd4bc8cb4df1e7940ab2d38575a8cdac607bc",
+          "direction": "neutral",
+          "author": "Nickkho-Amiry",
+          "year": "2018",
+          "locator": {
+            "fr": "Gonadotropin usage · ¶ 1",
+            "en": "Gonadotropin usage · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Endométriome non traité",
+            "en": "Untreated endometrioma"
+          },
+          "timeframe": {
+            "fr": "Par cycle de FIV ou ICSI",
+            "en": "Per IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Dose totale · différence moyenne de 244,81 (IC à 95 % de −525,43 à 1015,06) · I² non vérifié pour cette estimation",
+            "en": "Total dose · mean difference 244.81 (95% CI −525.43 to 1015.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "presacral-neurectomy",
+      "entity": "50d1183f-0911-4a55-9649-fe6595f0bb67",
+      "question": {
+        "fr": "Endométriose — que change la neurectomie présacrée ajoutée à la chirurgie pour la constipation et les réinterventions ?",
+        "en": "Endometriosis — what happens to constipation and reoperation when presacral neurectomy is added to surgery?"
+      },
+      "answer": {
+        "fr": "Plus de constipation après neurectomie. La différence de réintervention reste incertaine.",
+        "en": "More constipation after neurectomy. Reoperation differences remain uncertain."
+      },
+      "limits": {
+        "fr": "Deux études par critère. Constipation préexistante et nouvelle mal distinguées. Estimations très imprécises.",
+        "en": "Two studies per outcome. Pre-existing and new constipation poorly distinguished. Very imprecise estimates."
+      },
+      "alerts": [
+        {
+          "fr": "Deux études par critère. Constipation préexistante et nouvelle mal distinguées. Estimations très imprécises.",
+          "en": "Two studies per outcome. Pre-existing and new constipation poorly distinguished. Very imprecise estimates."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8cae229b7995c65b",
+          "relation": "d989519e-3157-4207-890d-0faf4ea91403",
+          "revision": "3d822b7c-b25e-4bc2-a7ef-17ddbed76d08",
+          "source": "2ba5ca1b-b3db-42ce-aa6e-148b29a93ddb",
+          "sourceRevision": "71e6d6ea-ed18-4320-9602-0c8e3259a7db",
+          "pmid": "32327689",
+          "pmcid": "PMC7181806",
+          "block": "Tab5",
+          "position": 2,
+          "column": 5,
+          "document": "7750a2539d19f3268a3fc8c671786f0ffeae2d68e0dbd6170db7fba53ebc251b",
+          "excerpt": "1641a716e9d2cd87ba37aa03b3a37fc9d02516b78aa1561ef4541b162f4c2f57",
+          "direction": "supports",
+          "author": "Miller",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 5 · ligne 2 · colonne 5",
+            "en": "Table 5 · row 2 · column 5"
+          },
+          "comparator": {
+            "fr": "Chirurgie conservatrice seule",
+            "en": "Conservative surgery alone"
+          },
+          "timeframe": {
+            "fr": "Suivi des études de 13 à 48 mois",
+            "en": "Study follow-up of 13–48 months"
+          },
+          "finding": {
+            "fr": "Constipation postopératoire · risque relatif de 10,62 (IC à 95 % de 1,36 à 82,8) · I² = 0 %",
+            "en": "Postoperative constipation · risk ratio 10.62 (95% CI 1.36 to 82.8) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "376c5551eb2fc828",
+          "relation": "426023ef-671b-4505-9e8d-344fc0fff75a",
+          "revision": "0ed97b56-420c-42fe-a8bc-770b0d1e41b1",
+          "source": "2ba5ca1b-b3db-42ce-aa6e-148b29a93ddb",
+          "sourceRevision": "71e6d6ea-ed18-4320-9602-0c8e3259a7db",
+          "pmid": "32327689",
+          "pmcid": "PMC7181806",
+          "block": "Tab5",
+          "position": 3,
+          "column": 5,
+          "document": "7750a2539d19f3268a3fc8c671786f0ffeae2d68e0dbd6170db7fba53ebc251b",
+          "excerpt": "08a3a6254fc57e422fdc2d72edf8ff52850fe364423de7ef66a2722c066c3be5",
+          "direction": "contradicts",
+          "author": "Miller",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 5 · ligne 3 · colonne 5",
+            "en": "Table 5 · row 3 · column 5"
+          },
+          "comparator": {
+            "fr": "Chirurgie conservatrice seule",
+            "en": "Conservative surgery alone"
+          },
+          "timeframe": {
+            "fr": "Suivi des études de 13 à 48 mois",
+            "en": "Study follow-up of 13–48 months"
+          },
+          "finding": {
+            "fr": "Réintervention · risque relatif de 1,25 (IC à 95 % de 0,31 à 5,06) · I² = 0 %",
+            "en": "Reoperation · risk ratio 1.25 (95% CI 0.31 to 5.06) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "midline-pain-treatment-failure",
+      "entity": "679457a3-e9ef-46f9-b130-295d4042f2c4",
+      "question": {
+        "fr": "Endométriose — que change la neurectomie présacrée ajoutée à la chirurgie pour la persistance ou la récidive de douleur médiane ?",
+        "en": "Endometriosis — what happens to persistent or recurrent midline pain when presacral neurectomy is added to surgery?"
+      },
+      "answer": {
+        "fr": "Moins d’échecs dans l’ensemble et dans le sous-groupe randomisé. La constipation postopératoire est plus fréquente dans la même revue.",
+        "en": "Fewer failures overall and in the randomised subset. The same review found more postoperative constipation."
+      },
+      "limits": {
+        "fr": "Études surtout anciennes, souvent par laparotomie. Définitions variables. Le sous-groupe constitue une analyse de sensibilité.",
+        "en": "Mostly older studies, often open surgery. Definitions vary. The subgroup is a sensitivity analysis."
+      },
+      "alerts": [
+        {
+          "fr": "Études surtout anciennes, souvent par laparotomie. Définitions variables. Le sous-groupe constitue une analyse de sensibilité.",
+          "en": "Mostly older studies, often open surgery. Definitions vary. The subgroup is a sensitivity analysis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b3180f80945bb0ac",
+          "relation": "a0d98390-3772-480f-a716-f2a6c319f93f",
+          "revision": "880766a5-d8c2-4bbb-8d14-11e898a23229",
+          "source": "2ba5ca1b-b3db-42ce-aa6e-148b29a93ddb",
+          "sourceRevision": "71e6d6ea-ed18-4320-9602-0c8e3259a7db",
+          "pmid": "32327689",
+          "pmcid": "PMC7181806",
+          "block": "Sec8",
+          "position": 4,
+          "column": null,
+          "document": "7750a2539d19f3268a3fc8c671786f0ffeae2d68e0dbd6170db7fba53ebc251b",
+          "excerpt": "189c27e1c754591f78d6e6840f5c0ec3e52408ddfbc0d8d577ec5c82820565d8",
+          "direction": "supports",
+          "author": "Miller",
+          "year": "2020",
+          "locator": {
+            "fr": "Results · ¶ 4",
+            "en": "Results · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Chirurgie conservatrice seule",
+            "en": "Conservative surgery alone"
+          },
+          "timeframe": {
+            "fr": "Suivi des études de 13 à 48 mois",
+            "en": "Study follow-up of 13–48 months"
+          },
+          "finding": {
+            "fr": "Toutes études · risque relatif de 0,43 (IC à 95 % de 0,30 à 0,60) · I² = 38 %",
+            "en": "All studies · risk ratio 0.43 (95% CI 0.30 to 0.60) · I² = 38%"
+          },
+          "i2": 38
+        },
+        {
+          "claim": "b3180f80945bb0ac",
+          "relation": "7887612c-7321-4cc7-ae12-d49bfb01c287",
+          "revision": "7e7441ac-24c9-4db8-b8b5-da0daf8ef530",
+          "source": "2ba5ca1b-b3db-42ce-aa6e-148b29a93ddb",
+          "sourceRevision": "71e6d6ea-ed18-4320-9602-0c8e3259a7db",
+          "pmid": "32327689",
+          "pmcid": "PMC7181806",
+          "block": "Sec8",
+          "position": 4,
+          "column": null,
+          "document": "7750a2539d19f3268a3fc8c671786f0ffeae2d68e0dbd6170db7fba53ebc251b",
+          "excerpt": "93e00b8657d52edd03f80feb38a10e5822a238650616288e0305ac51ef7dd09e",
+          "direction": "neutral",
+          "author": "Miller",
+          "year": "2020",
+          "locator": {
+            "fr": "Results · ¶ 4",
+            "en": "Results · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Chirurgie conservatrice seule",
+            "en": "Conservative surgery alone"
+          },
+          "timeframe": {
+            "fr": "Suivi des études de 13 à 48 mois",
+            "en": "Study follow-up of 13–48 months"
+          },
+          "finding": {
+            "fr": "Comparaisons randomisées · risque relatif de 0,54 (IC à 95 % de 0,35 à 0,84) · I² non vérifié pour cette estimation",
+            "en": "Randomised comparisons · risk ratio 0.54 (95% CI 0.35 to 0.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

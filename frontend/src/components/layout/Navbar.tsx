@@ -62,7 +62,21 @@ export function Navbar({ user, onOpenMenu, onOpenSearch, pageSearch }: NavbarPro
   const crumbs: Array<{ label: string; to?: string }> = [];
   if (active) {
     crumbs.push({ label: t(active.section.labelKey, active.section.labelFallback) });
-    crumbs.push({ label: t(active.item.labelKey, active.item.labelFallback), to: active.item.path });
+    const home = location.pathname === "/" ? new URLSearchParams(location.search) : null;
+    if (home?.has("prepare") && !home.get("review")) {
+      crumbs.push({ label: t("journeys.prepare", "Prepare") });
+    } else if (home?.has("review")) {
+      crumbs.push({ label: t("journeys.review", "Review") });
+    } else if (home?.get("topic")) {
+      if (home.get("mode") === "physician") {
+        crumbs.push({ label: t("journeys.physician", "Physician") });
+      } else {
+        crumbs.push({ label: t("journeys.research", "Researcher") });
+        if (home.get("work") === "1") crumbs.push({ label: t("workGraph.title", "My graph") });
+      }
+    } else {
+      crumbs.push({ label: t(active.item.labelKey, active.item.labelFallback), to: active.item.path });
+    }
   } else if (secondary) {
     crumbs.push({ label: t(secondary.labelKey, secondary.labelFallback), to: secondary.path });
   }
@@ -85,8 +99,8 @@ export function Navbar({ user, onOpenMenu, onOpenSearch, pageSearch }: NavbarPro
         zIndex: theme.zIndex.appBar,
         display: "flex",
         alignItems: "center",
-        gap: pageSearch ? { xs: 0.5, sm: 2 } : 2,
-        px: { xs: 2, sm: 3, lg: 0 },
+        gap: pageSearch ? { xs: 0.5, sm: 2 } : { xs: 0, sm: 2 },
+        px: { xs: 1, sm: 3, lg: 0 },
         [theme.breakpoints.down(360)]: { gap: 0, px: 1 },
         py: { xs: 1.5, md: 2 },
         backgroundColor: alpha(theme.palette.background.default, 0.72),

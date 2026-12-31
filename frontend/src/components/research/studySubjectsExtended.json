@@ -1,0 +1,3132 @@
+{
+  "hypertensive-disorders-of-pregnancy": {
+    "fr": "Endométriose et grossesse · Hypertension gestationnelle ou prééclampsie",
+    "en": "Endometriosis in pregnancy · Gestational hypertension or pre-eclampsia",
+    "aliases": "obstétrique grossesse obstetric pregnancy HTA hypertension pré éclampsie preeclampsia"
+  },
+  "preeclampsia": {
+    "fr": "Endométriose et grossesse · Prééclampsie",
+    "en": "Endometriosis in pregnancy · Pre-eclampsia",
+    "aliases": "obstétrique grossesse obstetric pregnancy HTA hypertension pré éclampsie preeclampsia"
+  },
+  "small-for-gestational-age": {
+    "fr": "Endométriose et grossesse · Petit poids pour l’âge gestationnel (< 10ᵉ percentile)",
+    "en": "Endometriosis in pregnancy · Small for gestational age (<10th percentile)",
+    "aliases": "obstétrique grossesse obstetric pregnancy PAG SGA"
+  },
+  "preterm-birth": {
+    "fr": "Endométriose et grossesse · Naissance prématurée",
+    "en": "Endometriosis in pregnancy · Preterm birth",
+    "aliases": "obstétrique grossesse obstetric pregnancy prématurité grossesse prématurée"
+  },
+  "placenta-previa": {
+    "fr": "Endométriose et grossesse · Placenta prævia",
+    "en": "Endometriosis in pregnancy · Placenta previa",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "placental-abruption": {
+    "fr": "Endométriose et grossesse · Décollement placentaire",
+    "en": "Endometriosis in pregnancy · Placental abruption",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "cesarean-section": {
+    "fr": "Endométriose et grossesse · Césarienne",
+    "en": "Endometriosis in pregnancy · Caesarean section",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "stillbirth": {
+    "fr": "Endométriose et grossesse · Mortinaissance",
+    "en": "Endometriosis in pregnancy · Stillbirth",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "gestational-diabetes": {
+    "fr": "Endométriose et grossesse · Diabète gestationnel",
+    "en": "Endometriosis in pregnancy · Gestational diabetes",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "postpartum-hemorrhage": {
+    "fr": "Endométriose et grossesse · Hémorragie du post-partum",
+    "en": "Endometriosis in pregnancy · Postpartum haemorrhage",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "low-birth-weight": {
+    "fr": "Endométriose et grossesse · Poids de naissance inférieur à 2 500 g",
+    "en": "Endometriosis in pregnancy · Birth weight below 2,500 g",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "low-apgar-score": {
+    "fr": "Endométriose et grossesse · Score d’Apgar inférieur à 7",
+    "en": "Endometriosis in pregnancy · Apgar score below 7",
+    "aliases": "obstétrique grossesse obstetric pregnancy"
+  },
+  "nicu-admission": {
+    "fr": "Endométriose et grossesse · Admission en soins intensifs néonatals",
+    "en": "Endometriosis in pregnancy · Neonatal intensive care admission",
+    "aliases": "obstétrique grossesse obstetric pregnancy NICU néonatalogie"
+  },
+  "overall-survival": {
+    "fr": "Cancer ovarien et endométriose · Survie globale",
+    "en": "Ovarian cancer and endometriosis · Overall survival",
+    "aliases": "cancer de l’ovaire oncologie oncology OS pronostic prognosis"
+  },
+  "clear-cell-ovarian-cancer": {
+    "fr": "Cancer ovarien et endométriose · Carcinome ovarien à cellules claires",
+    "en": "Ovarian cancer and endometriosis · Clear cell ovarian carcinoma",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "endometrioid-ovarian-cancer": {
+    "fr": "Cancer ovarien et endométriose · Carcinome ovarien endométrioïde",
+    "en": "Ovarian cancer and endometriosis · Endometrioid ovarian carcinoma",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "mucinous-ovarian-cancer": {
+    "fr": "Cancer ovarien et endométriose · Carcinome ovarien mucineux",
+    "en": "Ovarian cancer and endometriosis · Mucinous ovarian carcinoma",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "figo-stage-i-ii": {
+    "fr": "Cancer ovarien et endométriose · Stade FIGO I ou II",
+    "en": "Ovarian cancer and endometriosis · FIGO stage I or II",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "histologic-grade-1": {
+    "fr": "Cancer ovarien et endométriose · Grade histologique 1",
+    "en": "Ovarian cancer and endometriosis · Histological grade 1",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "nulliparity": {
+    "fr": "Cancer ovarien et endométriose · Nulliparité",
+    "en": "Ovarian cancer and endometriosis · Nulliparity",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "optimal-debulking-surgery": {
+    "fr": "Cancer ovarien et endométriose · Cytoréduction optimale",
+    "en": "Ovarian cancer and endometriosis · Optimal cytoreduction",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "serous-ovarian-cancer": {
+    "fr": "Cancer ovarien et endométriose · Carcinome ovarien séreux",
+    "en": "Ovarian cancer and endometriosis · Serous ovarian carcinoma",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "disease-free-survival": {
+    "fr": "Cancer ovarien et endométriose · Survie sans maladie",
+    "en": "Ovarian cancer and endometriosis · Disease-free survival",
+    "aliases": "cancer de l’ovaire oncologie oncology DFS pronostic prognosis"
+  },
+  "abdominal-pain": {
+    "fr": "Syndrome de l’intestin irritable · Douleur abdominale",
+    "en": "Irritable bowel syndrome · Abdominal pain",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Probiotiques",
+    "en": "Irritable bowel syndrome · Probiotics",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "bifidobacterium-probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Bifidobacterium",
+    "en": "Irritable bowel syndrome · Bifidobacterium",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "lactobacillus-probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Lactobacillus",
+    "en": "Irritable bowel syndrome · Lactobacillus",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "bacillus-probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Bacillus",
+    "en": "Irritable bowel syndrome · Bacillus",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "probiotic-combinations": {
+    "fr": "Syndrome de l’intestin irritable · Associations de probiotiques",
+    "en": "Irritable bowel syndrome · Probiotic combinations",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "enterococcus-probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Enterococcus",
+    "en": "Irritable bowel syndrome · Enterococcus",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "escherichia-coli-probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Escherichia coli",
+    "en": "Irritable bowel syndrome · Escherichia coli",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "saccharomyces-probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Saccharomyces",
+    "en": "Irritable bowel syndrome · Saccharomyces",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "bloating": {
+    "fr": "Syndrome de l’intestin irritable · Ballonnements",
+    "en": "Irritable bowel syndrome · Bloating",
+    "aliases": "SII IBS côlon irritable alimentation nutrition diet"
+  },
+  "low-fodmap-diet": {
+    "fr": "Syndrome de l’intestin irritable · Régime pauvre en FODMAP",
+    "en": "Irritable bowel syndrome · Low-FODMAP diet",
+    "aliases": "SII IBS côlon irritable alimentation nutrition diet"
+  },
+  "moxibustion": {
+    "fr": "Syndrome de fatigue chronique · Moxibustion",
+    "en": "Chronic fatigue syndrome · Moxibustion",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "massage-therapy": {
+    "fr": "Syndrome de fatigue chronique · Massage",
+    "en": "Chronic fatigue syndrome · Massage",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "cupping-therapy": {
+    "fr": "Syndrome de fatigue chronique · Ventouses",
+    "en": "Chronic fatigue syndrome · Cupping",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "gua-sha": {
+    "fr": "Syndrome de fatigue chronique · Gua sha",
+    "en": "Chronic fatigue syndrome · Gua sha",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "qigong": {
+    "fr": "Syndrome de fatigue chronique · Qigong",
+    "en": "Chronic fatigue syndrome · Qigong",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "acupoint-application": {
+    "fr": "Syndrome de fatigue chronique · Applications sur les points d’acupuncture",
+    "en": "Chronic fatigue syndrome · Acupoint applications",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "physical-fatigue": {
+    "fr": "Syndrome de fatigue chronique · Fatigue physique",
+    "en": "Chronic fatigue syndrome · Physical fatigue",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "sleep-quality": {
+    "fr": "Syndrome de fatigue chronique · Qualité du sommeil",
+    "en": "Chronic fatigue syndrome · Sleep quality",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "peak-oxygen-uptake": {
+    "fr": "Syndrome de fatigue chronique · Consommation d’oxygène de pointe",
+    "en": "Chronic fatigue syndrome · Peak oxygen uptake",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis effort épreuve CPET exercise test VO2"
+  },
+  "oxygen-uptake-at-ventilatory-threshold": {
+    "fr": "Syndrome de fatigue chronique · Consommation d’oxygène au seuil ventilatoire",
+    "en": "Chronic fatigue syndrome · Oxygen uptake at the ventilatory threshold",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis effort épreuve CPET exercise test VO2"
+  },
+  "workload-at-ventilatory-threshold": {
+    "fr": "Syndrome de fatigue chronique · Puissance au seuil ventilatoire",
+    "en": "Chronic fatigue syndrome · Workload at the ventilatory threshold",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis effort épreuve CPET exercise test"
+  },
+  "nih-cpsi-quality-of-life-subscore": {
+    "fr": "Douleur pelvienne chronique masculine · Qualité de vie (NIH-CPSI)",
+    "en": "Chronic pelvic pain in men · Quality of life (NIH-CPSI)",
+    "aliases": "prostatite chronique CPPS male prostatitis acupuncture NIH CPSI"
+  },
+  "international-prostate-symptom-score": {
+    "fr": "Douleur pelvienne chronique masculine · Score urinaire IPSS",
+    "en": "Chronic pelvic pain in men · Urinary symptoms (IPSS)",
+    "aliases": "prostatite chronique CPPS male prostatitis acupuncture NIH CPSI"
+  },
+  "nih-cpsi-pain-subscore": {
+    "fr": "Douleur pelvienne chronique masculine · Douleur (NIH-CPSI)",
+    "en": "Chronic pelvic pain in men · Pain (NIH-CPSI)",
+    "aliases": "prostatite chronique CPPS male prostatitis acupuncture NIH CPSI"
+  },
+  "nih-cpsi-urinary-subscore": {
+    "fr": "Douleur pelvienne chronique masculine · Symptômes urinaires (NIH-CPSI)",
+    "en": "Chronic pelvic pain in men · Urinary symptoms (NIH-CPSI)",
+    "aliases": "prostatite chronique CPPS male prostatitis acupuncture NIH CPSI"
+  },
+  "dysmenorrhea": {
+    "fr": "Endométriose · Dysménorrhée",
+    "en": "Endometriosis · Dysmenorrhoea",
+    "aliases": "endométriose endometriosis compléments alimentaires supplements"
+  },
+  "dyspareunia": {
+    "fr": "Endométriose · Dyspareunie",
+    "en": "Endometriosis · Dyspareunia",
+    "aliases": "endométriose endometriosis compléments alimentaires supplements"
+  },
+  "pelvic-pain": {
+    "fr": "Endométriose · Douleur pelvienne",
+    "en": "Endometriosis · Pelvic pain",
+    "aliases": "endométriose endometriosis compléments alimentaires supplements"
+  },
+  "dietary-supplements": {
+    "fr": "Endométriose · Compléments alimentaires",
+    "en": "Endometriosis · Dietary supplements",
+    "aliases": "endométriose endometriosis compléments alimentaires supplements"
+  },
+  "cognitive-therapy-and-education": {
+    "fr": "Spondyloarthrite axiale · Thérapie cognitive et éducation",
+    "en": "Axial spondyloarthritis · Cognitive therapy and education",
+    "aliases": "axSpA SpA"
+  },
+  "high-intensity-interval-exercise": {
+    "fr": "Spondyloarthrite axiale · Exercice fractionné intense",
+    "en": "Axial spondyloarthritis · High-intensity interval exercise",
+    "aliases": "axSpA SpA HIIT"
+  },
+  "crp": {
+    "fr": "Spondyloarthrite axiale · Protéine C-réactive",
+    "en": "Axial spondyloarthritis · C-reactive protein",
+    "aliases": "axSpA SpA CRP"
+  },
+  "conventional-exercise-therapy": {
+    "fr": "Spondyloarthrite axiale · Exercices classiques",
+    "en": "Axial spondyloarthritis · Conventional exercise",
+    "aliases": "axSpA SpA"
+  },
+  "erythrocyte-sedimentation-rate": {
+    "fr": "Spondyloarthrite axiale · Vitesse de sédimentation",
+    "en": "Axial spondyloarthritis · Erythrocyte sedimentation rate",
+    "aliases": "axSpA SpA VS ESR"
+  },
+  "absenteeism": {
+    "fr": "Spondyloarthrite axiale · Absentéisme",
+    "en": "Axial spondyloarthritis · Absenteeism",
+    "aliases": "axSpA SpA travail WPAI work productivité productivity"
+  },
+  "presenteeism": {
+    "fr": "Spondyloarthrite axiale · Présentéisme",
+    "en": "Axial spondyloarthritis · Presenteeism",
+    "aliases": "axSpA SpA travail WPAI work productivité productivity"
+  },
+  "activity-impairment": {
+    "fr": "Spondyloarthrite axiale · Limitation des activités",
+    "en": "Axial spondyloarthritis · Activity impairment",
+    "aliases": "axSpA SpA travail WPAI work productivité productivity"
+  },
+  "tofacitinib": {
+    "fr": "Spondylarthrite ankylosante · Tofacitinib",
+    "en": "Ankylosing spondylitis · Tofacitinib",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "secukinumab": {
+    "fr": "Spondylarthrite ankylosante · Sécukinumab",
+    "en": "Ankylosing spondylitis · Secukinumab",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "filgotinib": {
+    "fr": "Spondylarthrite ankylosante · Filgotinib",
+    "en": "Ankylosing spondylitis · Filgotinib",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "upadacitinib": {
+    "fr": "Spondylarthrite ankylosante · Upadacitinib",
+    "en": "Ankylosing spondylitis · Upadacitinib",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "asas20-response": {
+    "fr": "Spondylarthrite ankylosante · Réponse ASAS20",
+    "en": "Ankylosing spondylitis · ASAS20 response",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "sf-36-physical-component-score": {
+    "fr": "Spondylarthrite ankylosante · Santé physique SF-36",
+    "en": "Ankylosing spondylitis · SF-36 physical health",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "asas40-response": {
+    "fr": "Spondylarthrite ankylosante · Réponse ASAS40",
+    "en": "Ankylosing spondylitis · ASAS40 response",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "asas5-6-response": {
+    "fr": "Spondylarthrite ankylosante · Réponse ASAS5/6",
+    "en": "Ankylosing spondylitis · ASAS5/6 response",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "asqol": {
+    "fr": "Spondylarthrite ankylosante · Qualité de vie ASQoL",
+    "en": "Ankylosing spondylitis · Quality of life (ASQoL)",
+    "aliases": "SpA spondylite ankylosante traitements ciblés targeted therapy ASAS"
+  },
+  "relugolix": {
+    "fr": "Endométriose · Rélugolix",
+    "en": "Endometriosis · Relugolix",
+    "aliases": "endométriose endometriosis antagonistes GnRH tolérance hot flashes"
+  },
+  "hot-flushes": {
+    "fr": "Endométriose · Bouffées de chaleur",
+    "en": "Endometriosis · Hot flushes",
+    "aliases": "endométriose endometriosis antagonistes GnRH tolérance hot flashes"
+  },
+  "linzagolix": {
+    "fr": "Endométriose · Linzagolix",
+    "en": "Endometriosis · Linzagolix",
+    "aliases": "endométriose endometriosis antagonistes GnRH tolérance hot flashes"
+  },
+  "asp1707": {
+    "fr": "Endométriose · ASP1707",
+    "en": "Endometriosis · ASP1707",
+    "aliases": "endométriose endometriosis antagonistes GnRH tolérance hot flashes"
+  },
+  "elagolix": {
+    "fr": "Endométriose · Élagolix",
+    "en": "Endometriosis · Elagolix",
+    "aliases": "endométriose endometriosis antagonistes GnRH tolérance hot flashes"
+  },
+  "clinical-pregnancy": {
+    "fr": "Endométriose et FIV · Grossesse clinique",
+    "en": "Endometriosis and IVF · Clinical pregnancy",
+    "aliases": "fécondation in vitro fertility fertilité PMA AMP GnRH"
+  },
+  "fertilization-rate": {
+    "fr": "Endométriose et FIV · Taux de fécondation",
+    "en": "Endometriosis and IVF · Fertilisation rate",
+    "aliases": "fécondation in vitro fertility fertilité PMA AMP GnRH"
+  },
+  "ovarian-stimulation-duration": {
+    "fr": "Endométriose et FIV · Durée de stimulation ovarienne",
+    "en": "Endometriosis and IVF · Duration of ovarian stimulation",
+    "aliases": "fécondation in vitro fertility fertilité PMA AMP GnRH"
+  },
+  "gonadotropin-dose": {
+    "fr": "Endométriose et FIV · Dose de gonadotrophines",
+    "en": "Endometriosis and IVF · Gonadotropin dose",
+    "aliases": "fécondation in vitro fertility fertilité PMA AMP GnRH"
+  },
+  "oocytes-retrieved": {
+    "fr": "Endométriose et FIV · Nombre d’ovocytes recueillis",
+    "en": "Endometriosis and IVF · Oocytes retrieved",
+    "aliases": "fécondation in vitro fertility fertilité PMA AMP GnRH"
+  },
+  "sf-36-mental-component-score": {
+    "fr": "Fibromyalgie · Santé mentale SF-36",
+    "en": "Fibromyalgia · SF-36 mental health",
+    "aliases": "fibro"
+  },
+  "circuit-based-exercise": {
+    "fr": "Fibromyalgie · Exercices en circuit",
+    "en": "Fibromyalgia · Circuit training",
+    "aliases": "fibro"
+  },
+  "exercise-movement-techniques": {
+    "fr": "Fibromyalgie · Techniques de mouvement",
+    "en": "Fibromyalgia · Movement techniques",
+    "aliases": "fibro"
+  },
+  "biofeedback": {
+    "fr": "Fibromyalgie · Biofeedback",
+    "en": "Fibromyalgia · Biofeedback",
+    "aliases": "fibro"
+  },
+  "health-related-quality-of-life": {
+    "fr": "Fibromyalgie · Qualité de vie liée à la santé",
+    "en": "Fibromyalgia · Health-related quality of life",
+    "aliases": "fibro"
+  },
+  "eeg-biofeedback": {
+    "fr": "Fibromyalgie · Biofeedback EEG",
+    "en": "Fibromyalgia · EEG biofeedback",
+    "aliases": "fibro électroencéphalographie neurofeedback"
+  },
+  "fibromyalgia-impact-questionnaire": {
+    "fr": "Fibromyalgie · Retentissement de la fibromyalgie (FIQ/FIQR)",
+    "en": "Fibromyalgia · Fibromyalgia impact (FIQ/FIQR)",
+    "aliases": "fibro FIQ FIQR"
+  },
+  "pain-interference": {
+    "fr": "Fibromyalgie · Interférence de la douleur (BPI)",
+    "en": "Fibromyalgia · Pain interference (BPI)",
+    "aliases": "fibro Brief Pain Inventory"
+  },
+  "mcgill-pain-questionnaire": {
+    "fr": "Fibromyalgie · Questionnaire de McGill",
+    "en": "Fibromyalgia · McGill Pain Questionnaire",
+    "aliases": "fibro"
+  },
+  "tender-points": {
+    "fr": "Fibromyalgie · Points douloureux",
+    "en": "Fibromyalgia · Tender points",
+    "aliases": "fibro"
+  },
+  "treatment-related-adverse-events": {
+    "fr": "Migraine · Événements attribués au traitement",
+    "en": "Migraine · Treatment-related adverse events",
+    "aliases": "migraines atogépant Aquipta tolérance effets indésirables side effects"
+  },
+  "urinary-tract-infection": {
+    "fr": "Migraine · Infection urinaire",
+    "en": "Migraine · Urinary tract infection",
+    "aliases": "migraines atogépant Aquipta tolérance effets indésirables side effects"
+  },
+  "nasopharyngitis": {
+    "fr": "Migraine · Rhinopharyngite",
+    "en": "Migraine · Nasopharyngitis",
+    "aliases": "migraines atogépant Aquipta tolérance effets indésirables side effects"
+  },
+  "upper-respiratory-tract-infection": {
+    "fr": "Migraine · Infection respiratoire haute",
+    "en": "Migraine · Upper respiratory tract infection",
+    "aliases": "migraines atogépant Aquipta tolérance effets indésirables side effects"
+  },
+  "yoga": {
+    "fr": "Lombalgie chronique · Yoga",
+    "en": "Chronic low back pain · Yoga",
+    "aliases": "douleur lombaire mal de dos CLBP"
+  },
+  "mind-body-exercise": {
+    "fr": "Lombalgie chronique · Exercices corps-esprit",
+    "en": "Chronic low back pain · Mind–body exercise",
+    "aliases": "douleur lombaire mal de dos CLBP"
+  },
+  "tai-chi": {
+    "fr": "Lombalgie chronique · Tai-chi",
+    "en": "Chronic low back pain · Tai chi",
+    "aliases": "douleur lombaire mal de dos CLBP"
+  },
+  "mbr-work-conditioning": {
+    "fr": "Lombalgie chronique · Réadaptation orientée vers le travail",
+    "en": "Chronic low back pain · Work-focused rehabilitation",
+    "aliases": "douleur lombaire mal de dos CLBP MBR réadaptation multidisciplinaire multidisciplinary rehabilitation"
+  },
+  "mbr-behavioral": {
+    "fr": "Lombalgie chronique · Réadaptation comportementale",
+    "en": "Chronic low back pain · Behavioural rehabilitation",
+    "aliases": "douleur lombaire mal de dos CLBP MBR réadaptation multidisciplinaire multidisciplinary rehabilitation"
+  },
+  "mbr-education": {
+    "fr": "Lombalgie chronique · Réadaptation éducative",
+    "en": "Chronic low back pain · Educational rehabilitation",
+    "aliases": "douleur lombaire mal de dos CLBP MBR réadaptation multidisciplinaire multidisciplinary rehabilitation"
+  },
+  "comt-rs4680": {
+    "fr": "Syndrome de l’intestin irritable · COMT rs4680",
+    "en": "Irritable bowel syndrome · COMT rs4680",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "gnb3-rs5443": {
+    "fr": "Syndrome de l’intestin irritable · GNB3 rs5443",
+    "en": "Irritable bowel syndrome · GNB3 rs5443",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "slc6a4-5-httlpr": {
+    "fr": "Syndrome de l’intestin irritable · SLC6A4 5-HTTLPR",
+    "en": "Irritable bowel syndrome · SLC6A4 5-HTTLPR",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "tnf-alpha-308-a-g-polymorphism": {
+    "fr": "Syndrome de l’intestin irritable · TNF-α rs1800629 (−308)",
+    "en": "Irritable bowel syndrome · TNF-α rs1800629 (−308)",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "il10-rs1800896": {
+    "fr": "Syndrome de l’intestin irritable · IL10 rs1800896",
+    "en": "Irritable bowel syndrome · IL10 rs1800896",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "il10-rs1800871": {
+    "fr": "Syndrome de l’intestin irritable · IL10 rs1800871",
+    "en": "Irritable bowel syndrome · IL10 rs1800871",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "il6-rs1800795": {
+    "fr": "Syndrome de l’intestin irritable · IL6 rs1800795",
+    "en": "Irritable bowel syndrome · IL6 rs1800795",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "il23r-rs11465804": {
+    "fr": "Syndrome de l’intestin irritable · IL23R rs11465804",
+    "en": "Irritable bowel syndrome · IL23R rs11465804",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "tnfsf15-rs4263839": {
+    "fr": "Syndrome de l’intestin irritable · TNFSF15 rs4263839",
+    "en": "Irritable bowel syndrome · TNFSF15 rs4263839",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "tnfsf15-rs6478108": {
+    "fr": "Syndrome de l’intestin irritable · TNFSF15 rs6478108",
+    "en": "Irritable bowel syndrome · TNFSF15 rs6478108",
+    "aliases": "SII IBS côlon irritable génétique polymorphisme variant association genetics genetic polymorphism"
+  },
+  "stool-consistency": {
+    "fr": "Syndrome de l’intestin irritable · Consistance des selles",
+    "en": "Irritable bowel syndrome · Stool consistency",
+    "aliases": "SII IBS côlon irritable alimentation régime nutrition diet"
+  },
+  "mediterranean-based-diet": {
+    "fr": "Syndrome de l’intestin irritable · Régime méditerranéen",
+    "en": "Irritable bowel syndrome · Mediterranean diet",
+    "aliases": "SII IBS côlon irritable alimentation régime nutrition diet"
+  },
+  "ibs-interference-with-life": {
+    "fr": "Syndrome de l’intestin irritable · Retentissement au quotidien",
+    "en": "Irritable bowel syndrome · Interference with daily life",
+    "aliases": "SII IBS côlon irritable alimentation régime nutrition diet"
+  },
+  "stool-frequency": {
+    "fr": "Syndrome de l’intestin irritable · Fréquence des selles",
+    "en": "Irritable bowel syndrome · Stool frequency",
+    "aliases": "SII IBS côlon irritable alimentation régime nutrition diet"
+  },
+  "abdominal-distension": {
+    "fr": "Syndrome de l’intestin irritable · Distension abdominale",
+    "en": "Irritable bowel syndrome · Abdominal distension",
+    "aliases": "SII IBS côlon irritable alimentation régime nutrition diet"
+  },
+  "bacillus-coagulans": {
+    "fr": "Syndrome de l’intestin irritable · Bacillus coagulans",
+    "en": "Irritable bowel syndrome · Bacillus coagulans",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "lactobacillus-acidophilus": {
+    "fr": "Syndrome de l’intestin irritable · Lactobacillus acidophilus",
+    "en": "Irritable bowel syndrome · Lactobacillus acidophilus",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "straining": {
+    "fr": "Syndrome de l’intestin irritable · Efforts de défécation sous B. coagulans",
+    "en": "Irritable bowel syndrome · Straining with B. coagulans",
+    "aliases": "SII IBS côlon irritable probiotiques probiotics"
+  },
+  "traditional-chinese-herbal-medicine": {
+    "fr": "Syndrome de fatigue chronique · Fatigue et les symptômes psychologiques",
+    "en": "Chronic fatigue syndrome · Fatigue and psychological symptoms",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise plantes Chinese herbal medicine"
+  },
+  "chalder-fatigue-scale-total-score": {
+    "fr": "Syndrome de fatigue chronique · Score de Chalder FS-14",
+    "en": "Chronic fatigue syndrome · Chalder FS-14 score",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise plantes Chinese herbal medicine"
+  },
+  "cfs-clinical-symptom-score": {
+    "fr": "Syndrome de fatigue chronique · Score clinique cumulé",
+    "en": "Chronic fatigue syndrome · Cumulative symptom score",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise plantes Chinese herbal medicine"
+  },
+  "total-effective-rate": {
+    "fr": "Syndrome de fatigue chronique · Taux de réponse composite",
+    "en": "Chronic fatigue syndrome · Composite response rate",
+    "aliases": "EM SFC ME CFS encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise plantes Chinese herbal medicine"
+  },
+  "alosetron": {
+    "fr": "Syndrome de l’intestin irritable · Alosétron",
+    "en": "Irritable bowel syndrome · Alosetron",
+    "aliases": "SII IBS côlon irritable sans constipation non constipated"
+  },
+  "cilansetron": {
+    "fr": "Syndrome de l’intestin irritable · Cilansétron",
+    "en": "Irritable bowel syndrome · Cilansetron",
+    "aliases": "SII IBS côlon irritable sans constipation non constipated"
+  },
+  "ramosetron": {
+    "fr": "Syndrome de l’intestin irritable · Ramosétron",
+    "en": "Irritable bowel syndrome · Ramosetron",
+    "aliases": "SII IBS côlon irritable sans constipation non constipated"
+  },
+  "internet-based-self-help": {
+    "fr": "Syndrome de l’intestin irritable · Programmes en ligne et qualité de vie",
+    "en": "Irritable bowel syndrome · Online self-help and quality of life",
+    "aliases": "SII IBS côlon irritable autonomie aide internet self help online"
+  },
+  "visceral-sensitivity": {
+    "fr": "Syndrome de l’intestin irritable · Sensibilité viscérale",
+    "en": "Irritable bowel syndrome · Visceral sensitivity",
+    "aliases": "SII IBS côlon irritable autonomie aide internet self help online"
+  },
+  "antispasmodics": {
+    "fr": "Syndrome de l’intestin irritable · Antispasmodiques",
+    "en": "Irritable bowel syndrome · Antispasmodics",
+    "aliases": "SII IBS côlon irritable antispasmodiques antispasmodics"
+  },
+  "drotaverine": {
+    "fr": "Syndrome de l’intestin irritable · Drotavérine",
+    "en": "Irritable bowel syndrome · Drotaverine",
+    "aliases": "SII IBS côlon irritable antispasmodiques antispasmodics"
+  },
+  "intracortical-inhibition": {
+    "fr": "Fibromyalgie · Inhibition intracorticale",
+    "en": "Fibromyalgia · Intracortical inhibition",
+    "aliases": "fibro neurophysiologie neurophysiology cortical"
+  },
+  "cortical-silent-period": {
+    "fr": "Fibromyalgie · Période silencieuse corticale",
+    "en": "Fibromyalgia · Cortical silent period",
+    "aliases": "fibro neurophysiologie neurophysiology cortical"
+  },
+  "non-invasive-brain-stimulation": {
+    "fr": "Fibromyalgie · Stimulation cérébrale non invasive",
+    "en": "Fibromyalgia · Non-invasive brain stimulation",
+    "aliases": "fibro neurophysiologie neurophysiology cortical"
+  },
+  "intracortical-facilitation": {
+    "fr": "Fibromyalgie · Facilitation intracorticale",
+    "en": "Fibromyalgia · Intracortical facilitation",
+    "aliases": "fibro neurophysiologie neurophysiology cortical"
+  },
+  "resting-motor-threshold": {
+    "fr": "Fibromyalgie · Seuil moteur au repos",
+    "en": "Fibromyalgia · Resting motor threshold",
+    "aliases": "fibro neurophysiologie neurophysiology cortical"
+  },
+  "motor-evoked-potentials": {
+    "fr": "Fibromyalgie · Amplitude des potentiels évoqués moteurs",
+    "en": "Fibromyalgia · Motor evoked potential amplitude",
+    "aliases": "fibro neurophysiologie neurophysiology cortical"
+  },
+  "resistance-exercise": {
+    "fr": "Fibromyalgie · Musculation",
+    "en": "Fibromyalgia · Resistance training",
+    "aliases": "fibro renforcement résistance exercise strength"
+  },
+  "aerobic-plus-resistance-exercise": {
+    "fr": "Fibromyalgie · Combinaison aérobie et renforcement",
+    "en": "Fibromyalgia · Aerobic and resistance exercise",
+    "aliases": "fibro renforcement résistance exercise strength"
+  },
+  "low-level-laser-therapy": {
+    "fr": "Fibromyalgie · Thérapie laser de faible intensité",
+    "en": "Fibromyalgia · Low-level laser therapy",
+    "aliases": "fibro"
+  },
+  "heat-therapy": {
+    "fr": "Fibromyalgie · Thermothérapie",
+    "en": "Fibromyalgia · Heat therapy",
+    "aliases": "fibro"
+  },
+  "virtual-reality-training": {
+    "fr": "Fibromyalgie · Réalité virtuelle, symptômes dépressifs et qualité de vie",
+    "en": "Fibromyalgia · Virtual reality, depressive symptoms and quality of life",
+    "aliases": "fibro réalité virtuelle VR RV virtual reality"
+  },
+  "aerobic-capacity": {
+    "fr": "Fibromyalgie · Capacité aérobie",
+    "en": "Fibromyalgia · Aerobic capacity",
+    "aliases": "fibro réalité virtuelle VR RV virtual reality"
+  },
+  "emg-biofeedback": {
+    "fr": "Fibromyalgie · Biofeedback électromyographique",
+    "en": "Fibromyalgia · EMG biofeedback",
+    "aliases": "fibro EMG électromyographie"
+  },
+  "anti-cgrp-monoclonal-antibodies": {
+    "fr": "Migraine · Anticorps ciblant la voie du CGRP",
+    "en": "Migraine · CGRP pathway antibodies",
+    "aliases": "migraines"
+  },
+  "topiramate": {
+    "fr": "Migraine · Topiramate",
+    "en": "Migraine · Topiramate",
+    "aliases": "migraines"
+  },
+  "botulinum-toxin-a": {
+    "fr": "Migraine · Toxine botulique A",
+    "en": "Migraine · Botulinum toxin A",
+    "aliases": "migraines botox"
+  },
+  "tmj-disc-displacement": {
+    "fr": "Troubles temporomandibulaires · Déplacement discal",
+    "en": "Temporomandibular disorders · Disc displacement",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw arthrocentèse arthrocentesis"
+  },
+  "temporomandibular-joint-osteoarthritis": {
+    "fr": "Troubles temporomandibulaires · Arthrose",
+    "en": "Temporomandibular disorders · Osteoarthritis",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw arthrocentèse arthrocentesis"
+  },
+  "temporomandibular-joint-arthralgia": {
+    "fr": "Troubles temporomandibulaires · Arthralgie",
+    "en": "Temporomandibular disorders · Arthralgia",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw arthrocentèse arthrocentesis"
+  },
+  "greater-occipital-nerve-block-with-local-anesthetic": {
+    "fr": "Migraine · Bloc du grand nerf occipital dans la migraine chronique",
+    "en": "Migraine · Greater occipital nerve block in chronic migraine",
+    "aliases": "migraines nerf occipital GONB"
+  },
+  "extracorporeal-shock-wave-therapy": {
+    "fr": "Douleur pelvienne chronique masculine · Ondes de choc extracorporelles",
+    "en": "Chronic pelvic pain in men · Extracorporeal shock waves",
+    "aliases": "prostatite chronique CPPS male prostatitis ESWT"
+  },
+  "stabilisation-splint": {
+    "fr": "Troubles temporomandibulaires · Gouttière de stabilisation",
+    "en": "Temporomandibular disorders · Stabilisation splint",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw gouttières splint"
+  },
+  "pain-response": {
+    "fr": "Troubles temporomandibulaires · Soulagement de la douleur sous gouttière",
+    "en": "Temporomandibular disorders · Pain relief with a splint",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw gouttières splint"
+  },
+  "oral-sinomenine-preparation-plus-conventional-pharmacotherapy": {
+    "fr": "Spondylarthrite ankylosante · CRP et BASDAI sous sinoménine en complément",
+    "en": "Ankylosing spondylitis · CRP and BASDAI with add-on sinomenine",
+    "aliases": "SpA spondylite ankylosante sinoménine sinomenine"
+  },
+  "morning-stiffness-duration": {
+    "fr": "Spondylarthrite ankylosante · Durée de raideur matinale (min)",
+    "en": "Ankylosing spondylitis · Morning stiffness duration (min)",
+    "aliases": "SpA spondylite ankylosante sinoménine sinomenine"
+  },
+  "schober-test": {
+    "fr": "Spondylarthrite ankylosante · Test de Schober (cm)",
+    "en": "Ankylosing spondylitis · Schober test (cm)",
+    "aliases": "SpA spondylite ankylosante sinoménine sinomenine"
+  },
+  "occiput-to-wall-distance": {
+    "fr": "Spondylarthrite ankylosante · Distance occiput-mur (cm)",
+    "en": "Ankylosing spondylitis · Occiput-to-wall distance (cm)",
+    "aliases": "SpA spondylite ankylosante sinoménine sinomenine"
+  },
+  "iguratimod": {
+    "fr": "Spondylarthrite ankylosante · Iguratimod et les marqueurs inflammatoires",
+    "en": "Ankylosing spondylitis · Iguratimod and inflammatory markers",
+    "aliases": "SpA spondylite ankylosante iguratimod"
+  },
+  "tnf-alpha": {
+    "fr": "Spondylarthrite ankylosante · TNF-α sous iguratimod",
+    "en": "Ankylosing spondylitis · TNF-α with iguratimod",
+    "aliases": "SpA spondylite ankylosante iguratimod"
+  },
+  "visual-analog-scale": {
+    "fr": "Spondylarthrite ankylosante · Score visuel analogique sous iguratimod",
+    "en": "Ankylosing spondylitis · Visual analogue score with iguratimod",
+    "aliases": "SpA spondylite ankylosante iguratimod"
+  },
+  "cox-2-inhibitors": {
+    "fr": "Spondylarthrite ankylosante · Inhibiteurs de COX-2",
+    "en": "Ankylosing spondylitis · COX-2 inhibitors",
+    "aliases": "SpA spondylite ankylosante AINS NSAIDs cardiovasculaire cardiovascular"
+  },
+  "uveitis": {
+    "fr": "Spondylarthrite ankylosante · Première uvéite",
+    "en": "Ankylosing spondylitis · First episode of uveitis",
+    "aliases": "SpA spondylite ankylosante uvéite uveitis biothérapies biologics"
+  },
+  "recurrent-uveitis": {
+    "fr": "Spondylarthrite ankylosante · Récidive d’uvéite",
+    "en": "Ankylosing spondylitis · Recurrent uveitis",
+    "aliases": "SpA spondylite ankylosante uvéite uveitis biothérapies biologics"
+  },
+  "bimekizumab": {
+    "fr": "Spondyloarthrite axiale · Tolérance du bimékizumab",
+    "en": "Axial spondyloarthritis · Bimekizumab safety",
+    "aliases": "axSpA SpA bimékizumab effets indésirables adverse events"
+  },
+  "psoriatic-arthritis": {
+    "fr": "Rhumatisme psoriasique · Tolérance du bimékizumab",
+    "en": "Psoriatic arthritis · Bimekizumab safety",
+    "aliases": "arthrite psoriasique PsA bimékizumab effets indésirables adverse events"
+  },
+  "tnf-receptor-fc-fusion-protein": {
+    "fr": "Spondyloarthrite axiale · Protéine de fusion récepteur du TNF-Fc",
+    "en": "Axial spondyloarthritis · TNF receptor–Fc fusion protein",
+    "aliases": "axSpA SpA"
+  },
+  "anti-tnf-monoclonal-antibodies": {
+    "fr": "Spondyloarthrite axiale · Anticorps monoclonaux anti-TNF",
+    "en": "Axial spondyloarthritis · Anti-TNF monoclonal antibodies",
+    "aliases": "axSpA SpA"
+  },
+  "il-17a-inhibitors": {
+    "fr": "Spondyloarthrite axiale · Inhibiteurs de l’IL-17A",
+    "en": "Axial spondyloarthritis · IL-17A inhibitors",
+    "aliases": "axSpA SpA"
+  },
+  "biologic-or-targeted-synthetic-dmards": {
+    "fr": "Spondyloarthrite axiale · Traitements de fond biologiques ou synthétiques ciblés",
+    "en": "Axial spondyloarthritis · Biologic or targeted synthetic DMARDs",
+    "aliases": "axSpA SpA DMARD infections"
+  },
+  "serious-infections": {
+    "fr": "Spondyloarthrite axiale · Infections graves",
+    "en": "Axial spondyloarthritis · Serious infections",
+    "aliases": "axSpA SpA"
+  },
+  "mono-2-ethyl-5-oxohexyl-phthalate": {
+    "fr": "Endométriose · MEOHP",
+    "en": "Endometriosis · MEOHP",
+    "aliases": "endométriose endometriosis phtalates exposition environnement phthalates environmental exposure"
+  },
+  "mono-2-ethyl-5-hydroxyhexyl-phthalate": {
+    "fr": "Endométriose · MEHHP",
+    "en": "Endometriosis · MEHHP",
+    "aliases": "endométriose endometriosis phtalates exposition environnement phthalates environmental exposure"
+  },
+  "mono-2-ethylhexyl-phthalate": {
+    "fr": "Endométriose · MEHP",
+    "en": "Endometriosis · MEHP",
+    "aliases": "endométriose endometriosis phtalates exposition environnement phthalates environmental exposure"
+  },
+  "mono-benzyl-phthalate": {
+    "fr": "Endométriose · MBzP",
+    "en": "Endometriosis · MBzP",
+    "aliases": "endométriose endometriosis phtalates exposition environnement phthalates environmental exposure"
+  },
+  "monoethyl-phthalate": {
+    "fr": "Endométriose · MEP",
+    "en": "Endometriosis · MEP",
+    "aliases": "endométriose endometriosis phtalates exposition environnement phthalates environmental exposure"
+  },
+  "gstm1-null-genotype": {
+    "fr": "Endométriose · Génotype nul GSTM1",
+    "en": "Endometriosis · GSTM1 null genotype",
+    "aliases": "endométriose endometriosis génétique génotype genetics genotype"
+  },
+  "gstt1-null-genotype": {
+    "fr": "Endométriose · Génotype nul GSTT1",
+    "en": "Endometriosis · GSTT1 null genotype",
+    "aliases": "endométriose endometriosis génétique génotype genetics genotype"
+  },
+  "gstm1-gstt1-double-null-genotype": {
+    "fr": "Endométriose · Double génotype nul GSTM1/GSTT1",
+    "en": "Endometriosis · GSTM1/GSTT1 double null genotype",
+    "aliases": "endométriose endometriosis génétique génotype genetics genotype"
+  },
+  "antioxidant-supplementation": {
+    "fr": "Endométriose · Supplémentation antioxydante",
+    "en": "Endometriosis · Antioxidant supplementation",
+    "aliases": "endométriose endometriosis compléments alimentaires douleur pain supplementation"
+  },
+  "vitamin-supplementation": {
+    "fr": "Endométriose · Supplémentation vitaminique",
+    "en": "Endometriosis · Vitamin supplementation",
+    "aliases": "endométriose endometriosis compléments alimentaires douleur pain supplementation"
+  },
+  "combined-antioxidant-supplementation": {
+    "fr": "Endométriose · Combinaison d’antioxydants",
+    "en": "Endometriosis · Combined antioxidant supplementation",
+    "aliases": "endométriose endometriosis compléments alimentaires douleur pain supplementation"
+  },
+  "vitamin-e": {
+    "fr": "Endométriose · Vitamine E",
+    "en": "Endometriosis · Vitamin E",
+    "aliases": "endométriose endometriosis compléments alimentaires douleur pain supplementation"
+  },
+  "vitamin-d": {
+    "fr": "Endométriose · Vitamine D",
+    "en": "Endometriosis · Vitamin D",
+    "aliases": "endométriose endometriosis compléments alimentaires douleur pain supplementation"
+  },
+  "progression-free-survival": {
+    "fr": "Cancer ovarien et endométriose · Survie sans progression dans le carcinome à cellules claires",
+    "en": "Ovarian cancer and endometriosis · Progression-free survival in clear cell carcinoma",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "ovarian-cancer": {
+    "fr": "Cancer ovarien et endométriose · Survie globale par région",
+    "en": "Ovarian cancer and endometriosis · Overall survival by region",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "epithelial-ovarian-cancer": {
+    "fr": "Cancer ovarien et endométriose · Cancer épithélial ovarien",
+    "en": "Ovarian cancer and endometriosis · Epithelial ovarian cancer",
+    "aliases": "cancer de l’ovaire oncologie oncology histologie histology"
+  },
+  "ovarian-endometrioma": {
+    "fr": "Endométriome et FIV · Grossesse clinique et la ponction",
+    "en": "Endometrioma and IVF · Clinical pregnancy and oocyte retrieval",
+    "aliases": "endométriose endometriosis ICSI PMA AMP chirurgie surgery"
+  },
+  "endometrioma-surgery": {
+    "fr": "Endométriome et FIV · Besoins en gonadotrophines",
+    "en": "Endometrioma and IVF · Gonadotrophin requirements",
+    "aliases": "endométriose endometriosis ICSI PMA AMP chirurgie surgery"
+  },
+  "presacral-neurectomy": {
+    "fr": "Endométriose · Constipation et réinterventions après neurectomie présacrée",
+    "en": "Endometriosis · Constipation and reoperation after presacral neurectomy",
+    "aliases": "endométriose endometriosis neurectomie présacrée presacral neurectomy"
+  },
+  "midline-pain-treatment-failure": {
+    "fr": "Endométriose · Persistance ou la récidive de douleur médiane",
+    "en": "Endometriosis · Persistent or recurrent midline pain",
+    "aliases": "endométriose endometriosis neurectomie présacrée presacral neurectomy"
+  },
+  "trunk-flexor-endurance": {
+    "fr": "Lombalgie chronique · Endurance statique des fléchisseurs du tronc",
+    "en": "Chronic low back pain · Static trunk flexor endurance",
+    "aliases": "douleur lombaire mal de dos CLBP TENS neurostimulation"
+  },
+  "trunk-extensor-endurance": {
+    "fr": "Lombalgie chronique · Endurance statique des extenseurs du tronc",
+    "en": "Chronic low back pain · Static trunk extensor endurance",
+    "aliases": "douleur lombaire mal de dos CLBP TENS neurostimulation"
+  },
+  "dizziness": {
+    "fr": "Lombalgie chronique · Étourdissements",
+    "en": "Chronic low back pain · Dizziness",
+    "aliases": "douleur lombaire mal de dos CLBP gabapentinoïdes gabapentinoids"
+  },
+  "gabapentin": {
+    "fr": "Lombalgie chronique · Gabapentine",
+    "en": "Chronic low back pain · Gabapentin",
+    "aliases": "douleur lombaire mal de dos CLBP gabapentinoïdes gabapentinoids"
+  },
+  "cognitive-functional-therapy": {
+    "fr": "Lombalgie chronique · Douleur sous thérapie cognitive fonctionnelle",
+    "en": "Chronic low back pain · Pain with cognitive functional therapy",
+    "aliases": "douleur lombaire mal de dos CLBP thérapie cognitive fonctionnelle CFT"
+  },
+  "fear-avoidance-beliefs": {
+    "fr": "Lombalgie chronique · Score de peur-évitement",
+    "en": "Chronic low back pain · Fear-avoidance score",
+    "aliases": "douleur lombaire mal de dos CLBP thérapie cognitive fonctionnelle CFT"
+  },
+  "transcutaneous-electrical-nerve-stimulation": {
+    "fr": "Lombalgie chronique · Neurostimulation électrique transcutanée",
+    "en": "Chronic low back pain · Transcutaneous electrical nerve stimulation",
+    "aliases": "douleur lombaire mal de dos CLBP TENS neurostimulation"
+  },
+  "pain-neuroscience-education": {
+    "fr": "Lombalgie chronique · Intensité de la douleur après éducation à la douleur",
+    "en": "Chronic low back pain · Pain intensity after pain education",
+    "aliases": "douleur lombaire mal de dos CLBP éducation douleur PNE pain education"
+  },
+  "pain-catastrophising": {
+    "fr": "Lombalgie chronique · Catastrophisme",
+    "en": "Chronic low back pain · Pain catastrophising",
+    "aliases": "douleur lombaire mal de dos CLBP éducation douleur PNE pain education"
+  },
+  "center-of-pressure-body-sway": {
+    "fr": "Lombalgie chronique · Amplitude des oscillations",
+    "en": "Chronic low back pain · Postural sway magnitude",
+    "aliases": "douleur lombaire mal de dos CLBP oscillations équilibre postural sway balance"
+  },
+  "center-of-pressure-sway-velocity": {
+    "fr": "Lombalgie chronique · Vitesse des oscillations",
+    "en": "Chronic low back pain · Postural sway velocity",
+    "aliases": "douleur lombaire mal de dos CLBP oscillations équilibre postural sway balance"
+  },
+  "pilates": {
+    "fr": "Syndrome de l’intestin irritable · Pilates",
+    "en": "Irritable bowel syndrome · Pilates",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity"
+  },
+  "symptom-severity": {
+    "fr": "Syndrome de l’intestin irritable · Sévérité globale",
+    "en": "Irritable bowel syndrome · Overall severity",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity"
+  },
+  "pain-duration": {
+    "fr": "Syndrome de l’intestin irritable · Durée de la douleur",
+    "en": "Irritable bowel syndrome · Pain duration",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity"
+  },
+  "bowel-habit-satisfaction": {
+    "fr": "Syndrome de l’intestin irritable · Satisfaction du transit",
+    "en": "Irritable bowel syndrome · Bowel habit satisfaction",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity"
+  },
+  "ibs-qol-dysphoria": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · dysphorie",
+    "en": "Irritable bowel syndrome · IBS-QOL · Dysphoria",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "ibs-qol-interference-with-activity": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · gêne dans les activités",
+    "en": "Irritable bowel syndrome · IBS-QOL · Interference with activity",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "ibs-qol-body-image": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · image corporelle",
+    "en": "Irritable bowel syndrome · IBS-QOL · Body image",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "ibs-qol-health-worry": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · inquiétudes de santé",
+    "en": "Irritable bowel syndrome · IBS-QOL · Health worries",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "ibs-qol-food-avoidance": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · évitement alimentaire",
+    "en": "Irritable bowel syndrome · IBS-QOL · Food avoidance",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "ibs-qol-social-reaction": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · réactions sociales",
+    "en": "Irritable bowel syndrome · IBS-QOL · Social reactions",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "ibs-qol-sexual": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · vie sexuelle",
+    "en": "Irritable bowel syndrome · IBS-QOL · Sexual activity",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "ibs-qol-relationships": {
+    "fr": "Syndrome de l’intestin irritable · IBS-QOL · relations personnelles",
+    "en": "Irritable bowel syndrome · IBS-QOL · Relationships",
+    "aliases": "SII IBS côlon irritable exercice activité physique exercise physical activity qualité de vie quality of life"
+  },
+  "lactobacillus-acidophilus-dds-1": {
+    "fr": "Syndrome de l’intestin irritable · L. acidophilus DDS-1",
+    "en": "Irritable bowel syndrome · L. acidophilus DDS-1",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "probiotic-mixture-bl-lr": {
+    "fr": "Syndrome de l’intestin irritable · BL + LR",
+    "en": "Irritable bowel syndrome · BL + LR",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "probiotic-mixture-ef-la-x": {
+    "fr": "Syndrome de l’intestin irritable · EF + LA + X",
+    "en": "Irritable bowel syndrome · EF + LA + X",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "bifidobacterium-bifidum-mimbb75": {
+    "fr": "Syndrome de l’intestin irritable · B. bifidum MIMBb75",
+    "en": "Irritable bowel syndrome · B. bifidum MIMBb75",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "clostridium-butyricum-cgmcc0313-1": {
+    "fr": "Syndrome de l’intestin irritable · C. butyricum CGMCC0313.1",
+    "en": "Irritable bowel syndrome · C. butyricum CGMCC0313.1",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "vsl-3": {
+    "fr": "Syndrome de l’intestin irritable · VSL#3",
+    "en": "Irritable bowel syndrome · VSL#3",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "bacillus-coagulans-unique-is2": {
+    "fr": "Syndrome de l’intestin irritable · B. coagulans Unique IS2",
+    "en": "Irritable bowel syndrome · B. coagulans Unique IS2",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "probiotic-mixture-duolac-7-strain": {
+    "fr": "Syndrome de l’intestin irritable · Duolac à sept souches",
+    "en": "Irritable bowel syndrome · Seven-strain Duolac",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "ibs-symptom-response": {
+    "fr": "Syndrome de l’intestin irritable · Réponse symptomatique aux probiotiques",
+    "en": "Irritable bowel syndrome · Symptom response to probiotics",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "single-strain-probiotics": {
+    "fr": "Syndrome de l’intestin irritable · Probiotiques à souche unique",
+    "en": "Irritable bowel syndrome · Single-strain probiotics",
+    "aliases": "SII IBS côlon irritable microbiote microbiota probiotiques probiotics"
+  },
+  "prebiotics": {
+    "fr": "Syndrome de l’intestin irritable · Prébiotiques",
+    "en": "Irritable bowel syndrome · Prebiotics",
+    "aliases": "SII IBS côlon irritable microbiote microbiota"
+  },
+  "synbiotics": {
+    "fr": "Syndrome de l’intestin irritable · Synbiotiques",
+    "en": "Irritable bowel syndrome · Synbiotics",
+    "aliases": "SII IBS côlon irritable microbiote microbiota"
+  },
+  "herbal-medicine": {
+    "fr": "Syndrome de l’intestin irritable · Phytothérapie",
+    "en": "Irritable bowel syndrome · Herbal therapy",
+    "aliases": "SII IBS côlon irritable psychologie psychology"
+  },
+  "mind-body-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Approches corps-esprit",
+    "en": "Irritable bowel syndrome · Mind–body therapies",
+    "aliases": "SII IBS côlon irritable psychologie psychology"
+  },
+  "body-based-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Thérapies corporelles",
+    "en": "Irritable bowel syndrome · Body-based therapies",
+    "aliases": "SII IBS côlon irritable psychologie psychology"
+  },
+  "energy-healing-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Soins dits énergétiques",
+    "en": "Irritable bowel syndrome · Energy healing",
+    "aliases": "SII IBS côlon irritable psychologie psychology"
+  },
+  "ibs-d": {
+    "fr": "Syndrome de l’intestin irritable · Avec diarrhée · Symptômes dépressifs",
+    "en": "Irritable bowel syndrome · Diarrhoea and depressive symptoms",
+    "aliases": "SII IBS côlon irritable dépression depression"
+  },
+  "ibs-c": {
+    "fr": "Syndrome de l’intestin irritable · Avec constipation · Symptômes dépressifs",
+    "en": "Irritable bowel syndrome · Constipation and depressive symptoms",
+    "aliases": "SII IBS côlon irritable dépression depression"
+  },
+  "ibs-m": {
+    "fr": "Syndrome de l’intestin irritable · Mixte · Symptômes dépressifs",
+    "en": "Irritable bowel syndrome · Mixed IBS and depressive symptoms",
+    "aliases": "SII IBS côlon irritable dépression depression"
+  },
+  "ibs-u": {
+    "fr": "Syndrome de l’intestin irritable · Non classé · Symptômes dépressifs",
+    "en": "Irritable bowel syndrome · Unclassified IBS and depressive symptoms",
+    "aliases": "SII IBS côlon irritable dépression depression"
+  },
+  "psychological-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Thérapies psychologiques",
+    "en": "Irritable bowel syndrome · Psychological therapies",
+    "aliases": "SII IBS côlon irritable psychologie psychology"
+  },
+  "psychotherapy-other-than-cbt": {
+    "fr": "Syndrome de l’intestin irritable · Psychothérapies hors TCC",
+    "en": "Irritable bowel syndrome · Psychotherapies other than CBT",
+    "aliases": "SII IBS côlon irritable psychologie psychology"
+  },
+  "ibs-quality-of-life": {
+    "fr": "Syndrome de l’intestin irritable · Pleine conscience et qualité de vie",
+    "en": "Irritable bowel syndrome · Mindfulness and quality of life",
+    "aliases": "SII IBS côlon irritable méditation pleine conscience mindfulness"
+  },
+  "stress": {
+    "fr": "Syndrome de l’intestin irritable · Pleine conscience et stress perçu",
+    "en": "Irritable bowel syndrome · Mindfulness and perceived stress",
+    "aliases": "SII IBS côlon irritable méditation pleine conscience mindfulness"
+  },
+  "acupuncture-plus-moxibustion": {
+    "fr": "Syndrome de l’intestin irritable · Acupuncture et moxibustion",
+    "en": "Irritable bowel syndrome · Acupuncture and moxibustion",
+    "aliases": "SII IBS côlon irritable acupuncture"
+  },
+  "manual-acupuncture": {
+    "fr": "Syndrome de l’intestin irritable · Acupuncture manuelle",
+    "en": "Irritable bowel syndrome · Manual acupuncture",
+    "aliases": "SII IBS côlon irritable acupuncture"
+  },
+  "serum-albumin": {
+    "fr": "Syndrome de l’intestin irritable · Albumine",
+    "en": "Irritable bowel syndrome · Blood albumin",
+    "aliases": "SII IBS côlon irritable biomarqueurs sang blood biomarkers"
+  },
+  "blood-zonulin": {
+    "fr": "Syndrome de l’intestin irritable · Zonuline",
+    "en": "Irritable bowel syndrome · Zonulin",
+    "aliases": "SII IBS côlon irritable biomarqueurs sang blood biomarkers"
+  },
+  "anti-cdtb-antibodies": {
+    "fr": "Syndrome de l’intestin irritable · Anticorps anti-CdtB",
+    "en": "Irritable bowel syndrome · Anti-CdtB antibodies",
+    "aliases": "SII IBS côlon irritable biomarqueurs sang blood biomarkers"
+  },
+  "epstein-barr-virus-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · EBV",
+    "en": "Chronic fatigue syndrome · EBV detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "cytomegalovirus-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · CMV",
+    "en": "Chronic fatigue syndrome · CMV detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "human-herpesvirus-6-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · HHV-6",
+    "en": "Chronic fatigue syndrome · HHV-6 detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "human-herpesvirus-7-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · HHV-7",
+    "en": "Chronic fatigue syndrome · HHV-7 detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "herpes-simplex-virus-1-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · HSV-1",
+    "en": "Chronic fatigue syndrome · HSV-1 detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "herpes-simplex-virus-2-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · HSV-2",
+    "en": "Chronic fatigue syndrome · HSV-2 detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "varicella-zoster-virus-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · VZV",
+    "en": "Chronic fatigue syndrome · VZV detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "parvovirus-b19-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · Parvovirus B19",
+    "en": "Chronic fatigue syndrome · Parvovirus B19 detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "borna-disease-virus-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · Virus de Borna",
+    "en": "Chronic fatigue syndrome · Borna virus detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "enterovirus-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · Entérovirus",
+    "en": "Chronic fatigue syndrome · Enterovirus detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "hhv-6-hhv-7-co-infection": {
+    "fr": "Syndrome de fatigue chronique · Détection virale · HHV-6 et HHV-7 ensemble",
+    "en": "Chronic fatigue syndrome · Combined HHV-6 and HHV-7 detection",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis virus détection virale viral detection"
+  },
+  "natural-killer-cell-level": {
+    "fr": "Syndrome de fatigue chronique · Cellules NK",
+    "en": "Chronic fatigue syndrome · NK cells",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise Chinese herbal medicine"
+  },
+  "fatigue-assessment-instrument-score": {
+    "fr": "Syndrome de fatigue chronique · Score FAI",
+    "en": "Chronic fatigue syndrome · FAI score",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise Chinese herbal medicine"
+  },
+  "serum-immunoglobulin-a": {
+    "fr": "Syndrome de fatigue chronique · IgA sériques",
+    "en": "Chronic fatigue syndrome · Serum IgA",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise Chinese herbal medicine"
+  },
+  "serum-immunoglobulin-g": {
+    "fr": "Syndrome de fatigue chronique · IgG sériques",
+    "en": "Chronic fatigue syndrome · Serum IgG",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise Chinese herbal medicine"
+  },
+  "serum-immunoglobulin-m": {
+    "fr": "Syndrome de fatigue chronique · IgM sériques",
+    "en": "Chronic fatigue syndrome · Serum IgM",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis phytothérapie chinoise Chinese herbal medicine"
+  },
+  "vitamin-c": {
+    "fr": "Fibromyalgie ou fatigue chronique · Vitamine C",
+    "en": "Fibromyalgia or chronic fatigue · Vitamin C",
+    "aliases": "fibro SFC CFS niveaux circulants blood"
+  },
+  "calcium": {
+    "fr": "Fibromyalgie ou fatigue chronique · Calcium",
+    "en": "Fibromyalgia or chronic fatigue · Calcium",
+    "aliases": "fibro SFC CFS niveaux circulants blood"
+  },
+  "magnesium": {
+    "fr": "Fibromyalgie ou fatigue chronique · Magnésium",
+    "en": "Fibromyalgia or chronic fatigue · Magnesium",
+    "aliases": "fibro SFC CFS niveaux circulants blood"
+  },
+  "relaxation-therapy": {
+    "fr": "Syndrome de fatigue chronique · Relaxation",
+    "en": "Chronic fatigue syndrome · Relaxation",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "problem-solving": {
+    "fr": "Syndrome de fatigue chronique · Résolution de problèmes",
+    "en": "Chronic fatigue syndrome · Problem solving",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "resistance-training": {
+    "fr": "Syndrome de fatigue chronique · Renforcement musculaire",
+    "en": "Chronic fatigue syndrome · Resistance training",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis activité physique exercise"
+  },
+  "graded-exercise-therapy": {
+    "fr": "Syndrome de fatigue chronique · Exercice gradué",
+    "en": "Chronic fatigue syndrome · Graded exercise",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis activité physique exercise"
+  },
+  "chalder-physical-fatigue-score": {
+    "fr": "Syndrome de fatigue chronique · Fatigue physique (FS-14)",
+    "en": "Chronic fatigue syndrome · Physical fatigue (FS-14)",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "chalder-mental-fatigue-score": {
+    "fr": "Syndrome de fatigue chronique · Fatigue mentale (FS-14)",
+    "en": "Chronic fatigue syndrome · Mental fatigue (FS-14)",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "group-cognitive-behavioral-therapy": {
+    "fr": "Syndrome de fatigue chronique · TCC de groupe",
+    "en": "Chronic fatigue syndrome · Group CBT",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis thérapie cognitivo comportementale cognitive behavioural therapy"
+  },
+  "paracetamol": {
+    "fr": "Migraine avant 18 ans · Paracétamol",
+    "en": "Migraine under 18 · Paracetamol",
+    "aliases": "enfant adolescent pédiatrie pédiatrique crise child paediatric pediatric acute acétaminophène acetaminophen"
+  },
+  "almotriptan": {
+    "fr": "Migraine avant 18 ans · Almotriptan",
+    "en": "Migraine under 18 · Almotriptan",
+    "aliases": "enfant adolescent pédiatrie pédiatrique crise child paediatric pediatric acute triptans"
+  },
+  "naratriptan": {
+    "fr": "Migraine avant 18 ans · Naratriptan",
+    "en": "Migraine under 18 · Naratriptan",
+    "aliases": "enfant adolescent pédiatrie pédiatrique crise child paediatric pediatric acute triptans"
+  },
+  "sumatriptan": {
+    "fr": "Migraine avant 18 ans · Sumatriptan",
+    "en": "Migraine under 18 · Sumatriptan",
+    "aliases": "enfant adolescent pédiatrie pédiatrique crise child paediatric pediatric acute triptans"
+  },
+  "zolmitriptan": {
+    "fr": "Migraine avant 18 ans · Zolmitriptan nasal",
+    "en": "Migraine under 18 · Nasal zolmitriptan",
+    "aliases": "enfant adolescent pédiatrie pédiatrique crise child paediatric pediatric acute triptans"
+  },
+  "rizatriptan": {
+    "fr": "Migraine avant 18 ans · Rizatriptan",
+    "en": "Migraine under 18 · Rizatriptan",
+    "aliases": "enfant adolescent pédiatrie pédiatrique crise child paediatric pediatric acute triptans"
+  },
+  "headache": {
+    "fr": "Migraine chronique et bloc occipital · Nombre de jours de céphalée",
+    "en": "Chronic migraine and occipital block · Headache days",
+    "aliases": "GONB nerf occipital échoguidé ultrasound guided"
+  },
+  "greater-occipital-nerve-block": {
+    "fr": "Migraine chronique et bloc occipital · Intensité douloureuse",
+    "en": "Chronic migraine and occipital block · Pain intensity",
+    "aliases": "GONB nerf occipital échoguidé ultrasound guided"
+  },
+  "monthly-analgesic-intake": {
+    "fr": "Migraine chronique et bloc occipital · Recours aux antalgiques",
+    "en": "Chronic migraine and occipital block · Analgesic use",
+    "aliases": "GONB nerf occipital échoguidé ultrasound guided"
+  },
+  "amitriptyline": {
+    "fr": "Prévention de la migraine · Amitriptyline",
+    "en": "Migraine prevention · Amitriptyline",
+    "aliases": "traitement préventif preventive"
+  },
+  "high-dose-epa-dha-supplementation": {
+    "fr": "Prévention de la migraine · EPA/DHA à forte dose",
+    "en": "Migraine prevention · High-dose EPA/DHA",
+    "aliases": "traitement préventif preventive oméga 3 omega"
+  },
+  "valproate": {
+    "fr": "Prévention de la migraine · Valproate",
+    "en": "Migraine prevention · Valproate",
+    "aliases": "traitement préventif preventive"
+  },
+  "low-dose-epa-dha-plus-amitriptyline": {
+    "fr": "Prévention de la migraine · EPA/DHA à faible dose avec amitriptyline",
+    "en": "Migraine prevention · Low-dose EPA/DHA with amitriptyline",
+    "aliases": "traitement préventif preventive oméga 3 omega"
+  },
+  "venlafaxine": {
+    "fr": "Prévention de la migraine · Venlafaxine",
+    "en": "Migraine prevention · Venlafaxine",
+    "aliases": "traitement préventif preventive"
+  },
+  "topiramate-plus-propranolol": {
+    "fr": "Prévention de la migraine · Topiramate et propranolol",
+    "en": "Migraine prevention · Topiramate and propranolol",
+    "aliases": "traitement préventif preventive"
+  },
+  "medium-dose-epa-dha-supplementation": {
+    "fr": "Prévention de la migraine · EPA/DHA à dose intermédiaire",
+    "en": "Migraine prevention · Intermediate-dose EPA/DHA",
+    "aliases": "traitement préventif preventive oméga 3 omega"
+  },
+  "fremanezumab": {
+    "fr": "Migraine chronique · Frémanézumab",
+    "en": "Chronic migraine · Fremanezumab",
+    "aliases": "céphalées headache"
+  },
+  "eptinezumab": {
+    "fr": "Migraine chronique · Eptinézumab",
+    "en": "Chronic migraine · Eptinezumab",
+    "aliases": "céphalées headache"
+  },
+  "headache-hours": {
+    "fr": "Migraine chronique · Heures de céphalée",
+    "en": "Chronic migraine · Headache hours",
+    "aliases": "céphalées headache"
+  },
+  "migraine-disability-assessment": {
+    "fr": "Migraine chronique · Score MIDAS",
+    "en": "Chronic migraine · MIDAS score",
+    "aliases": "céphalées headache"
+  },
+  "spondyloarthritis-disease-activity": {
+    "fr": "Spondylarthrite ankylosante · Activité de la maladie (BASDAI)",
+    "en": "Ankylosing spondylitis · Disease activity (BASDAI)",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "physical-function": {
+    "fr": "Spondylarthrite ankylosante · Fonction (BASFI)",
+    "en": "Ankylosing spondylitis · Function (BASFI)",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "spinal-mobility": {
+    "fr": "Spondylarthrite ankylosante · Mobilité rachidienne (BASMI)",
+    "en": "Ankylosing spondylitis · Spinal mobility (BASMI)",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "aerobic-exercise-plus-pilates": {
+    "fr": "Spondylarthrite ankylosante · Aérobie et Pilates",
+    "en": "Ankylosing spondylitis · Aerobic exercise and Pilates",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "aerobic-exercise-plus-physical-therapy": {
+    "fr": "Spondylarthrite ankylosante · Aérobie et kinésithérapie",
+    "en": "Ankylosing spondylitis · Aerobic exercise and physiotherapy",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "aerobic-exercise-plus-stretching": {
+    "fr": "Spondylarthrite ankylosante · Aérobie supervisée et étirements",
+    "en": "Ankylosing spondylitis · Supervised aerobic exercise and stretching",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "aquatic-aerobic-exercise": {
+    "fr": "Spondylarthrite ankylosante · Aérobie aquatique",
+    "en": "Ankylosing spondylitis · Aquatic aerobic exercise",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "china-health-campaign-exercise": {
+    "fr": "Spondylarthrite ankylosante · Exercices traditionnels chinois",
+    "en": "Ankylosing spondylitis · Traditional Chinese exercises",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "muscle-exercise": {
+    "fr": "Spondylarthrite ankylosante · Travail musculaire",
+    "en": "Ankylosing spondylitis · Muscle exercise",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "land-based-stretching-exercise": {
+    "fr": "Spondylarthrite ankylosante · Étirements au sol",
+    "en": "Ankylosing spondylitis · Land-based stretching",
+    "aliases": "SpA spondylite ankylosante exercice activité physique exercise"
+  },
+  "combined-exercise": {
+    "fr": "Spondyloarthrite axiale · Exercice combiné supervisé",
+    "en": "Axial spondyloarthritis · Supervised combined exercise",
+    "aliases": "SpA axSpA exercice activité physique exercise"
+  },
+  "aquatic-exercise": {
+    "fr": "Spondyloarthrite axiale · Exercice aquatique",
+    "en": "Axial spondyloarthritis · Aquatic exercise",
+    "aliases": "SpA axSpA exercice activité physique exercise"
+  },
+  "non-selective-nsaids": {
+    "fr": "Spondylarthrite ankylosante · AINS non sélectifs",
+    "en": "Ankylosing spondylitis · Non-selective NSAIDs",
+    "aliases": "SpA spondylite ankylosante cardiovasculaire cardiovascular"
+  },
+  "non-steroidal-anti-inflammatory-drugs": {
+    "fr": "Spondylarthrite ankylosante · AINS et événements cardiovasculaires",
+    "en": "Ankylosing spondylitis · NSAIDs and cardiovascular events",
+    "aliases": "SpA spondylite ankylosante cardiovasculaire cardiovascular"
+  },
+  "stroke": {
+    "fr": "Spondylarthrite ankylosante · Accident vasculaire cérébral",
+    "en": "Ankylosing spondylitis · Stroke",
+    "aliases": "SpA spondylite ankylosante cardiovasculaire cardiovascular"
+  },
+  "major-adverse-cardiovascular-events": {
+    "fr": "Spondylarthrite ankylosante · Événements cardiovasculaires majeurs",
+    "en": "Ankylosing spondylitis · Major cardiovascular events",
+    "aliases": "SpA spondylite ankylosante cardiovasculaire cardiovascular"
+  },
+  "msasss": {
+    "fr": "Spondylarthrite ankylosante · Progression du mSASSS",
+    "en": "Ankylosing spondylitis · mSASSS progression",
+    "aliases": "SpA spondylite ankylosante radiographies radiographic progression"
+  },
+  "number-of-syndesmophytes": {
+    "fr": "Spondylarthrite ankylosante · Nombre de syndesmophytes",
+    "en": "Ankylosing spondylitis · Syndesmophyte count",
+    "aliases": "SpA spondylite ankylosante radiographies radiographic progression"
+  },
+  "nsaids": {
+    "fr": "Spondylarthrite ankylosante · AINS et changements radiographiques",
+    "en": "Ankylosing spondylitis · NSAIDs and radiographic changes",
+    "aliases": "SpA spondylite ankylosante radiographies radiographic progression"
+  },
+  "infection": {
+    "fr": "Spondylarthrite ankylosante · Antécédent infectieux",
+    "en": "Ankylosing spondylitis · Prior infection",
+    "aliases": "SpA spondylite ankylosante infections"
+  },
+  "fungal-chlamydial-or-mycoplasma-infection": {
+    "fr": "Spondylarthrite ankylosante · Infections fongiques, à chlamydia ou à mycoplasme regroupées",
+    "en": "Ankylosing spondylitis · Fungal, chlamydial or mycoplasma infections combined",
+    "aliases": "SpA spondylite ankylosante infections"
+  },
+  "elevated-crp": {
+    "fr": "Spondylarthrite ankylosante · CRP élevée",
+    "en": "Ankylosing spondylitis · Elevated CRP",
+    "aliases": "SpA spondylite ankylosante anti TNF inhibitors"
+  },
+  "hla-b27-positivity": {
+    "fr": "Spondylarthrite ankylosante · HLA-B27 positif",
+    "en": "Ankylosing spondylitis · Positive HLA-B27",
+    "aliases": "SpA spondylite ankylosante anti TNF inhibitors"
+  },
+  "il-17-inhibitors": {
+    "fr": "Spondyloarthrite axiale · Inhibiteurs de l’IL-17 et travail",
+    "en": "Axial spondyloarthritis · IL-17 inhibitors and work",
+    "aliases": "SpA axSpA WPAI travail work"
+  },
+  "tnf-inhibitors": {
+    "fr": "Spondyloarthrite axiale · Anti-TNF et travail",
+    "en": "Axial spondyloarthritis · TNF inhibitors and work",
+    "aliases": "SpA axSpA WPAI travail work"
+  },
+  "etanercept": {
+    "fr": "Spondylarthrite ankylosante · Étanercept",
+    "en": "Ankylosing spondylitis · Etanercept",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "shuangshi-tonglin-capsules": {
+    "fr": "Douleur pelvienne chronique masculine · Shuangshi Tonglin",
+    "en": "Chronic pelvic pain in men · Shuangshi Tonglin",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "qianlie-shutong-capsules": {
+    "fr": "Douleur pelvienne chronique masculine · Qianlie Shutong",
+    "en": "Chronic pelvic pain in men · Qianlie Shutong",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "ningmitai-capsules": {
+    "fr": "Douleur pelvienne chronique masculine · Ningmitai",
+    "en": "Chronic pelvic pain in men · Ningmitai",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "qianlie-jiedu-capsules": {
+    "fr": "Douleur pelvienne chronique masculine · Qianlie Jiedu",
+    "en": "Chronic pelvic pain in men · Qianlie Jiedu",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "qianlie-beixi-capsules": {
+    "fr": "Douleur pelvienne chronique masculine · Qianlie Beixi",
+    "en": "Chronic pelvic pain in men · Qianlie Beixi",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "sanjin-tablets": {
+    "fr": "Douleur pelvienne chronique masculine · Sanjin",
+    "en": "Chronic pelvic pain in men · Sanjin",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "placebo": {
+    "fr": "Douleur pelvienne chronique masculine · Placebo",
+    "en": "Chronic pelvic pain in men · Placebo",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "antibiotics": {
+    "fr": "Douleur pelvienne chronique masculine · Antibiotiques",
+    "en": "Chronic pelvic pain in men · Antibiotics",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "nih-cpsi-score": {
+    "fr": "Douleur pelvienne chronique masculine · Score NIH-CPSI",
+    "en": "Chronic pelvic pain in men · NIH-CPSI score",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "warm-acupuncture": {
+    "fr": "Douleur pelvienne chronique masculine · Acupuncture chauffée",
+    "en": "Chronic pelvic pain in men · Warm acupuncture",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "electroacupuncture": {
+    "fr": "Douleur pelvienne chronique masculine · Électroacupuncture",
+    "en": "Chronic pelvic pain in men · Electroacupuncture",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "manual-acupuncture-plus-chinese-herbal-medicine": {
+    "fr": "Douleur pelvienne chronique masculine · Acupuncture manuelle et plantes",
+    "en": "Chronic pelvic pain in men · Manual acupuncture and herbs",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "electroacupuncture-plus-western-medicine": {
+    "fr": "Douleur pelvienne chronique masculine · Électroacupuncture et médicaments occidentaux",
+    "en": "Chronic pelvic pain in men · Electroacupuncture and Western medication",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "electroacupuncture-plus-chinese-herbal-medicine": {
+    "fr": "Douleur pelvienne chronique masculine · Électroacupuncture et plantes",
+    "en": "Chronic pelvic pain in men · Electroacupuncture and herbs",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "heat-sensitive-moxibustion": {
+    "fr": "Douleur pelvienne chronique masculine · Moxibustion thermosensible",
+    "en": "Chronic pelvic pain in men · Heat-sensitive moxibustion",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "long-needle-acupuncture": {
+    "fr": "Douleur pelvienne chronique masculine · Acupuncture à aiguille longue",
+    "en": "Chronic pelvic pain in men · Long-needle acupuncture",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "thumb-tack-needle": {
+    "fr": "Douleur pelvienne chronique masculine · Aiguilles à demeure",
+    "en": "Chronic pelvic pain in men · Thumb-tack needles",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male acupuncture"
+  },
+  "catgut-embedding": {
+    "fr": "Douleur pelvienne chronique masculine · Implantation de fil résorbable",
+    "en": "Chronic pelvic pain in men · Catgut embedding",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "alpha-blocker-plus-electroacupuncture": {
+    "fr": "Douleur pelvienne chronique masculine · Alpha-bloquant et électroacupuncture",
+    "en": "Chronic pelvic pain in men · Alpha blocker and electroacupuncture",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male alpha bloquants blockers"
+  },
+  "alpha-blocker-plus-acupoint-catgut-embedding": {
+    "fr": "Douleur pelvienne chronique masculine · Alpha-bloquant et fil résorbable",
+    "en": "Chronic pelvic pain in men · Alpha blocker and catgut embedding",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male alpha bloquants blockers"
+  },
+  "alpha-blocker-plus-needling": {
+    "fr": "Douleur pelvienne chronique masculine · Alpha-bloquant et puncture",
+    "en": "Chronic pelvic pain in men · Alpha blocker and needling",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male alpha bloquants blockers"
+  },
+  "alpha-blocker-plus-moxibustion": {
+    "fr": "Douleur pelvienne chronique masculine · Alpha-bloquant et moxibustion",
+    "en": "Chronic pelvic pain in men · Alpha blocker and moxibustion",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male alpha bloquants blockers"
+  },
+  "alpha-blocker-plus-hot-medicated-compress": {
+    "fr": "Douleur pelvienne chronique masculine · Alpha-bloquant et compresse médicamenteuse chaude",
+    "en": "Chronic pelvic pain in men · Alpha blocker and heated medicated compress",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male alpha bloquants blockers"
+  },
+  "alpha-blocker": {
+    "fr": "Douleur pelvienne chronique masculine · Alpha-bloquant",
+    "en": "Chronic pelvic pain in men · Alpha blocker",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male alpha bloquants blockers"
+  },
+  "combined-alpha-blocker-antibiotic-or-nsaid-therapy": {
+    "fr": "Douleur pelvienne chronique masculine · Alpha-bloquant et antibiotique ou AINS",
+    "en": "Chronic pelvic pain in men · Alpha blocker and antibiotic or NSAID",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male alpha bloquants blockers"
+  },
+  "manual-therapy": {
+    "fr": "Douleur temporomandibulaire musculaire · Thérapie manuelle",
+    "en": "Muscular temporomandibular pain · Manual therapy",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "photobiomodulation-therapy": {
+    "fr": "Douleur temporomandibulaire musculaire · Photobiomodulation",
+    "en": "Muscular temporomandibular pain · Photobiomodulation",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "combined-nonpharmacological-therapy": {
+    "fr": "Douleur temporomandibulaire musculaire · Traitement combiné",
+    "en": "Muscular temporomandibular pain · Combined therapy",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "central-neuromodulation": {
+    "fr": "Douleur temporomandibulaire musculaire · Neuromodulation centrale",
+    "en": "Muscular temporomandibular pain · Central neuromodulation",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "electrotherapy": {
+    "fr": "Douleur temporomandibulaire musculaire · Électrothérapie",
+    "en": "Muscular temporomandibular pain · Electrotherapy",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "occlusal-splint-therapy": {
+    "fr": "Douleur temporomandibulaire musculaire · Gouttière occlusale",
+    "en": "Muscular temporomandibular pain · Occlusal splint",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "dry-needling": {
+    "fr": "Troubles temporomandibulaires · Puncture sèche",
+    "en": "Temporomandibular disorders · Dry needling",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "fricton-disability-index": {
+    "fr": "Troubles temporomandibulaires · Indice d’incapacité de Fricton",
+    "en": "Temporomandibular disorders · Fricton disability index",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "fricton-pain-index": {
+    "fr": "Troubles temporomandibulaires · Indice de douleur de Fricton",
+    "en": "Temporomandibular disorders · Fricton pain index",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "dextrose-prolotherapy": {
+    "fr": "Douleur de l’articulation temporomandibulaire · Prolothérapie au dextrose",
+    "en": "Temporomandibular joint pain · Dextrose prolotherapy",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "hyaluronic-acid": {
+    "fr": "Douleur de l’articulation temporomandibulaire · Acide hyaluronique",
+    "en": "Temporomandibular joint pain · Hyaluronic acid",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "lateral-jaw-excursion": {
+    "fr": "Troubles temporomandibulaires · Excursion latérale après arthrocentèse",
+    "en": "Temporomandibular disorders · Lateral jaw excursion after arthrocentesis",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw arthrocentèse arthrocentesis"
+  },
+  "dienogest-pretreatment-before-ivf": {
+    "fr": "Endométriose et FIV · Prétraitement par diénogest",
+    "en": "Endometriosis and IVF · Dienogest pretreatment",
+    "aliases": "procréation fertilité fécondation in vitro fertility PMA AMP"
+  },
+  "gnrh-agonist-pretreatment-before-ivf": {
+    "fr": "Endométriose et FIV · Prétraitement par agoniste de la GnRH",
+    "en": "Endometriosis and IVF · GnRH agonist pretreatment",
+    "aliases": "procréation fertilité fécondation in vitro fertility PMA AMP"
+  },
+  "implantation-rate": {
+    "fr": "Endométriose et FIV · Implantation",
+    "en": "Endometriosis and IVF · Implantation",
+    "aliases": "procréation fertilité fécondation in vitro fertility PMA AMP"
+  },
+  "nat2-acetylation-phenotype": {
+    "fr": "Endométriose · Acétylation lente NAT2",
+    "en": "Endometriosis · Slow NAT2 acetylation",
+    "aliases": "endométriose endometriosis génétique polymorphisme genetic variant"
+  },
+  "nat2-rs1799930": {
+    "fr": "Endométriose · NAT2 rs1799930",
+    "en": "Endometriosis · NAT2 rs1799930",
+    "aliases": "endométriose endometriosis génétique polymorphisme genetic variant"
+  },
+  "nat2-rs1799931": {
+    "fr": "Endométriose · NAT2 rs1799931",
+    "en": "Endometriosis · NAT2 rs1799931",
+    "aliases": "endométriose endometriosis génétique polymorphisme genetic variant"
+  },
+  "nat2-rs1799929": {
+    "fr": "Endométriose · NAT2 rs1799929",
+    "en": "Endometriosis · NAT2 rs1799929",
+    "aliases": "endométriose endometriosis génétique polymorphisme genetic variant"
+  },
+  "nat2-rs1208": {
+    "fr": "Endométriose · NAT2 rs1208",
+    "en": "Endometriosis · NAT2 rs1208",
+    "aliases": "endométriose endometriosis génétique polymorphisme genetic variant"
+  },
+  "live-birth": {
+    "fr": "Endométriose et assistance à la procréation · Naissance vivante",
+    "en": "Endometriosis and assisted reproduction · Live birth",
+    "aliases": "fertilité fertility PMA AMP ART"
+  },
+  "miscarriage": {
+    "fr": "Endométriose et assistance à la procréation · Fausse couche",
+    "en": "Endometriosis and assisted reproduction · Miscarriage",
+    "aliases": "fertilité fertility PMA AMP ART"
+  },
+  "ectopic-pregnancy": {
+    "fr": "Endométriose et assistance à la procréation · Grossesse extra-utérine",
+    "en": "Endometriosis and assisted reproduction · Ectopic pregnancy",
+    "aliases": "fertilité fertility PMA AMP ART"
+  },
+  "large-for-gestational-age": {
+    "fr": "Endométriose et assistance à la procréation · Poids élevé pour l’âge gestationnel",
+    "en": "Endometriosis and assisted reproduction · Large for gestational age",
+    "aliases": "fertilité fertility PMA AMP ART"
+  },
+  "emotional-well-being": {
+    "fr": "Endométriose sous rélugolix · EHP-30 · Bien-être émotionnel",
+    "en": "Endometriosis on relugolix · EHP-30 emotional well-being",
+    "aliases": "EHP 30 qualité de vie quality of life"
+  },
+  "social-support": {
+    "fr": "Endométriose sous rélugolix · EHP-30 · Soutien social",
+    "en": "Endometriosis on relugolix · EHP-30 social support",
+    "aliases": "EHP 30 qualité de vie quality of life"
+  },
+  "ehp-30-pain-domain": {
+    "fr": "Endométriose sous rélugolix · EHP-30 · Douleur",
+    "en": "Endometriosis on relugolix · EHP-30 pain",
+    "aliases": "EHP 30 qualité de vie quality of life"
+  },
+  "control-and-powerlessness": {
+    "fr": "Endométriose sous rélugolix · EHP-30 · Contrôle et impuissance",
+    "en": "Endometriosis on relugolix · EHP-30 control and powerlessness",
+    "aliases": "EHP 30 qualité de vie quality of life"
+  },
+  "self-image": {
+    "fr": "Endométriose sous rélugolix · EHP-30 · Image de soi",
+    "en": "Endometriosis on relugolix · EHP-30 self-image",
+    "aliases": "EHP 30 qualité de vie quality of life"
+  },
+  "dienogest": {
+    "fr": "Endométriose après chirurgie conservatrice · Diénogest",
+    "en": "Endometriosis after conservative surgery · Dienogest",
+    "aliases": "postopératoire postoperative"
+  },
+  "endometriosis-recurrence": {
+    "fr": "Endométriose après chirurgie conservatrice · Récidive",
+    "en": "Endometriosis after conservative surgery · Recurrence",
+    "aliases": "postopératoire postoperative"
+  },
+  "pregnancy-rate": {
+    "fr": "Endométriose après chirurgie conservatrice · Taux de grossesse",
+    "en": "Endometriosis after conservative surgery · Pregnancy rate",
+    "aliases": "postopératoire postoperative"
+  },
+  "levonorgestrel-intrauterine-system": {
+    "fr": "Endométriose après chirurgie conservatrice · Dispositif au lévonorgestrel",
+    "en": "Endometriosis after conservative surgery · Levonorgestrel intrauterine system",
+    "aliases": "postopératoire postoperative"
+  },
+  "acupuncture-or-moxibustion": {
+    "fr": "Endométriose · Acupuncture ou moxibustion",
+    "en": "Endometriosis · Acupuncture or moxibustion",
+    "aliases": "endométriose endometriosis douleur pain"
+  },
+  "nutritional-supplementation": {
+    "fr": "Endométriose · Compléments nutritionnels",
+    "en": "Endometriosis · Nutritional supplements",
+    "aliases": "endométriose endometriosis douleur pain"
+  },
+  "melatonin": {
+    "fr": "Endométriose · Mélatonine",
+    "en": "Endometriosis · Melatonin",
+    "aliases": "endométriose endometriosis douleur pain"
+  },
+  "well-being": {
+    "fr": "Fibromyalgie · Bien-être après acupuncture",
+    "en": "Fibromyalgia · Well-being after acupuncture",
+    "aliases": "fibro"
+  },
+  "mental-health": {
+    "fr": "Fibromyalgie · Santé mentale",
+    "en": "Fibromyalgia · Mental health",
+    "aliases": "fibro"
+  },
+  "health-status": {
+    "fr": "Fibromyalgie · État de santé global",
+    "en": "Fibromyalgia · Overall health",
+    "aliases": "fibro"
+  },
+  "balance": {
+    "fr": "Fibromyalgie · Équilibre sur support instable après exercice",
+    "en": "Fibromyalgia · Balance on unstable surfaces after exercise",
+    "aliases": "fibro équilibre posture balance postural"
+  },
+  "active-therapy-based-training": {
+    "fr": "Fibromyalgie · Entraînement actif de l’équilibre",
+    "en": "Fibromyalgia · Active balance training",
+    "aliases": "fibro équilibre posture balance postural"
+  },
+  "center-of-pressure-anteroposterior-sway": {
+    "fr": "Fibromyalgie · Oscillation antéropostérieure",
+    "en": "Fibromyalgia · Anteroposterior sway",
+    "aliases": "fibro équilibre posture balance postural"
+  },
+  "center-of-pressure-mediolateral-sway": {
+    "fr": "Fibromyalgie · Oscillation médiolatérale",
+    "en": "Fibromyalgia · Mediolateral sway",
+    "aliases": "fibro équilibre posture balance postural"
+  },
+  "sling-exercise-therapy": {
+    "fr": "Lombalgie chronique · Exercices en suspension",
+    "en": "Chronic low back pain · Sling exercises",
+    "aliases": "mal de dos douleur lombaire CLBP exercice exercise"
+  },
+  "motor-control-exercise": {
+    "fr": "Lombalgie chronique · Exercices de contrôle moteur",
+    "en": "Chronic low back pain · Motor control exercises",
+    "aliases": "mal de dos douleur lombaire CLBP exercice exercise"
+  },
+  "core-stability-exercise": {
+    "fr": "Lombalgie chronique · Stabilisation du tronc",
+    "en": "Chronic low back pain · Core stability",
+    "aliases": "mal de dos douleur lombaire CLBP exercice exercise"
+  },
+  "mckenzie-therapy": {
+    "fr": "Lombalgie chronique · Méthode McKenzie",
+    "en": "Chronic low back pain · McKenzie method",
+    "aliases": "mal de dos douleur lombaire CLBP exercice exercise"
+  },
+  "other-exercise": {
+    "fr": "Lombalgie chronique · Autres exercices regroupés",
+    "en": "Chronic low back pain · Other exercises pooled",
+    "aliases": "mal de dos douleur lombaire CLBP exercice exercise"
+  },
+  "discontinuation-due-to-adverse-events": {
+    "fr": "Lombalgie chronique · Arrêts du tanézumab pour événement indésirable",
+    "en": "Chronic low back pain · Tanezumab discontinuation due to adverse events",
+    "aliases": "mal de dos douleur lombaire CLBP tanézumab tolérance safety"
+  },
+  "tanezumab": {
+    "fr": "Lombalgie chronique · Douleur sous tanézumab à 5 mg",
+    "en": "Chronic low back pain · Pain with tanezumab 5 mg",
+    "aliases": "mal de dos douleur lombaire CLBP tanézumab tolérance safety"
+  },
+  "abnormal-peripheral-sensation": {
+    "fr": "Lombalgie chronique · Sensations périphériques anormales sous tanézumab",
+    "en": "Chronic low back pain · Abnormal peripheral sensations with tanezumab",
+    "aliases": "mal de dos douleur lombaire CLBP tanézumab tolérance safety"
+  },
+  "platelet-rich-plasma": {
+    "fr": "Lombalgie chronique · Plasma riche en plaquettes",
+    "en": "Chronic low back pain · Platelet-rich plasma",
+    "aliases": "mal de dos douleur lombaire CLBP PRP"
+  },
+  "radiofrequency-treatment": {
+    "fr": "Lombalgie chronique · Radiofréquence",
+    "en": "Chronic low back pain · Radiofrequency",
+    "aliases": "mal de dos douleur lombaire CLBP"
+  },
+  "corticosteroid-injections": {
+    "fr": "Lombalgie chronique · Injections de corticoïdes",
+    "en": "Chronic low back pain · Corticosteroid injections",
+    "aliases": "mal de dos douleur lombaire CLBP"
+  },
+  "function": {
+    "fr": "Lombalgie chronique · Fonction du dos",
+    "en": "Chronic low back pain · Back function",
+    "aliases": "mal de dos douleur lombaire CLBP acupuncture"
+  },
+  "sham-acupuncture": {
+    "fr": "Lombalgie chronique · Simulation sur points d’acupuncture réels",
+    "en": "Chronic low back pain · Sham treatment at real acupuncture points",
+    "aliases": "mal de dos douleur lombaire CLBP acupuncture"
+  },
+  "vibration-therapy": {
+    "fr": "Lombalgie chronique · Vibrations thérapeutiques",
+    "en": "Chronic low back pain · Vibration therapy",
+    "aliases": "mal de dos douleur lombaire CLBP"
+  },
+  "whole-body-vibration-training": {
+    "fr": "Lombalgie chronique · Vibrations du corps entier",
+    "en": "Chronic low back pain · Whole-body vibration",
+    "aliases": "mal de dos douleur lombaire CLBP"
+  },
+  "dropout-rate": {
+    "fr": "Lombalgie chronique · Acupuncture et abandons",
+    "en": "Chronic low back pain · Acupuncture and dropout",
+    "aliases": "mal de dos douleur lombaire CLBP acupuncture"
+  },
+  "analgesic-use": {
+    "fr": "Lombalgie chronique · Acupuncture et prise d’antalgiques",
+    "en": "Chronic low back pain · Acupuncture and analgesic use",
+    "aliases": "mal de dos douleur lombaire CLBP acupuncture"
+  },
+  "oswestry-disability-index": {
+    "fr": "Lombalgie chronique · Indice d’Oswestry après yoga",
+    "en": "Chronic low back pain · Oswestry Disability Index after yoga",
+    "aliases": "mal de dos douleur lombaire CLBP yoga"
+  },
+  "roland-morris-disability-questionnaire": {
+    "fr": "Lombalgie chronique · Questionnaire Roland-Morris après yoga",
+    "en": "Chronic low back pain · Roland–Morris score after yoga",
+    "aliases": "mal de dos douleur lombaire CLBP yoga"
+  },
+  "doxazosin-plus-ibuprofen-plus-thiocolchicoside": {
+    "fr": "Douleur pelvienne chronique masculine · Doxazosine, ibuprofène et thiocolchicoside",
+    "en": "Chronic pelvic pain in men · Doxazosin, ibuprofen and thiocolchicoside",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "tamsulosin-plus-levofloxacin": {
+    "fr": "Douleur pelvienne chronique masculine · Tamsulosine et lévofloxacine",
+    "en": "Chronic pelvic pain in men · Tamsulosin and levofloxacin",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "doxazosin": {
+    "fr": "Douleur pelvienne chronique masculine · Doxazosine",
+    "en": "Chronic pelvic pain in men · Doxazosin",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male"
+  },
+  "shugan-jieyu-capsules": {
+    "fr": "Douleur pelvienne chronique masculine · Capsules de Shugan Jieyu en association",
+    "en": "Chronic pelvic pain in men · Shugan Jieyu capsules as add-on therapy",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male SGJYC dysfonction sexuelle sexual dysfunction"
+  },
+  "longqing-tablets": {
+    "fr": "Douleur pelvienne chronique masculine · Comprimés Longqing en association",
+    "en": "Chronic pelvic pain in men · Longqing tablets as add-on therapy",
+    "aliases": "CPPS prostatite chronique chronic prostatitis male LQT dysfonction sexuelle sexual dysfunction"
+  },
+  "interstitial-cystitis-bladder-pain-syndrome": {
+    "fr": "Syndrome de la vessie douloureuse · Instillations et injections intravésicales",
+    "en": "Bladder pain syndrome · Intravesical instillations and injections",
+    "aliases": "cystite interstitielle interstitial cystitis IC BPS"
+  },
+  "resiniferatoxin": {
+    "fr": "Troubles urinaires de remplissage · Résinifératoxine et douleur vésicale",
+    "en": "Urinary storage symptoms · Resiniferatoxin and bladder pain",
+    "aliases": "LUTS cystite interstitielle interstitial cystitis RTX hyperactivité détrusorienne detrusor overactivity"
+  },
+  "sex": {
+    "fr": "Troubles temporomandibulaires · Sexe et évolution clinique",
+    "en": "Temporomandibular disorders · Sex and clinical course",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw pronostic prognosis"
+  },
+  "pain-on-movement": {
+    "fr": "Troubles temporomandibulaires · Douleur au mouvement et pronostic",
+    "en": "Temporomandibular disorders · Pain on movement and prognosis",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "jaw-function": {
+    "fr": "Troubles temporomandibulaires · Âge, anxiété et fonction mandibulaire",
+    "en": "Temporomandibular disorders · Age, anxiety and jaw function",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw pronostic prognosis"
+  },
+  "myogenic-temporomandibular-disorders": {
+    "fr": "Troubles temporomandibulaires · Photobiomodulation et douleur musculaire",
+    "en": "Temporomandibular disorders · Photobiomodulation and muscle pain",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw PBMT myogène myogenic"
+  },
+  "temporomandibular-myofascial-pain-syndrome": {
+    "fr": "Troubles temporomandibulaires · Douleur myofasciale et traitements locaux",
+    "en": "Temporomandibular disorders · Myofascial pain and local interventions",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw lidocaïne lidocaine compression MPS"
+  },
+  "therapeutic-ultrasound": {
+    "fr": "Troubles temporomandibulaires · Ultrasons thérapeutiques",
+    "en": "Temporomandibular disorders · Therapeutic ultrasound",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "home-based-rehabilitation-plus-manual-therapy": {
+    "fr": "Troubles temporomandibulaires · Rééducation à domicile et thérapie manuelle",
+    "en": "Temporomandibular disorders · Home rehabilitation and manual therapy",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "rehabilitation": {
+    "fr": "Troubles temporomandibulaires · Rééducation à domicile et gouttières",
+    "en": "Temporomandibular disorders · Home rehabilitation and splints",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw occlusales occlusal"
+  },
+  "depressive-symptoms": {
+    "fr": "Troubles temporomandibulaires · Symptômes dépressifs",
+    "en": "Temporomandibular disorders · Depressive symptoms",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw dépression depression"
+  },
+  "non-surgical-interventions-other-than-education-and-self-management": {
+    "fr": "Troubles temporomandibulaires · Soins non chirurgicaux comparés à l’éducation et à l’autogestion",
+    "en": "Temporomandibular disorders · Non-surgical care compared with education and self-management",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "education-and-self-management-combined-with-other-non-surgical-interventions": {
+    "fr": "Troubles temporomandibulaires · Ajout de l’éducation et de l’autogestion",
+    "en": "Temporomandibular disorders · Adding education and self-management",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "arthrocentesis-with-injectable-platelet-rich-fibrin": {
+    "fr": "Troubles temporomandibulaires · Arthrocentèse et fibrine injectable riche en plaquettes",
+    "en": "Temporomandibular disorders · Arthrocentesis and injectable platelet-rich fibrin",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw i-PRF"
+  },
+  "arthrocentesis": {
+    "fr": "Troubles temporomandibulaires · Arthrocentèse",
+    "en": "Temporomandibular disorders · Arthrocentesis",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "arthrocentesis-with-platelet-rich-plasma": {
+    "fr": "Troubles temporomandibulaires · Arthrose, arthrocentèse et plasma riche en plaquettes",
+    "en": "Temporomandibular disorders · Osteoarthritis, arthrocentesis and platelet-rich plasma",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw PRP"
+  },
+  "temporomandibular-joint-mobilization": {
+    "fr": "Troubles temporomandibulaires · Mobilisation articulaire",
+    "en": "Temporomandibular disorders · Joint mobilization",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "arthrocentesis-with-ozonated-water": {
+    "fr": "Troubles temporomandibulaires · Arthrocentèse à l’eau ozonée",
+    "en": "Temporomandibular disorders · Arthrocentesis with ozonated water",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "anterior-repositioning-splint": {
+    "fr": "Troubles temporomandibulaires · Gouttière de repositionnement antérieur",
+    "en": "Temporomandibular disorders · Anterior repositioning splint",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw déplacement discal disc displacement"
+  },
+  "temporomandibular-joint-ankylosis": {
+    "fr": "Troubles temporomandibulaires · Ankylose et ouverture buccale après chirurgie",
+    "en": "Temporomandibular disorders · Ankylosis and mouth opening after surgery",
+    "aliases": "ATM TMD TMJ mâchoire temporo mandibulaires jaw"
+  },
+  "pain-freedom-at-2-hours": {
+    "fr": "Migraine avant 18 ans · Absence de douleur à deux heures",
+    "en": "Migraine under 18 · Pain freedom at two hours",
+    "aliases": "pédiatrie enfant adolescent child pediatric paediatric 2 h"
+  },
+  "migraine-attack-severity": {
+    "fr": "Migraine · Intensité des crises, oméga-3 et valproate",
+    "en": "Migraine · Attack severity, omega-3 and valproate",
+    "aliases": "céphalées headache PUFA AGPI EPA DHA"
+  },
+  "migraine-specific-quality-of-life-preventive-role": {
+    "fr": "Migraine chronique · Qualité de vie et activités empêchées",
+    "en": "Chronic migraine · Quality of life and role prevention",
+    "aliases": "céphalées headache MSQ role preventive activités quotidiennes"
+  },
+  "migraine-specific-quality-of-life-emotional-function": {
+    "fr": "Migraine chronique · Qualité de vie et fonction émotionnelle",
+    "en": "Chronic migraine · Quality of life and emotional function",
+    "aliases": "céphalées headache MSQ"
+  },
+  "anodal-tdcs-over-oz-with-cathode-over-cz": {
+    "fr": "Migraine · Stimulation transcrânienne anodique Oz–Cz",
+    "en": "Migraine · Anodal transcranial stimulation Oz–Cz",
+    "aliases": "céphalées headache tDCS courant continu direct current"
+  },
+  "alternating-frequency-transcutaneous-occipital-nerve-stimulation": {
+    "fr": "Migraine · Stimulation occipitale transcutanée à fréquence alternée",
+    "en": "Migraine · Alternating-frequency transcutaneous occipital stimulation",
+    "aliases": "céphalées headache nerf nerve"
+  },
+  "underweight": {
+    "fr": "Migraine · Insuffisance pondérale",
+    "en": "Migraine · Underweight",
+    "aliases": "céphalées headache maigreur IMC BMI"
+  },
+  "overweight": {
+    "fr": "Migraine · Surpoids",
+    "en": "Migraine · Overweight",
+    "aliases": "céphalées headache IMC BMI"
+  },
+  "obesity": {
+    "fr": "Migraine · Obésité",
+    "en": "Migraine · Obesity",
+    "aliases": "céphalées headache IMC BMI"
+  },
+  "episodic-migraine": {
+    "fr": "Migraine · Érénumab et migraine épisodique",
+    "en": "Migraine · Erenumab and episodic migraine",
+    "aliases": "céphalées headache"
+  },
+  "onabotulinumtoxina": {
+    "fr": "Migraine chronique · Onabotulinumtoxine A en pratique courante",
+    "en": "Chronic migraine · OnabotulinumtoxinA in routine care",
+    "aliases": "céphalées headache toxine botulique botulinum toxin"
+  },
+  "occipital-nerve-stimulation": {
+    "fr": "Migraine chronique · Stimulation du nerf occipital",
+    "en": "Chronic migraine · Occipital nerve stimulation",
+    "aliases": "céphalées headache réfractaire refractory"
+  },
+  "complete-spontaneous-bowel-movements": {
+    "fr": "Constipation idiopathique chronique ou SII-C · Plécanatide et selles spontanées complètes",
+    "en": "Chronic idiopathic constipation or IBS-C · Plecanatide and complete spontaneous bowel movements",
+    "aliases": "CIC SII syndrome de l’intestin irritable irritable bowel syndrome CSBM"
+  },
+  "spontaneous-bowel-movements": {
+    "fr": "Constipation idiopathique chronique ou SII-C · Plécanatide et selles spontanées",
+    "en": "Chronic idiopathic constipation or IBS-C · Plecanatide and spontaneous bowel movements",
+    "aliases": "CIC SII syndrome de l’intestin irritable irritable bowel syndrome SBM"
+  },
+  "plecanatide": {
+    "fr": "Constipation idiopathique chronique ou SII-C · Événements indésirables sous plécanatide",
+    "en": "Chronic idiopathic constipation or IBS-C · Adverse events with plecanatide",
+    "aliases": "CIC SII syndrome de l’intestin irritable irritable bowel syndrome TEAE"
+  },
+  "stool-frequency-and-consistency": {
+    "fr": "Syndrome de l’intestin irritable · Pinavérium, fréquence et consistance des selles",
+    "en": "Irritable bowel syndrome · Pinaverium, stool frequency and consistency",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "pinaverium-bromide": {
+    "fr": "Syndrome de l’intestin irritable · Bromure de pinavérium et douleur abdominale",
+    "en": "Irritable bowel syndrome · Pinaverium bromide and abdominal pain",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "item-5-ht3-receptor-antagonists": {
+    "fr": "Intestin irritable sans constipation · Antagonistes des récepteurs 5-HT3",
+    "en": "Non-constipated IBS · 5-HT3 receptor antagonists",
+    "aliases": "SII NC-IBS côlon irritable syndrome de l’intestin irritable irritable bowel syndrome sérotonine serotonin"
+  },
+  "renzapride": {
+    "fr": "Syndrome de l’intestin irritable · Renzapride",
+    "en": "Irritable bowel syndrome · Renzapride",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "eluxadoline": {
+    "fr": "Intestin irritable avec diarrhée · Éluxadoline",
+    "en": "Diarrhea-predominant IBS · Eluxadoline",
+    "aliases": "SII-D IBS-D côlon irritable syndrome de l’intestin irritable irritable bowel syndrome"
+  },
+  "non-constipated-irritable-bowel-syndrome": {
+    "fr": "Intestin irritable sans constipation · Constipation sous antagonistes 5-HT3",
+    "en": "Non-constipated IBS · Constipation with 5-HT3 antagonists",
+    "aliases": "SII NC-IBS côlon irritable syndrome de l’intestin irritable irritable bowel syndrome alosétron cilansétron alosetron cilansetron"
+  },
+  "probiotics-plus-routine-pharmacotherapy": {
+    "fr": "Syndrome de l’intestin irritable · Probiotiques ajoutés au traitement habituel",
+    "en": "Irritable bowel syndrome · Probiotics added to usual drug therapy",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "routine-pharmacotherapy": {
+    "fr": "Syndrome de l’intestin irritable · Traitement médicamenteux habituel",
+    "en": "Irritable bowel syndrome · Routine pharmacotherapy",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "wenshen-jianpi-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Wenshen Jianpi",
+    "en": "Irritable bowel syndrome · Wenshen Jianpi",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "jianpi-chushi-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Jianpi Chushi",
+    "en": "Irritable bowel syndrome · Jianpi Chushi",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "shugan-jianpi-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Shugan Jianpi",
+    "en": "Irritable bowel syndrome · Shugan Jianpi",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "ibs-symptom-severity-score": {
+    "fr": "Syndrome de l’intestin irritable · Jianpi Chushi et score de sévérité des symptômes",
+    "en": "Irritable bowel syndrome · Jianpi Chushi and symptom severity score",
+    "aliases": "SII IBS côlon irritable IBS-SSS"
+  },
+  "acupuncture-based-combined-therapy": {
+    "fr": "Intestin irritable avec diarrhée · Acupuncture associée à d’autres soins",
+    "en": "Diarrhea-predominant IBS · Combined acupuncture therapy",
+    "aliases": "SII-D IBS-D côlon irritable syndrome de l’intestin irritable irritable bowel syndrome anxiété dépression anxiety depression"
+  },
+  "diarrhea-predominant-irritable-bowel-syndrome": {
+    "fr": "Intestin irritable avec diarrhée · Symptômes anxieux ou dépressifs",
+    "en": "Diarrhea-predominant IBS · Anxiety or depressive symptoms",
+    "aliases": "SII-D IBS-D côlon irritable syndrome de l’intestin irritable irritable bowel syndrome acupuncture"
+  },
+  "si-shen-wan": {
+    "fr": "Intestin irritable avec diarrhée · Si Shen Wan",
+    "en": "Diarrhea-predominant IBS · Si Shen Wan",
+    "aliases": "SII-D IBS-D côlon irritable syndrome de l’intestin irritable irritable bowel syndrome"
+  },
+  "standard-tongxie-yaofang": {
+    "fr": "Intestin irritable avec diarrhée · Formule standard Tongxie Yaofang",
+    "en": "Diarrhea-predominant IBS · Standard Tongxie Yaofang",
+    "aliases": "SII-D IBS-D côlon irritable syndrome de l’intestin irritable irritable bowel syndrome"
+  },
+  "shugan-jianpi-zhixie-therapy": {
+    "fr": "Intestin irritable avec diarrhée · Shugan Jianpi Zhixie",
+    "en": "Diarrhea-predominant IBS · Shugan Jianpi Zhixie",
+    "aliases": "SII-D IBS-D côlon irritable syndrome de l’intestin irritable irritable bowel syndrome"
+  },
+  "atractylodes-macrocephala-paeonia-lactiflora-formula": {
+    "fr": "Syndrome de l’intestin irritable · Formule Atractylodes macrocephala et Paeonia lactiflora",
+    "en": "Irritable bowel syndrome · Atractylodes macrocephala and Paeonia lactiflora formula",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "mindfulness": {
+    "fr": "Syndrome de l’intestin irritable · Pleine conscience",
+    "en": "Irritable bowel syndrome · Mindfulness",
+    "aliases": "SII IBS côlon irritable MBSR"
+  },
+  "placebo-response": {
+    "fr": "Syndrome de l’intestin irritable · Réponse au placebo en phytothérapie, Rome I et II",
+    "en": "Irritable bowel syndrome · Placebo response in herbal trials, Rome I and II",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "herbal-placebo": {
+    "fr": "Syndrome de l’intestin irritable · Réponse au placebo en phytothérapie, Rome III et IV",
+    "en": "Irritable bowel syndrome · Placebo response in herbal trials, Rome III and IV",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "heart-rate-variability": {
+    "fr": "Syndrome de l’intestin irritable · Stimulation et variabilité de la fréquence cardiaque",
+    "en": "Irritable bowel syndrome · Stimulation and heart rate variability",
+    "aliases": "SII IBS côlon irritable VFC HRV LF HF"
+  },
+  "transcutaneous-nerve-stimulation": {
+    "fr": "Syndrome de l’intestin irritable · Stimulation nerveuse transcutanée",
+    "en": "Irritable bowel syndrome · Transcutaneous nerve stimulation",
+    "aliases": "SII IBS côlon irritable NITNS"
+  },
+  "biophenol-rich-nutraceuticals": {
+    "fr": "Rectocolite, maladie de Crohn ou SII · Compléments riches en biophénols",
+    "en": "Ulcerative colitis, Crohn’s disease or IBS · Biophenol-rich supplements",
+    "aliases": "MICI RCH rectocolite hémorragique IBD syndrome de l’intestin irritable irritable bowel syndrome nutraceutiques nutraceuticals"
+  },
+  "heart-rate-variability-hf-power": {
+    "fr": "Syndrome de l’intestin irritable · Puissance haute fréquence de la variabilité cardiaque",
+    "en": "Irritable bowel syndrome · High-frequency power of heart rate variability",
+    "aliases": "SII IBS côlon irritable VFC HRV HF"
+  },
+  "antidepressants": {
+    "fr": "Syndrome de l’intestin irritable · Antidépresseurs",
+    "en": "Irritable bowel syndrome · Antidepressants",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "nocebo-response": {
+    "fr": "Syndrome de l’intestin irritable · Événements indésirables sous placebo",
+    "en": "Irritable bowel syndrome · Adverse events on placebo",
+    "aliases": "SII IBS côlon irritable nocebo"
+  },
+  "peppermint-oil": {
+    "fr": "Syndrome de l’intestin irritable · Huile de menthe poivrée",
+    "en": "Irritable bowel syndrome · Peppermint oil",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "digital-cognitive-behavioral-therapy": {
+    "fr": "Syndrome de l’intestin irritable · Thérapie cognitivo-comportementale en ligne",
+    "en": "Irritable bowel syndrome · Digital cognitive behavioral therapy",
+    "aliases": "SII IBS côlon irritable TCC CBT"
+  },
+  "osteopathic-manipulative-treatment": {
+    "fr": "Syndrome de l’intestin irritable · Manipulations ostéopathiques",
+    "en": "Irritable bowel syndrome · Osteopathic manipulation",
+    "aliases": "SII IBS côlon irritable OMT ostéopathie"
+  },
+  "general-population": {
+    "fr": "Syndrome de l’intestin irritable · Prévalence en population générale",
+    "en": "Irritable bowel syndrome · Prevalence in the general population",
+    "aliases": "SII IBS côlon irritable Rome III IV"
+  },
+  "fecal-propionate": {
+    "fr": "Syndrome de l’intestin irritable · Propionate fécal et régime pauvre en FODMAP",
+    "en": "Irritable bowel syndrome · Fecal propionate and low-FODMAP diet",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "ultra-processed-food": {
+    "fr": "Syndrome de l’intestin irritable · Aliments ultra-transformés",
+    "en": "Irritable bowel syndrome · Ultra-processed food",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "chromogranin-a-cell-density": {
+    "fr": "Syndrome de l’intestin irritable · Densité des cellules gastriques à chromogranine A",
+    "en": "Irritable bowel syndrome · Gastric chromogranin A cell density",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "parkinsons-disease": {
+    "fr": "Syndrome de l’intestin irritable · Diagnostic ultérieur de maladie de Parkinson",
+    "en": "Irritable bowel syndrome · Subsequent diagnosis of Parkinson’s disease",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "helicobacter-pylori-infection": {
+    "fr": "Syndrome de l’intestin irritable · Infection à Helicobacter pylori",
+    "en": "Irritable bowel syndrome · Helicobacter pylori infection",
+    "aliases": "SII IBS côlon irritable"
+  },
+  "major-depression": {
+    "fr": "Syndrome de l’intestin irritable · Prédisposition génétique à la dépression majeure",
+    "en": "Irritable bowel syndrome · Genetic predisposition to major depression",
+    "aliases": "SII IBS côlon irritable MDD randomisation mendélienne Mendelian randomization"
+  },
+  "chest-expansion": {
+    "fr": "Spondylarthrite ankylosante · Ampliation thoracique après exercice",
+    "en": "Ankylosing spondylitis · Chest expansion after exercise",
+    "aliases": "SpA spondylite ankylosante expansion thoracique étirements stretching"
+  },
+  "ixekizumab": {
+    "fr": "Spondyloarthrite axiale · Ixékizumab",
+    "en": "Axial spondyloarthritis · Ixekizumab",
+    "aliases": "SpA axSpA"
+  },
+  "basdai50-response": {
+    "fr": "Spondylarthrite ankylosante · Réponse BASDAI 50 sous anti-TNF",
+    "en": "Ankylosing spondylitis · BASDAI 50 response with TNF inhibitors",
+    "aliases": "SpA spondylite ankylosante BASDAI50"
+  },
+  "certolizumab-pegol": {
+    "fr": "Spondylarthrite ankylosante · Infliximab et certolizumab pégol",
+    "en": "Ankylosing spondylitis · Infliximab and certolizumab pegol",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "curcumin-or-curcuma-longa-extract": {
+    "fr": "Rectocolite hémorragique · Curcumine ou extrait de Curcuma longa",
+    "en": "Ulcerative colitis · Curcumin or Curcuma longa extract",
+    "aliases": "RCH MICI IBD UC CRP VS ESR"
+  },
+  "spinal-mri-disease-activity-score": {
+    "fr": "Spondyloarthrite axiale · CRP et activité à l’IRM rachidienne",
+    "en": "Axial spondyloarthritis · CRP and spinal MRI disease activity",
+    "aliases": "SpA axSpA"
+  },
+  "total-glucosides-of-paeony": {
+    "fr": "Spondylarthrite ankylosante · Glucosides totaux de pivoine",
+    "en": "Ankylosing spondylitis · Total glucosides of paeony",
+    "aliases": "SpA spondylite ankylosante peony"
+  },
+  "supervised-physiotherapy": {
+    "fr": "Spondylarthrite ankylosante · Kinésithérapie supervisée",
+    "en": "Ankylosing spondylitis · Supervised physiotherapy",
+    "aliases": "SpA spondylite ankylosante physiothérapie"
+  },
+  "etoricoxib": {
+    "fr": "Spondylarthrite ankylosante · Étoricoxib",
+    "en": "Ankylosing spondylitis · Etoricoxib",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "acute-coronary-syndrome-or-ischemic-heart-disease": {
+    "fr": "Spondylarthrite ankylosante · Syndrome coronarien aigu ou cardiopathie ischémique",
+    "en": "Ankylosing spondylitis · Acute coronary syndrome or ischemic heart disease",
+    "aliases": "SpA spondylite ankylosante SCA ACS"
+  },
+  "male-sex": {
+    "fr": "Spondyloarthrite axiale · Vitesse de sédimentation chez les hommes en Asie",
+    "en": "Axial spondyloarthritis · Erythrocyte sedimentation rate in men in Asia",
+    "aliases": "SpA axSpA VS ESR male sex"
+  },
+  "inflammatory-bowel-disease": {
+    "fr": "Traitements anti-IL-17 · Survenue de maladies inflammatoires intestinales",
+    "en": "IL-17 inhibitors · New-onset inflammatory bowel disease",
+    "aliases": "spondylarthrite ankylosante ankylosing spondylitis psoriasis MICI IBD"
+  },
+  "anterior-uveitis": {
+    "fr": "Spondyloarthrite axiale · Poussées d’uvéite antérieure",
+    "en": "Axial spondyloarthritis · Anterior uveitis flares",
+    "aliases": "SpA axSpA anti-TNF"
+  },
+  "gut-microbiota-diversity": {
+    "fr": "Spondylarthrite ankylosante · Diversité du microbiote intestinal",
+    "en": "Ankylosing spondylitis · Gut microbiota diversity",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "mthfr-rs1801133": {
+    "fr": "Spondylarthrite ankylosante · Variant MTHFR rs1801133",
+    "en": "Ankylosing spondylitis · MTHFR rs1801133 variant",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "item-25-hydroxyvitamin-d": {
+    "fr": "Spondylarthrite ankylosante · 25-hydroxyvitamine D",
+    "en": "Ankylosing spondylitis · 25-hydroxyvitamin D",
+    "aliases": "SpA spondylite ankylosante vitamine D 25(OH)D"
+  },
+  "antxr2-rs4389526": {
+    "fr": "Spondylarthrite ankylosante · Variant ANTXR2 rs4389526",
+    "en": "Ankylosing spondylitis · ANTXR2 rs4389526 variant",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "serum-rankl": {
+    "fr": "Spondylarthrite ankylosante · RANKL sérique",
+    "en": "Ankylosing spondylitis · Serum RANKL",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "carotid-intima-media-thickness": {
+    "fr": "Spondylarthrite ankylosante · Épaisseur intima-média carotidienne",
+    "en": "Ankylosing spondylitis · Carotid intima-media thickness",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "erap1-rs30187": {
+    "fr": "Spondylarthrite ankylosante · Variant ERAP1 rs30187",
+    "en": "Ankylosing spondylitis · ERAP1 rs30187 variant",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "tnf-alpha-857-c-t-polymorphism": {
+    "fr": "Spondylarthrite ankylosante · Polymorphisme TNF-α −857 C/T",
+    "en": "Ankylosing spondylitis · TNF-α −857 C/T polymorphism",
+    "aliases": "SpA spondylite ankylosante TNF alpha"
+  },
+  "ulcerative-colitis": {
+    "fr": "Rectocolite hémorragique · Survenue de spondylarthrite ankylosante",
+    "en": "Ulcerative colitis · Onset of ankylosing spondylitis",
+    "aliases": "RCH MICI IBD UC"
+  },
+  "bone-mineral-density": {
+    "fr": "Spondylarthrite ankylosante · Génétique et densité minérale osseuse du talon",
+    "en": "Ankylosing spondylitis · Genetics and heel bone mineral density",
+    "aliases": "SpA spondylite ankylosante DMO BMD randomisation mendélienne Mendelian randomization"
+  },
+  "lung-cancer": {
+    "fr": "Spondylarthrite ankylosante · Génétique et cancer du poumon",
+    "en": "Ankylosing spondylitis · Genetics and lung cancer",
+    "aliases": "SpA spondylite ankylosante randomisation mendélienne Mendelian randomization"
+  },
+  "ivf-general-protocol-without-pretreatment": {
+    "fr": "Endométriose · FIV sans prétraitement",
+    "en": "Endometriosis · IVF without pretreatment",
+    "aliases": "endométriose fécondation in vitro"
+  },
+  "leuprolide": {
+    "fr": "Endométriose · Leuproréline et grossesse après chirurgie",
+    "en": "Endometriosis · Leuprolide and pregnancy after surgery",
+    "aliases": "endométriose leuprolide"
+  },
+  "salvia-miltiorrhiza-chm-plus-gnrh-agonist": {
+    "fr": "Endométriose · Salvia miltiorrhiza et agoniste de la GnRH",
+    "en": "Endometriosis · Salvia miltiorrhiza and a GnRH agonist",
+    "aliases": "endométriose CHM"
+  },
+  "prior-surgery-for-endometriosis-before-art": {
+    "fr": "Endométriose · Chirurgie avant assistance médicale à la procréation",
+    "en": "Endometriosis · Surgery before assisted reproduction",
+    "aliases": "endométriose AMP PMA ART FIV IVF ICSI"
+  },
+  "ultra-long-gnrh-agonist-ivf-protocol": {
+    "fr": "Endométriose · Protocole ultralong de FIV avec agoniste de la GnRH",
+    "en": "Endometriosis · Ultra-long GnRH agonist IVF protocol",
+    "aliases": "endométriose"
+  },
+  "dane-fukang-soft-extract": {
+    "fr": "Endométriose · Extrait mou de Dane Fukang",
+    "en": "Endometriosis · Dane Fukang soft extract",
+    "aliases": "endométriose"
+  },
+  "adenomyosis": {
+    "fr": "Adénomyose ou endométriose · Contractions aux phases menstruelle et folliculaire",
+    "en": "Adenomyosis or endometriosis · Contractions in menstrual and follicular phases",
+    "aliases": "contractions utérines uterine contractions"
+  },
+  "uterine-contraction-frequency": {
+    "fr": "Adénomyose ou endométriose · Contractions aux phases périovulatoire et lutéale",
+    "en": "Adenomyosis or endometriosis · Contractions in periovulatory and luteal phases",
+    "aliases": "contractions utérines uterine contractions"
+  },
+  "freeze-all-embryo-transfer": {
+    "fr": "Endométriose · Congélation de tous les embryons avant transfert",
+    "en": "Endometriosis · Freeze-all embryo transfer",
+    "aliases": "endométriose FIV IVF"
+  },
+  "assisted-reproductive-technology": {
+    "fr": "Grossesse · Assistance médicale à la procréation et placenta prævia",
+    "en": "Pregnancy · Assisted reproduction and placenta previa",
+    "aliases": "obstétrique obstetrics AMP PMA ART placenta praevia population générale general population"
+  },
+  "endometrioma-cystectomy": {
+    "fr": "Endométriome ovarien · Kystectomie et stimulation ovarienne",
+    "en": "Ovarian endometrioma · Cystectomy and ovarian stimulation",
+    "aliases": "endométriose endometriosis FIV IVF ovocytes oocytes"
+  },
+  "ischemic-heart-disease": {
+    "fr": "Endométriose · Cardiopathie ischémique",
+    "en": "Endometriosis · Ischemic heart disease",
+    "aliases": "endométriose"
+  },
+  "cardiovascular-disease": {
+    "fr": "Endométriose · Maladies cardiovasculaires",
+    "en": "Endometriosis · Cardiovascular disease",
+    "aliases": "endométriose"
+  },
+  "low-grade-serous-ovarian-cancer": {
+    "fr": "Endométriose · Génétique et cancer séreux de l’ovaire de bas grade",
+    "en": "Endometriosis · Genetics and low-grade serous ovarian cancer",
+    "aliases": "endométriose"
+  },
+  "low-malignant-potential-serous-ovarian-tumor": {
+    "fr": "Endométriose · Génétique et tumeur séreuse ovarienne à faible potentiel malin",
+    "en": "Endometriosis · Genetics and low malignant potential serous ovarian tumors",
+    "aliases": "endométriose borderline"
+  },
+  "systemic-lupus-erythematosus": {
+    "fr": "Endométriose · Lupus érythémateux systémique",
+    "en": "Endometriosis · Systemic lupus erythematosus",
+    "aliases": "endométriose LES SLE"
+  },
+  "perfluorohexanesulfonic-acid": {
+    "fr": "Endométriose · Acide perfluorohexanesulfonique",
+    "en": "Endometriosis · Perfluorohexanesulfonic acid",
+    "aliases": "endométriose PFHxS PFAS"
+  },
+  "perfluorooctanesulfonic-acid": {
+    "fr": "Endométriose · Acide perfluorooctanesulfonique",
+    "en": "Endometriosis · Perfluorooctanesulfonic acid",
+    "aliases": "endométriose PFOS PFAS"
+  },
+  "breast-cancer": {
+    "fr": "Endométriose · Cancer du sein",
+    "en": "Endometriosis · Breast cancer",
+    "aliases": "endométriose"
+  },
+  "endometrial-cancer": {
+    "fr": "Endométriose · Cancer de l’endomètre",
+    "en": "Endometriosis · Endometrial cancer",
+    "aliases": "endométriose"
+  },
+  "rheumatoid-arthritis": {
+    "fr": "Endométriose · Polyarthrite rhumatoïde",
+    "en": "Endometriosis · Rheumatoid arthritis",
+    "aliases": "endométriose"
+  },
+  "bisphenol-a": {
+    "fr": "Endométriose · Exposition au bisphénol A",
+    "en": "Endometriosis · Bisphenol A exposure",
+    "aliases": "endométriose BPA"
+  },
+  "human-papillomavirus-infection": {
+    "fr": "Endométriose · Infection à papillomavirus humain",
+    "en": "Endometriosis · Human papillomavirus infection",
+    "aliases": "endométriose HPV"
+  },
+  "robotic-assisted-endometriosis-surgery": {
+    "fr": "Endométriose · Chirurgie robot-assistée et durée opératoire",
+    "en": "Endometriosis · Robot-assisted surgery and operative time",
+    "aliases": "endométriose robotique robotic"
+  },
+  "salvia-miltiorrhiza-containing-preparations": {
+    "fr": "Endométriose · Préparations à base de Salvia miltiorrhiza",
+    "en": "Endometriosis · Preparations containing Salvia miltiorrhiza",
+    "aliases": "endométriose"
+  },
+  "uterine-artery-embolization": {
+    "fr": "Endométriose · Embolisation des artères utérines",
+    "en": "Endometriosis · Uterine artery embolization",
+    "aliases": "endométriose"
+  },
+  "letrozole-plus-dydrogesterone": {
+    "fr": "Endométriose · Létrozole et dydrogestérone",
+    "en": "Endometriosis · Letrozole and dydrogesterone",
+    "aliases": "endométriose"
+  },
+  "shaofu-zhuyu-decoction-plus-conventional-therapy": {
+    "fr": "Endométriose · Décoction Shaofu Zhuyu et soins conventionnels",
+    "en": "Endometriosis · Shaofu Zhuyu decoction and conventional care",
+    "aliases": "endométriose"
+  },
+  "guizhi-fuling-pill-capsule-plus-dienogest": {
+    "fr": "Endométriose · Guizhi Fuling et diénogest",
+    "en": "Endometriosis · Guizhi Fuling and dienogest",
+    "aliases": "endométriose"
+  },
+  "hormonal-suppression": {
+    "fr": "Endométriose · Suppression hormonale après chirurgie",
+    "en": "Endometriosis · Hormonal suppression after surgery",
+    "aliases": "endométriose"
+  },
+  "japanese-style-acupuncture": {
+    "fr": "Endométriose · Acupuncture japonaise de 13 à 22 ans",
+    "en": "Endometriosis · Japanese-style acupuncture at ages 13–22",
+    "aliases": "endométriose adolescentes adolescents"
+  },
+  "serum-matrix-metalloproteinase-9": {
+    "fr": "Endométriose · Métalloprotéinase matricielle 9 sérique",
+    "en": "Endometriosis · Serum matrix metalloproteinase 9",
+    "aliases": "endométriose MMP-9"
+  },
+  "tp53-rs1042522": {
+    "fr": "Endométriose · Variant TP53 rs1042522",
+    "en": "Endometriosis · TP53 rs1042522 variant",
+    "aliases": "endométriose"
+  },
+  "esr2-rs4986938": {
+    "fr": "Endométriose · Infertilité et variant ESR2 rs4986938",
+    "en": "Endometriosis · Infertility and ESR2 rs4986938 variant",
+    "aliases": "endométriose"
+  },
+  "mayer-rokitansky-kuster-hauser-syndrome": {
+    "fr": "Endométriose · Syndrome de Mayer-Rokitansky-Küster-Hauser",
+    "en": "Endometriosis · Mayer-Rokitansky-Küster-Hauser syndrome",
+    "aliases": "endométriose MRKH MRKHS"
+  },
+  "sars-cov-2-infection": {
+    "fr": "Endométriose · Infection par le SARS-CoV-2",
+    "en": "Endometriosis · SARS-CoV-2 infection",
+    "aliases": "endométriose COVID-19"
+  },
+  "polycystic-ovary-syndrome": {
+    "fr": "Endométriose · Syndrome des ovaires polykystiques résistant au clomifène",
+    "en": "Endometriosis · Clomiphene-resistant polycystic ovary syndrome",
+    "aliases": "endométriose SOPK PCOS"
+  },
+  "body-mass-index": {
+    "fr": "Endométriose · Indice de masse corporelle",
+    "en": "Endometriosis · Body mass index",
+    "aliases": "endométriose IMC BMI"
+  },
+  "physical-activity": {
+    "fr": "Endométriose · Activité physique de loisir",
+    "en": "Endometriosis · Recreational physical activity",
+    "aliases": "endométriose"
+  },
+  "gestational-hypertension": {
+    "fr": "Endométriose · Hypertension gestationnelle",
+    "en": "Endometriosis · Gestational hypertension",
+    "aliases": "endométriose grossesse pregnancy"
+  },
+  "uterine-leiomyoma": {
+    "fr": "Endométriose · Prédisposition génétique et fibrome utérin",
+    "en": "Endometriosis · Genetic predisposition and uterine leiomyoma",
+    "aliases": "endométriose léiomyome fibroid"
+  },
+  "alcohol-consumption": {
+    "fr": "Endométriose · Consommation d’alcool",
+    "en": "Endometriosis · Alcohol consumption",
+    "aliases": "endométriose"
+  },
+  "instrumental-delivery": {
+    "fr": "Endométriose · Accouchement instrumental",
+    "en": "Endometriosis · Instrumental delivery",
+    "aliases": "endométriose grossesse pregnancy"
+  },
+  "caffeine-intake": {
+    "fr": "Endométriose · Consommation de caféine",
+    "en": "Endometriosis · Caffeine intake",
+    "aliases": "endométriose"
+  },
+  "smoking": {
+    "fr": "Endométriose · Tabagisme",
+    "en": "Endometriosis · Smoking",
+    "aliases": "endométriose tabac"
+  },
+  "insomnia": {
+    "fr": "Fibromyalgie · Insomnie",
+    "en": "Fibromyalgia · Insomnia",
+    "aliases": "fibro FMS sommeil sleep"
+  },
+  "anxiety-depression-symptoms": {
+    "fr": "Fibromyalgie · Symptômes anxieux et dépressifs",
+    "en": "Fibromyalgia · Anxiety and depressive symptoms",
+    "aliases": "fibro FMS dépression depression"
+  },
+  "suicidal-ideation": {
+    "fr": "Fibromyalgie · Idées suicidaires",
+    "en": "Fibromyalgia · Suicidal ideation",
+    "aliases": "fibro FMS suicide"
+  },
+  "suicide-attempt": {
+    "fr": "Fibromyalgie · Tentatives de suicide",
+    "en": "Fibromyalgia · Suicide attempts",
+    "aliases": "fibro FMS"
+  },
+  "suicide-risk": {
+    "fr": "Fibromyalgie · Risque suicidaire au questionnaire et décès par suicide",
+    "en": "Fibromyalgia · Questionnaire-based suicide risk and death by suicide",
+    "aliases": "fibro FMS"
+  },
+  "treatment-non-completion": {
+    "fr": "Syndrome de fatigue chronique · Arrêt en cours de thérapie cognitivo-comportementale",
+    "en": "Chronic fatigue syndrome · Non-completion of cognitive behavioral therapy",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis TCC CBT abandon dropout"
+  },
+  "maximal-strength": {
+    "fr": "Fibromyalgie · Force musculaire maximale chez les femmes",
+    "en": "Fibromyalgia · Maximal muscle strength in women",
+    "aliases": "fibro FMS"
+  },
+  "physical-fitness": {
+    "fr": "Fibromyalgie · Condition physique et exercice aérobie",
+    "en": "Fibromyalgia · Physical fitness and aerobic exercise",
+    "aliases": "fibro FMS"
+  },
+  "obstructive-sleep-apnea-hypopnea-syndrome": {
+    "fr": "Fibromyalgie · Syndrome d’apnées-hypopnées obstructives du sommeil",
+    "en": "Fibromyalgia · Obstructive sleep apnea-hypopnea syndrome",
+    "aliases": "fibro FMS SAHOS OSAHS"
+  },
+  "six-minute-walk-test": {
+    "fr": "Fibromyalgie · Test de marche de six minutes",
+    "en": "Fibromyalgia · Six-minute walk test",
+    "aliases": "fibro FMS 6 minutes 6MWT"
+  },
+  "spouse-of-fibromyalgia-patient": {
+    "fr": "Fibromyalgie · Anxiété et dépression chez les conjoints",
+    "en": "Fibromyalgia · Anxiety and depression in partners",
+    "aliases": "fibro FMS époux spouses partenaires"
+  },
+  "combined-acupuncture-and-moxibustion": {
+    "fr": "Syndrome de fatigue chronique · Acupuncture et moxibustion",
+    "en": "Chronic fatigue syndrome · Acupuncture and moxibustion",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis"
+  },
+  "rating-of-perceived-exertion": {
+    "fr": "Fibromyalgie ou fatigue chronique · Perception de l’effort",
+    "en": "Fibromyalgia or chronic fatigue · Rating of perceived exertion",
+    "aliases": "SFC EM ME CFS RPE"
+  },
+  "natural-killer-cell-cytotoxicity": {
+    "fr": "Syndrome de fatigue chronique · Cytotoxicité des cellules NK",
+    "en": "Chronic fatigue syndrome · Natural killer cell cytotoxicity",
+    "aliases": "SFC EM CFS ME encéphalomyélite myalgique myalgic encephalomyelitis NK"
+  },
+  "monoamine-oxidase-inhibitors": {
+    "fr": "Fibromyalgie · Inhibiteurs de la monoamine oxydase",
+    "en": "Fibromyalgia · Monoamine oxidase inhibitors",
+    "aliases": "fibro FMS IMAO MAOI"
+  },
+  "adapted-physical-exercise": {
+    "fr": "Lombalgie chronique · Activité physique adaptée",
+    "en": "Chronic low back pain · Adapted physical exercise",
+    "aliases": "CLBP rachis lombaire douleur lombaire APA"
+  },
+  "multidisciplinary-treatment": {
+    "fr": "Lombalgie chronique · Traitement multidisciplinaire",
+    "en": "Chronic low back pain · Multidisciplinary treatment",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "omega-3-polyunsaturated-fatty-acids": {
+    "fr": "Endométriose · Acides gras polyinsaturés oméga-3",
+    "en": "Endometriosis · Omega-3 polyunsaturated fatty acids",
+    "aliases": "endométriose AGPI PUFA"
+  },
+  "low-dose-naltrexone": {
+    "fr": "Fibromyalgie · Naltrexone à faible dose",
+    "en": "Fibromyalgia · Low-dose naltrexone",
+    "aliases": "fibro FMS LDN"
+  },
+  "balneotherapy": {
+    "fr": "Fibromyalgie · Balnéothérapie",
+    "en": "Fibromyalgia · Balneotherapy",
+    "aliases": "fibro FMS thermalisme thermal"
+  },
+  "peripheral-magnetic-stimulation": {
+    "fr": "Lombalgie chronique · Stimulation magnétique périphérique",
+    "en": "Chronic low back pain · Peripheral magnetic stimulation",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "pulsed-electromagnetic-field-therapy": {
+    "fr": "Lombalgie chronique · Champs électromagnétiques pulsés",
+    "en": "Chronic low back pain · Pulsed electromagnetic field therapy",
+    "aliases": "CLBP rachis lombaire douleur lombaire PEMF"
+  },
+  "sensorimotor-exercise": {
+    "fr": "Fibromyalgie · Exercices sensorimoteurs, anxiété et dépression",
+    "en": "Fibromyalgia · Sensorimotor exercise, anxiety and depression",
+    "aliases": "fibro FMS"
+  },
+  "acupuncture-related-therapies": {
+    "fr": "Endométriose · Acupuncture et techniques apparentées",
+    "en": "Endometriosis · Acupuncture and related therapies",
+    "aliases": "endométriose"
+  },
+  "hands-off-plus-hands-on-physiotherapy": {
+    "fr": "Fibromyalgie · Kinésithérapie active et techniques manuelles",
+    "en": "Fibromyalgia · Hands-off and hands-on physiotherapy",
+    "aliases": "fibro FMS physiothérapie"
+  },
+  "transcranial-direct-current-stimulation": {
+    "fr": "Lombalgie chronique · Stimulation transcrânienne à courant continu",
+    "en": "Chronic low back pain · Transcranial direct current stimulation",
+    "aliases": "CLBP rachis lombaire douleur lombaire tDCS"
+  },
+  "tens-plus-co-intervention": {
+    "fr": "Lombalgie chronique · Neurostimulation transcutanée associée à un autre soin",
+    "en": "Chronic low back pain · Transcutaneous nerve stimulation with a co-intervention",
+    "aliases": "CLBP rachis lombaire douleur lombaire TENS"
+  },
+  "kinesio-taping": {
+    "fr": "Lombalgie chronique · Bandes adhésives élastiques",
+    "en": "Chronic low back pain · Kinesio taping",
+    "aliases": "CLBP rachis lombaire douleur lombaire Kinesio taping"
+  },
+  "long-noncoding-rnas": {
+    "fr": "Spondylarthrite ankylosante · ARN longs non codants",
+    "en": "Ankylosing spondylitis · Long noncoding RNAs",
+    "aliases": "SpA spondylite ankylosante lncRNA diagnostic"
+  },
+  "mirnas": {
+    "fr": "Spondylarthrite ankylosante · MicroARN circulants",
+    "en": "Ankylosing spondylitis · Circulating microRNAs",
+    "aliases": "SpA spondylite ankylosante miRNA diagnostic"
+  },
+  "hydrotherapy": {
+    "fr": "Lombalgie chronique · Hydrothérapie thermale",
+    "en": "Chronic low back pain · Hot spring hydrotherapy",
+    "aliases": "CLBP rachis lombaire douleur lombaire thermalisme"
+  },
+  "core-muscle-training": {
+    "fr": "Lombalgie chronique · Renforcement du tronc, douleur et fonction",
+    "en": "Chronic low back pain · Core muscle training, pain and function",
+    "aliases": "CLBP rachis lombaire douleur lombaire gainage"
+  },
+  "kinesiophobia": {
+    "fr": "Lombalgie chronique · Réalité virtuelle et kinésiophobie",
+    "en": "Chronic low back pain · Virtual reality and kinesiophobia",
+    "aliases": "CLBP rachis lombaire douleur lombaire peur du mouvement fear of movement"
+  },
+  "active-physical-therapy": {
+    "fr": "Lombalgie chronique · Kinésithérapie active",
+    "en": "Chronic low back pain · Active physical therapy",
+    "aliases": "CLBP rachis lombaire douleur lombaire physiothérapie"
+  },
+  "stabilization-exercise": {
+    "fr": "Lombalgie chronique · Exercices de stabilisation",
+    "en": "Chronic low back pain · Stabilization exercises",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "qigong-and-tai-chi": {
+    "fr": "Lombalgie chronique · Qi gong et tai-chi",
+    "en": "Chronic low back pain · Qigong and tai chi",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "multidisciplinary-biopsychosocial-rehabilitation": {
+    "fr": "Lombalgie chronique · Rééducation biopsychosociale multidisciplinaire",
+    "en": "Chronic low back pain · Multidisciplinary biopsychosocial rehabilitation",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "proprioceptive-neuromuscular-facilitation": {
+    "fr": "Lombalgie chronique · Facilitation neuromusculaire proprioceptive",
+    "en": "Chronic low back pain · Proprioceptive neuromuscular facilitation",
+    "aliases": "CLBP rachis lombaire douleur lombaire PNF"
+  },
+  "spinal-manipulation": {
+    "fr": "Lombalgie chronique · Manipulations vertébrales",
+    "en": "Chronic low back pain · Spinal manipulation",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "mhealth-based-physiotherapy": {
+    "fr": "Lombalgie chronique · Kinésithérapie sur mobile",
+    "en": "Chronic low back pain · Mobile health physiotherapy",
+    "aliases": "CLBP rachis lombaire douleur lombaire mHealth physiothérapie application"
+  },
+  "core-training": {
+    "fr": "Lombalgie chronique · Renforcement du tronc et qualité de vie",
+    "en": "Chronic low back pain · Core training and quality of life",
+    "aliases": "CLBP rachis lombaire douleur lombaire gainage SF-36"
+  },
+  "central-nervous-system-depressant": {
+    "fr": "Fibromyalgie · Dépresseurs du système nerveux central",
+    "en": "Fibromyalgia · Central nervous system depressants",
+    "aliases": "fibro FMS SNC CNS"
+  },
+  "facet-thermal-radiofrequency-denervation": {
+    "fr": "Lombalgie chronique · Dénervation facettaire par radiofréquence thermique",
+    "en": "Chronic low back pain · Thermal radiofrequency facet denervation",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "somatic-cell-therapy": {
+    "fr": "Lombalgie chronique · Injections de cellules somatiques",
+    "en": "Chronic low back pain · Somatic cell injections",
+    "aliases": "CLBP rachis lombaire douleur lombaire thérapie cellulaire cell therapy"
+  },
+  "intra-articular-facet-joint-injection-of-active-substances": {
+    "fr": "Lombalgie chronique · Injections intra-articulaires facettaires",
+    "en": "Chronic low back pain · Intra-articular facet joint injections",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "pharmacological-intervention": {
+    "fr": "Lombalgie chronique · Médicaments et sommeil",
+    "en": "Chronic low back pain · Medication and sleep",
+    "aliases": "CLBP rachis lombaire douleur lombaire insomnie insomnia"
+  },
+  "multifidus-fat-infiltration": {
+    "fr": "Lombalgie chronique · Infiltration graisseuse du multifide",
+    "en": "Chronic low back pain · Multifidus fat infiltration",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "intradiscal-glucocorticoid-injection": {
+    "fr": "Lombalgie chronique · Glucocorticoïdes intradiscaux et limitations d’activité",
+    "en": "Chronic low back pain · Intradiscal glucocorticoids and activity limitations",
+    "aliases": "CLBP rachis lombaire douleur lombaire corticoïdes injections"
+  },
+  "acupuncture-plus-massage": {
+    "fr": "Fibromyalgie · Acupuncture et massage",
+    "en": "Fibromyalgia · Acupuncture and massage",
+    "aliases": "fibro FMS"
+  },
+  "acupuncture-with-chinese-herbal-medicine": {
+    "fr": "Endométriose · Acupuncture et phytothérapie chinoise",
+    "en": "Endometriosis · Acupuncture and Chinese herbal medicine",
+    "aliases": "endométriose CHM"
+  },
+  "auricular-acupressure": {
+    "fr": "Lombalgie chronique · Acupression auriculaire",
+    "en": "Chronic low back pain · Auricular acupressure",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "interferential-current-therapy": {
+    "fr": "Lombalgie chronique · Courants interférentiels",
+    "en": "Chronic low back pain · Interferential current therapy",
+    "aliases": "CLBP rachis lombaire douleur lombaire"
+  },
+  "chronic-neck-pain": {
+    "fr": "Cervicalgie chronique · Acupuncture et acupuncture simulée",
+    "en": "Chronic neck pain · Acupuncture and sham acupuncture",
+    "aliases": "douleur cervicale rachis cervical"
+  },
+  "simple-needling-therapy": {
+    "fr": "Spondylarthrite ankylosante · Acupuncture simple",
+    "en": "Ankylosing spondylitis · Simple needling therapy",
+    "aliases": "SpA spondylite ankylosante"
+  },
+  "chronic-noncancer-pain": {
+    "fr": "eDOL · Trajectoires et participation au suivi",
+    "en": "eDOL · Trajectories and follow-up participation",
+    "aliases": "Nicolas Authier Kerckhove eDOL suivi numérique journal incomplet données manquantes douleur chronique hors cancer confort sommeil humeur attrition trajectoires digital monitoring missing data chronic noncancer pain sleep mood follow-up"
+  },
+  "opioid-misuse": {
+    "fr": "POMI · Douleur liée au cancer et cohérence des questions",
+    "en": "POMI · Cancer pain and consistency across items",
+    "aliases": "Nicolas Authier Guastella POMI POMI-Oncol POMI Oncol cancérologie opioïdes mésusage dépistage repérage cohérence interne KR-20 cancer pain oncology prescription opioid misuse index screening internal consistency"
+  },
+  "prescription-opioid-misuse-index": {
+    "fr": "POMI · Fiabilité en médecine générale",
+    "en": "POMI · Reliability in general practice",
+    "aliases": "Nicolas Authier Laporte POMI hors cancer actif six questions médecine générale ville soins primaires fiabilité opioïdes mésusage test retest concordance de Lin primary care general practice prescription opioid misuse index six items Lin concordance"
+  },
+  "opioid-discontinuation": {
+    "fr": "Arrêt des opioïdes · Réduction progressive et relais par buprénorphine",
+    "en": "Stopping opioids · Tapering and switching to buprenorphine",
+    "aliases": "Nicolas Authier Bertin réduction déprescription sevrage arrêt opioïdes douleur chronique hors cancer buprénorphine relais diminution opioid taper discontinuation buprenorphine switch noncancer pain"
+  },
+  "opioid-agonist-treatment": {
+    "fr": "Douleur chronique sous méthadone ou buprénorphine de substitution",
+    "en": "Chronic pain during methadone or buprenorphine treatment for opioid use disorder",
+    "aliases": "Nicolas Authier Delorme substitution traitement agoniste opioïdes TSO TAO trouble usage dépendance addictologie méthadone buprénorphine prévalence méta-analyse chronic pain opioid agonist treatment substitution methadone buprenorphine OAT OST opioid use disorder prevalence"
+  },
+  "pomi-5f": {
+    "fr": "POMI-5F · Reproductibilité en centre douleur",
+    "en": "POMI-5F · Reproducibility in pain clinics",
+    "aliases": "Nicolas Authier Delage POMI POMI-5F POMI 5F cinq questions centre douleur mésusage opioïdes douleur chronique hors cancer questionnaire fidélité test retest screening prescription opioid misuse index five items pain clinic test-retest reliability"
+  },
+  "off-label-transmucosal-fentanyl-prescribing": {
+    "fr": "Fentanyl transmuqueux · Prescriptions déclarées hors autorisation",
+    "en": "Transmucosal fentanyl · Reported off-label prescribing",
+    "aliases": "Nicolas Authier Guastella fentanyl transmuqueux libération immédiate prescription hors AMM hors autorisation généralistes douleur pendant un soin geste douloureux déglutition dysphagie TIRF transmucosal immediate-release fentanyl off-label prescribing general practice procedural pain swallowing dysphagia"
+  },
+  "patient-treated-with-medical-cannabis": {
+    "fr": "Cannabis médical · Signaux de sécurité en France",
+    "en": "Medical cannabis · Safety signals in France",
+    "aliases": "Nicolas Authier Chevallier RECANN cannabis médical expérimentation pharmacovigilance addictovigilance effet indésirable grave syndrome coronarien aigu idées suicidaires medical cannabis safety adverse reactions coronary syndrome suicidal thoughts serious reports"
+  },
+  "sickle-cell-disease": {
+    "fr": "Drépanocytose · Usage du MEOPA dans PHEDRE",
+    "en": "Sickle cell disease · EMONO use in PHEDRE",
+    "aliases": "Nicolas Authier Marie Gérardin Gerardin PHEDRE PHÈDRE drépanocytose crise douleur MEOPA oxygène protoxyde d’azote trouble de l’usage addiction DSM-5 sickle cell disease pain crisis EMONO oxygen nitrous oxide substance use disorder"
+  },
+  "doctor-shopping": {
+    "fr": "Tramadol, codéine · Nomadisme médical",
+    "en": "Tramadol and codeine · Doctor shopping",
+    "aliases": "Nicolas Authier Chenaf tramadol codéine codeine nomadisme médical pharmaceutique prescripteurs multiples chevauchement ordonnances pharmacies douleur chronique hors cancer opioïdes doctor shopping multiple prescribers overlapping prescriptions chronic noncancer pain"
+  },
+  "high-dosage-buprenorphine": {
+    "fr": "Buprénorphine de substitution · Nomadisme médical",
+    "en": "Buprenorphine maintenance · Doctor shopping",
+    "aliases": "Nicolas Authier Delorme Kernisant buprénorphine haut dosage BHD traitement de substitution aux opioïdes TSO nomadisme médical ordonnances chevauchement remboursements pharmacies prescripteurs incidence prévalence high dosage buprenorphine maintenance HDB doctor shopping claims overlapping prescriptions"
+  },
+  "chronic-cancer-pain": {
+    "fr": "Douleur du cancer · Dépistage et trouble de l’usage",
+    "en": "Cancer pain · Screening and opioid use disorder",
+    "aliases": "Nicolas Authier Céline Preux douleur chronique liée au cancer opioïdes trouble de l’usage risque dépistage oncologie revue systématique méta-analyse cancer-related chronic pain opioid use disorder OUD risk screening systematic review meta-analysis"
+  },
+  "mhealth-app-adherence": {
+    "fr": "eDOL · Utilisation à trois mois",
+    "en": "eDOL · Use at three months",
+    "aliases": "Nicolas Authier Nicolas Kerckhove eDOL suivi numérique adhésion application journal douleur chronique centre douleur questionnaires trois mois self-monitoring digital follow-up mHealth app adherence chronic pain three months"
+  },
+  "french-adult": {
+    "fr": "Douleur chronique · Estimations en France chez l’adulte",
+    "en": "Chronic pain · Estimates for adults in France",
+    "aliases": "Nicolas Authier Chouki Chenaf population française adultes prévalence douleur neuropathique chronique capture recapture chronic neuropathic pain prevalence France French adults"
+  },
+  "strong-opioids": {
+    "fr": "Opioïdes forts · Évolution du recours en France",
+    "en": "Strong opioids · Trends in France",
+    "aliases": "Nicolas Authier Chenaf opioïdes forts antalgiques prescriptions délivrances France 2004 2017 évolution douleur chronique hors cancer strong opioids dispensing trends France chronic noncancer pain"
+  },
+  "children": {
+    "fr": "Enfants · Codéine et tramadol en France",
+    "en": "Children · Codeine and tramadol in France",
+    "aliases": "Nicolas Authier Samira Choufi enfants pédiatrie antalgiques opioïdes prescription délivrance remboursement codéine tramadol France enfants 15 ans 2012 2018 children paediatric pediatric analgesics opioids prescribing codeine tramadol dispensing"
+  },
+  "alzheimers-disease-and-related-dementias": {
+    "fr": "Maladie d’Alzheimer et démences apparentées · Douleur chronique",
+    "en": "Alzheimer’s disease and related dementias · Chronic pain",
+    "aliases": "Nicolas Authier Nicolas Kerckhove Alzheimer démence troubles cognitifs maladie apparentée personne âgée douleur chronique domicile EHPAD prévalence capture recapture cognitive impairment dementia chronic pain older adults nursing home ADRD"
+  },
+  "rheumatic-diseases": {
+    "fr": "Rhumatologie · Usage déclaré du cannabis",
+    "en": "Rheumatic diseases · Reported cannabis use",
+    "aliases": "Nicolas Authier Guillouard cannabis consommation déclarée usage actuel rhumatologie maladies rhumatismales méta-analyse reported use current cannabis use rheumatology rheumatic diseases meta-analysis"
+  },
+  "transmucosal-fentanyl": {
+    "fr": "Fentanyl transmuqueux · Prescriptions hors autorisation",
+    "en": "Transmucosal fentanyl · Off-label prescribing",
+    "aliases": "Nicolas Authier Virginie Guastella fentanyl transmuqueux libération immédiate France 2019 hors AMM cancer généralistes TIRF transmucosal immediate-release fentanyl cancer off-label prescribing general practitioners"
+  },
+  "opioid-analgesic-prescription": {
+    "fr": "Substitution · Prescription d’un opioïde antalgique",
+    "en": "Opioid agonist treatment · Opioid analgesic prescribing",
+    "aliases": "Nicolas Authier Jessica Delorme douleur chronique hors cancer opioïdes antalgiques prescription traitement de substitution méthadone buprénorphine santé mentale 2015 France chronic non-cancer pain opioid analgesic prescription methadone buprenorphine mental health"
+  },
+  "transdermal-fentanyl": {
+    "fr": "Fentanyl en patch · Usages signalés et intoxications",
+    "en": "Fentanyl patches · Reported use and poisoning",
+    "aliases": "Nicolas Authier Juliana Tournebize fentanyl patch transdermique France addictovigilance intoxications accidentelles involontaires douleur chronique hors cancer 2010 2015 transdermal fentanyl patches safety reports unintentional poisoning chronic non-cancer pain"
+  },
+  "bone-metastatic-cancer": {
+    "fr": "Métastases osseuses · Opioïdes autour du codage des soins palliatifs",
+    "en": "Bone metastases · Opioids around palliative care coding",
+    "aliases": "Nicolas Authier Andréa Tarot métastases osseuses cancer soins palliatifs codage Z515 opioïdes forts avant après prescription France 2012 2016 bone metastases cancer palliative care strong opioid prescriptions before after douleur pain"
+  },
+  "pain-management-training": {
+    "fr": "Rhumatologie · Formation à la douleur et opioïdes forts",
+    "en": "Rheumatology · Pain management training and strong opioids",
+    "aliases": "Nicolas Authier Anne-Priscille Trouvin rhumatologues formation douleur hors cancer évaluation dépistage mésusage France enquête 2015 rheumatologists pain management training misuse screening non-cancer pain survey strong opioids"
+  },
+  "pharmacy-students": {
+    "fr": "Étudiants en pharmacie · Perception du traitement agoniste",
+    "en": "Pharmacy students · Views of opioid agonist treatment",
+    "aliases": "Nicolas Authier David Balayssac pharmacie officine délivrance efficacité étudiants traitement agoniste opioïdes substitution perception enquête 2019 pharmacy students dispensing opioid agonist treatment OAT France survey"
+  },
+  "morphine-sulfate": {
+    "fr": "Substitution · Sulfate de morphine et buprénorphine",
+    "en": "Opioid maintenance · Morphine sulfate and buprenorphine",
+    "aliases": "Nicolas Authier Célian Bertin morphine sulfate hors AMM buprénorphine haut dosage substitution surdose mortalité trouble usage opioïdes France 2012 2014 French cohort off-label opioid agonist treatment high-dose buprenorphine overdose death mortality"
+  },
+  "opioid-overdose": {
+    "fr": "Surdose d’opioïdes · Coprescriptions et hospitalisation",
+    "en": "Opioid overdose · Coprescribing and hospitalisation",
+    "aliases": "Nicolas Authier Célian Bertin surdose opioïdes intoxication coprescription benzodiazépines anxiolytiques prégabaline méthadone buprénorphine morphine trouble usage France 2015 association opioid overdose benzodiazepines anxiolytics pregabalin coprescribing hospital discharge"
+  }
+}

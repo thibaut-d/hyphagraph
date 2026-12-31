@@ -1,0 +1,495 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "03818f8a3045d912834c5295d26427031011cd49182afb7c9aeddc158f94d8f1",
+  "topics": [
+    {
+      "slug": "elevated-crp",
+      "entity": "14ad7648-03f5-4e04-bd52-03a19f7af447",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et CRP élevée — quelle association avec la réponse aux anti-TNF ?",
+        "en": "Ankylosing spondylitis and elevated CRP — what association was seen with TNF inhibitor response?"
+      },
+      "answer": {
+        "fr": "ASAS20 — fréquence supérieure. ASAS40 — fréquence supérieure.",
+        "en": "ASAS20 — higher frequency. ASAS40 — higher frequency."
+      },
+      "limits": {
+        "fr": "Associations pronostiques sous traitement. Elles ne prédisent pas la réponse individuelle et ne comparent pas deux traitements.",
+        "en": "Prognostic associations on treatment. These cannot predict individual response or compare treatments."
+      },
+      "alerts": [
+        {
+          "fr": "Associations pronostiques sous traitement. Elles ne prédisent pas la réponse individuelle et ne comparent pas deux traitements. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Prognostic associations on treatment. These cannot predict individual response or compare treatments. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4e198596e1b7f077",
+          "relation": "bca987c0-8b6c-41a9-889e-349fc51ba401",
+          "revision": "e11fa9bb-43d4-4485-a557-713b0f4cb899",
+          "source": "12fd162a-26a4-4ee7-b191-1b4d85c97442",
+          "sourceRevision": "adc784d6-38ae-447e-9863-945f252c5906",
+          "pmid": "26509050",
+          "pmcid": "PMC4612701",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1900,
+          "contextKind": "paragraph",
+          "block": "s3c",
+          "position": 1,
+          "column": null,
+          "document": "1f4b2de061afe41b7199e479941a278d6eec838f8151a91b2e6becf1f376480b",
+          "excerpt": "a64c664a7e8a4489cc907a4a7d32a80f4c349a0202ce06d53b78c371c38add3f",
+          "direction": "supports",
+          "author": "Maneiro",
+          "year": "2015",
+          "locator": {
+            "fr": "Serological factors · ¶ 1",
+            "en": "Serological factors · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Absence du facteur étudié",
+            "en": "Factor absent"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "ASAS20 · rapport de cotes de 2,53 (IC à 95 % de 2,00 à 3,21) · I² = 0,0 %",
+            "en": "ASAS20 · odds ratio 2.53 (95% CI 2.00 to 3.21) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "e579a6556d128628",
+          "relation": "8d853c52-11c7-4061-bff7-791cb3b27b5e",
+          "revision": "4003ce2e-3ecd-446f-ba1c-dad1a1152763",
+          "source": "12fd162a-26a4-4ee7-b191-1b4d85c97442",
+          "sourceRevision": "adc784d6-38ae-447e-9863-945f252c5906",
+          "pmid": "26509050",
+          "pmcid": "PMC4612701",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1900,
+          "contextKind": "paragraph",
+          "block": "s3c",
+          "position": 1,
+          "column": null,
+          "document": "1f4b2de061afe41b7199e479941a278d6eec838f8151a91b2e6becf1f376480b",
+          "excerpt": "a64c664a7e8a4489cc907a4a7d32a80f4c349a0202ce06d53b78c371c38add3f",
+          "direction": "supports",
+          "author": "Maneiro",
+          "year": "2015",
+          "locator": {
+            "fr": "Serological factors · ¶ 1",
+            "en": "Serological factors · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Absence du facteur étudié",
+            "en": "Factor absent"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "ASAS40 · rapport de cotes de 2,03 (IC à 95 % de 1,49 à 2,76) · I² = 27,6 %",
+            "en": "ASAS40 · odds ratio 2.03 (95% CI 1.49 to 2.76) · I² = 27.6%"
+          },
+          "i2": 27.6
+        }
+      ]
+    },
+    {
+      "slug": "hla-b27-positivity",
+      "entity": "c3900c74-5a33-4268-9c4c-8e5bc75429a9",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et HLA-B27 positif — quelle association avec la réponse aux anti-TNF ?",
+        "en": "Ankylosing spondylitis and positive HLA-B27 — what association was seen with TNF inhibitor response?"
+      },
+      "answer": {
+        "fr": "ASAS20 — écart incertain. ASAS40 — fréquence supérieure.",
+        "en": "ASAS20 — uncertain difference. ASAS40 — higher frequency."
+      },
+      "limits": {
+        "fr": "Associations pronostiques sous traitement. Elles ne prédisent pas la réponse individuelle et ne comparent pas deux traitements.",
+        "en": "Prognostic associations on treatment. These cannot predict individual response or compare treatments."
+      },
+      "alerts": [
+        {
+          "fr": "Associations pronostiques sous traitement. Elles ne prédisent pas la réponse individuelle et ne comparent pas deux traitements. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Prognostic associations on treatment. These cannot predict individual response or compare treatments. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8b266d140faa30f7",
+          "relation": "f25b6447-37e7-4940-a4cb-925db0cb32c2",
+          "revision": "bd4c34c8-f74c-479f-91f7-0b43703de894",
+          "source": "12fd162a-26a4-4ee7-b191-1b4d85c97442",
+          "sourceRevision": "adc784d6-38ae-447e-9863-945f252c5906",
+          "pmid": "26509050",
+          "pmcid": "PMC4612701",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1040,
+          "contextKind": "paragraph",
+          "block": "s3d",
+          "position": 1,
+          "column": null,
+          "document": "1f4b2de061afe41b7199e479941a278d6eec838f8151a91b2e6becf1f376480b",
+          "excerpt": "1e1fef353fc92ea12e7aa25b8a1ca28b55dccdb534b5f41ca7794c0b30e570b8",
+          "direction": "neutral",
+          "author": "Maneiro",
+          "year": "2015",
+          "locator": {
+            "fr": "Genetic factors · ¶ 1",
+            "en": "Genetic factors · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Absence du facteur étudié",
+            "en": "Factor absent"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "ASAS20 · rapport de cotes de 2,81 (IC à 95 % de 0,95 à 7,16) · I² = 81,5 %",
+            "en": "ASAS20 · odds ratio 2.81 (95% CI 0.95 to 7.16) · I² = 81.5%"
+          },
+          "i2": 81.5
+        },
+        {
+          "claim": "cdecd7129625018a",
+          "relation": "c745d788-9fdb-473a-b3d5-50916bfa146f",
+          "revision": "6c0467a4-1f27-4939-888e-78af808bba33",
+          "source": "12fd162a-26a4-4ee7-b191-1b4d85c97442",
+          "sourceRevision": "adc784d6-38ae-447e-9863-945f252c5906",
+          "pmid": "26509050",
+          "pmcid": "PMC4612701",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1040,
+          "contextKind": "paragraph",
+          "block": "s3d",
+          "position": 1,
+          "column": null,
+          "document": "1f4b2de061afe41b7199e479941a278d6eec838f8151a91b2e6becf1f376480b",
+          "excerpt": "1e1fef353fc92ea12e7aa25b8a1ca28b55dccdb534b5f41ca7794c0b30e570b8",
+          "direction": "supports",
+          "author": "Maneiro",
+          "year": "2015",
+          "locator": {
+            "fr": "Genetic factors · ¶ 1",
+            "en": "Genetic factors · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Absence du facteur étudié",
+            "en": "Factor absent"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "ASAS40 · rapport de cotes de 1,83 (IC à 95 % de 1,39 à 2,42) · I² = 0,0 %",
+            "en": "ASAS40 · odds ratio 1.83 (95% CI 1.39 to 2.42) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "il-17-inhibitors",
+      "entity": "83fca9ba-1de1-478e-8712-7c53d06d1ad4",
+      "question": {
+        "fr": "Spondyloarthrite axiale et inhibiteurs de l’IL-17 — comment évolue le travail selon le WPAI ?",
+        "en": "Axial spondyloarthritis and IL-17 inhibitors — how did WPAI work measures change?"
+      },
+      "answer": {
+        "fr": "Retentissement global — estimation plus basse. Absentéisme — écart incertain.",
+        "en": "Overall impairment — lower estimate. Absenteeism — uncertain difference."
+      },
+      "limits": {
+        "fr": "Variation standardisée par classe. Les méthodes ne précisent pas si le calcul est interne au bras ou relatif au placebo. Aucun classement.",
+        "en": "Standardised change by class. Methods do not specify within-arm versus placebo change. No ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Variation standardisée par classe. Les méthodes ne précisent pas si le calcul est interne au bras ou relatif au placebo. Aucun classement.",
+          "en": "Standardised change by class. Methods do not specify within-arm versus placebo change. No ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "857fdfa233a045a5",
+          "relation": "a99fe5a1-50d0-47d6-a753-906fb82a7030",
+          "revision": "6fde2852-9c9c-4385-8d19-7be738020aa9",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "anchorOrigin": "snapshot",
+          "block": "s3-2-1",
+          "position": 3,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "473a868c6f0c8abe802e3bbfe7dd6f8e3fdfa3c2ac0166d34cc2ab60a6edad2d",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Overall work impairment · ¶ 3",
+            "en": "Overall work impairment · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Référence non explicitée",
+            "en": "Reference unclear"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12–16 weeks"
+          },
+          "finding": {
+            "fr": "Retentissement global · différence moyenne standardisée de −0,9 (IC à 95 % de −1,1 à −0,8) · I² non vérifié pour cette estimation",
+            "en": "Overall impairment · standardised mean difference −0.9 (95% CI −1.1 to −0.8) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f96eaf697110017b",
+          "relation": "3ef9cdbc-f4a6-4b26-9247-60c087a25395",
+          "revision": "f1e4fcd4-24ac-4186-be07-4411dfd95def",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "anchorOrigin": "snapshot",
+          "block": "s3-2-2",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "6997e107054fcb95f02797dc87ed67e3de5391edb311929a354a6b34e627cfca",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Absenteeism · ¶ 2",
+            "en": "Absenteeism · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Référence non explicitée",
+            "en": "Reference unclear"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12–16 weeks"
+          },
+          "finding": {
+            "fr": "Absentéisme · différence moyenne standardisée de −0,1 (IC à 95 % de −0,2 à 0,02) · I² non vérifié pour cette estimation",
+            "en": "Absenteeism · standardised mean difference −0.1 (95% CI −0.2 to 0.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tnf-inhibitors",
+      "entity": "5a23a76b-57ec-43e0-b1cf-d0984903e04d",
+      "question": {
+        "fr": "Spondyloarthrite axiale et anti-TNF — comment évolue le travail selon le WPAI ?",
+        "en": "Axial spondyloarthritis and TNF inhibitors — how did WPAI work measures change?"
+      },
+      "answer": {
+        "fr": "Retentissement global — estimation plus basse. Présentéisme — estimation plus basse.",
+        "en": "Overall impairment — lower estimate. Presenteeism — lower estimate."
+      },
+      "limits": {
+        "fr": "Variation standardisée par classe. Les méthodes ne précisent pas si le calcul est interne au bras ou relatif au placebo. Aucun classement.",
+        "en": "Standardised change by class. Methods do not specify within-arm versus placebo change. No ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Variation standardisée par classe. Les méthodes ne précisent pas si le calcul est interne au bras ou relatif au placebo. Aucun classement.",
+          "en": "Standardised change by class. Methods do not specify within-arm versus placebo change. No ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4b3e9e516855227d",
+          "relation": "ca88f629-1f66-41d3-8ba2-e667a793d38e",
+          "revision": "80e2b829-b080-4159-b5dc-64812d08767d",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "anchorOrigin": "snapshot",
+          "block": "s3-2-1",
+          "position": 3,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "473a868c6f0c8abe802e3bbfe7dd6f8e3fdfa3c2ac0166d34cc2ab60a6edad2d",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Overall work impairment · ¶ 3",
+            "en": "Overall work impairment · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Référence non explicitée",
+            "en": "Reference unclear"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12–16 weeks"
+          },
+          "finding": {
+            "fr": "Retentissement global · différence moyenne standardisée de −0,8 (IC à 95 % de −1,0 à −0,6) · I² non vérifié pour cette estimation",
+            "en": "Overall impairment · standardised mean difference −0.8 (95% CI −1.0 to −0.6) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "30c1aea46be16082",
+          "relation": "d307eba7-3b27-44c9-aef7-1d5e908ef459",
+          "revision": "fd3085bd-0455-415e-86cf-7b09b219ec86",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "anchorOrigin": "snapshot",
+          "block": "s3-2-3",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "24ce9b53cf8f6887d4610f5d1ecd32218025740e772e8e0f3487d19fbb3386a4",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Presenteeism · ¶ 2",
+            "en": "Presenteeism · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Référence non explicitée",
+            "en": "Reference unclear"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12–16 weeks"
+          },
+          "finding": {
+            "fr": "Présentéisme · différence moyenne standardisée de −0,9 (IC à 95 % de −1,3 à −0,6) · I² non vérifié pour cette estimation",
+            "en": "Presenteeism · standardised mean difference −0.9 (95% CI −1.3 to −0.6) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "etanercept",
+      "entity": "46d40ab0-3c4d-40b5-9a74-b389b5dc0782",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — que montrent les essais de l’étanercept contre sulfasalazine ?",
+        "en": "Ankylosing spondylitis — how did etanercept compare with sulfasalazine?"
+      },
+      "answer": {
+        "fr": "CRP — estimation plus basse. Schober — estimation plus haute.",
+        "en": "CRP — lower estimate. Schober — higher estimate."
+      },
+      "limits": {
+        "fr": "Durées courtes, essais hétérogènes. Une hausse du test de Schober indique une flexion accrue. Unités à vérifier.",
+        "en": "Short and heterogeneous trials. Higher Schober values indicate greater flexion. Units need checking."
+      },
+      "alerts": [
+        {
+          "fr": "Durées courtes, essais hétérogènes. Une hausse du test de Schober indique une flexion accrue. Unités à vérifier. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Short and heterogeneous trials. Higher Schober values indicate greater flexion. Units need checking. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "da5d8132749d37b3",
+          "relation": "4e9de97e-49b8-4a43-aa66-aeeb53c17a98",
+          "revision": "6131b687-c7a1-4aba-810b-8ee25b808b6d",
+          "source": "d1a0bbfc-8bb0-4456-87de-2a9dbbd3a8cd",
+          "sourceRevision": "36f8e531-f3ac-4e94-bc35-6d2ba053ac2b",
+          "pmid": "25289064",
+          "pmcid": "PMC4186333",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "tIII-etm-08-05-1585",
+          "position": 3,
+          "column": null,
+          "document": "0001c00e96ba0dfbf53fd318d2f7a0cc61c8ad6a1589f8b99a0f2c9c66134f3a",
+          "excerpt": "b40bded3314912a3f8debaea710d1cf64bd7fb13eadf993055ecc78c2e7234cd",
+          "direction": "neutral",
+          "author": "LIU",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau III · ligne 3",
+            "en": "Table III · row 3"
+          },
+          "comparator": {
+            "fr": "Sulfasalazine",
+            "en": "Sulfasalazine"
+          },
+          "timeframe": {
+            "fr": "6 à 16 semaines",
+            "en": "6–16 weeks"
+          },
+          "finding": {
+            "fr": "CRP · différence moyenne de −8,01 (IC à 95 % de −11,73 à −4,29) · I² = 73 %",
+            "en": "CRP · mean difference −8.01 (95% CI −11.73 to −4.29) · I² = 73%"
+          },
+          "i2": 73
+        },
+        {
+          "claim": "3f48f84af89743e7",
+          "relation": "514df846-d410-4a2d-b0a6-6470d36531f2",
+          "revision": "5deadc86-82c7-4534-b32c-604af24700ec",
+          "source": "d1a0bbfc-8bb0-4456-87de-2a9dbbd3a8cd",
+          "sourceRevision": "36f8e531-f3ac-4e94-bc35-6d2ba053ac2b",
+          "pmid": "25289064",
+          "pmcid": "PMC4186333",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 54,
+          "contextKind": "row",
+          "block": "tIII-etm-08-05-1585",
+          "position": 2,
+          "column": null,
+          "document": "0001c00e96ba0dfbf53fd318d2f7a0cc61c8ad6a1589f8b99a0f2c9c66134f3a",
+          "excerpt": "41b6e4b43dac0f57dbc7ef1d87212170b23bced7cf8971f486a59ca0408b9537",
+          "direction": "neutral",
+          "author": "LIU",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau III · ligne 2",
+            "en": "Table III · row 2"
+          },
+          "comparator": {
+            "fr": "Sulfasalazine",
+            "en": "Sulfasalazine"
+          },
+          "timeframe": {
+            "fr": "6 à 16 semaines",
+            "en": "6–16 weeks"
+          },
+          "finding": {
+            "fr": "Schober · différence moyenne de 0,86 (IC à 95 % de 0,20 à 1,52) · I² = 74 %",
+            "en": "Schober · mean difference 0.86 (95% CI 0.20 to 1.52) · I² = 74%"
+          },
+          "i2": 74
+        }
+      ]
+    }
+  ]
+}

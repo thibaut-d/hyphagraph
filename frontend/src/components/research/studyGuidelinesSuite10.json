@@ -1,0 +1,42 @@
+{
+  "compilationSha256": "26632cd669265f2de703229ebc84e3fe4eda28054c3eb3b5e7b9b2ca120b61c3",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "anxiety",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Le NICE traite de l’accompagnement des symptômes, sans quantifier cet effet psychologique.",
+        "en": "NICE addresses symptom management without quantifying this psychological outcome."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "cognitive-behavioural-therapy",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Le NICE traite de l’accompagnement des symptômes, sans quantifier cet effet psychologique.",
+        "en": "NICE addresses symptom management without quantifying this psychological outcome."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

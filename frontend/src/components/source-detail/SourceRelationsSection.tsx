@@ -1,3 +1,4 @@
+import { assertionText, recordedText, type ReadingTrail } from "../research/readingTrail";
 import { useEffect, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -23,23 +24,36 @@ import EditIcon from "@mui/icons-material/Edit";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import type { RelationRead } from "../../types/relation";
+import { sourceRelationKind } from "./sourceRelationKind";
+import { SourceParticipants } from "./SourceParticipants";
+
+// Only indexed guidance uses the documented "locator — statement" format.
+function guidanceLocator(relation: RelationRead) {
+  if (relation.kind !== "other" || !recordedText(relation.scope?.guidance_key)) return;
+  const text = assertionText(relation);
+  if (!text) return;
+  const split = text.indexOf(" — ");
+  if (split > 0) return text.slice(0, split);
+}
 
 interface SourceRelationsSectionProps {
   relations: RelationRead[];
   relationsError: string | null;
+  trail?: ReadingTrail;
   highlightedRelationId?: string | null;
-  onDeleteRelation: (relation: RelationRead) => void;
+  onDeleteRelation?: (relation: RelationRead) => void;
 }
 
 export function SourceRelationsSection({
   relations,
   relationsError,
   highlightedRelationId,
+  trail,
   onDeleteRelation,
 }: SourceRelationsSectionProps) {
   const { t } = useTranslation();
+  const unknownKind = t("sources.unknown_relation_kind", "Uncategorized");
   const [directionFilter, setDirectionFilter] = useState<"all" | "supports" | "contradicts" | "other">("all");
-  const [expandedKinds, setExpandedKinds] = useState<string[]>([]);
   const hasRelations = relations.length > 0;
   const highlightedRelation = highlightedRelationId
     ? relations.find((relation) => relation.id === highlightedRelationId) ?? null
@@ -57,11 +71,6 @@ export function SourceRelationsSection({
     return notes.en || Object.values(notes)[0] || null;
   };
 
-  const formatRoleTypeLabel = (roleType: string) =>
-    roleType
-      .split(/[_-]+/)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ");
 
   const getDirectionBucket = (relation: RelationRead): "supports" | "contradicts" | "other" => {
     if (relation.direction === "supports") {
@@ -81,7 +90,7 @@ export function SourceRelationsSection({
   );
 
   const groupedRelations = filteredRelations.reduce<Record<string, RelationRead[]>>((groups, relation) => {
-    const key = relation.kind || t("sources.unknown_relation_kind", "Uncategorized");
+    const key = relation.kind || unknownKind;
     if (!groups[key]) {
       groups[key] = [];
     }
@@ -90,6 +99,9 @@ export function SourceRelationsSection({
   }, {});
 
   const orderedKinds = Object.keys(groupedRelations).sort((a, b) => a.localeCompare(b));
+  // The parent anchors a requested row on mount. A collapsed first frame
+  // would clamp the scroll position to the height of the closed groups.
+  const [expandedKinds, setExpandedKinds] = useState(orderedKinds);
 
   useEffect(() => {
     if (relations.length === 0) {
@@ -98,7 +110,7 @@ export function SourceRelationsSection({
     }
 
     const availableKinds = Array.from(
-      new Set(relations.map((relation) => relation.kind || t("sources.unknown_relation_kind", "Uncategorized"))),
+      new Set(relations.map((relation) => relation.kind || unknownKind)),
     );
 
     setExpandedKinds((current) => {
@@ -109,15 +121,14 @@ export function SourceRelationsSection({
       const next = current.filter((kind) => availableKinds.includes(kind));
       return next.length > 0 ? next : availableKinds;
     });
-  }, [relations, t]);
+  }, [relations, unknownKind]);
 
   useEffect(() => {
     if (!highlightedRelation) {
       return;
     }
 
-    const highlightedKind =
-      highlightedRelation.kind || t("sources.unknown_relation_kind", "Uncategorized");
+    const highlightedKind = highlightedRelation.kind || unknownKind;
 
     setExpandedKinds((current) =>
       current.includes(highlightedKind) ? current : [...current, highlightedKind],
@@ -125,7 +136,7 @@ export function SourceRelationsSection({
 
     const highlightedDirection = getDirectionBucket(highlightedRelation);
     setDirectionFilter((current) => (current === "all" || current === highlightedDirection ? current : "all"));
-  }, [highlightedRelation, t]);
+  }, [highlightedRelation, unknownKind]);
 
   const toggleGroup = (kind: string) => {
     setExpandedKinds((current) =>
@@ -155,8 +166,8 @@ export function SourceRelationsSection({
           {t(
             "sources.highlighted_relation",
             {
-              defaultValue: "Highlighted evidence target: {{kind}}",
-              kind: highlightedRelation.kind || highlightedRelation.id,
+              defaultValue: "Your selection · {{kind}}",
+              kind: guidanceLocator(highlightedRelation) || sourceRelationKind(highlightedRelation.kind, t) || unknownKind,
             },
           )}
         </Alert>
@@ -231,7 +242,7 @@ export function SourceRelationsSection({
                 >
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1, width: "100%" }}>
-                      <Typography sx={{ fontWeight: 600 }}>{kind}</Typography>
+                      <Typography sx={{ fontWeight: 600 }}>{sourceRelationKind(kind, t)}</Typography>
                       <Chip label={`${relationsInGroup.length}`} size="small" color="primary" />
                       {supportsInGroup > 0 && <Chip label={`${supportsInGroup} ${t("evidence.supports", "Supports")}`} size="small" color="success" />}
                       {contradictsInGroup > 0 && <Chip label={`${contradictsInGroup} ${t("evidence.contradicts", "Contradicts")}`} size="small" color="error" />}
@@ -242,7 +253,12 @@ export function SourceRelationsSection({
                     <List sx={{ pt: 0 }}>
                       {relationsInGroup.map((relation) => {
                         const isHighlighted = relation.id === highlightedRelationId;
-                        const resolvedNotes = resolveNotes(relation.notes);
+                        const locator = guidanceLocator(relation);
+                        const notes = resolveNotes(relation.notes);
+                        const prefix = locator && locator + " — ";
+                        const resolvedNotes = prefix && notes?.startsWith(prefix)
+                          ? notes.slice(prefix.length)
+                          : notes;
 
                         return (
                           <ListItem
@@ -262,7 +278,7 @@ export function SourceRelationsSection({
                               mb: 1,
                               bgcolor: isHighlighted ? "action.selected" : "background.default",
                             }}
-                            secondaryAction={
+                            secondaryAction={onDeleteRelation &&
                               <Box sx={{ display: "flex", gap: 0.5 }}>
                                 <IconButton
                                   component={RouterLink}
@@ -291,18 +307,21 @@ export function SourceRelationsSection({
                                   <Link
                                     component={RouterLink}
                                     to={`/relations/${relation.id}`}
+                                    state={trail ? { reading: { ...trail, focusId: relation.id } } : undefined}
                                     underline="hover"
                                     color="inherit"
-                                    sx={{ fontWeight: 500 }}
+                                    sx={{ fontWeight: locator ? 700 : 500, overflowWrap: "anywhere" }}
                                   >
-                                    {relation.kind}
+                                    {locator || sourceRelationKind(relation.kind, t) || unknownKind}
                                   </Link>
-                                  <Chip
-                                    label={relation.direction}
-                                    size="small"
-                                    color={relation.direction === "supports" ? "success" : relation.direction === "contradicts" ? "error" : "default"}
-                                    sx={{ fontSize: "0.7rem" }}
-                                  />
+                                  {relation.direction && (
+                                    <Chip
+                                      label={relation.direction}
+                                      size="small"
+                                      color={relation.direction === "supports" ? "success" : relation.direction === "contradicts" ? "error" : "default"}
+                                      sx={{ fontSize: "0.7rem" }}
+                                    />
+                                  )}
                                 </Box>
                               }
                               secondary={
@@ -315,7 +334,7 @@ export function SourceRelationsSection({
                                         color="primary.main"
                                         sx={{ display: "block", mb: 0.5, fontWeight: 600 }}
                                       >
-                                        {t("sources.highlighted_relation_row", "Requested from evidence trace")}
+                                        {t("sources.highlighted_relation_row", "Your selection")}
                                       </Typography>
                                       {resolvedNotes && (
                                         <Typography
@@ -324,31 +343,13 @@ export function SourceRelationsSection({
                                           color="text.primary"
                                           sx={{ display: "block", mb: 0.75 }}
                                         >
-                                          {resolvedNotes}
+                                          {!locator && <strong>{t("evidence.table.notes", "Notes")} · </strong>}
+                                          <span>{resolvedNotes}</span>
                                         </Typography>
                                       )}
                                     </>
                                   )}
-                                  <Box component="span" sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                                    {relation.roles.map((role, index) => {
-                                      const entityLabel = role.entity_slug || role.entity_id;
-
-                                      return (
-                                        <Box
-                                          key={index}
-                                          component="span"
-                                          sx={{ display: "inline-flex", alignItems: "baseline", gap: 0.5 }}
-                                        >
-                                          <Link component={RouterLink} to={`/entities/${role.entity_slug || role.entity_id}`}>
-                                            {entityLabel}
-                                          </Link>
-                                          <Typography component="span" variant="caption" color="text.secondary">
-                                            ({formatRoleTypeLabel(role.role_type)})
-                                          </Typography>
-                                        </Box>
-                                      );
-                                    })}
-                                  </Box>
+                                  <SourceParticipants roles={relation.roles} />
                                 </>
                               }
                             />

@@ -1,0 +1,143 @@
+[
+  {
+    "pmcid": "PMC9364130",
+    "sha256": "df6a17ca6e54542e9e02a23f8dd53dc940b9b1898f723ebda130660d64066acf",
+    "scale": "VAS",
+    "definitions": [
+      {
+        "location": "p5",
+        "offset": 521,
+        "quote": "range, 0-10",
+        "low": 0,
+        "high": 10
+      },
+      {
+        "location": "zoi220727t1:table-wrap-foot",
+        "offset": 179,
+        "quote": "range from 1 to 10",
+        "low": 1,
+        "high": 10
+      },
+      {
+        "location": "zoi220727t2:table-wrap-foot",
+        "offset": 425,
+        "quote": "scale of 1 to 10",
+        "low": 1,
+        "high": 10
+      }
+    ],
+    "review_required": [
+      {
+        "table": "zoi220727t2",
+        "row": 12,
+        "column": 2,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 12,
+        "column": 3,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 13,
+        "column": 2,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 13,
+        "column": 3,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 14,
+        "column": 2,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 14,
+        "column": 3,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 15,
+        "column": 2,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 15,
+        "column": 3,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 16,
+        "column": 2,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 16,
+        "column": 3,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 17,
+        "column": 2,
+        "outside": [
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 17,
+        "column": 3,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 18,
+        "column": 2,
+        "outside": [
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 18,
+        "column": 3,
+        "outside": []
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 19,
+        "column": 2,
+        "outside": [
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "table": "zoi220727t2",
+        "row": 19,
+        "column": 3,
+        "outside": []
+      }
+    ]
+  }
+]

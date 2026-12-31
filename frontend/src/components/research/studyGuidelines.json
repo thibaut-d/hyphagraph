@@ -1,0 +1,114 @@
+{
+  "compilationSha256": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "fibromyalgia",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+      "locator": "p. 30 · § 2.9.4 · R.106",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS juge les résultats sur la douleur contradictoires. Faute d’études de qualité décrivant suffisamment les séances et la formation des intervenants, elle ne peut recommander l’acupuncture dans la fibromyalgie.",
+        "en": "HAS finds conflicting results for pain. Without high-quality studies adequately describing sessions and practitioner training, it cannot recommend acupuncture for fibromyalgia."
+      },
+      "limits": {
+        "fr": "La HAS ne chiffre pas séparément l’effet en fin de traitement et au dernier suivi. Les moyennes des deux revues ne suffisent pas à établir un bénéfice durable.",
+        "en": "HAS gives no separate estimates at treatment end and last follow-up. The two reviews’ averages do not establish lasting benefit."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "pain",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+      "locator": "p. 29 · § 2.9.2 · R.99",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS estime que la stimulation magnétique transcrânienne répétée du cortex moteur peut être envisagée pour ses effets à court et moyen terme sur la douleur et la qualité de vie. Les séances en établissement nécessitent une équipe formée et dédiée.",
+        "en": "HAS considers repetitive transcranial magnetic stimulation of the motor cortex an option for short- and medium-term effects on pain and quality of life. Delivery in a healthcare facility requires dedicated, trained staff."
+      },
+      "limits": {
+        "fr": "Dans la revue de Kim, l’effet sur la douleur reste incertain quand on compare la stimulation du cortex moteur primaire à une stimulation simulée. La recommandation ne compare pas les sites entre eux.",
+        "en": "In Kim’s review, the pain benefit of primary motor cortex stimulation over sham remains uncertain. This recommendation does not compare stimulation sites."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "endometriosis",
+      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
+      "edition": "2022",
+      "title": "ESHRE Guideline: Endometriosis",
+      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
+      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "scope": "context",
+      "statement": {
+        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
+        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+      },
+      "limits": {
+        "fr": "La discussion évoque notamment les huiles de poisson sur la base de peu d’études. Le guide ne tranche pas entre une prise de compléments de 60 jours ou moins et une prise plus longue.",
+        "en": "The discussion mentions fish oils on the basis of few studies. The guideline does not compare supplementation lasting up to 60 days with longer courses."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "irritable-bowel-syndrome",
+      "source": "British Society of Gastroenterology (BSG)",
+      "edition": "2021",
+      "title": "British Society of Gastroenterology guidelines on the management of irritable bowel syndrome",
+      "url": "https://gut.bmj.com/content/70/7/1214",
+      "locator": "Gut 70 · Executive summary of recommendations · First-line treatments · Probiotics",
+      "scope": "direct",
+      "statement": {
+        "fr": "Selon la BSG, les probiotiques pris dans leur ensemble pourraient soulager la douleur abdominale du syndrome de l’intestin irritable. La recommandation est faible et le niveau de preuve très faible.",
+        "en": "The BSG considers that probiotics as a group may relieve abdominal pain in irritable bowel syndrome. The recommendation is weak and the evidence is of very low quality."
+      },
+      "limits": {
+        "fr": "La BSG ne privilégie aucune espèce ni souche. Les 12 semaines évoquées sont une limite proposée pour un essai, avec arrêt en l’absence d’amélioration. Elles ne garantissent pas un effet face au placebo.",
+        "en": "The BSG cannot single out a species or strain. It suggests a trial of up to 12 weeks with discontinuation if symptoms do not improve. This does not guarantee benefit over placebo."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "ankylosing-spondylitis",
+      "source": "ASAS–EULAR",
+      "edition": "2022",
+      "title": "ASAS-EULAR recommendations for the management of axial spondyloarthritis: 2022 update",
+      "url": "https://doi.org/10.1136/ard-2022-223296",
+      "locator": "Ann Rheum Dis 82 (2023) · Recommendation 4 · Exercise and physiotherapy",
+      "scope": "context",
+      "statement": {
+        "fr": "Dans la spondyloarthrite axiale, ASAS et EULAR encouragent l’exercice régulier et proposent d’envisager la kinésithérapie. Le commentaire décrit un avantage général des exercices supervisés sur ceux à domicile.",
+        "en": "For axial spondyloarthritis, ASAS and EULAR encourage regular exercise and suggest considering physiotherapy. The commentary describes a general advantage of supervised over home exercise."
+      },
+      "limits": {
+        "fr": "Ce constat général ne garantit pas une baisse du score BASDAI dans la spondylarthrite ankylosante. Pour ce score, la comparaison de Gravaldi avec les exercices à domicile reste incertaine.",
+        "en": "This general finding does not establish a lower BASDAI score in ankylosing spondylitis. Gravaldi’s comparison with home exercise remains inconclusive for that score."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "chronic-low-back-pain",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La fiche de 2019 précède la rétractation en 2024 de l’essai de Monticone inclus dans les deux revues. Elle ne permet pas de valider leurs estimations ni d’évaluer la TCC seule.",
+        "en": "The 2019 guidance predates the 2024 retraction of the Monticone trial included in both reviews. It cannot validate their estimates or establish the effect of CBT alone."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

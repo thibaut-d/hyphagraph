@@ -8,6 +8,9 @@ import {
   Box,
   Button,
   TextField,
+  Radio,
+  RadioGroup,
+  FormControlLabel,
   Alert,
   Divider,
   Dialog,
@@ -28,6 +31,62 @@ import { useAuthContext } from "../auth/AuthContext";
 import { useNotification } from "../notifications/NotificationContext";
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import { PageHeader, SectionCard } from "../components/ui";
+import { readHomeReading, saveHomeReading, type HomeReading } from "../components/research/homeReading";
+
+function HomeReadingSetting({ userId }: { userId: string }) {
+  const { t } = useTranslation();
+  const [reading, setReading] = useState<{
+    mode: HomeReading | null;
+    status: "loaded" | "saved" | "load_error" | "save_error";
+  }>(() => {
+    try {
+      return { mode: readHomeReading(userId), status: "loaded" };
+    } catch {
+      return { mode: null, status: "load_error" };
+    }
+  });
+
+  function choose(mode: HomeReading) {
+    try {
+      saveHomeReading(userId, mode);
+      setReading({ mode, status: "saved" });
+    } catch {
+      setReading({ mode: reading.mode, status: "save_error" });
+    }
+  }
+
+  return (
+    <Box>
+      <Typography id="home-reading-label" variant="h6" component="h2" sx={{ fontWeight: 600 }}>
+        {t("settings.home_reading")}
+      </Typography>
+      <Typography id="home-reading-help" variant="body2" color="text.secondary">
+        {t("settings.home_reading_help")}
+      </Typography>
+      <RadioGroup
+        row
+        aria-labelledby="home-reading-label"
+        aria-describedby="home-reading-help"
+        value={reading.mode ?? ""}
+      >
+        {(["physician", "research"] as const).map((mode) => (
+          <FormControlLabel
+            key={mode}
+            value={mode}
+            label={t("journeys." + mode)}
+            control={<Radio onChange={() => choose(mode)} />}
+          />
+        ))}
+      </RadioGroup>
+      {reading.status === "saved" && (
+        <Typography role="status" variant="body2">{t("settings.home_reading_saved")}</Typography>
+      )}
+      {(reading.status === "load_error" || reading.status === "save_error") && (
+        <Alert severity="error">{t("settings.home_reading_" + reading.status)}</Alert>
+      )}
+    </Box>
+  );
+}
 
 export function SettingsView() {
   const { t } = useTranslation();
@@ -134,6 +193,9 @@ export function SettingsView() {
 
         {/* Error message */}
         {error && <Alert severity="error">{error}</Alert>}
+
+        <HomeReadingSetting key={user.id} userId={user.id} />
+        <Divider />
 
         {/* Email settings */}
         <Box>

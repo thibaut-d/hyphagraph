@@ -1,0 +1,589 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "8ce9d0f1a29ce16250a3d25131559e46fc341aa5ecbe2f85c3181a4900a729e5",
+  "topics": [
+    {
+      "slug": "acupuncture-plus-massage",
+      "entity": "71742961-64c6-40ca-9d21-ab57af551828",
+      "question": {
+        "fr": "Fibromyalgie et association acupuncture-massage — que rapporte la revue ?",
+        "en": "Fibromyalgia and combined acupuncture and massage — what did the review find?"
+      },
+      "answer": {
+        "fr": "La revue rapporte une baisse plus importante des deux scores sous traitement combiné.",
+        "en": "The review reports greater reductions in both scores with combined treatment."
+      },
+      "limits": {
+        "fr": "Les valeurs positives correspondent à une plus forte baisse selon la convention du réseau. Essais surtout chinois.",
+        "en": "Positive estimates mean greater reductions under the network convention. Mostly Chinese trials."
+      },
+      "alerts": [
+        {
+          "fr": "Les valeurs positives correspondent à une plus forte baisse selon la convention du réseau. Essais surtout chinois. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Positive estimates mean greater reductions under the network convention. Mostly Chinese trials. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "df56b8e699081d78",
+          "relation": "58f3a777-e96b-40c7-9604-4352e3e55881",
+          "revision": "d41e3e7b-c5be-4fe6-9953-e02eab0e7920",
+          "source": "17b8c20b-0bd1-490e-aeef-a12858e67691",
+          "sourceRevision": "a2d3c9bc-2e49-42a7-8ba6-216efeb523ee",
+          "pmid": "38268732",
+          "pmcid": "PMC10807275",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2492,
+          "contextKind": "paragraph",
+          "block": "s0004-s2001",
+          "position": 1,
+          "column": null,
+          "document": "c14e67e1a0d368a83baf2009379ebba49e04f6761b423fad8af1a9f4c03a8c97",
+          "excerpt": "3bfb3a3bc75c4377f2b862a7280819069ba83510e0e1a378ffc91b032f7745d6",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2024",
+          "locator": {
+            "fr": "VAS Score · ¶ 1",
+            "en": "VAS Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Baisse de douleur sur 10 · différence moyenne de 2,57 (IC à 95 % de 1,24 à 3,9) · I² non vérifié pour cette estimation",
+            "en": "Pain reduction out of 10 · mean difference 2.57 (95% CI 1.24 to 3.9) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d9189dd515ee79e5",
+          "relation": "1483c1cf-9a52-437a-9556-8398d7f889d8",
+          "revision": "20dfba14-c01f-4ae7-922c-39f1c527ed45",
+          "source": "17b8c20b-0bd1-490e-aeef-a12858e67691",
+          "sourceRevision": "a2d3c9bc-2e49-42a7-8ba6-216efeb523ee",
+          "pmid": "38268732",
+          "pmcid": "PMC10807275",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1250,
+          "contextKind": "paragraph",
+          "block": "s0004-s2002",
+          "position": 1,
+          "column": null,
+          "document": "c14e67e1a0d368a83baf2009379ebba49e04f6761b423fad8af1a9f4c03a8c97",
+          "excerpt": "57803b1a7e33245a580c69e428d365881ee9c6f70369d08e9e1ff26dd0956f35",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2024",
+          "locator": {
+            "fr": "FIQ Score · ¶ 1",
+            "en": "FIQ Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Baisse du score FIQ · différence moyenne de 28,24 (IC à 95 % de 20,43 à 36,05) · I² non vérifié pour cette estimation",
+            "en": "Reduction in FIQ · mean difference 28.24 (95% CI 20.43 to 36.05) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "acupuncture-with-chinese-herbal-medicine",
+      "entity": "51372cb0-8ba1-46e4-8532-8ec7da02c855",
+      "question": {
+        "fr": "Endométriose et acupuncture ajoutée à la phytothérapie chinoise — que rapporte la revue ?",
+        "en": "Endometriosis and acupuncture added to Chinese herbal medicine — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur, points fixes — estimation plus basse. CA-125 — estimation plus basse.",
+        "en": "Pain, fixed points — lower estimate. CA-125 — lower estimate."
+      },
+      "limits": {
+        "fr": "Le résultat douloureux est celui du sous-groupe à points fixes. Le texte global diverge. Le passage nutritionnel ne concerne pas l’acupuncture.",
+        "en": "Pain estimate is for fixed points only. Overall text is inconsistent. The nutrition passage does not address acupuncture."
+      },
+      "alerts": [
+        {
+          "fr": "Le résultat douloureux est celui du sous-groupe à points fixes. Le texte global diverge. Le passage nutritionnel ne concerne pas l’acupuncture.",
+          "en": "Pain estimate is for fixed points only. Overall text is inconsistent. The nutrition passage does not address acupuncture."
+        }
+      ],
+      "results": [
+        {
+          "claim": "78fd886270256fb8",
+          "relation": "1bba5ced-6f0a-42f2-b551-0de5a15cccc5",
+          "revision": "8f61eed6-8fb6-4377-9735-0eb9ec8487f6",
+          "source": "d2cd8228-4628-4078-8795-8fc859969295",
+          "sourceRevision": "4e533c5d-8a70-4adc-b663-b06bb337166e",
+          "pmid": "41179906",
+          "pmcid": "PMC12571871",
+          "anchorOrigin": "snapshot",
+          "block": "sec19",
+          "position": 1,
+          "column": null,
+          "document": "e1c6c56e0213e08eb96319e994aeded5fc13947ad0674f78ab6f027e57c066c1",
+          "excerpt": "191fbff4569c0d0fbd2cc1b8b0f33c3d95e0f22d04a2bf178edf4a62fd9e7939",
+          "direction": "supports",
+          "author": "Xu",
+          "year": "2025",
+          "locator": {
+            "fr": "Variation in pain level · ¶ 1",
+            "en": "Variation in pain level · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise, avec injection dans un essai",
+            "en": "Chinese herbal medicine, with injection in one trial"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Douleur, points fixes · différence moyenne standardisée de −0,69 (IC à 95 % de −0,91 à −0,48) · I² non vérifié pour cette estimation",
+            "en": "Pain, fixed points · standardised mean difference −0.69 (95% CI −0.91 to −0.48) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d72ef1d0820aa8f6",
+          "relation": "93a35d43-558e-4c9a-983c-971e3ee76d2e",
+          "revision": "972e787b-5b5a-4906-b8a9-43d275ba641d",
+          "source": "d2cd8228-4628-4078-8795-8fc859969295",
+          "sourceRevision": "4e533c5d-8a70-4adc-b663-b06bb337166e",
+          "pmid": "41179906",
+          "pmcid": "PMC12571871",
+          "anchorOrigin": "snapshot",
+          "block": "sec22",
+          "position": 1,
+          "column": null,
+          "document": "e1c6c56e0213e08eb96319e994aeded5fc13947ad0674f78ab6f027e57c066c1",
+          "excerpt": "e62db59ea9f81bca050f5b7effd69b4be794c7a6947f8c10e0c83cee55f4f335",
+          "direction": "supports",
+          "author": "Xu",
+          "year": "2025",
+          "locator": {
+            "fr": "Variation in serum CA-125 levels · ¶ 1",
+            "en": "Variation in serum CA-125 levels · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise, avec injection dans un essai",
+            "en": "Chinese herbal medicine, with injection in one trial"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "CA-125 · différence moyenne de −6,51 (IC à 95 % de −8,55 à −4,47) · I² = 72,0 %",
+            "en": "CA-125 · mean difference −6.51 (95% CI −8.55 to −4.47) · I² = 72.0%"
+          },
+          "i2": 72
+        }
+      ]
+    },
+    {
+      "slug": "auricular-acupressure",
+      "entity": "559eead5-4698-4893-ab6c-91c1d3ea7a9f",
+      "question": {
+        "fr": "Lombalgie chronique · acupression auriculaire — que rapporte la revue ?",
+        "en": "Chronic low back pain · auricular acupressure — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur (Fin des essais, 2 à 12 semaines) — estimation plus basse. Douleur (4 semaines) — estimation plus basse.",
+        "en": "Pain (Trial end, 2–12 weeks) — lower estimate. Pain (4 weeks) — lower estimate."
+      },
+      "limits": {
+        "fr": "Les essais à quatre semaines font partie du regroupement global.",
+        "en": "Four-week trials are part of the full analysis."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais à quatre semaines font partie du regroupement global.",
+          "en": "Four-week trials are part of the full analysis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a9b5146ce5c37428",
+          "relation": "c430b4e8-fa38-4f23-8f7a-3e85309c19a8",
+          "revision": "a79abbaf-3157-499c-bdf1-0959d9f6d0fb",
+          "source": "0592ccaa-aa29-4b6a-9645-4e922d8a2502",
+          "sourceRevision": "f30b80de-c55a-4e7a-a9c8-947a85dfce5f",
+          "pmid": "28804504",
+          "pmcid": "PMC5539928",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.5.1",
+          "position": 1,
+          "column": null,
+          "document": "9ab8decdd0ed085102ac253957ab0cb41e69b941a0907a8ca998fdef796722a1",
+          "excerpt": "db5eb06c9ddf80241bf6b8f440825181393212b820278d79bc63f5c6833f6c36",
+          "direction": "supports",
+          "author": "Yang",
+          "year": "2017",
+          "locator": {
+            "fr": "3.5.1. The Chronic Back Pain Intensity · ¶ 1",
+            "en": "3.5.1. The Chronic Back Pain Intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou placebo",
+            "en": "Active controls or placebo"
+          },
+          "timeframe": {
+            "fr": "Fin des essais, 2 à 12 semaines",
+            "en": "Trial end, 2–12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur (Fin des essais, 2 à 12 semaines) · différence moyenne standardisée de −0,65 (IC à 95 % de −0,87 à −0,44) · I² non vérifié pour cette estimation",
+            "en": "Pain (Trial end, 2–12 weeks) · standardised mean difference −0.65 (95% CI −0.87 to −0.44) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a9b5146ce5c37428",
+          "relation": "7cefa4df-67e6-4914-87c5-7b4f80ab04a6",
+          "revision": "f40996b3-cd8d-40ac-810e-469d42feb585",
+          "source": "0592ccaa-aa29-4b6a-9645-4e922d8a2502",
+          "sourceRevision": "f30b80de-c55a-4e7a-a9c8-947a85dfce5f",
+          "pmid": "28804504",
+          "pmcid": "PMC5539928",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.5.1",
+          "position": 2,
+          "column": null,
+          "document": "9ab8decdd0ed085102ac253957ab0cb41e69b941a0907a8ca998fdef796722a1",
+          "excerpt": "bf0a513ab32209e38aaccbeeb5e193a716f121dc3290a54dd431b1a02b72ce92",
+          "direction": "supports",
+          "author": "Yang",
+          "year": "2017",
+          "locator": {
+            "fr": "3.5.1. The Chronic Back Pain Intensity · ¶ 2",
+            "en": "3.5.1. The Chronic Back Pain Intensity · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Acupression simulée ou témoin actif",
+            "en": "Sham acupressure or active control"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur (4 semaines) · différence moyenne standardisée de −0,78 (IC à 95 % de −1,22 à −0,33) · I² = 61,0 %",
+            "en": "Pain (4 weeks) · standardised mean difference −0.78 (95% CI −1.22 to −0.33) · I² = 61.0%"
+          },
+          "i2": 61
+        }
+      ]
+    },
+    {
+      "slug": "interferential-current-therapy",
+      "entity": "836e7030-6b4e-41e5-bd26-a50864fd5c67",
+      "question": {
+        "fr": "Lombalgie chronique · courants interférentiels — que rapporte la revue ?",
+        "en": "Chronic low back pain · interferential current therapy — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur sur 10 — estimation plus basse. Incapacité ODI sur 100 — écart incertain.",
+        "en": "Pain out of 10 — lower estimate. ODI disability out of 100 — uncertain difference."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "18917dc25ac23072",
+          "relation": "a5cfd42c-b5c7-41ae-b2c3-e8ab3ba061ce",
+          "revision": "8ed282b8-9259-49fa-b771-b7cd452d7c26",
+          "source": "d815680a-43c4-40ee-ab00-a20170e015be",
+          "sourceRevision": "4cad8dbe-82e0-4cd6-b65b-972fdfd905fb",
+          "pmid": "42662494",
+          "pmcid": "PMC13520964",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1833,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 2,
+          "column": null,
+          "document": "7ad56ff7c603e03301d2b8d11ffb6c17c0aefdbb9c9ce690d0f49521d5031551",
+          "excerpt": "08059227ff84db69b842c0b448ecf15f03604b8857fc5c83594d95632a29203f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Results of the Network Meta-Analysis · ¶ 2",
+            "en": "Results of the Network Meta-Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Soins habituels ou simulation",
+            "en": "Usual care or sham"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −1,09 (intervalle de crédibilité à 95 % de −1,78 à −0,41) · I² non vérifié pour cette estimation",
+            "en": "Pain out of 10 · mean difference −1.09 (95% CrI −1.78 to −0.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "3eb158bec0c4033e",
+          "relation": "efba458f-93a9-45c3-ae7d-15b8c77e5f76",
+          "revision": "70505787-70c8-4bd4-a5cc-e79d9411e32e",
+          "source": "d815680a-43c4-40ee-ab00-a20170e015be",
+          "sourceRevision": "4cad8dbe-82e0-4cd6-b65b-972fdfd905fb",
+          "pmid": "42662494",
+          "pmcid": "PMC13520964",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 14932,
+          "contextKind": "paragraph",
+          "block": "s0006",
+          "position": 2,
+          "column": null,
+          "document": "7ad56ff7c603e03301d2b8d11ffb6c17c0aefdbb9c9ce690d0f49521d5031551",
+          "excerpt": "c2c36b28372b96de5d54ee846f4648c50ce5346426fc54589abd1a9d723d88f9",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Conclusion · ¶ 2",
+            "en": "Conclusion · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Stimulation magnétique périphérique et transcrânienne",
+            "en": "Peripheral and transcranial magnetic stimulation"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Incapacité ODI sur 100 · différence moyenne de −10,98 (intervalle de crédibilité à 95 % de −37,25 à 15,65) · I² non vérifié pour cette estimation",
+            "en": "ODI disability out of 100 · mean difference −10.98 (95% CrI −37.25 to 15.65) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "chronic-neck-pain",
+      "entity": "75a37a59-7f9a-4ea7-a9c5-d4831e78d24d",
+      "question": {
+        "fr": "Cervicalgie chronique et acupuncture dans une revue des cervicalgies et lombalgies — que rapporte la revue ?",
+        "en": "Acupuncture for chronic neck pain in a review of neck and low back pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur cervicale sur 10 cm (Au plus une semaine après traitement) — estimation plus basse. Douleur cervicale sur 10 cm (Un mois après traitement) — estimation plus basse.",
+        "en": "Neck pain on a 10 cm scale (Within one week of treatment) — lower estimate. Neck pain on a 10 cm scale (One month after treatment) — lower estimate."
+      },
+      "limits": {
+        "fr": "Ces deux résultats concernent le cou. Le passage HAS sur la TCC dans la lombalgie ne s’applique pas à la cervicalgie.",
+        "en": "Both estimates concern neck pain. The HAS passage on CBT for low back pain does not apply to neck pain."
+      },
+      "alerts": [
+        {
+          "fr": "Ces deux résultats concernent le cou. Le passage HAS sur la TCC dans la lombalgie ne s’applique pas à la cervicalgie. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Both estimates concern neck pain. The HAS passage on CBT for low back pain does not apply to neck pain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "70d2fa5cbf36ed47",
+          "relation": "3d42ab36-dd2c-4a5f-9562-66df333c8cc4",
+          "revision": "3e9ead82-0022-4f3f-9c88-6256b521dfe3",
+          "source": "914b968f-01ee-4fb7-904b-dbfdc24f5f17",
+          "sourceRevision": "2e0b8ec7-be19-4c4f-a599-4cfc67ff9bbf",
+          "pmid": "25710765",
+          "pmcid": "PMC4339195",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 808,
+          "contextKind": "paragraph",
+          "block": "sec003",
+          "position": 1,
+          "column": null,
+          "document": "f635c669cd4db82345ea1dd1a0634d066becce67724885f2d8837c30d671c0c0",
+          "excerpt": "519d6e7805a9869670b30cf8b9e65214a6f45492625145f548118ad2145b6f7a",
+          "direction": "supports",
+          "author": "Yuan",
+          "year": "2015",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Au plus une semaine après traitement",
+            "en": "Within one week of treatment"
+          },
+          "finding": {
+            "fr": "Douleur cervicale sur 10 cm (Au plus une semaine après traitement) · différence moyenne de −0,58 (IC à 95 % de −0,94 à −0,22) · I² non vérifié pour cette estimation",
+            "en": "Neck pain on a 10 cm scale (Within one week of treatment) · mean difference −0.58 (95% CI −0.94 to −0.22) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "70d2fa5cbf36ed47",
+          "relation": "0ea08988-7b08-493f-b78e-60390ad4474d",
+          "revision": "efdcfdcd-a35d-4b2b-94af-ac21d989702e",
+          "source": "914b968f-01ee-4fb7-904b-dbfdc24f5f17",
+          "sourceRevision": "2e0b8ec7-be19-4c4f-a599-4cfc67ff9bbf",
+          "pmid": "25710765",
+          "pmcid": "PMC4339195",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 816,
+          "contextKind": "paragraph",
+          "block": "sec015",
+          "position": 3,
+          "column": null,
+          "document": "f635c669cd4db82345ea1dd1a0634d066becce67724885f2d8837c30d671c0c0",
+          "excerpt": "3c0e0f5f7ad90fb29814ad425cad29ff20afaf4d2c3b2937e40a79aaef36f189",
+          "direction": "supports",
+          "author": "Yuan",
+          "year": "2015",
+          "locator": {
+            "fr": "Acupuncture in CNP · ¶ 3",
+            "en": "Acupuncture in CNP · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Un mois après traitement",
+            "en": "One month after treatment"
+          },
+          "finding": {
+            "fr": "Douleur cervicale sur 10 cm (Un mois après traitement) · différence moyenne de −0,72 (IC à 95 % de −1,07 à −0,37) · I² non vérifié pour cette estimation",
+            "en": "Neck pain on a 10 cm scale (One month after treatment) · mean difference −0.72 (95% CI −1.07 to −0.37) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "simple-needling-therapy",
+      "entity": "8970026a-601f-4c02-bf00-0687fa00812c",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et acupuncture simple — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis and simple needling — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse clinique — estimation plus élevée. Score de médecine chinoise — estimation plus basse.",
+        "en": "Clinical response — higher estimate. Chinese medicine score — lower estimate."
+      },
+      "limits": {
+        "fr": "Critères de réponse variables dans les essais chinois. Biais de publication possible, sans suivi ultérieur.",
+        "en": "Response criteria varied across Chinese trials. Possible publication bias and no subsequent follow-up."
+      },
+      "alerts": [
+        {
+          "fr": "Critères de réponse variables dans les essais chinois. Biais de publication possible, sans suivi ultérieur.",
+          "en": "Response criteria varied across Chinese trials. Possible publication bias and no subsequent follow-up."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d42c43e3d9722920",
+          "relation": "0cea501c-4b46-41f5-ae6e-eebd3cd8d025",
+          "revision": "6d27e5f7-d43f-4133-a62e-f5e62d3eb5fd",
+          "source": "9797b36c-91a9-41c1-a73d-f8aba5035027",
+          "sourceRevision": "171b1516-5bb4-4686-a56b-87a517aa2113",
+          "pmid": "32617106",
+          "pmcid": "PMC7306850",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.6.1",
+          "position": 1,
+          "column": null,
+          "document": "95f02bb823fde7312a5663540bfc1fc684ea6684c11a007251e639e813cc8608",
+          "excerpt": "b9b69a68bcf189bd1053c64ccf4644052a7c1a614f688d13fe5f44fa8116b721",
+          "direction": "supports",
+          "author": "Xuan",
+          "year": "2020",
+          "locator": {
+            "fr": "3.6.1. Clinical Effective Rate · ¶ 1",
+            "en": "3.6.1. Clinical Effective Rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement médicamenteux usuel",
+            "en": "Routine drug therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, 1 à 6 mois",
+            "en": "Treatment end, 1–6 months"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,20 (IC à 95 % de 1,11 à 1,29) · I² = 0,0 %",
+            "en": "Clinical response · risk ratio 1.20 (95% CI 1.11 to 1.29) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "ada7b20f1e5e3cef",
+          "relation": "ffaa411a-9110-49ab-9948-43e78777de16",
+          "revision": "fa086904-3449-4221-84be-ce3f8b4f8a81",
+          "source": "9797b36c-91a9-41c1-a73d-f8aba5035027",
+          "sourceRevision": "171b1516-5bb4-4686-a56b-87a517aa2113",
+          "pmid": "32617106",
+          "pmcid": "PMC7306850",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.6.2",
+          "position": 1,
+          "column": null,
+          "document": "95f02bb823fde7312a5663540bfc1fc684ea6684c11a007251e639e813cc8608",
+          "excerpt": "9a0e6381e11e0638c5f781699f01806e0d6717db76a9b55a09c11f36de6c57f2",
+          "direction": "supports",
+          "author": "Xuan",
+          "year": "2020",
+          "locator": {
+            "fr": "3.6.2. TCM Syndrome Score · ¶ 1",
+            "en": "3.6.2. TCM Syndrome Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement médicamenteux usuel",
+            "en": "Routine drug therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, 1 à 6 mois",
+            "en": "Treatment end, 1–6 months"
+          },
+          "finding": {
+            "fr": "Score de médecine chinoise · différence moyenne de −5,26 (IC à 95 % de −5,99 à −4,53) · I² = 0,0 %",
+            "en": "Chinese medicine score · mean difference −5.26 (95% CI −5.99 to −4.53) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1563 @@
+[
+  {
+    "id": "consultation-03",
+    "area": "regional-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Complex Regional Pain Syndrome: Practical Diagnostic and Treatment Guidelines, 5th Edition",
+        "issuer": "Harden et al. · RSDSA",
+        "edition": 2022,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9186375/",
+        "grade": "level 4",
+        "relation_id": "32b87944-88f5-46b7-95e3-1e9999904616",
+        "source_id": "21ccd8ca-be40-423e-800a-0150eaae30c2",
+        "relation_revision_id": "f5e1f037-8615-44ad-8c38-2431a613aa9f",
+        "source_revision_id": null,
+        "digest": "35a803f2dd145f89a13707ef9b6f276835f0a93f4dd3b1a2fc71e9eded7fefb8",
+        "locator": "Functional Restoration · Progression",
+        "basis": "document",
+        "span_sha256": "6748406f3fdf04257c0f1f71dd2a1c500231586a28072d2122ecd9015b19d087",
+        "scope": "Guide pratique du SDRC, groupe international soutenu par la RSDSA américaine. Niveaux rapportés pour les passages correspondants uniquement.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "Complex Regional Pain Syndrome: Practical Diagnostic and Treatment Guidelines, 5th Edition",
+        "issuer": "Harden et al. · RSDSA",
+        "edition": 2022,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9186375/",
+        "grade": null,
+        "relation_id": "f1c387e5-7a62-47b4-bb52-bbc72259e3f2",
+        "source_id": "21ccd8ca-be40-423e-800a-0150eaae30c2",
+        "relation_revision_id": "bb4a1eb0-d417-4aab-97ce-98ab79e1304f",
+        "source_revision_id": null,
+        "digest": "177460da32e38ee1fb379cfbe8cfadab889518060bb544f801ac3a0d9f05e229",
+        "locator": "Functional Restoration · Désensibilisation",
+        "basis": "document",
+        "span_sha256": "bca28207e5f1063f0836cfdd33b131f9bad07a44f832e1131680311bb21b3f12",
+        "scope": "Guide pratique du SDRC, groupe international soutenu par la RSDSA américaine. Niveaux rapportés pour les passages correspondants uniquement.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "Complex Regional Pain Syndrome: Practical Diagnostic and Treatment Guidelines, 5th Edition",
+        "issuer": "Harden et al. · RSDSA",
+        "edition": 2022,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9186375/",
+        "grade": null,
+        "relation_id": "8ceae708-3cf6-4ebd-91d0-7add2bef6beb",
+        "source_id": "21ccd8ca-be40-423e-800a-0150eaae30c2",
+        "relation_revision_id": "b0e2f674-461f-4e80-85ee-25534631e4b8",
+        "source_revision_id": null,
+        "digest": "243736b9c31b326f9a047b4f5a86e6dfe9c53b4cbf5a44250df6029cf2620b0e",
+        "locator": "Functional Restoration · Adaptation",
+        "basis": "document",
+        "span_sha256": "811dec51e9e07913e1b395dd8eaebc7008afe05a1d1a5656cecfd88cd0164132",
+        "scope": "Guide pratique du SDRC, groupe international soutenu par la RSDSA américaine. Niveaux rapportés pour les passages correspondants uniquement.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "SDRC : comment suivre la récupération du membre ?",
+      "en": "CRPS: how can limb recovery be tracked?"
+    },
+    "answer": {
+      "fr": "Comparer les mouvements que la personne peut faire, la charge qu’elle tolère et sa sensibilité au contact. Si les progrès stagnent, le guide propose de revoir les aides qui permettraient de franchir l’étape suivante.",
+      "en": "Compare active movement, the load the limb can bear and tolerance of touch. If progress stalls, the guide suggests reviewing what extra support could help the person take the next step."
+    },
+    "limits": {
+      "fr": "Le guide ne fixe ici ni délai ni score de progression.",
+      "en": "This passage sets no deadline or progress score."
+    }
+  },
+  {
+    "id": "consultation-04",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=2",
+        "grade": null,
+        "relation_id": "aa01a79e-4e70-4d5c-a323-e3bdd8dae6e3",
+        "source_id": "77f9e4ac-e1ac-4f8d-9e7a-cffb2131f98d",
+        "relation_revision_id": "589abbc0-9410-44f9-9aa2-29c02c8f0e1f",
+        "source_revision_id": null,
+        "digest": "368eec7a91168b9a29b5bc195028e57d9c989a963b89cec2bf6c45a729900031",
+        "locator": "Point 1",
+        "basis": "document",
+        "span_sha256": "cc8ae16f008c8e82040d127e3fa384651e2179c4d0e809732b0bb4146fd18866",
+        "scope": "Fiche actualisée en décembre 2024. Points génériques du parcours, toutes causes.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=2",
+        "grade": null,
+        "relation_id": "cba3d0ba-bab3-4c81-b3d2-53abf4e8378f",
+        "source_id": "77f9e4ac-e1ac-4f8d-9e7a-cffb2131f98d",
+        "relation_revision_id": "9725d11c-b382-4697-8a97-d030ded32110",
+        "source_revision_id": null,
+        "digest": "74248be3245769c5e16352ceffe2d26e30c3ce43ad53500a962e023e1f2d4307",
+        "locator": "Point 2",
+        "basis": "document",
+        "span_sha256": "57e329df46c36c264808d74a1a4d267732f1d95b1a3cee3e2e7cee35e2d32eed",
+        "scope": "Fiche actualisée en décembre 2024. Points génériques du parcours, toutes causes.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur persistante : que vérifier en premier ?",
+      "en": "Persistent pain: what comes first?"
+    },
+    "answer": {
+      "fr": "Écouter le récit de la douleur et rechercher d’abord une situation urgente. Explorer ensuite ce qui risque d’entretenir la douleur dans le contexte physique, psychologique et social de la personne. Choisir des outils validés pour la population concernée.",
+      "en": "Listen to the person’s account and check first for an emergency. Explore physical, psychological and social factors that might sustain pain. Use assessment tools validated for the population concerned."
+    },
+    "limits": {
+      "fr": "Le parcours général ne liste pas les signes d’alarme propres à chaque localisation.",
+      "en": "The general pathway does not list warning signs for each pain site."
+    }
+  },
+  {
+    "id": "consultation-05",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=3",
+        "grade": null,
+        "relation_id": "32d66c6e-acd6-4ee6-9907-64ee85f8f477",
+        "source_id": "77f9e4ac-e1ac-4f8d-9e7a-cffb2131f98d",
+        "relation_revision_id": "525f4480-afcd-4b40-bd30-e614620e3b43",
+        "source_revision_id": null,
+        "digest": "3d6c42eb660ef33381de723c184ddfb1cf1c4ff49d9899aca30281b287ee07ba",
+        "locator": "Point 8",
+        "basis": "document",
+        "span_sha256": "e9ab5e1f199cfd192342c03b32181e32a3812f283c2c8d8f6e3e59724abca0b1",
+        "scope": "Fiche actualisée en décembre 2024. Points génériques du parcours, toutes causes.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=3",
+        "grade": null,
+        "relation_id": "3b524eb2-df77-46e6-b081-9a8ed8ead14c",
+        "source_id": "77f9e4ac-e1ac-4f8d-9e7a-cffb2131f98d",
+        "relation_revision_id": "d3c2e355-301d-47fb-a721-7e5e10879889",
+        "source_revision_id": null,
+        "digest": "cccdb8d758890a9dcbdc62d2004eb7c405718ee57d07713bc5b461d40735fa52",
+        "locator": "Point 9",
+        "basis": "document",
+        "span_sha256": "75409aa07d35eb967975f1c750868459e8153a0cd8e8b12646b3ed579b6bc425",
+        "scope": "Fiche actualisée en décembre 2024. Points génériques du parcours, toutes causes.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur chronique : quand passer le relais à une équipe spécialisée ?",
+      "en": "Chronic pain: when is specialist referral appropriate?"
+    },
+    "answer": {
+      "fr": "Dans le parcours français, le médecin de premier recours sollicite le deuxième niveau si la douleur résiste à des soins bien conduits. Si la situation dépasse les capacités de cette équipe, elle peut demander l’appui du centre douleur pour ses missions de troisième niveau.",
+      "en": "In France, primary care clinicians seek second-level help when pain persists despite appropriate care. If assessment or management exceeds that team’s resources, the team can request third-level support from a pain centre."
+    },
+    "limits": {
+      "fr": "Un centre douleur peut aussi intervenir au deuxième niveau. Le rôle dépend de la demande.",
+      "en": "A pain centre can also provide second-level care. Its role depends on the request."
+    }
+  },
+  {
+    "id": "consultation-06",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Formulaire de demande pour un avis ou une consultation en structure douleur chronique d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/formulaire_de_demande_pour_un_avis_ou_une_consultation_en_structure_douleur_chronique_dun_adulte_presentant_une_douleur_chro.pdf#page=1",
+        "grade": null,
+        "relation_id": "e78f344b-625f-4995-980e-229b73aac60f",
+        "source_id": "7da018d5-a234-439c-a93d-e34f3eb0e7dd",
+        "relation_revision_id": "b15b951f-07ce-47b2-907d-f337751a6740",
+        "source_revision_id": null,
+        "digest": "3a46b5041c6c6d05ddbcd04921909556b465369aa999832d02afc9f69fe8d740",
+        "locator": "p. 1",
+        "basis": "document",
+        "span_sha256": "44d3acb3da7a8d9da052a0aa498b6c4db8f3911a35dbc23965bccc05a99e29d2",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Formulaire de demande pour un avis ou une consultation en structure douleur chronique d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/formulaire_de_demande_pour_un_avis_ou_une_consultation_en_structure_douleur_chronique_dun_adulte_presentant_une_douleur_chro.pdf#page=2",
+        "grade": null,
+        "relation_id": "0e0ab6f9-33e2-4378-af38-15a8be533bd5",
+        "source_id": "7da018d5-a234-439c-a93d-e34f3eb0e7dd",
+        "relation_revision_id": "9b0b7ca7-92b7-466c-98fa-bf18e9c04b9f",
+        "source_revision_id": null,
+        "digest": "8f0218f7893fdf44d067aae1157bd61f18cba60f9da5ab0b691d53cf9e69e19b",
+        "locator": "p. 2",
+        "basis": "document",
+        "span_sha256": "fc6634812f8fae2dadc8d15d49d1ee3efcc40c84a7faa7b51d33cd3a09d2ac3e",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Formulaire de demande pour un avis ou une consultation en structure douleur chronique d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/formulaire_de_demande_pour_un_avis_ou_une_consultation_en_structure_douleur_chronique_dun_adulte_presentant_une_douleur_chro.pdf#page=3",
+        "grade": null,
+        "relation_id": "e326c8fa-8611-4f87-a99d-6ff1acfbaac9",
+        "source_id": "7da018d5-a234-439c-a93d-e34f3eb0e7dd",
+        "relation_revision_id": "12020740-c8b9-4881-bf21-ef4345473f79",
+        "source_revision_id": null,
+        "digest": "ebf26e41b5466e4ee6ed7f1c7a7179865a6f7ca6cea5dc74f7481ec5feedc904",
+        "locator": "p. 3",
+        "basis": "document",
+        "span_sha256": "040e6d1d5d11100c7fec22da6911fb65b43d4e0665dee92ba4cc66b751d62858",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Formulaire de demande pour un avis ou une consultation en structure douleur chronique d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/formulaire_de_demande_pour_un_avis_ou_une_consultation_en_structure_douleur_chronique_dun_adulte_presentant_une_douleur_chro.pdf#page=4",
+        "grade": null,
+        "relation_id": "6c0c7e58-71e5-4277-b4d4-2c4cb067b7ac",
+        "source_id": "7da018d5-a234-439c-a93d-e34f3eb0e7dd",
+        "relation_revision_id": "98291932-e2d5-4a73-bcd1-72070c0fc148",
+        "source_revision_id": null,
+        "digest": "aa9688323e70c72fd34177cdca2ba56e9925185a3589aad277babea69ce3d6c5",
+        "locator": "p. 4",
+        "basis": "document",
+        "span_sha256": "b0f23a9b6fb7a0416c1bb8fd9062cd8b9eaa7ed2eee49cd702f2b0f6c6ae9247",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Que joindre à une demande de consultation douleur pour un adulte ?",
+      "en": "What should accompany an adult pain clinic referral?"
+    },
+    "answer": {
+      "fr": "Joindre le bilan initial, l’ordonnance en cours et l’autoquestionnaire. Préciser le motif de l’avis, l’histoire de la douleur, les avis déjà obtenus, les attentes de la personne et les conséquences familiales, scolaires ou professionnelles.",
+      "en": "Include the initial assessment, current prescription and patient questionnaire. Describe the reason for referral, pain history, previous assessments, the person’s expectations and effects on family life, education or work."
+    },
+    "limits": {
+      "fr": "Ce formulaire français sert à transmettre le dossier d’un adulte à une structure de prise en charge de la douleur.",
+      "en": "This French form is for sharing an adult’s referral details with a specialist pain service."
+    }
+  },
+  {
+    "id": "consultation-07",
+    "area": "chronic-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=2",
+        "grade": null,
+        "relation_id": "972313f2-2d18-4fae-be4b-d83de037649b",
+        "source_id": "77f9e4ac-e1ac-4f8d-9e7a-cffb2131f98d",
+        "relation_revision_id": "632cfe40-e464-4102-a171-6312cc8e7f32",
+        "source_revision_id": null,
+        "digest": "461526451c6928c5767fc5be81ad04c898876a000b6f986ed02dcc989c542e35",
+        "locator": "Point 4",
+        "basis": "document",
+        "span_sha256": "d66122c9977980e610b4c0193f97badcd99ab81ad474aed521469562f9db6700",
+        "scope": "Fiche actualisée en décembre 2024. Points génériques du parcours, toutes causes.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "Grille d’évaluation médicale en soins primaires d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=2",
+        "grade": null,
+        "relation_id": "a82e9729-3026-4bf1-89de-2ab58017b19e",
+        "source_id": "3ae83c9c-73f1-437c-acbf-3e8e3d5f46ea",
+        "relation_revision_id": "ce3040b1-bb74-437f-bfdb-8f7967338c1f",
+        "source_revision_id": null,
+        "digest": "d85d9b9579a41ca15e4ac818761ffb8e66a74cc68e7279adb3ec6c2aa067970b",
+        "locator": "p. 2",
+        "basis": "document",
+        "span_sha256": "a1017b866c5d5b12469fa3bff07432fadcf19a458fbd5db0e31e424750290d59",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Grille d’évaluation médicale en soins primaires d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=4",
+        "grade": null,
+        "relation_id": "c543598d-5260-4785-a556-f6950891f419",
+        "source_id": "3ae83c9c-73f1-437c-acbf-3e8e3d5f46ea",
+        "relation_revision_id": "092ba687-7ecf-4e4d-a0c2-3bb086454306",
+        "source_revision_id": null,
+        "digest": "dc0bee02b8dd4b4c63e5776186a2f5e9728dfd4e7068957e5c2757799cf4c5ce",
+        "locator": "p. 4",
+        "basis": "document",
+        "span_sha256": "2f4b549dbcb20637aefdae8674fd6492f0822cfa0240da20c0e721811c45782e",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Comment suivre les effets de la douleur chronique sur le quotidien d’un adulte ?",
+      "en": "How does chronic pain affect an adult’s daily life over time?"
+    },
+    "answer": {
+      "fr": "Reprendre avec la personne les activités devenues plus faciles ou toujours limitées, la qualité de vie et le travail, y compris les aménagements du poste. Le questionnaire concis de la douleur aide à décrire la douleur et ses conséquences.",
+      "en": "Review which activities have become easier or remain limited, quality of life and work, including job adjustments. The Brief Pain Inventory helps describe pain and its impact."
+    },
+    "limits": {
+      "fr": "Ces repères proviennent des objectifs du parcours et de la grille initiale pour adulte.",
+      "en": "The sources describe care goals and initial assessment in adults."
+    }
+  },
+  {
+    "id": "consultation-08",
+    "area": "fibromyalgia",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+        "issuer": "HAS",
+        "edition": 2025,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=8",
+        "grade": "AE",
+        "relation_id": "907276d5-7995-4060-9ba3-cb0e103d5309",
+        "source_id": "3fdb6ec1-6e6e-417c-8579-7653a5743e52",
+        "relation_revision_id": "3f80c4f1-0536-4781-aee9-bf6c0bac4143",
+        "source_revision_id": null,
+        "digest": "56f0b50fe542096a969d62ee3f89d9246ac788a803e6516e9eb69299d9595770",
+        "locator": "R.5",
+        "basis": "document",
+        "span_sha256": "10feac9b4e49f04175c420d40df79f6c666f39b07dc34ce021d67808f9f48e92",
+        "scope": "Adultes. Les 114 recommandations reposent sur un accord professionnel (AE, p. 5).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+        "issuer": "HAS",
+        "edition": 2025,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9",
+        "grade": "AE",
+        "relation_id": "5890aa2f-e88e-4e56-a07f-d9db2c40c716",
+        "source_id": "3fdb6ec1-6e6e-417c-8579-7653a5743e52",
+        "relation_revision_id": "87644305-f56d-4d64-9eb7-b97553f519a5",
+        "source_revision_id": null,
+        "digest": "dfd64925169e0f829cfba4a1a579fb5926c91476cdb98babcfc360daf34b699f",
+        "locator": "R.6",
+        "basis": "document",
+        "span_sha256": "6159654ad91829b429fdb064c358594c455a91590405002bf1221c5958163094",
+        "scope": "Adultes. Les 114 recommandations reposent sur un accord professionnel (AE, p. 5).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Quand penser à une fibromyalgie chez l’adulte ?",
+      "en": "When should fibromyalgia be considered in adults?"
+    },
+    "answer": {
+      "fr": "La HAS invite à l’évoquer devant des douleurs chroniques accompagnées d’autres symptômes, avec un examen clinique normal et sans maladie ni médicament expliquant les douleurs. Le questionnaire FiRST aide au dépistage en soins primaires.",
+      "en": "French guidance suggests considering fibromyalgia when chronic pain occurs with other symptoms, examination is normal and no disease or medication explains the pain. FiRST helps with screening in primary care."
+    },
+    "limits": {
+      "fr": "Le FiRST seul ne confirme pas le diagnostic. Ces repères reposent sur un accord professionnel.",
+      "en": "FiRST alone does not confirm the diagnosis. These points reflect professional consensus."
+    }
+  },
+  {
+    "id": "consultation-09",
+    "area": "fibromyalgia",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+        "issuer": "HAS",
+        "edition": 2025,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=10",
+        "grade": "AE",
+        "relation_id": "519a47ac-38f3-44bc-8d9d-cf1c5554ce02",
+        "source_id": "3fdb6ec1-6e6e-417c-8579-7653a5743e52",
+        "relation_revision_id": "3b8693d0-45ea-4a42-96de-61c912edda88",
+        "source_revision_id": null,
+        "digest": "9f094a5aaf177a1b1e2a05322020642378b699823fbeeb97767f27fc8b851133",
+        "locator": "R.11",
+        "basis": "document",
+        "span_sha256": "8f57f3fd1c18cc9edb30ddf7a989c597a6ba2ae9eee833db0757772418c3265c",
+        "scope": "Adultes. Les 114 recommandations reposent sur un accord professionnel (AE, p. 5).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Que faire si le diagnostic de fibromyalgie reste incertain chez l’adulte ?",
+      "en": "What if a diagnosis of fibromyalgia in an adult remains uncertain?"
+    },
+    "answer": {
+      "fr": "Si les symptômes ou des anomalies du bilan sont difficiles à interpréter, la HAS propose de solliciter un spécialiste adapté à la difficulté rencontrée et d’éviter de multiplier les examens.",
+      "en": "If symptoms or abnormal findings are hard to interpret, French guidance suggests seeking appropriate specialist input and avoiding repeated investigations without clear purpose."
+    },
+    "limits": {
+      "fr": "Un avis à distance ne remplace pas un examen clinique approfondi lorsqu’il est nécessaire.",
+      "en": "Remote advice cannot replace a thorough examination when one is needed."
+    }
+  },
+  {
+    "id": "consultation-12",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Grille d’évaluation médicale en soins primaires d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=2",
+        "grade": null,
+        "relation_id": "a82e9729-3026-4bf1-89de-2ab58017b19e",
+        "source_id": "3ae83c9c-73f1-437c-acbf-3e8e3d5f46ea",
+        "relation_revision_id": "ce3040b1-bb74-437f-bfdb-8f7967338c1f",
+        "source_revision_id": null,
+        "digest": "d85d9b9579a41ca15e4ac818761ffb8e66a74cc68e7279adb3ec6c2aa067970b",
+        "locator": "p. 2",
+        "basis": "document",
+        "span_sha256": "a1017b866c5d5b12469fa3bff07432fadcf19a458fbd5db0e31e424750290d59",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Quand utiliser le DN4 chez l’adulte en soins primaires selon la HAS ?",
+      "en": "When does the French primary care form suggest using the DN4 for adults?"
+    },
+    "answer": {
+      "fr": "La grille de la HAS propose le DN4 si le contexte ou la description de la douleur évoque une composante neuropathique. Le questionnaire concis de la douleur décrit plutôt le profil douloureux et son retentissement.",
+      "en": "The French assessment form suggests the DN4 when the history or pain description suggests a neuropathic component. The Brief Pain Inventory describes pain and its impact."
+    },
+    "limits": {
+      "fr": "Le DN4 sert au dépistage. Il n’identifie pas la cause et la grille ne donne pas de seuil.",
+      "en": "The DN4 is a screening tool. It does not identify the cause and this form gives no cut-off."
+    }
+  },
+  {
+    "id": "consultation-13",
+    "area": "bowel",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "ACG Clinical Guideline: Management of Irritable Bowel Syndrome",
+        "issuer": "ACG",
+        "edition": 2021,
+        "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=3",
+        "grade": "Consensus",
+        "relation_id": "28914cce-2f41-419f-9450-bef1efb2b492",
+        "source_id": "52900cf6-1247-4baa-8a8a-537f0bc355f1",
+        "relation_revision_id": "9fb69702-abca-4faf-9e3f-1b868ecb24c7",
+        "source_revision_id": null,
+        "digest": "c54415bfbb126ca1208278d484c3f41d4f358878382d4a52628b8c397e7b2227",
+        "locator": "Tab. 2 · 5",
+        "basis": "document",
+        "span_sha256": "b6ad974d9d4f8f8fada5a5d1ab9263b95a8f435a278541e777d8cc6a8485aeb6",
+        "scope": "Syndrome de l’intestin irritable (SII). Tableau 2, diagnostic, symptômes globaux et sous-types avec diarrhée (D) ou constipation (C).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "ACG Clinical Guideline: Management of Irritable Bowel Syndrome",
+        "issuer": "ACG",
+        "edition": 2021,
+        "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=3",
+        "grade": "Strong · moderate",
+        "relation_id": "aba8cc44-b4f3-4a38-a631-830d05f49981",
+        "source_id": "52900cf6-1247-4baa-8a8a-537f0bc355f1",
+        "relation_revision_id": "714a6f74-11b1-4702-affa-6284ee39c0c6",
+        "source_revision_id": null,
+        "digest": "c15991c156a961babfa551d4badcd7fd7b0c287849426857f4591849e1285476",
+        "locator": "Tab. 2 · 1",
+        "basis": "document",
+        "span_sha256": "b274e9bd1d8e9de4a68e1a8604568149695eb39961cd84d48ab11bf0e6ffe588",
+        "scope": "Syndrome de l’intestin irritable (SII). Tableau 2, diagnostic, symptômes globaux et sous-types avec diarrhée (D) ou constipation (C).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "ACG Clinical Guideline: Management of Irritable Bowel Syndrome",
+        "issuer": "ACG",
+        "edition": 2021,
+        "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=3",
+        "grade": "Strong · moderate (CRP, calprotectin), very low (lactoferrin)",
+        "relation_id": "6efd09b1-a825-49fe-9022-0137f5f8cd5f",
+        "source_id": "52900cf6-1247-4baa-8a8a-537f0bc355f1",
+        "relation_revision_id": "a9d6f429-5086-4e70-a527-5a84db7bd57f",
+        "source_revision_id": null,
+        "digest": "91a8a1ab802de663c2f48960f4685178e9d345e8588720c1ad960bebc33a3b86",
+        "locator": "Tab. 2 · 2",
+        "basis": "document",
+        "span_sha256": "1b625fc7958c95d774a00cb144d2fc5d03a4bd18f1e6a97f173975c199d8fb55",
+        "scope": "Syndrome de l’intestin irritable (SII). Tableau 2, diagnostic, symptômes globaux et sous-types avec diarrhée (D) ou constipation (C).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "En cas de suspicion d’intestin irritable avec diarrhée, quelles autres causes rechercher ?",
+      "en": "Suspected IBS with diarrhoea: what else should be considered?"
+    },
+    "answer": {
+      "fr": "L’ACG propose une démarche diagnostique positive et une sérologie pour rechercher une maladie cœliaque. En l’absence de signe d’alarme, la CRP associée à la calprotectine ou à la lactoferrine fécale aide à rechercher une maladie inflammatoire intestinale.",
+      "en": "The ACG favours a positive diagnostic approach and coeliac serology. In the absence of alarm features, CRP plus faecal calprotectin or lactoferrin can help assess for inflammatory bowel disease."
+    },
+    "limits": {
+      "fr": "Guide américain. Les données sur la lactoferrine sont de moindre qualité. Le bilan en présence de signes d’alarme sort de ce cadre.",
+      "en": "US guidance. Evidence for lactoferrin is weaker. This does not cover investigation of alarm features."
+    }
+  },
+  {
+    "id": "consultation-14",
+    "area": "migraine",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "VA/DoD Clinical Practice Guideline for the Management of Headache – Provider Summary",
+        "issuer": "VA/DoD",
+        "edition": 2023,
+        "url": "https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/pain/headache/VA-DOD-CPG-Headache-Provider-Summary.pdf#page=17",
+        "grade": "Weak for",
+        "relation_id": "87524ec9-e277-4938-ad82-a9186efe5d7a",
+        "source_id": "0a0a208f-06be-4ce7-a4f8-cec0d4d71c70",
+        "relation_revision_id": "581b0d8e-3e6b-4ec1-8f16-a5129d9cea2b",
+        "source_revision_id": null,
+        "digest": "6b82f14a6e58695980470e162bdf5e769f89c028ea061eae32bea2b3479c3138",
+        "locator": "Rec. 1",
+        "basis": "document",
+        "span_sha256": "4da06aac6e48edc5c35ff5757a106c475617be99fb0df4c4ab8b5c6a0aad8cd0",
+        "scope": "Tableau 2. Prévention ou crise, sous-type et chronicité selon chaque énoncé.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Comment repérer un risque de céphalée par surconsommation médicamenteuse ?",
+      "en": "What suggests a risk of medication-overuse headache?"
+    },
+    "answer": {
+      "fr": "Relever les jours de céphalées par mois et les médicaments pris fréquemment, y compris les antalgiques utilisés pour d’autres douleurs, les anxiolytiques et les somnifères. Le guide américain cite au moins sept jours de céphalées par mois et la migraine parmi les facteurs de risque.",
+      "en": "Record headache days per month and frequent medication use, including analgesics taken for other pain, anxiety medicines and sedative hypnotics. US guidance lists at least seven headache days a month and migraine among risk factors."
+    },
+    "limits": {
+      "fr": "Recommandation faible. Les sept jours concernent les céphalées, pas les prises. Ce chiffre ne suffit pas au diagnostic.",
+      "en": "Weak recommendation. Seven refers to headache days, not medication days. It is not a diagnostic threshold."
+    }
+  },
+  {
+    "id": "consultation-15",
+    "area": "back-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Prise en charge du patient présentant une lombalgie commune",
+        "issuer": "HAS",
+        "edition": 2019,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+        "grade": "grade B",
+        "relation_id": "05dda630-e198-4685-92b2-e924568ef996",
+        "source_id": "d1d634c5-d997-4717-8ec1-96b124d3f82b",
+        "relation_revision_id": "5fa383b1-9c2d-42f8-bd6e-e1b63424f608",
+        "source_revision_id": null,
+        "digest": "e70ea542ec1d2be454da6c88833848318c55c1f1aa26f892c2c55ee425330f64",
+        "locator": "Soins non médicamenteux · 8",
+        "basis": "document",
+        "span_sha256": "31a10528e66c5d32044ae33bf2d548b6662d2276aa8cd4b3d358f5196d93764b",
+        "scope": "Lombalgie commune, avec des indications propres à la chronicité. Tableau 1, prises en charge non médicamenteuses.",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Lombalgie persistante : quand discuter une réadaptation pluridisciplinaire ?",
+      "en": "Persistent low back pain: when might multidisciplinary rehabilitation help?"
+    },
+    "answer": {
+      "fr": "La HAS envisage la réadaptation en troisième intention si des obstacles psychosociaux freinent le rétablissement ou si les soins actifs recommandés ont échoué. Le programme peut associer travail physique, soutien psychologique et accompagnement social et professionnel.",
+      "en": "French guidance considers rehabilitation as a third-line option when psychosocial barriers hinder recovery or recommended active care has failed. Programmes can combine physical rehabilitation, psychological support and help with social and work issues."
+    },
+    "limits": {
+      "fr": "Lombalgie commune ou douleur radiculaire persistante. Cette option de grade B ne traite pas du repérage des urgences.",
+      "en": "For persistent non-specific low back pain or persistent radicular pain. This grade B option does not address emergency assessment."
+    }
+  },
+  {
+    "id": "consultation-16",
+    "area": "fibromyalgia",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+        "issuer": "HAS",
+        "edition": 2025,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=14",
+        "grade": "AE",
+        "relation_id": "72824d1e-54ab-46d0-9b75-c8cde3d49352",
+        "source_id": "3fdb6ec1-6e6e-417c-8579-7653a5743e52",
+        "relation_revision_id": "cf9eec2d-0b64-400b-a803-9a6cde4af8da",
+        "source_revision_id": null,
+        "digest": "98b4b6a8584fbdac531d4a3e434906785d1a94e9e84c120630536889eb68c8b3",
+        "locator": "R.28",
+        "basis": "document",
+        "span_sha256": "71423eb8ede3d0338ac2df3b0eb42379025e7d91613a54a3cbf220018a954e14",
+        "scope": "Adultes. Les 114 recommandations reposent sur un accord professionnel (AE, p. 5).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Fibromyalgie : comment suivre les changements avec le patient ?",
+      "en": "Fibromyalgia: how can patients and clinicians track change together?"
+    },
+    "answer": {
+      "fr": "Comparer les symptômes et leur sévérité avec les critères ACR révisés en 2016, puis le retentissement avec le questionnaire d’impact de la fibromyalgie (QIF). L’impression globale de changement apporte un autre point de vue.",
+      "en": "Compare symptoms and severity using the revised 2016 ACR criteria and daily impact using the Fibromyalgia Impact Questionnaire. A global impression of change adds another perspective."
+    },
+    "limits": {
+      "fr": "Chez l’adulte, la recommandation R.28 porte sur les outils que les soignants et le patient peuvent partager.",
+      "en": "For adults, recommendation 28 covers tools that patients and clinicians can share."
+    }
+  },
+  {
+    "id": "consultation-17",
+    "area": "jaw",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "TMD | NIDCR",
+        "issuer": "NIH · NIDCR",
+        "edition": 2026,
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "grade": null,
+        "relation_id": "7dd2bf8b-f7f2-4e87-b9b0-9c669c689272",
+        "source_id": "c329b48c-1882-40db-be24-da72e8e54880",
+        "relation_revision_id": "482fe066-1c1c-4fa3-8ef1-5d59890ebcf3",
+        "source_revision_id": null,
+        "digest": "41a7ab8453a4763005c6723fb331891da68dee6c5d7052ec38d6e33b3f82005c",
+        "locator": "Avant un geste invasif",
+        "basis": "document",
+        "span_sha256": "7a6fd40cdb682f8c87283464c447c2c2495f206a365d4ffed2d59bb6863d6080",
+        "scope": "Information du public sur les troubles temporo-mandibulaires, révisée en septembre 2026. Inclut des formes transitoires. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Mâchoire douloureuse : que demander avant un geste invasif ?",
+      "en": "Jaw pain: what should be discussed before an invasive procedure?"
+    },
+    "answer": {
+      "fr": "Le NIDCR propose de discuter et d’essayer d’abord les options simples, de préciser le bénéfice attendu pour le trouble de la mâchoire identifié et les risques du geste, puis de demander un autre avis à un spécialiste médical ou dentaire qualifié.",
+      "en": "The NIDCR suggests discussing and trying simpler options first, asking about benefits for the specific jaw disorder and the risks involved, and seeking another opinion from a qualified medical or dental specialist."
+    },
+    "limits": {
+      "fr": "Information américaine destinée au public sur les troubles temporomandibulaires. Elle ne permet pas de choisir une intervention.",
+      "en": "US patient information on temporomandibular disorders. It cannot determine which procedure is appropriate."
+    }
+  },
+  {
+    "id": "consultation-21",
+    "area": "jaw",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "TMD | NIDCR",
+        "issuer": "NIH · NIDCR",
+        "edition": 2026,
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "grade": null,
+        "relation_id": "a1cffb58-01c8-4077-9539-153227bd35cc",
+        "source_id": "c329b48c-1882-40db-be24-da72e8e54880",
+        "relation_revision_id": "49ad7185-c59f-4dfb-8128-5c8146f8df26",
+        "source_revision_id": null,
+        "digest": "30b3e2aa8e5fbc50f7c89f649e60e1ce6c17ea30ea78e1f9312d046912d4af18",
+        "locator": "Premières mesures",
+        "basis": "document",
+        "span_sha256": "e4b0b697807064e7407a525336fca1e63da92ffc17fd4b295d48a83dd6d7b525",
+        "scope": "Information du public sur les troubles temporo-mandibulaires, révisée en septembre 2026. Inclut des formes transitoires. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Que demander quand la mâchoire commence à faire mal ?",
+      "en": "What should be discussed when jaw discomfort first appears?"
+    },
+    "answer": {
+      "fr": "Rechercher des habitudes répétées comme serrer les mâchoires, mâcher du chewing-gum ou se ronger les ongles. Le NIDCR propose de les réduire et cite les aliments faciles à mâcher parmi les premières options à discuter.",
+      "en": "Ask about repeated habits such as jaw clenching, chewing gum or biting nails. NIDCR suggests reducing these habits and lists soft foods among the first options to discuss."
+    },
+    "limits": {
+      "fr": "Identifier une habitude ne prouve pas qu’elle explique la douleur.",
+      "en": "Identifying a habit does not establish that it caused the pain."
+    }
+  },
+  {
+    "id": "consultation-22",
+    "area": "jaw",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "TMD | NIDCR",
+        "issuer": "NIH · NIDCR",
+        "edition": 2026,
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "grade": null,
+        "relation_id": "efba622e-c81d-4791-a0a5-11a8f428cf99",
+        "source_id": "c329b48c-1882-40db-be24-da72e8e54880",
+        "relation_revision_id": "5c482a09-499b-498e-ab16-5a0055768897",
+        "source_revision_id": null,
+        "digest": "4c14f91db70b32cc9a3c322fb3142bb7b37fed1fc2373bc73376a482cc11079b",
+        "locator": "Autogestion",
+        "basis": "document",
+        "span_sha256": "ca7e143dfa473f3310f15a6cd6f0e6c042c8a2d7092d411af120025d718dc62c",
+        "scope": "Information du public sur les troubles temporo-mandibulaires, révisée en septembre 2026. Inclut des formes transitoires. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur de mâchoire : quel objectif concret suivre au prochain rendez-vous ?",
+      "en": "Jaw pain: what practical goal could be reviewed next time?"
+    },
+    "answer": {
+      "fr": "Choisir avec la personne une activité qui compte pour elle, par exemple partager un repas. Au rendez-vous suivant, demander ce qui est redevenu possible et dans quelles situations elle remarque encore qu’elle serre les mâchoires.",
+      "en": "Choose an activity that matters to the person, such as sharing a meal. At follow-up, ask what has become possible again and when they still notice jaw clenching."
+    },
+    "limits": {
+      "fr": "Le repas est un exemple de mise en pratique. Le document propose des objectifs personnels sans fixer de score ni de calendrier.",
+      "en": "The meal is an illustrative example. The source suggests personal goals without specifying a score or timetable."
+    }
+  },
+  {
+    "id": "consultation-23",
+    "area": "jaw",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "TMD | NIDCR",
+        "issuer": "NIH · NIDCR",
+        "edition": 2026,
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "grade": null,
+        "relation_id": "29d8d63e-aefc-4839-b388-96228bf198d0",
+        "source_id": "c329b48c-1882-40db-be24-da72e8e54880",
+        "relation_revision_id": "ce4039e3-a6ec-47ba-9457-312b0d344176",
+        "source_revision_id": null,
+        "digest": "a296b0176b01f4a8a7b6493c2477399b5281c1f9fa52cfe5fa42957a9fa059f9",
+        "locator": "Gouttières",
+        "basis": "document",
+        "span_sha256": "2b81e536e9bcf7863a6e8f42d0ec550aef60c87458578f29fe1fa67595edf8da",
+        "scope": "Information du public sur les troubles temporo-mandibulaires, révisée en septembre 2026. Inclut des formes transitoires. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Une gouttière provoque une douleur : quand reprendre contact ?",
+      "en": "What if a dental splint causes pain?"
+    },
+    "answer": {
+      "fr": "Si la gouttière fait mal, le NIDCR conseille d’en arrêter l’usage et de consulter le dentiste ou le médecin. Il invite aussi à vérifier que le dispositif ne vise pas à modifier durablement la façon dont les dents se rencontrent.",
+      "en": "If a splint causes pain, NIDCR advises stopping its use and contacting the dentist or doctor. It also recommends checking that the device is not designed to change the bite permanently."
+    },
+    "limits": {
+      "fr": "Il s’agit de la tolérance d’une gouttière pour un trouble temporomandibulaire. Les preuves de soulagement restent limitées.",
+      "en": "This addresses splint tolerance in temporomandibular disorders. Evidence for pain relief is limited."
+    }
+  },
+  {
+    "id": "consultation-25",
+    "area": "pelvic",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "0d2a2d4d-6242-4e01-8759-f0195787bbcb",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "07d0ab56-eb37-4d6f-8f45-4b17af2df17d",
+        "source_revision_id": null,
+        "digest": "45b8ee877a625200d6a750352f03e8c2637884482fb72bb91b26cd0435702801",
+        "locator": "Alimentation",
+        "basis": "document",
+        "span_sha256": "31a7a517ec5660af5c4a2b8621cca0b92d587ce9c4eba1f8dadef6b1f2d973ee",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur vésicale : comment explorer le lien entre repas et poussées ?",
+      "en": "Bladder pain: how can a possible link between meals and flares be explored?"
+    },
+    "answer": {
+      "fr": "Dans la cystite interstitielle, un journal des aliments et boissons permet de rechercher ce qui précède les poussées chez cette personne. En consultation, reprendre les associations qui semblent se répéter.",
+      "en": "In interstitial cystitis, a food and drink diary can help identify what precedes a person’s flares. Review associations that seem to recur."
+    },
+    "limits": {
+      "fr": "Une association dans le journal ne démontre pas une cause et ne justifie pas une liste universelle d’aliments à supprimer.",
+      "en": "A diary association does not establish a cause or justify a universal list of foods to exclude."
+    }
+  },
+  {
+    "id": "consultation-26",
+    "area": "pelvic",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "7df4b129-c9dc-4bbe-a0f0-83b4a0a0873c",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "6b1a6187-f050-4c53-b0a7-bd6d813c6fab",
+        "source_revision_id": null,
+        "digest": "d330554d483a4cb19c382e93e4699a65c3c5fc3b6420a97ba82e096771a12e69",
+        "locator": "Plancher pelvien",
+        "basis": "document",
+        "span_sha256": "ba18b707cdac7d7064935ea86a1f6d44a2572af3f3a683a911ee9000a8144f40",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      },
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "63e62773-4791-4fc4-b335-e0890ca8982a",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "5164ab44-2da9-43d4-bf11-380cee2ff0a6",
+        "source_revision_id": null,
+        "digest": "a0018fdec5d43b3818cec7f42a49c84100f54fc3632ebb033a957a3b51d4bd68",
+        "locator": "Renforcement",
+        "basis": "document",
+        "span_sha256": "4c7b581fd973b246ed729eaaa026bb7eecbe57bc407454d23b13039f67f4b9a4",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur vésicale et spasmes du périnée : à qui adresser la personne ?",
+      "en": "Bladder pain and pelvic floor spasms: who can help?"
+    },
+    "answer": {
+      "fr": "Le NIDDK évoque un kinésithérapeute spécialisé dans le plancher pelvien pour aider à étirer et relâcher les muscles tendus. En présence de symptômes de cystite interstitielle, le NIDDK déconseille les exercices de renforcement du plancher pelvien, comme les exercices de Kegel, sans l’accompagnement d’un kinésithérapeute.",
+      "en": "NIDDK describes referral to a pelvic floor physical therapist to help stretch and relax tight muscles. For people with interstitial cystitis symptoms, NIDDK advises against doing pelvic floor strengthening exercises such as Kegels unless they are working with a physical therapist."
+    },
+    "limits": {
+      "fr": "La distinction entre relâchement et renforcement concerne ici la cystite interstitielle. Elle ne s’étend pas à tous les troubles urinaires.",
+      "en": "This distinction between relaxation and strengthening concerns interstitial cystitis. It does not cover every urinary disorder."
+    }
+  },
+  {
+    "id": "consultation-27",
+    "area": "pelvic",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "c9d73249-833d-4814-becf-8e4b216d35e5",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "5f02b5eb-fa9d-478a-91f8-870cf9266feb",
+        "source_revision_id": null,
+        "digest": "734977d97934aa2616e90020986bed22690c1279394b850b50190c2c4600f587",
+        "locator": "Rééducation vésicale",
+        "basis": "document",
+        "span_sha256": "c9b85c7acca8db99f6a688d19685df6bdadd2da3c2c2c74bca0bc7e5fdc6479b",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Quels changements suivre pendant une rééducation vésicale ?",
+      "en": "What changes can be tracked during bladder training?"
+    },
+    "answer": {
+      "fr": "Dans la cystite interstitielle, demander séparément si les envies pressantes, la fréquence des passages aux toilettes et la douleur ont changé. Une amélioration sur un point peut ainsi être distinguée de l’évolution des deux autres.",
+      "en": "For interstitial cystitis, ask separately about changes in urgency, how often the person uses the toilet and pain. This distinguishes progress in one area from changes in the others."
+    },
+    "limits": {
+      "fr": "Ces questions reprennent les objectifs possibles de l’entraînement vésical. Elles ne fixent ni délai ni résultat attendu pour une personne.",
+      "en": "These questions reflect possible goals of bladder training. They set no individual timetable or expected result."
+    }
+  },
+  {
+    "id": "consultation-opioids-reassessment",
+    "area": "chronic-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=28",
+        "grade": null,
+        "relation_id": "b09e1783-3cbc-4444-8478-5673dcf832ff",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "e4520a15-1ee1-4650-b4f7-a360856ef41b",
+        "source_revision_id": null,
+        "digest": "77a64c6094467a4baf8bc235ef57a97860106a2faa3f58e6862b07d226955d89",
+        "locator": "Objectifs",
+        "basis": "document",
+        "span_sha256": "a4a7c90b346894d45e1ee1d28f26b1c48ebb83dcbaed38d203c76b3c6d203a3f",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "26122b4a-e493-49b3-8892-ade4a30de258",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "700a258b-87d3-4b27-9588-87ec51572b27",
+        "source_revision_id": null,
+        "digest": "7bdb4ae43f01ffcbd54835204fd0ed4d17e449f627ed4cf4fa751e5377342eee",
+        "locator": "Fréquence du suivi",
+        "basis": "document",
+        "span_sha256": "a6683d48c9a441f6ea5ef3a14c5833d6a51bc0746e9bbe25fca99bcff546f8b4",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "2d3a57d4-e14d-4625-bb08-e0a3f3eea204",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "ad678328-dd9f-417c-a934-1c21e1662b79",
+        "source_revision_id": null,
+        "digest": "90be8b85746faabad697dfe2ad1cd99494593dc431dc9d234090ca66193e94d6",
+        "locator": "Suivi documenté",
+        "basis": "document",
+        "span_sha256": "54766d90ac5078ed80fb4528f6b5be0f55bb9c6f5422f27865b3c707d02e8f32",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=38",
+        "grade": null,
+        "relation_id": "338ee261-20e4-43ef-b030-1269c417cb34",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "46526b84-6e3e-43bc-9c22-8af95bc79665",
+        "source_revision_id": null,
+        "digest": "e1e010bdc4bf4693d0c9b9ddaec7c530d36ce188ac8282177e1dd3c938464924",
+        "locator": "Renouvellement",
+        "basis": "document",
+        "span_sha256": "08c2901e097011e112242b8ca1d73e3266aa36c8c0670073499760ea595219e4",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Opioïdes et douleur chronique non cancéreuse : comment suivre les bénéfices et les risques ?",
+      "en": "Opioids for chronic non-cancer pain: how can benefits and risks be tracked?"
+    },
+    "answer": {
+      "fr": "Pour un adulte suivi en ville pour une douleur chronique non cancéreuse, la HAS recommande une réévaluation au moins mensuelle pendant les six premiers mois. Comparer les activités, la douleur et la qualité de vie aux objectifs convenus. Rechercher les effets indésirables et les signes de trouble de l’usage. Documenter les bénéfices et revoir l’indication et les risques avant tout renouvellement.",
+      "en": "For adults in primary care with chronic non-cancer pain, HAS recommends reassessment at least monthly during the first six months. Compare daily function, pain and quality of life with agreed goals. Check for adverse effects and signs of opioid use disorder. Record benefits and review the indication and risks before renewing treatment."
+    },
+    "limits": {
+      "fr": "La fréquence indiquée concerne les six premiers mois. Aucun score ne décide à lui seul du renouvellement.",
+      "en": "This frequency applies to the first six months. No score alone determines whether to renew treatment."
+    }
+  },
+  {
+    "id": "consultation-opioids-misuse",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=28",
+        "grade": null,
+        "relation_id": "27031632-cbb8-48fc-b3d8-f74b759fd0e3",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "a1a2c56f-47be-43b0-b2b1-56d8d6a59042",
+        "source_revision_id": null,
+        "digest": "496599140a8dcb5c7b5f02c5c2c351209e766c38c02ad8f8abce3b1fb646d2ee",
+        "locator": "Facteurs de risque",
+        "basis": "document",
+        "span_sha256": "41e45e61f5aaba86733fbd91634b4c55306fcf85e5b86f7ecb0928fb379ae757",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=37",
+        "grade": null,
+        "relation_id": "c2acd69e-cd9d-40b7-bfad-7f50e3102213",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "c50b99cb-ee0e-452a-862d-99f829d06a02",
+        "source_revision_id": null,
+        "digest": "96433ef717b712ded4330bd3fbcedcc8a7e1ab7f0e14a9be62f814f82a16db81",
+        "locator": "Dépistage initial",
+        "basis": "document",
+        "span_sha256": "518ab6deff5e181cf36f85bcc6bb356c46466eb98df542c2228d4dcac6c32766",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=38",
+        "grade": null,
+        "relation_id": "f950231d-a1e8-4815-8333-775f41972cb0",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "11dc1c05-29ee-4e62-b95c-b589ceb49841",
+        "source_revision_id": null,
+        "digest": "b0d5923791d329bf5eaaeae50ffe0af822ffc019ed235fc993d086c79a6a09a6",
+        "locator": "Sevrage et mésusage",
+        "basis": "document",
+        "span_sha256": "dee0390c4129f59e0a9444b8c14e10a5c14affc25c9a65115e644ba728f1893a",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Grille d’évaluation médicale en soins primaires d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=3",
+        "grade": null,
+        "relation_id": "0400df53-e227-4332-8de8-6c9d66a8f4af",
+        "source_id": "3ae83c9c-73f1-437c-acbf-3e8e3d5f46ea",
+        "relation_revision_id": "a5679313-c3dc-4609-a67e-d09694421fb2",
+        "source_revision_id": null,
+        "digest": "cf4d0a9df1c529314af27b35f90538a68e7be3f2680874cd8ca553549df3b08a",
+        "locator": "p. 3",
+        "basis": "document",
+        "span_sha256": "9d6a2d2e12774333cee1458b950c6e543fc35e8d18e1f5d792eaa5a3923bddee",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Opioïdes : comment distinguer le risque initial d’un possible mésusage pendant le suivi ?",
+      "en": "Opioids: how does initial risk assessment differ from checking for possible misuse during follow-up?"
+    },
+    "answer": {
+      "fr": "Chez l’adulte avec une douleur chronique non cancéreuse, la HAS recommande avant traitement une évaluation des facteurs de risque et des médicaments associés. L’Opioid Risk Tool (ORT) peut aider à repérer un risque. Pendant le suivi, l’évaluation clinique répétée peut s’appuyer sur le Prescription Opioid Misuse Index (POMI) pour repérer un possible mésusage.",
+      "en": "For adults with chronic non-cancer pain, HAS recommends assessing risk factors and concurrent medicines before treatment. The Opioid Risk Tool (ORT) can help identify risk. During follow-up, the Prescription Opioid Misuse Index (POMI) can support repeated clinical assessment for possible misuse."
+    },
+    "limits": {
+      "fr": "Risque, mésusage, dépendance physique et trouble de l’usage sont distincts. Un score seul ne pose pas de diagnostic et ne décide pas de l’orientation.",
+      "en": "Risk, misuse, physical dependence and opioid use disorder are distinct. A score alone cannot establish a diagnosis or determine referral."
+    }
+  },
+  {
+    "id": "consultation-opioids-specialist",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "428b80a0-59e8-4403-8bde-d0b1b94b2f2d",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "54d42c86-b6e2-4db8-82c3-45f843c6beaf",
+        "source_revision_id": null,
+        "digest": "696b1abb52651eca97f989dd579561717f92da2f5867fefa97a114a26954acc7",
+        "locator": "Avis spécialisé",
+        "basis": "document",
+        "span_sha256": "d26448036d6d7183db6614c1918f736f11e6b19832c7fe2d11f1a96f61bcc152",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "2d3a57d4-e14d-4625-bb08-e0a3f3eea204",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "ad678328-dd9f-417c-a934-1c21e1662b79",
+        "source_revision_id": null,
+        "digest": "90be8b85746faabad697dfe2ad1cd99494593dc431dc9d234090ca66193e94d6",
+        "locator": "Suivi documenté",
+        "basis": "document",
+        "span_sha256": "54766d90ac5078ed80fb4528f6b5be0f55bb9c6f5422f27865b3c707d02e8f32",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Opioïdes et douleur chronique non cancéreuse : quand demander un avis spécialisé ?",
+      "en": "Opioids for chronic non-cancer pain: when should specialist advice be sought?"
+    },
+    "answer": {
+      "fr": "Chez l’adulte avec une douleur chronique non cancéreuse, la HAS cite les douleurs complexes, un trouble actuel ou passé de l’usage de substances, des troubles psychiques ou l’absence de bénéfice clinique après trois à six mois de traitement. Selon la situation, l’avis peut relever de la médecine de la douleur, de l’addictologie ou de la psychiatrie.",
+      "en": "For adults with chronic non-cancer pain, HAS lists complex pain, a current or previous substance use disorder, mental health conditions or no clinical benefit after three to six months of treatment. Depending on the situation, advice may come from pain medicine, addiction medicine or psychiatry."
+    },
+    "limits": {
+      "fr": "Le passage insiste sur le cas où une augmentation à forte dose est envisagée. Les trois à six mois concernent uniquement l’absence de bénéfice. Il n’y a pas de délai minimal pour les autres motifs.",
+      "en": "The passage highlights a possible increase to a high dose. Three to six months applies only to lack of benefit. It is not a minimum wait for the other reasons."
+    }
+  },
+  {
+    "id": "consultation-fibromyalgia-self-hypnosis",
+    "area": "fibromyalgia",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+        "issuer": "HAS",
+        "edition": 2025,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+        "grade": "AE",
+        "relation_id": "f009468f-49a5-4431-ac99-341e96726769",
+        "source_id": "3fdb6ec1-6e6e-417c-8579-7653a5743e52",
+        "relation_revision_id": "92b531ad-9030-41ce-9ae5-36023f86e178",
+        "source_revision_id": null,
+        "digest": "71bfcc9d9d8a7ce589729339ed81f28734e655dbc95ba6c37320375948dd87bd",
+        "locator": "R.103",
+        "basis": "document",
+        "span_sha256": "bb77c62ccf5c9b7c22e125c697a232a57e581528d303eb29191639d895e61c2a",
+        "scope": "Adultes. Les 114 recommandations reposent sur un accord professionnel (AE, p. 5).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      },
+      {
+        "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+        "issuer": "HAS",
+        "edition": 2025,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+        "grade": "AE",
+        "relation_id": "e3786f1c-0f03-430a-98b5-5f445f0a1525",
+        "source_id": "3fdb6ec1-6e6e-417c-8579-7653a5743e52",
+        "relation_revision_id": "e5767849-4975-4413-abf6-491c1308789e",
+        "source_revision_id": null,
+        "digest": "e6f7724b01c00319f13180e46f2d770223213f63d703aad1537c29c1089ce53c",
+        "locator": "R.104",
+        "basis": "document",
+        "span_sha256": "475195c1aca017d4dfd8e4effd3b780505656278f8432c0b16d8dbce7850822d",
+        "scope": "Adultes. Les 114 recommandations reposent sur un accord professionnel (AE, p. 5).",
+        "recorded": "2026-12-21T00:44:09.522979Z"
+      }
+    ],
+    "question": {
+      "fr": "Quelle place pour l’autohypnose chez l’adulte atteint de fibromyalgie ?",
+      "en": "What role can self-hypnosis play for adults with fibromyalgia?"
+    },
+    "answer": {
+      "fr": "La HAS envisage l’hypnose avec un professionnel de santé ou un psychologue formé à cette pratique. Le médecin vérifie au préalable si un trouble psychique avéré nécessite une évaluation par un psychiatre. Après apprentissage, la personne peut pratiquer l’autohypnose de façon autonome.",
+      "en": "French guidance allows for hypnosis with a healthcare professional or psychologist trained in the technique. The doctor first checks whether an established mental health condition requires psychiatric assessment. Once people have learned the technique, they can practise self-hypnosis on their own."
+    },
+    "limits": {
+      "fr": "Ces repères reposent sur un accord professionnel. Ils ne permettent pas de chiffrer le soulagement dû à l’autohypnose seule et ne portent pas sur la réalité virtuelle.",
+      "en": "These points reflect professional consensus. They do not quantify pain relief from self-hypnosis alone or address virtual reality."
+    }
+  },
+  {
+    "id": "consultation-neuropathic-referral",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=31",
+        "grade": null,
+        "relation_id": "32e32ea0-1605-471e-aef9-a843fea85663",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "99af6625-ebc2-4a9d-aeea-bcac5d505483",
+        "source_revision_id": null,
+        "digest": "1e7c2441cd6638e5570bc4f4d9e5ac80fab59f31cad007413bba0bcd93a32480",
+        "locator": "Tableau 4 · Neurologie",
+        "basis": "document",
+        "span_sha256": "62867189cc470e6f1510512bc68ebc39dd57e05891837bbe758895a0d2e2ea94",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=26",
+        "grade": null,
+        "relation_id": "43a60e40-b63a-4162-aea4-40c73b4b8d3f",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "bd278671-1876-4611-abb3-32b6f22c721e",
+        "source_revision_id": null,
+        "digest": "a65c43187136912f54b55a9b2ba2b2ccfc50dc95082c828cc3e1c67e36d75e12",
+        "locator": "Niveau 1 · diagnostic",
+        "basis": "document",
+        "span_sha256": "7bedbbc44977cb99be6d14d83d2213ee6d6e2e97fc7fd748a06f4a97e23f5db2",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Grille d’évaluation médicale en soins primaires d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=2",
+        "grade": null,
+        "relation_id": "a82e9729-3026-4bf1-89de-2ab58017b19e",
+        "source_id": "3ae83c9c-73f1-437c-acbf-3e8e3d5f46ea",
+        "relation_revision_id": "ce3040b1-bb74-437f-bfdb-8f7967338c1f",
+        "source_revision_id": null,
+        "digest": "d85d9b9579a41ca15e4ac818761ffb8e66a74cc68e7279adb3ec6c2aa067970b",
+        "locator": "p. 2",
+        "basis": "document",
+        "span_sha256": "a1017b866c5d5b12469fa3bff07432fadcf19a458fbd5db0e31e424750290d59",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur neuropathique chronique : quand envisager un avis neurologique ?",
+      "en": "Chronic neuropathic pain: when might neurology input be useful?"
+    },
+    "answer": {
+      "fr": "La HAS cite la neurologie pour les douleurs neuropathiques secondaires périphériques ou centrales. Elle la mentionne aussi après une opération ou un traumatisme si une composante neuropathique est possible ou probable. Le bilan cherche à préciser la cause et le mécanisme de la douleur.",
+      "en": "HAS lists neurology as an option for secondary peripheral or central neuropathic pain. It also mentions pain after surgery or injury with a possible or probable neuropathic component. Assessment aims to clarify the cause and mechanism of pain."
+    },
+    "limits": {
+      "fr": "La liste des spécialités est indicative. Le tableau ne définit ni seuil du DN4 pour orienter ni obligation de passer par la neurologie.",
+      "en": "The list of specialties is illustrative. The table sets no DN4 referral threshold and does not require referral to neurology in every case."
+    }
+  },
+  {
+    "id": "consultation-cancer-pain-referral",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=32",
+        "grade": null,
+        "relation_id": "10bdb823-7ae5-4a2d-bc04-8c278cc82f7a",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "76ac42e2-4576-4963-94d9-224eaf5eb25e",
+        "source_revision_id": null,
+        "digest": "a80e1cb8c63d2266fb3031fe2ed541fd83127d5cd8c89416639465230bf7b827",
+        "locator": "Tableau 4 · Cancérologie",
+        "basis": "document",
+        "span_sha256": "571a706d5c03da4537c646621f7cd8b12736028a59a5c1dd526d9f32d425ce06",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=17",
+        "grade": null,
+        "relation_id": "6b7c1651-35e0-4cac-a8db-1cefedc2cfd9",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "f0785a87-94a3-4178-81e6-25d54f728a54",
+        "source_revision_id": null,
+        "digest": "732b9db245ce74b7b996e88908987a22da4b5ec22175b69e15656bd9e974a39c",
+        "locator": "Affections graves · exemples du § 2.2",
+        "basis": "document",
+        "span_sha256": "ec15ff418a61620bf84c7f3e7b5eaad44f11a611ce7364eb16e090e8d9d18b40",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=17",
+        "grade": null,
+        "relation_id": "60ddf743-784d-4517-b9e4-1b1adbfa8e02",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "8de7b969-07cf-41e5-bfc8-71a786144c19",
+        "source_revision_id": null,
+        "digest": "49fbf1b3a6e800e6425aabee1eaeee8724c4c09dc48ac1abfddf8b77f18522df",
+        "locator": "Prévention · affections graves",
+        "basis": "document",
+        "span_sha256": "75ec24e6067ae62f3ef04e1354bad61577c72b91b372c69978c9635eb82c495b",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Quel avis envisager si une douleur chronique semble liée au cancer ou à ses traitements ?",
+      "en": "Which specialty may help if chronic pain appears related to cancer or its treatment?"
+    },
+    "answer": {
+      "fr": "Le guide de la HAS cite la cancérologie pour une douleur chronique due à la maladie ou à son traitement spécifique. Pour les affections graves à risque d’aggravation ou de chronicisation, le bilan comporte généralement la recherche d’une urgence et l’identification de la cause ou de la lésion.",
+      "en": "HAS lists oncology for chronic pain caused by cancer or its treatment. For serious conditions at risk of worsening or becoming chronic, assessment generally includes checking for emergencies and identifying the cause or lesion."
+    },
+    "limits": {
+      "fr": "Une douleur chez une personne atteinte de cancer peut avoir une autre cause. Ce tableau ne définit ni circuit exclusif ni délai de rendez-vous en oncologie.",
+      "en": "Pain in someone with cancer may have another cause. The table specifies neither an exclusive pathway nor an oncology appointment deadline."
+    }
+  },
+  {
+    "id": "consultation-cancer-pain-assessment",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "bab5f4b8-c821-4b2d-876f-409dff4f5093",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "e47f7f9d-0b0b-4acb-ac03-b23d2c75b697",
+        "source_revision_id": null,
+        "digest": "73520d20b2f1b5381edd8706ce613cb0fe234713a594146116d55855cb5e1f94",
+        "locator": "Évaluation · origine et accès douloureux",
+        "basis": "document",
+        "span_sha256": "c2292e4fdf141ca1b8884eda498d74f435c2e4fe123c46f8fc796b8a80be2a6f",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "96a9b57e-2af2-45bc-8325-e5155bbb01ea",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "d0dd2ae2-9251-4f13-8158-022c94cf353c",
+        "source_revision_id": null,
+        "digest": "f73951e0394c10f3667489c62982500b8abd6ce7f96a170eb1151b6447f08759",
+        "locator": "Évaluation · attentes et retentissement",
+        "basis": "document",
+        "span_sha256": "172c74cfb28216fd03ae4d909310f7af9ad9a6766ff3cbe970423cc198bf0899",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur liée au cancer insuffisamment soulagée : que reprendre au bilan ?",
+      "en": "When cancer pain remains poorly controlled, what should be reassessed?"
+    },
+    "answer": {
+      "fr": "Préciser si la douleur semble liée à la tumeur ou aux traitements, notamment chirurgie, chimiothérapie ou radiothérapie. Décrire son intensité, ses mécanismes et son retentissement psychologique, familial et professionnel. Demander quel soulagement et quelle récupération fonctionnelle la personne espère.",
+      "en": "Explore whether pain appears related to the tumour or treatments such as surgery, chemotherapy or radiotherapy. Describe its intensity, mechanisms and effects on mental health, family life and work. Ask what pain relief and functional recovery the person hopes for."
+    },
+    "limits": {
+      "fr": "Le passage concerne les douleurs liées au cancer insuffisamment soulagées malgré l’association de traitements non opioïdes et d’approches non médicamenteuses. Ces repères ne déterminent pas le choix d’un médicament.",
+      "en": "This passage concerns cancer pain inadequately relieved by combined non-opioid and non-drug treatments. These points alone do not determine medication choice."
+    }
+  },
+  {
+    "id": "consultation-cancer-pain-flares",
+    "area": "chronic-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "bab5f4b8-c821-4b2d-876f-409dff4f5093",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "e47f7f9d-0b0b-4acb-ac03-b23d2c75b697",
+        "source_revision_id": null,
+        "digest": "73520d20b2f1b5381edd8706ce613cb0fe234713a594146116d55855cb5e1f94",
+        "locator": "Évaluation · origine et accès douloureux",
+        "basis": "document",
+        "span_sha256": "c2292e4fdf141ca1b8884eda498d74f435c2e4fe123c46f8fc796b8a80be2a6f",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "96a9b57e-2af2-45bc-8325-e5155bbb01ea",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "d0dd2ae2-9251-4f13-8158-022c94cf353c",
+        "source_revision_id": null,
+        "digest": "f73951e0394c10f3667489c62982500b8abd6ce7f96a170eb1151b6447f08759",
+        "locator": "Évaluation · attentes et retentissement",
+        "basis": "document",
+        "span_sha256": "172c74cfb28216fd03ae4d909310f7af9ad9a6766ff3cbe970423cc198bf0899",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Une douleur de fond stabilisée exclut-elle des accès douloureux liés au cancer ?",
+      "en": "Does stable background pain rule out breakthrough cancer pain?"
+    },
+    "answer": {
+      "fr": "Non. Des accès paroxystiques peuvent persister malgré une douleur de fond bien stabilisée sous traitement. Distinguer les deux pendant l’entretien, puis préciser le soulagement recherché et les activités que la personne souhaite retrouver.",
+      "en": "No. Breakthrough episodes can persist despite well-controlled background pain on treatment. Discuss them separately and ask what relief the person hopes for and which activities they wish to resume."
+    },
+    "limits": {
+      "fr": "Le passage concerne les douleurs liées au cancer insuffisamment soulagées malgré l’association de traitements non opioïdes et d’approches non médicamenteuses. Il ne suffit pas pour classer chaque nouvel épisode ni pour adapter une dose.",
+      "en": "This passage concerns cancer pain inadequately relieved by combined non-opioid and non-drug treatments. It cannot classify every new episode or determine dose adjustments."
+    }
+  },
+  {
+    "id": "consultation-knee-imaging",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Pertinence de l’imagerie dans l’exploration d’une gonalgie non traumatique chez l’adulte",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-06/app_445_fiche_imagerie_gonalgie_non_trauma_mel_2022-06-24_12-03-4_460.pdf#page=5",
+        "grade": null,
+        "relation_id": "540e03af-6023-4012-8938-409385f10959",
+        "source_id": "4890af4a-6c54-4f3c-b50c-0b0bf852099b",
+        "relation_revision_id": "cdc08c1c-dfa9-41a2-a1ba-ce898e0c2f3f",
+        "source_revision_id": null,
+        "digest": "f42165a7f3099dd92428aad0412e6bc86807de9ea848eb5feb8f7304fdec64fb",
+        "locator": "Deuxième intention · encadré 2",
+        "basis": "document",
+        "span_sha256": "3de7e3131663075f4de93554f9d87e767e31cb64277d82fe5980e10518431232",
+        "scope": "HAS 2022. Douleur du genou sans traumatisme chez l’adulte. Deuxième intention après signes radiographiques typiques d’arthrose.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Genou douloureux sans traumatisme : quand discuter une IRM après une radiographie typique d’arthrose ?",
+      "en": "Non-traumatic knee pain: when is MRI considered after typical osteoarthritis findings on X-ray?"
+    },
+    "answer": {
+      "fr": "Après 40 ans, si la présentation et l’évolution sont typiques, la HAS ne prévoit pas d’imagerie supplémentaire. En cas de présentation atypique, d’aggravation rapide inattendue ou de changement clinique, elle recommande une IRM pour chercher une lésion associée.",
+      "en": "For people over 40 with a typical presentation and course, HAS sees no need for further imaging. Atypical presentation, unexpectedly rapid worsening or a change in clinical features warrants MRI to look for an associated lesion."
+    },
+    "limits": {
+      "fr": "Chez l’adulte sans traumatisme, l’échec du traitement symptomatique justifie un avis médico-chirurgical spécialisé, sans indication automatique d’IRM. Voir page 5 pour les critères et les autres examens possibles si l’IRM est contre-indiquée.",
+      "en": "Adults without trauma. Failure of symptomatic treatment calls for specialist medical and surgical assessment, without automatically requiring MRI. See page 5 for criteria and alternatives if MRI is contraindicated."
+    }
+  },
+  {
+    "id": "consultation-hip-exercise",
+    "area": "chronic-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Arthroses périphériques",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/fiche_aps_arthroses_vf.pdf#page=6",
+        "grade": null,
+        "relation_id": "cea2df1d-da3f-4e0b-8aee-5a33a051f510",
+        "source_id": "2b7a9cf1-991f-42eb-adf2-26314058cdce",
+        "relation_revision_id": "ccf44d58-38f2-4b24-b3f3-7749e37797c0",
+        "source_revision_id": null,
+        "digest": "800d32b6a8b19be8fd7e757381e830fc4a563b4666f95a78059a6c0db1441be6",
+        "locator": "Coxarthrose · référence 79",
+        "basis": "document",
+        "span_sha256": "1caa5846c4a1879ac540df0da51fed9a5277e1fd6f52c9056ff50209297b13c5",
+        "scope": "HAS 2022. Exercices spécifiques dans la coxarthrose, selon la présentation de la fiche de 2022. Hors paragraphe sur les exercices aquatiques regroupant hanche et genou.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Hanche : que mesurent les études sur l’exercice chez les adultes atteints de coxarthrose ?",
+      "en": "What do exercise studies measure in adults with hip osteoarthritis?"
+    },
+    "answer": {
+      "fr": "La fiche HAS de 2022 rapporte une amélioration de la douleur à court terme et des limitations d’activité à long terme. Elle ne rapporte pas d’effet démontré sur la qualité de vie dans la revue qu’elle cite.",
+      "en": "The 2022 HAS document reports improvements in short-term pain and longer-term activity limitations. It reports no demonstrated effect on quality of life in the review it cites."
+    },
+    "limits": {
+      "fr": "Ce résumé suit la fiche HAS de 2022 sur la hanche. Il exclut les études aquatiques qui regroupent hanche et genou.",
+      "en": "This summary follows the 2022 HAS document on hip osteoarthritis. It excludes aquatic exercise studies pooling hip and knee osteoarthritis."
+    }
+  }
+]

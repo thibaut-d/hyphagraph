@@ -1,0 +1,1083 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+  "topics": [
+    {
+      "slug": "hydrotherapy",
+      "entity": "d7ba73df-1b43-4cfd-81db-7cc51563a055",
+      "question": {
+        "fr": "Lombalgie chronique · hydrothérapie thermale — que rapporte la revue ?",
+        "en": "Chronic low back pain · hot spring hydrotherapy — what did the review find?"
+      },
+      "answer": {
+        "fr": "Incapacité à partir de 60 ans — estimation plus basse. Qualité de vie SF-36 — écart incertain.",
+        "en": "Disability at age 60 or over — lower estimate. SF-36 quality of life — uncertain difference."
+      },
+      "limits": {
+        "fr": "Le sous-groupe d’âge ne vaut que pour la première estimation.",
+        "en": "The age subgroup applies only to the first estimate."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe d’âge ne vaut que pour la première estimation. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The age subgroup applies only to the first estimate. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "67c9e5d5c7a5b3e5",
+          "relation": "249e9b1a-7d77-42ac-9463-0cf6293efa44",
+          "revision": "0af12ac8-672d-43e9-8106-d90f0a5c7508",
+          "source": "7536f2fd-662d-4896-9837-08011304b846",
+          "sourceRevision": "bcdec547-5c60-4778-9c99-3609a3d89d40",
+          "pmid": "38026467",
+          "pmcid": "PMC10658949",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1126,
+          "contextKind": "paragraph",
+          "block": "s0004-s2002",
+          "position": 2,
+          "column": null,
+          "document": "52e3acc31bacd75fe6c359093ead3b9fb808891c402cbfaa4676ba802338d13c",
+          "excerpt": "2013a05df5af227310dcecbd3d115199478c0640bc8158eb0e8f1076bf1e5a51",
+          "direction": "neutral",
+          "author": "Mao",
+          "year": "2023",
+          "locator": {
+            "fr": "Impact of Hot Spring Hydrotherapy on Functional Disability in Patients with Chronic Low Back Pain · ¶ 2",
+            "en": "Impact of Hot Spring Hydrotherapy on Functional Disability in Patients with Chronic Low Back Pain · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans intervention thermale",
+            "en": "No spa treatment"
+          },
+          "timeframe": {
+            "fr": "Après intervention de 2 à 4 semaines",
+            "en": "After 2–4 weeks of treatment"
+          },
+          "finding": {
+            "fr": "Incapacité à partir de 60 ans · différence moyenne standardisée de −1,515 (IC à 95 % de −2,163 à −0,867) · I² non vérifié pour cette estimation",
+            "en": "Disability at age 60 or over · standardised mean difference −1.515 (95% CI −2.163 to −0.867) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a7e6e29f7cfe5864",
+          "relation": "d6420b23-85d9-4736-a824-7146215c86ae",
+          "revision": "99089eac-2346-48e6-a5cc-c14adeb5118a",
+          "source": "7536f2fd-662d-4896-9837-08011304b846",
+          "sourceRevision": "bcdec547-5c60-4778-9c99-3609a3d89d40",
+          "pmid": "38026467",
+          "pmcid": "PMC10658949",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 941,
+          "contextKind": "paragraph",
+          "block": "s0003-s2004-s3003",
+          "position": 1,
+          "column": null,
+          "document": "52e3acc31bacd75fe6c359093ead3b9fb808891c402cbfaa4676ba802338d13c",
+          "excerpt": "9ff334b0cd258add4713878b094b3334d6349460cee10d5fe6e797c5ca013d65",
+          "direction": "neutral",
+          "author": "Mao",
+          "year": "2023",
+          "locator": {
+            "fr": "Exploring the Effect of Hot Spring Therapy on the Quality of Life in Individuals Suffering from Chronic Low Back Pain · ¶ 1",
+            "en": "Exploring the Effect of Hot Spring Therapy on the Quality of Life in Individuals Suffering from Chronic Low Back Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention thermale",
+            "en": "No spa treatment"
+          },
+          "timeframe": {
+            "fr": "Après intervention de 2 à 4 semaines",
+            "en": "After 2–4 weeks of treatment"
+          },
+          "finding": {
+            "fr": "Qualité de vie SF-36 · différence moyenne standardisée de 0,104 (IC à 95 % de −0,397 à 0,606) · I² non vérifié pour cette estimation",
+            "en": "SF-36 quality of life · standardised mean difference 0.104 (95% CI −0.397 to 0.606) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "core-muscle-training",
+      "entity": "4ef13c80-cac2-4c7a-ba30-10132f2afb4b",
+      "question": {
+        "fr": "Lombalgie chronique · renforcement des muscles du tronc — que rapporte la revue ?",
+        "en": "Chronic low back pain · core muscle training — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Incapacité lombaire — estimation plus basse.",
+        "en": "Pain — lower estimate. Back disability — lower estimate."
+      },
+      "limits": {
+        "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+        "en": "Protocols and populations varied. The average cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Protocols and populations varied. The average cannot predict individual response. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "35de7c045ce07ccf",
+          "relation": "45b93980-61a2-4e5a-b1c3-02007f11dbf0",
+          "revision": "cf8bbe53-ce9f-446a-8bce-135727284144",
+          "source": "80a8a3cb-5c2c-4fbe-a3f3-46536ca1999e",
+          "sourceRevision": "36c8cde5-a86e-4c60-8fbc-f73aaf64ea74",
+          "pmid": "42089060",
+          "pmcid": "PMC13136016",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 137,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 1,
+          "column": null,
+          "document": "d27e169440cfbaa7d5caf1b60015008899e9877373ab8f017c63c2b3a617ab53",
+          "excerpt": "f812c9160a90b614827d76b013d297ab3eb475cbf0212f8775fa836032e0bcf4",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 3 · ligne 1",
+            "en": "TABLE 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Témoins variés",
+            "en": "Mixed controls"
+          },
+          "timeframe": {
+            "fr": "4 à 24 semaines",
+            "en": "4–24 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,56 (IC à 95 % de −1,08 à −0,03) · I² = 90,0 %",
+            "en": "Pain · standardised mean difference −0.56 (95% CI −1.08 to −0.03) · I² = 90.0%"
+          },
+          "i2": 90
+        },
+        {
+          "claim": "ec55c6f26eab9d07",
+          "relation": "c44b4899-5022-499a-ba86-d850d2303108",
+          "revision": "ae88e66e-37cb-49ca-980a-a6fdacc42fa3",
+          "source": "80a8a3cb-5c2c-4fbe-a3f3-46536ca1999e",
+          "sourceRevision": "36c8cde5-a86e-4c60-8fbc-f73aaf64ea74",
+          "pmid": "42089060",
+          "pmcid": "PMC13136016",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 138,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 2,
+          "column": null,
+          "document": "d27e169440cfbaa7d5caf1b60015008899e9877373ab8f017c63c2b3a617ab53",
+          "excerpt": "32fea370f4c86db48ac4aa56873c24a9a5f5f7c85375a94e5067516d5834f41e",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 3 · ligne 2",
+            "en": "TABLE 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins variés",
+            "en": "Mixed controls"
+          },
+          "timeframe": {
+            "fr": "4 à 24 semaines",
+            "en": "4–24 weeks"
+          },
+          "finding": {
+            "fr": "Incapacité lombaire · différence moyenne standardisée de −0,81 (IC à 95 % de −1,38 à −0,25) · I² = 91,0 %",
+            "en": "Back disability · standardised mean difference −0.81 (95% CI −1.38 to −0.25) · I² = 91.0%"
+          },
+          "i2": 91
+        }
+      ]
+    },
+    {
+      "slug": "kinesiophobia",
+      "entity": "030c53a0-d9ea-485c-bb83-3b37d4224c3e",
+      "question": {
+        "fr": "Lombalgie chronique · réalité virtuelle et peur du mouvement — que rapporte la revue ?",
+        "en": "Chronic low back pain · virtual reality and kinesiophobia — what did the review find?"
+      },
+      "answer": {
+        "fr": "Score de Tampa (Après traitement) — estimation plus basse. Score de Tampa (6 mois) — estimation plus basse.",
+        "en": "Tampa score (Post-treatment) — lower estimate. Tampa score (6 months) — lower estimate."
+      },
+      "limits": {
+        "fr": "Les témoins varient. Plusieurs essais concernent des footballeurs.",
+        "en": "Controls vary. Several trials studied football players."
+      },
+      "alerts": [
+        {
+          "fr": "Les témoins varient. Plusieurs essais concernent des footballeurs. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Controls vary. Several trials studied football players. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7b555e86ab912e3b",
+          "relation": "c76d546d-9f24-434b-a3a4-b37595e9acd6",
+          "revision": "fa0475a2-90fe-4f87-b3dc-8f555af25935",
+          "source": "b12f88f7-aefd-4425-926d-9374dcfada83",
+          "sourceRevision": "902a68e9-6449-4703-afef-180f143a39bb",
+          "pmid": "34831562",
+          "pmcid": "PMC8621053",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 609,
+          "contextKind": "paragraph",
+          "block": "sec3dot6dot3-ijerph-18-11806",
+          "position": 5,
+          "column": null,
+          "document": "33e9066785f1f4f34430e3dce72f864b629a3b42ad5d51338d9e611af6188326",
+          "excerpt": "eb2d2aae9e454d520aae9b0ddfa5e4fbb9a9d8873b7aec1320b535637de40d05",
+          "direction": "neutral",
+          "author": "Brea-Gómez",
+          "year": "2021",
+          "locator": {
+            "fr": "3.6.3. Subgroups Based on the Duration of the Intervention · ¶ 5",
+            "en": "3.6.3. Subgroups Based on the Duration of the Intervention · ¶ 5"
+          },
+          "comparator": {
+            "fr": "Sans réalité virtuelle",
+            "en": "No virtual reality"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Score de Tampa (Après traitement) · différence moyenne de −8,96 (IC à 95 % de −17,52 à −0,40) · I² = 99,0 %",
+            "en": "Tampa score (Post-treatment) · mean difference −8.96 (95% CI −17.52 to −0.40) · I² = 99.0%"
+          },
+          "i2": 99
+        },
+        {
+          "claim": "7b555e86ab912e3b",
+          "relation": "8fa43f3b-a485-4f2c-b8d4-6304db71a58b",
+          "revision": "f2e9e5a8-704e-4e96-b7cf-389d7cb6ac9e",
+          "source": "b12f88f7-aefd-4425-926d-9374dcfada83",
+          "sourceRevision": "902a68e9-6449-4703-afef-180f143a39bb",
+          "pmid": "34831562",
+          "pmcid": "PMC8621053",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 277,
+          "contextKind": "paragraph",
+          "block": "sec3dot6dot3-ijerph-18-11806",
+          "position": 6,
+          "column": null,
+          "document": "33e9066785f1f4f34430e3dce72f864b629a3b42ad5d51338d9e611af6188326",
+          "excerpt": "ef3770ee31f07a0ae4f9f690207b8dffc9ec727c490535498e4192e45490858c",
+          "direction": "neutral",
+          "author": "Brea-Gómez",
+          "year": "2021",
+          "locator": {
+            "fr": "3.6.3. Subgroups Based on the Duration of the Intervention · ¶ 6",
+            "en": "3.6.3. Subgroups Based on the Duration of the Intervention · ¶ 6"
+          },
+          "comparator": {
+            "fr": "Exercices et kinésithérapie sans réalité virtuelle",
+            "en": "Exercise and physiotherapy without virtual reality"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Score de Tampa (6 mois) · différence moyenne de −12,04 (IC à 95 % de −20,58 à −3,49) · I² = 99,0 %",
+            "en": "Tampa score (6 months) · mean difference −12.04 (95% CI −20.58 to −3.49) · I² = 99.0%"
+          },
+          "i2": 99
+        }
+      ]
+    },
+    {
+      "slug": "active-physical-therapy",
+      "entity": "81c4cd82-c146-4345-b2c0-4369f5b00c69",
+      "question": {
+        "fr": "Lombalgie chronique · kinésithérapie active — que rapporte la revue ?",
+        "en": "Chronic low back pain · active physical therapy — what did the review find?"
+      },
+      "answer": {
+        "fr": "Résultats présentés pour traçabilité uniquement. La revue inclut un essai rétracté.",
+        "en": "Traceability only. The review includes a retracted trial."
+      },
+      "limits": {
+        "fr": "L’essai Monticone 2013, rétracté en 2024, figure dans la revue. Sa contribution à ces estimations reste à vérifier. Aucun recalcul. https://pubmed.ncbi.nlm.nih.gov/38393296/",
+        "en": "The review lists the Monticone 2013 trial, retracted in 2024. Its contribution to these estimates is unconfirmed. No recalculation. https://pubmed.ncbi.nlm.nih.gov/38393296/"
+      },
+      "alerts": [
+        {
+          "fr": "L’essai Monticone 2013, rétracté en 2024, figure dans la revue. Sa contribution à ces estimations reste à vérifier. Aucun recalcul. https://pubmed.ncbi.nlm.nih.gov/38393296/ Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The review lists the Monticone 2013 trial, retracted in 2024. Its contribution to these estimates is unconfirmed. No recalculation. https://pubmed.ncbi.nlm.nih.gov/38393296/ AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c697b1502c57b2a3",
+          "relation": "987d887c-1471-4b64-ae0a-ee83e125976c",
+          "revision": "150c39b2-c865-4861-9956-fb79141dc7b4",
+          "source": "75c19155-51fd-43ca-badd-a9d341fced16",
+          "sourceRevision": "af3371f2-6712-44cc-bfc6-4cdf1b870275",
+          "pmid": "41042338",
+          "pmcid": "PMC12494532",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 306,
+          "contextKind": "paragraph",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "25587f1d6aa8f9ad66646cc451f7fbfa926425ed1d47b7c8b139cc98928c5bd5",
+          "excerpt": "08627cfa77fcd5bc8306467086d05511cc63cbfc81e88a87decaa14df744943d",
+          "direction": "neutral",
+          "author": "Baroncini",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain scores · ¶ 1",
+            "en": "Pain scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin du réseau",
+            "en": "Network control"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, moyenne 6,2 mois",
+            "en": "Last follow-up, mean 6.2 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 1,00 (IC à 95 % de −3,28 à 5,28) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference 1.00 (95% CI −3.28 to 5.28) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2fd48043a3f3f08f",
+          "relation": "2e21aa22-4de1-4149-9d8a-687f4461d299",
+          "revision": "ff659e0e-d609-49df-8689-6d24e8b5bbde",
+          "source": "75c19155-51fd-43ca-badd-a9d341fced16",
+          "sourceRevision": "af3371f2-6712-44cc-bfc6-4cdf1b870275",
+          "pmid": "41042338",
+          "pmcid": "PMC12494532",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 297,
+          "contextKind": "paragraph",
+          "block": "Sec17",
+          "position": 1,
+          "column": null,
+          "document": "25587f1d6aa8f9ad66646cc451f7fbfa926425ed1d47b7c8b139cc98928c5bd5",
+          "excerpt": "d49341f062f3096a8b70aaee89e949ce4bacc6bc157e00051de6199660155a5a",
+          "direction": "neutral",
+          "author": "Baroncini",
+          "year": "2025",
+          "locator": {
+            "fr": "ODI · ¶ 1",
+            "en": "ODI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin du réseau",
+            "en": "Network control"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, moyenne 6,2 mois",
+            "en": "Last follow-up, mean 6.2 months"
+          },
+          "finding": {
+            "fr": "Incapacité ODI · différence moyenne standardisée de −1,23 (IC à 95 % de −9,83 à 7,36) · I² non vérifié pour cette estimation",
+            "en": "ODI disability · standardised mean difference −1.23 (95% CI −9.83 to 7.36) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "stabilization-exercise",
+      "entity": "0513ecd2-ae25-4dc1-b3d6-63eb56061db8",
+      "question": {
+        "fr": "Lombalgie chronique · exercices de stabilisation — que rapporte la revue ?",
+        "en": "Chronic low back pain · stabilisation exercises — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Incapacité — estimation plus basse.",
+        "en": "Pain — lower estimate. Disability — lower estimate."
+      },
+      "limits": {
+        "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+        "en": "Protocols and populations varied. The average cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+          "en": "Protocols and populations varied. The average cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3155bbef3e65ceed",
+          "relation": "ca60ce3b-f96b-4c6b-aa4b-57453796dec6",
+          "revision": "61f29eea-e054-46d1-8ec8-6039b0515f6a",
+          "source": "b4ec5c12-b0f8-4c1d-8c4f-492687558ce8",
+          "sourceRevision": "604ff66b-d7c5-4a71-bbe5-37a4591aca17",
+          "pmid": "40361738",
+          "pmcid": "PMC12072060",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot1-healthcare-13-00960",
+          "position": 6,
+          "column": null,
+          "document": "dc3189c7abec2f55f38b5b12348182780cdcc83773f9b552edba5be0fc875477",
+          "excerpt": "8f2b9f3cccaf2ee93f08cd1bf65721f62d9299a2381761f339e15baf7c8e0324",
+          "direction": "supports",
+          "author": "Dimitrijević",
+          "year": "2025",
+          "locator": {
+            "fr": "3.1. The Influence of the Duration of the Treatment on the Pain · ¶ 6",
+            "en": "3.1. The Influence of the Duration of the Treatment on the Pain · ¶ 6"
+          },
+          "comparator": {
+            "fr": "Comparateurs variés",
+            "en": "Mixed controls"
+          },
+          "timeframe": {
+            "fr": "8 à 12 semaines",
+            "en": "8–12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,88 (IC à 95 % de −1,27 à −0,49) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.88 (95% CI −1.27 to −0.49) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "61626383dbc429d1",
+          "relation": "2afd6b6e-06ed-4ad2-b408-45e85b646e2d",
+          "revision": "df517358-a777-42b9-a66c-232b27f365f9",
+          "source": "b4ec5c12-b0f8-4c1d-8c4f-492687558ce8",
+          "sourceRevision": "604ff66b-d7c5-4a71-bbe5-37a4591aca17",
+          "pmid": "40361738",
+          "pmcid": "PMC12072060",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot5-healthcare-13-00960",
+          "position": 6,
+          "column": null,
+          "document": "dc3189c7abec2f55f38b5b12348182780cdcc83773f9b552edba5be0fc875477",
+          "excerpt": "399e065c541f0d5d5aababd6107c60eed7159643be45e50c5f0c6d68ac4e6ef9",
+          "direction": "supports",
+          "author": "Dimitrijević",
+          "year": "2025",
+          "locator": {
+            "fr": "3.5. The Influence of the Duration of the Treatment on the Disability · ¶ 6",
+            "en": "3.5. The Influence of the Duration of the Treatment on the Disability · ¶ 6"
+          },
+          "comparator": {
+            "fr": "Comparateurs variés",
+            "en": "Mixed controls"
+          },
+          "timeframe": {
+            "fr": "8 à 12 semaines",
+            "en": "8–12 weeks"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne standardisée de −0,85 (IC à 95 % de −1,16 à −0,53) · I² non vérifié pour cette estimation",
+            "en": "Disability · standardised mean difference −0.85 (95% CI −1.16 to −0.53) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "qigong-and-tai-chi",
+      "entity": "f876899d-cc11-48ce-b96e-30e8d7bc7b3e",
+      "question": {
+        "fr": "Lombalgie chronique · qigong et tai-chi — que rapporte la revue ?",
+        "en": "Chronic low back pain · qigong and tai chi — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur vs Témoins actifs ou passifs — estimation plus basse. Douleur vs Témoins actifs seuls — estimation plus basse.",
+        "en": "Pain vs Active or passive controls — lower estimate. Pain vs Active controls only — lower estimate."
+      },
+      "limits": {
+        "fr": "La seconde analyse est un sous-groupe de la première. Borne haute proche de zéro.",
+        "en": "The second analysis is a subset of the first. Upper bound close to zero."
+      },
+      "alerts": [
+        {
+          "fr": "La seconde analyse est un sous-groupe de la première. Borne haute proche de zéro.",
+          "en": "The second analysis is a subset of the first. Upper bound close to zero."
+        }
+      ],
+      "results": [
+        {
+          "claim": "14ed68de713b6d19",
+          "relation": "19704f20-74c9-4e39-9743-befd6915f71e",
+          "revision": "b235abb2-e05b-46af-ad97-9f1e5ac5ca11",
+          "source": "5c4b977a-7da9-4631-a71d-6c263f062ea1",
+          "sourceRevision": "16e06858-adcd-49b3-85ec-021db21aa39e",
+          "pmid": "40530198",
+          "pmcid": "PMC12173434",
+          "anchorOrigin": "snapshot",
+          "block": "sec2",
+          "position": 56,
+          "column": null,
+          "document": "59173981dfd20e7864fac6083933cd7c30e7635073603f5d81c78ddbffbda7fe",
+          "excerpt": "3c91829fd020bc3d4d7dae8ff726e8b083a0ee1400a29813797f4314bc56328d",
+          "direction": "supports",
+          "author": "Sotiropoulos",
+          "year": "2025",
+          "locator": {
+            "fr": "Review · ¶ 56",
+            "en": "Review · ¶ 56"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou passifs",
+            "en": "Active or passive controls"
+          },
+          "timeframe": {
+            "fr": "4 à 24 semaines",
+            "en": "4–24 weeks"
+          },
+          "finding": {
+            "fr": "Douleur vs Témoins actifs ou passifs · différence moyenne standardisée de −1,07 (IC à 95 % de −1,64 à −0,49) · I² = 93,0 %",
+            "en": "Pain vs Active or passive controls · standardised mean difference −1.07 (95% CI −1.64 to −0.49) · I² = 93.0%"
+          },
+          "i2": 93
+        },
+        {
+          "claim": "14ed68de713b6d19",
+          "relation": "abe42254-4653-453c-86df-9b7bf38cccf5",
+          "revision": "c9f70955-b913-429d-91e7-772e9ff82c1f",
+          "source": "5c4b977a-7da9-4631-a71d-6c263f062ea1",
+          "sourceRevision": "16e06858-adcd-49b3-85ec-021db21aa39e",
+          "pmid": "40530198",
+          "pmcid": "PMC12173434",
+          "anchorOrigin": "snapshot",
+          "block": "sec2",
+          "position": 56,
+          "column": null,
+          "document": "59173981dfd20e7864fac6083933cd7c30e7635073603f5d81c78ddbffbda7fe",
+          "excerpt": "d7d7b937d5872d870c0e8b5a7b8b2532bec82dffc67e8aba511bae6289b7bde5",
+          "direction": "supports",
+          "author": "Sotiropoulos",
+          "year": "2025",
+          "locator": {
+            "fr": "Review · ¶ 56",
+            "en": "Review · ¶ 56"
+          },
+          "comparator": {
+            "fr": "Témoins actifs seuls",
+            "en": "Active controls only"
+          },
+          "timeframe": {
+            "fr": "4 à 24 semaines",
+            "en": "4–24 weeks"
+          },
+          "finding": {
+            "fr": "Douleur vs Témoins actifs seuls · différence moyenne standardisée de −0,98 (IC à 95 % de −1,95 à −0,01) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Active controls only · standardised mean difference −0.98 (95% CI −1.95 to −0.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "multidisciplinary-biopsychosocial-rehabilitation",
+      "entity": "134c7146-944e-4fa4-ba76-7558ab68ae15",
+      "question": {
+        "fr": "Lombalgie chronique · réadaptation biopsychosociale multidisciplinaire — que rapporte la revue ?",
+        "en": "Chronic low back pain · multidisciplinary biopsychosocial rehabilitation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux écarts moyens favorisent la réadaptation et restent sous une unité de différence minimale importante.",
+        "en": "Both mean differences favour rehabilitation and remain below one minimal important difference unit."
+      },
+      "limits": {
+        "fr": "Le texte inverse les bornes du second intervalle. Elles sont présentées dans l’ordre croissant. Forte hétérogénéité.",
+        "en": "Text reverses the second interval bounds. They are shown in ascending order. High heterogeneity."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte inverse les bornes du second intervalle. Elles sont présentées dans l’ordre croissant. Forte hétérogénéité. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Text reverses the second interval bounds. They are shown in ascending order. High heterogeneity. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "480bb6bc03e58b1d",
+          "relation": "2816ac45-2ea7-4b45-b706-4483f5fd1880",
+          "revision": "93a99740-d87c-4338-bf5b-0a97c332900b",
+          "source": "ab2a9260-1096-4c1f-9af9-f8c7356452a3",
+          "sourceRevision": "f54d4c12-df1d-4124-a525-3ded272f5216",
+          "pmid": "29764423",
+          "pmcid": "PMC5952369",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 1,
+          "column": null,
+          "document": "db2992d7eacb0914e8ef1abb7853366ffb7ed9e6a66d20f2f896bccd88ac2fce",
+          "excerpt": "02836787b4df5005da1aa3d24b62771de1c662a7b5b0134fd33b7aa4d47d0d14",
+          "direction": "supports",
+          "author": "Gianola",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1",
+            "en": "Table 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Moins de 3 mois",
+            "en": "Under 3 months"
+          },
+          "finding": {
+            "fr": "Douleur en unités de différence minimale importante · estimation publiée de 0,75 (IC à 95 % de 0,27 à 1,24) · I² = 88,7 %",
+            "en": "Pain in minimal important difference units · reported estimate 0.75 (95% CI 0.27 to 1.24) · I² = 88.7%"
+          },
+          "i2": 88.7
+        },
+        {
+          "claim": "480bb6bc03e58b1d",
+          "relation": "9d742ec8-f3fa-410f-93b0-5f77df7989e7",
+          "revision": "9733ca11-4fcc-470e-b7ae-8fc1bb86e006",
+          "source": "ab2a9260-1096-4c1f-9af9-f8c7356452a3",
+          "sourceRevision": "f54d4c12-df1d-4124-a525-3ded272f5216",
+          "pmid": "29764423",
+          "pmcid": "PMC5952369",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 49,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 2,
+          "column": null,
+          "document": "db2992d7eacb0914e8ef1abb7853366ffb7ed9e6a66d20f2f896bccd88ac2fce",
+          "excerpt": "847aa700000526466f8c634b3b2cc9f8d3d8d6489099aaa8bc6c828925644ed5",
+          "direction": "supports",
+          "author": "Gianola",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Entre 3 et 12 mois",
+            "en": "Between 3 and 12 months"
+          },
+          "finding": {
+            "fr": "Douleur en unités de différence minimale importante · estimation publiée de 0,86 (IC à 95 % de 0,39 à 1,33) · I² = 83,7 %",
+            "en": "Pain in minimal important difference units · reported estimate 0.86 (95% CI 0.39 to 1.33) · I² = 83.7%"
+          },
+          "i2": 83.7
+        }
+      ]
+    },
+    {
+      "slug": "proprioceptive-neuromuscular-facilitation",
+      "entity": "0f32f623-3258-4893-b9fc-9b823e03bbdc",
+      "question": {
+        "fr": "Lombalgie chronique · facilitation neuromusculaire proprioceptive — que rapporte la revue ?",
+        "en": "Chronic low back pain · proprioceptive neuromuscular facilitation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Incapacité ODI — estimation plus basse.",
+        "en": "Pain — lower estimate. ODI disability — lower estimate."
+      },
+      "limits": {
+        "fr": "Adultes de 35 à 50 ans. Persistance du résultat incertaine.",
+        "en": "Adults aged 35–50. Persistence is uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Adultes de 35 à 50 ans. Persistance du résultat incertaine. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Adults aged 35–50. Persistence is uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eee90d5a7be21238",
+          "relation": "ef576846-961b-4a94-834e-5097da7f787b",
+          "revision": "9d1784ed-f804-4d07-b773-500db8a3b53a",
+          "source": "4586bf5d-b2a7-4ff8-b382-af1da289b024",
+          "sourceRevision": "b5f0a56b-4f07-4e43-be92-3de6aa76bb08",
+          "pmid": "36475107",
+          "pmcid": "PMC9706790",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 81,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 1,
+          "column": null,
+          "document": "42c8f66541fc7b6aa9cab6052a15e7012acab4887cb1d25ef3b1603a4507b792",
+          "excerpt": "d931fb7e8d88bfd62598ba22e6751f7a0635c4705762a78b5a5cf997c97b124c",
+          "direction": "supports",
+          "author": "Ling-Xin",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 1",
+            "en": "Table 2 · row 1"
+          },
+          "comparator": {
+            "fr": "Simulation ou rééducation usuelle",
+            "en": "Sham or usual rehabilitation"
+          },
+          "timeframe": {
+            "fr": "Immédiatement après intervention",
+            "en": "Immediately post-intervention"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,835 (IC à 95 % de −1,139 à −0,531) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.835 (95% CI −1.139 to −0.531) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "33dc0cc994e31cbd",
+          "relation": "e66c3547-416a-4719-9684-8482cf001177",
+          "revision": "d653e365-4e32-496d-8faa-e16c9d9adc12",
+          "source": "4586bf5d-b2a7-4ff8-b382-af1da289b024",
+          "sourceRevision": "b5f0a56b-4f07-4e43-be92-3de6aa76bb08",
+          "pmid": "36475107",
+          "pmcid": "PMC9706790",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 3,
+          "column": null,
+          "document": "42c8f66541fc7b6aa9cab6052a15e7012acab4887cb1d25ef3b1603a4507b792",
+          "excerpt": "31e92f3d5cc69d0a51df951fb5c609198150d34384b4856670caef7142b3d0a3",
+          "direction": "supports",
+          "author": "Ling-Xin",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Simulation ou rééducation usuelle",
+            "en": "Sham or usual rehabilitation"
+          },
+          "timeframe": {
+            "fr": "Immédiatement après intervention",
+            "en": "Immediately post-intervention"
+          },
+          "finding": {
+            "fr": "Incapacité ODI · différence moyenne standardisée de −0,893 (IC à 95 % de −1,434 à −0,352) · I² non vérifié pour cette estimation",
+            "en": "ODI disability · standardised mean difference −0.893 (95% CI −1.434 to −0.352) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "spinal-manipulation",
+      "entity": "51415fb3-55fb-4799-8d87-f244c5b9418f",
+      "question": {
+        "fr": "Lombalgie chronique · manipulation vertébrale — que rapporte la revue ?",
+        "en": "Chronic low back pain · spinal manipulation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — écart incertain. Incapacité — estimation plus basse.",
+        "en": "Pain — uncertain difference. Disability — lower estimate."
+      },
+      "limits": {
+        "fr": "La borne supérieure de la douleur atteint zéro. Échelles d’incapacité variables.",
+        "en": "The upper pain bound reaches zero. Disability scales varied."
+      },
+      "alerts": [
+        {
+          "fr": "La borne supérieure de la douleur atteint zéro. Échelles d’incapacité variables.",
+          "en": "The upper pain bound reaches zero. Disability scales varied."
+        }
+      ],
+      "results": [
+        {
+          "claim": "567e99ee836b3b76",
+          "relation": "b77587be-c2fd-41e0-8f84-346f4dfed1e8",
+          "revision": "feb27d12-38e1-40ef-9ed3-f23c0dd15b30",
+          "source": "1072ba21-0e28-4577-afe4-69a7f20bf5e9",
+          "sourceRevision": "1985ddfd-81ae-4ede-99c3-7098993c952f",
+          "pmid": "29371112",
+          "pmcid": "PMC6020029",
+          "anchorOrigin": "snapshot",
+          "block": "S20",
+          "position": 1,
+          "column": null,
+          "document": "d4dcb1d6c08d6399913e5d4bfe9980b6f88ff7b37b03241a629049a2dd10759b",
+          "excerpt": "8bba17cce2d9c10578cee617069658196f459f73078c49e7c7693560bd408d26",
+          "direction": "neutral",
+          "author": "Coulter",
+          "year": "2018",
+          "locator": {
+            "fr": "Reduction in pain · ¶ 1",
+            "en": "Reduction in pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements actifs",
+            "en": "Other active treatments"
+          },
+          "timeframe": {
+            "fr": "Évaluation proche d’un mois",
+            "en": "Assessment nearest one month"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,43 (IC à 95 % de −0,86 à 0,00) · I² = 79,0 %",
+            "en": "Pain · standardised mean difference −0.43 (95% CI −0.86 to 0.00) · I² = 79.0%"
+          },
+          "i2": 79
+        },
+        {
+          "claim": "a9ea60dcf1ef1d4b",
+          "relation": "e1d83376-16e1-455e-9922-37e4c9236e0c",
+          "revision": "899e9a63-a4df-41cc-8174-73ab3da27798",
+          "source": "1072ba21-0e28-4577-afe4-69a7f20bf5e9",
+          "sourceRevision": "1985ddfd-81ae-4ede-99c3-7098993c952f",
+          "pmid": "29371112",
+          "pmcid": "PMC6020029",
+          "anchorOrigin": "snapshot",
+          "block": "S21",
+          "position": 1,
+          "column": null,
+          "document": "d4dcb1d6c08d6399913e5d4bfe9980b6f88ff7b37b03241a629049a2dd10759b",
+          "excerpt": "333f55668afac99239495fa3c3cbfb403b18fa0b1ca28396cf3b2804fad5efe1",
+          "direction": "supports",
+          "author": "Coulter",
+          "year": "2018",
+          "locator": {
+            "fr": "Reduction in disability · ¶ 1",
+            "en": "Reduction in disability · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements actifs",
+            "en": "Other active treatments"
+          },
+          "timeframe": {
+            "fr": "Évaluation proche d’un mois",
+            "en": "Assessment nearest one month"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne standardisée de −0,33 (IC à 95 % de −0,63 à −0,03) · I² = 78,0 %",
+            "en": "Disability · standardised mean difference −0.33 (95% CI −0.63 to −0.03) · I² = 78.0%"
+          },
+          "i2": 78
+        }
+      ]
+    },
+    {
+      "slug": "mhealth-based-physiotherapy",
+      "entity": "d3ae73dc-9eb4-4a02-8783-76792a0192ed",
+      "question": {
+        "fr": "Lombalgie chronique · kinésithérapie par application mobile — que rapporte la revue ?",
+        "en": "Chronic low back pain · mobile health physiotherapy — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur vs Kinésithérapie ambulatoire — estimation plus basse. Douleur vs Kinésithérapie à domicile — estimation plus basse.",
+        "en": "Pain vs Outpatient physiotherapy — lower estimate. Pain vs Home physiotherapy — lower estimate."
+      },
+      "limits": {
+        "fr": "Les deux bornes supérieures sont proches de zéro. La seconde analyse donne p = 0,05.",
+        "en": "Both upper bounds are close to zero. The second analysis reports p = 0.05."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux bornes supérieures sont proches de zéro. La seconde analyse donne p = 0,05. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Both upper bounds are close to zero. The second analysis reports p = 0.05. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5689c4ddfeb69afb",
+          "relation": "3f830e63-6676-48c3-922d-4c195e6c74e7",
+          "revision": "7614893c-2307-4533-a3cb-7eaf532a14a4",
+          "source": "cf032dbb-2cdf-4d94-9f6e-9e3b9dab8a43",
+          "sourceRevision": "3f840ee6-8adc-4c56-acdb-e3b938c67826",
+          "pmid": "40432621",
+          "pmcid": "PMC13070138",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1195,
+          "contextKind": "paragraph",
+          "block": "section3D1-1357633X251340037",
+          "position": 1,
+          "column": null,
+          "document": "c466c273d152848e2c43ec528cfc42b20e79caf96cbe5805c72229aca3ae060b",
+          "excerpt": "f6343389dbf012ca9aeeecd55b79fdc81bd833227ae3e9d14da6a14a038f078e",
+          "direction": "supports",
+          "author": "Shi",
+          "year": "2025",
+          "locator": {
+            "fr": "Effect of mHealth-based physiotherapy on pain intensity · ¶ 1",
+            "en": "Effect of mHealth-based physiotherapy on pain intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie ambulatoire",
+            "en": "Outpatient physiotherapy"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 4 mois",
+            "en": "8 weeks to 4 months"
+          },
+          "finding": {
+            "fr": "Douleur vs Kinésithérapie ambulatoire · différence moyenne standardisée de −0,25 (IC à 95 % de −0,49 à −0,01) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Outpatient physiotherapy · standardised mean difference −0.25 (95% CI −0.49 to −0.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "5689c4ddfeb69afb",
+          "relation": "0a122762-b26f-4097-8ee7-a48e397613f6",
+          "revision": "a13f576d-3976-4913-8885-669851b41b9e",
+          "source": "cf032dbb-2cdf-4d94-9f6e-9e3b9dab8a43",
+          "sourceRevision": "3f840ee6-8adc-4c56-acdb-e3b938c67826",
+          "pmid": "40432621",
+          "pmcid": "PMC13070138",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1195,
+          "contextKind": "paragraph",
+          "block": "section3D1-1357633X251340037",
+          "position": 1,
+          "column": null,
+          "document": "c466c273d152848e2c43ec528cfc42b20e79caf96cbe5805c72229aca3ae060b",
+          "excerpt": "f6343389dbf012ca9aeeecd55b79fdc81bd833227ae3e9d14da6a14a038f078e",
+          "direction": "neutral",
+          "author": "Shi",
+          "year": "2025",
+          "locator": {
+            "fr": "Effect of mHealth-based physiotherapy on pain intensity · ¶ 1",
+            "en": "Effect of mHealth-based physiotherapy on pain intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie à domicile",
+            "en": "Home physiotherapy"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 4 mois",
+            "en": "8 weeks to 4 months"
+          },
+          "finding": {
+            "fr": "Douleur vs Kinésithérapie à domicile · différence moyenne standardisée de −0,43 (IC à 95 % de −0,85 à −0,01) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Home physiotherapy · standardised mean difference −0.43 (95% CI −0.85 to −0.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "core-training",
+      "entity": "20f866d5-3294-4f5f-b346-7ba83347803e",
+      "question": {
+        "fr": "Lombalgie chronique · exercices du tronc et qualité de vie — que rapporte la revue ?",
+        "en": "Chronic low back pain · core training and quality of life — what did the review find?"
+      },
+      "answer": {
+        "fr": "Pas d’écart net pour la composante mentale. L’estimation physique dépend des études retenues.",
+        "en": "No clear mental component difference. The physical estimate depends on study selection."
+      },
+      "limits": {
+        "fr": "Pour le physique, le texte indique DMS et sept études, la figure 8A indique DM et huit études. Le signal disparaît en analyse de sensibilité.",
+        "en": "For physical health the text reports SMD and seven studies, Figure 8A MD and eight. The signal disappears in sensitivity analysis."
+      },
+      "alerts": [
+        {
+          "fr": "Pour le physique, le texte indique DMS et sept études, la figure 8A indique DM et huit études. Le signal disparaît en analyse de sensibilité.",
+          "en": "For physical health the text reports SMD and seven studies, Figure 8A MD and eight. The signal disappears in sensitivity analysis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cc9cc73b6bbf7bb6",
+          "relation": "0423a161-9ad6-4b96-a25d-8175f645b106",
+          "revision": "deb6797f-d439-4a42-82b6-7f673d68a26f",
+          "source": "c43f68a7-3dc6-4461-8224-14e90046740d",
+          "sourceRevision": "b433d41c-b2d6-4d23-a64b-f3370b210b6a",
+          "pmid": "41178988",
+          "pmcid": "PMC12571568",
+          "anchorOrigin": "snapshot",
+          "block": "s3-6",
+          "position": 2,
+          "column": null,
+          "document": "980e13532fa7aee673ce48a2f89580f05477015f9b31b34dcc3e2564466daf02",
+          "excerpt": "1bc408a35478135739f639b2e6c000d32ef091fb4db2cfbc5a6cced7063169d6",
+          "direction": "neutral",
+          "author": "Guo",
+          "year": "2025",
+          "locator": {
+            "fr": "3.6 Effects of different types of core training on quality of life (SF-36) · ¶ 2",
+            "en": "3.6 Effects of different types of core training on quality of life (SF-36) · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Après 2 à 24 semaines",
+            "en": "After 2–24 weeks"
+          },
+          "finding": {
+            "fr": "Composante mentale SF-36 · différence moyenne standardisée de 0,18 (IC à 95 % de −0,10 à 0,46) · I² non vérifié pour cette estimation",
+            "en": "SF-36 mental component · standardised mean difference 0.18 (95% CI −0.10 to 0.46) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2e4e78966d1e580e",
+          "relation": "bfb3bbdb-bc48-4a47-88e7-c685b5994193",
+          "revision": "76926089-df8f-4276-85ea-412e2323e33c",
+          "source": "c43f68a7-3dc6-4461-8224-14e90046740d",
+          "sourceRevision": "b433d41c-b2d6-4d23-a64b-f3370b210b6a",
+          "pmid": "41178988",
+          "pmcid": "PMC12571568",
+          "anchorOrigin": "snapshot",
+          "block": "s3-6",
+          "position": 1,
+          "column": null,
+          "document": "980e13532fa7aee673ce48a2f89580f05477015f9b31b34dcc3e2564466daf02",
+          "excerpt": "28f2b2fa2c034e284ea803c9b4a37590383c6bd9ba8875e0785b38792c72939e",
+          "direction": "neutral",
+          "author": "Guo",
+          "year": "2025",
+          "locator": {
+            "fr": "3.6 Effects of different types of core training on quality of life (SF-36) · ¶ 1",
+            "en": "3.6 Effects of different types of core training on quality of life (SF-36) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Après 2 à 24 semaines",
+            "en": "After 2–24 weeks"
+          },
+          "finding": {
+            "fr": "Composante physique SF-36 · estimation publiée de 6,07 (IC à 95 % de 2,46 à 9,68) · I² non vérifié pour cette estimation",
+            "en": "SF-36 physical component · reported estimate 6.07 (95% CI 2.46 to 9.68) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

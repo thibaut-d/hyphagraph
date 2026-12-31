@@ -1,0 +1,191 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "26632cd669265f2de703229ebc84e3fe4eda28054c3eb3b5e7b9b2ca120b61c3",
+  "topics": [
+    {
+      "slug": "anxiety",
+      "entity": "971911bf-25e1-4e2d-bc75-e6c64aa57c0c",
+      "question": {
+        "fr": "La thérapie cognitivo-comportementale réduit-elle l’anxiété chez les adultes ayant un syndrome de fatigue chronique ?",
+        "en": "Does cognitive behavioural therapy reduce anxiety in adults with chronic fatigue syndrome?"
+      },
+      "answer": {
+        "fr": "L’anxiété moyenne est un peu plus faible sous thérapie à la fin du traitement et au suivi. Les intervalles de prédiction incluent zéro aux deux périodes.",
+        "en": "Average anxiety was slightly lower with therapy at treatment end and follow-up. Both prediction intervals include zero."
+      },
+      "limits": {
+        "fr": "La même revue regroupe des essais différents selon la période. Ces moyennes ne décrivent pas une évolution individuelle.",
+        "en": "The same review pools different trials across periods. These averages do not track individual change."
+      },
+      "alerts": [
+        {
+          "fr": "La même revue regroupe des essais différents selon la période. Ces moyennes ne décrivent pas une évolution individuelle.",
+          "en": "The same review pools different trials across periods. These averages do not track individual change."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9de3a7501c6e82cc",
+          "relation": "b8d06585-f44d-4b9c-a470-e8570e3b590e",
+          "revision": "f949689e-b583-48de-a181-db0a9d69978c",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "block": "Tab3",
+          "position": 5,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "2b2630d038efbb9cfc2140493080b2b28d003b71ff76e9f296f5afa975a53739",
+          "direction": "supports",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · Anxiété · ligne 5",
+            "en": "Table 3 · Anxiety · row 5"
+          },
+          "comparator": {
+            "fr": "Liste d’attente ou contrôle non spécifique, dont soins usuels",
+            "en": "Waitlist or non-specific controls including usual care"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Anxiété · g de Hedges de −0,34 (IC à 95 % de −0,62 à −0,07) · I² = 0 %",
+            "en": "Anxiety · Hedges’ g −0.34 (95% CI −0.62 to −0.07) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "9de3a7501c6e82cc",
+          "relation": "881d8fa9-e3bc-4b15-90a3-0d842d965ca3",
+          "revision": "4c41c81d-dcc8-4eaf-9f31-222b9ec810e6",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "block": "Tab3",
+          "position": 10,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "6f0aed310aa791ff046905fcfa805a5e22f789a72e7ca0310dec1f340e6fe755",
+          "direction": "supports",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · Anxiété · ligne 10",
+            "en": "Table 3 · Anxiety · row 10"
+          },
+          "comparator": {
+            "fr": "Liste d’attente ou contrôle non spécifique, dont soins usuels",
+            "en": "Waitlist or non-specific controls including usual care"
+          },
+          "timeframe": {
+            "fr": "13 à 48 semaines après traitement",
+            "en": "13 to 48 weeks after treatment"
+          },
+          "finding": {
+            "fr": "Anxiété · g de Hedges de −0,20 (IC à 95 % de −0,36 à −0,03) · I² = 0 %",
+            "en": "Anxiety · Hedges’ g −0.20 (95% CI −0.36 to −0.03) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "cognitive-behavioural-therapy",
+      "entity": "d2a34d94-ac4e-4ce6-a754-9e0c42bfc7dc",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quel effet de la TCC sur les symptômes dépressifs ?",
+        "en": "What effect does CBT have on depressive symptoms in chronic fatigue syndrome?"
+      },
+      "answer": {
+        "fr": "La revue trouve des scores plus bas en fin de traitement. Au suivi, l’intervalle atteint zéro et le bénéfice reste incertain.",
+        "en": "The review found lower scores at treatment end. At follow-up the interval reaches zero and benefit remains uncertain."
+      },
+      "limits": {
+        "fr": "La même revue regroupe des essais différents selon la période. Ces moyennes ne décrivent pas une évolution individuelle.",
+        "en": "The same review pools different trials across periods. These averages do not track individual change."
+      },
+      "alerts": [
+        {
+          "fr": "La même revue regroupe des essais différents selon la période. Ces moyennes ne décrivent pas une évolution individuelle.",
+          "en": "The same review pools different trials across periods. These averages do not track individual change."
+        }
+      ],
+      "results": [
+        {
+          "claim": "555df4f1b1050d8c",
+          "relation": "24f3902a-be4d-494c-b335-9ff52908ec27",
+          "revision": "5f8df782-7aca-40c4-8ba2-baeb8a47c70a",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "block": "Tab3",
+          "position": 4,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "470b52b20d2c1787c4bdabcdb4441977917afb7ddab92443f88b66cccd4375a0",
+          "direction": "supports",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · Dépression · ligne 4",
+            "en": "Table 3 · Depression · row 4"
+          },
+          "comparator": {
+            "fr": "Liste d’attente ou contrôle non spécifique, dont soins usuels",
+            "en": "Waitlist or non-specific controls including usual care"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Symptômes dépressifs · g de Hedges de −0,36 (IC à 95 % de −0,55 à −0,17) · I² = 0 %",
+            "en": "Depressive symptoms · Hedges’ g −0.36 (95% CI −0.55 to −0.17) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "555df4f1b1050d8c",
+          "relation": "309e2958-cb61-4cb6-aac6-6744546232a5",
+          "revision": "c20820e9-092a-4a5d-885c-ac1a137e0544",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "block": "Tab3",
+          "position": 9,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "bd7c9fca38997aa4bdaada5694b181e2cea0ecd485a0a2fdd7494b4f21a1d15b",
+          "direction": "neutral",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · Dépression · ligne 9",
+            "en": "Table 3 · Depression · row 9"
+          },
+          "comparator": {
+            "fr": "Liste d’attente ou contrôle non spécifique, dont soins usuels",
+            "en": "Waitlist or non-specific controls including usual care"
+          },
+          "timeframe": {
+            "fr": "13 à 48 semaines après traitement",
+            "en": "13 to 48 weeks after treatment"
+          },
+          "finding": {
+            "fr": "Symptômes dépressifs · g de Hedges de −0,15 (IC à 95 % de −0,31 à 0,00) · I² = 0 %",
+            "en": "Depressive symptoms · Hedges’ g −0.15 (95% CI −0.31 to 0.00) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

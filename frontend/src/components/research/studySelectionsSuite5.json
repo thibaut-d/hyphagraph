@@ -1,0 +1,195 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "8f7ba8f23a6df39fdeb48fab8cab6222c8ea9bde7de0af4b6bc2276457dacc2d",
+  "topics": [
+    {
+      "slug": "depression",
+      "entity": "c64550ba-637e-47c2-9edf-21a203ed205b",
+      "question": {
+        "fr": "Dans la fibromyalgie, le biofeedback réduit-il les symptômes dépressifs ?",
+        "en": "Does biofeedback reduce depressive symptoms in fibromyalgia?"
+      },
+      "answer": {
+        "fr": "La revue ne montre pas de différence nette avec les témoins, en fin de traitement ou au dernier suivi. Les scores varient fortement entre les essais.",
+        "en": "The review found no clear difference from controls at treatment end or at the last follow-up. Results varied widely across trials."
+      },
+      "limits": {
+        "fr": "La même revue regroupe quatre essais en fin de traitement et trois au suivi. Elle mesure des symptômes chez des personnes atteintes de fibromyalgie. Ces résultats ne permettent pas de conclure sur le traitement d’un épisode dépressif caractérisé.",
+        "en": "The same review pooled four trials at treatment end and three at follow-up. It measured symptoms in people with fibromyalgia. These findings do not establish how well biofeedback treats a major depressive episode."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats varient fortement entre les quatre essais.",
+          "en": "Results varied widely across the four trials."
+        },
+        {
+          "fr": "Au dernier suivi, la revue compare le groupe biofeedback à des témoins évalués en fin de traitement. Les dates d’évaluation diffèrent.",
+          "en": "The review compares the last biofeedback follow-up with controls at treatment end. Assessment times differ."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c1e71e4890c0c06e",
+          "relation": "8240c569-2a36-4c9e-9871-90ea73bfdf86",
+          "revision": "450dd63c-57a5-4c2d-857e-48a2a06923d7",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 11,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "7833a31fb6adac4e1a91d335bd2ecc06556176e650c89eafeca28964a0d4de9b",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · dépression · note 6",
+            "en": "Table 3 · Depression · note 6"
+          },
+          "comparator": {
+            "fr": "Groupes témoins des essais, évalués en fin de traitement",
+            "en": "Trial control groups assessed at treatment end"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement pour les deux groupes",
+            "en": "Treatment end for both groups"
+          },
+          "finding": {
+            "fr": "Symptômes dépressifs · g de Hedges 0,37 (IC à 95 % de −0,44 à 1,18) · I² = 85 %",
+            "en": "Depressive symptoms · Hedges’ g 0.37 (95% CI −0.44 to 1.18) · I² = 85%"
+          },
+          "i2": 85
+        },
+        {
+          "claim": "c1e71e4890c0c06e",
+          "relation": "3b27ea6a-c412-4df6-8e52-d18803bdee75",
+          "revision": "69d5f777-c0d3-483d-9e57-222bdb43d373",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 12,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "7e7216ccaadcf4804be6997bdf4357f4a91c6c59f1fe8baf65aeda849a5a0274",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · dépression · note 7",
+            "en": "Table 3 · Depression · note 7"
+          },
+          "comparator": {
+            "fr": "Groupes témoins des essais, évalués en fin de traitement",
+            "en": "Trial control groups assessed at treatment end"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi disponible pour le biofeedback, délai variable",
+            "en": "Last available biofeedback follow-up, timing varied"
+          },
+          "finding": {
+            "fr": "Symptômes dépressifs · g de Hedges 0,8 (IC à 95 % de −0,51 à 2,11) · I² = 91 %",
+            "en": "Depressive symptoms · Hedges’ g 0.8 (95% CI −0.51 to 2.11) · I² = 91%"
+          },
+          "i2": 91
+        }
+      ]
+    },
+    {
+      "slug": "acupuncture",
+      "entity": "9e3980ac-7ca4-46e7-a2e3-29b8b2bbf4ad",
+      "question": {
+        "fr": "Dans l’endométriose, que montrent les essais d’acupuncture sur la douleur pendant les règles ?",
+        "en": "What do acupuncture trials show about menstrual pain in endometriosis?"
+      },
+      "answer": {
+        "fr": "Deux petits essais de la même revue rapportent moins de douleur en fin de traitement. L’un compare l’acupuncture manuelle ajoutée aux soins habituels aux soins seuls. L’autre compare l’acupuncture de l’oreille à la phytothérapie chinoise.",
+        "en": "Two small trials in the same review reported less pain at treatment end. One compared manual acupuncture plus usual care with usual care alone. The other compared ear acupuncture with Chinese herbal medicine."
+      },
+      "limits": {
+        "fr": "Le niveau de preuve est très faible dans les deux cas. Chaque comparaison repose sur un seul essai. Les écarts standardisés ne mesurent pas des points de douleur sur dix et ne permettent pas de classer les deux techniques.",
+        "en": "Certainty is very low for both findings. Each comparison rests on a single trial. Standardised differences cannot be read as pain points out of ten or used to rank the two techniques."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe classe les deux relations comme neutres. Les auteurs décrivent des écarts favorables à l’acupuncture, avec une très faible certitude.",
+          "en": "The graph classifies both findings as neutral. The authors report differences favouring acupuncture with very low certainty."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fa994d8b3b4fdc34",
+          "relation": "c6e50e12-a82f-4a34-982b-9ec4cd91a374",
+          "revision": "6ead937d-78a0-48b3-b704-78d663833efb",
+          "source": "63c1066b-198d-4a81-a185-a179b91aa692",
+          "sourceRevision": "2ec67c2d-8631-4809-aad1-c84beaf2affd",
+          "pmid": "38033648",
+          "pmcid": "PMC10682677",
+          "block": "sec0038",
+          "position": 5,
+          "column": null,
+          "document": "fd4da34e3ad125eb3f17100cb02c0859e305abf472cf126b56b22880ed0e22da",
+          "excerpt": "eeef431899a5b215dce10f52833023f8ca8cf7b8661c1ce9a0e3a81065b9dfcc",
+          "direction": "neutral",
+          "author": "Giese",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.4.1 · douleur menstruelle · Armour 2021",
+            "en": "§ 3.4.1 · menstrual pain · Armour 2021"
+          },
+          "comparator": {
+            "fr": "Soins habituels seuls",
+            "en": "Usual care alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement à 8 semaines",
+            "en": "Treatment end at 8 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture manuelle et soins habituels · g de Hedges 0,9 (IC à 95 % de 0,15 à 1,64) · I² non applicable (un essai)",
+            "en": "Manual acupuncture plus usual care · Hedges’ g 0.9 (95% CI 0.15 to 1.64) · I² not applicable (one trial)"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2211f13a2468cd7a",
+          "relation": "b2be87d4-6f02-4585-a067-dc1d0809b71b",
+          "revision": "939d4508-5644-4a2f-9a72-0015a36efcd1",
+          "source": "63c1066b-198d-4a81-a185-a179b91aa692",
+          "sourceRevision": "2ec67c2d-8631-4809-aad1-c84beaf2affd",
+          "pmid": "38033648",
+          "pmcid": "PMC10682677",
+          "block": "sec0038",
+          "position": 7,
+          "column": null,
+          "document": "fd4da34e3ad125eb3f17100cb02c0859e305abf472cf126b56b22880ed0e22da",
+          "excerpt": "5a4a79ae7463bfec6fb6233acee46d7d305468171997a3475a1e152a5a5fca4f",
+          "direction": "neutral",
+          "author": "Giese",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.4.1 · douleur menstruelle · Xiang 2002",
+            "en": "§ 3.4.1 · menstrual pain · Xiang 2002"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise",
+            "en": "Chinese herbal medicine"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement à 12 semaines",
+            "en": "Treatment end at 12 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture de l’oreille · g de Hedges 1,67 (IC à 95 % de 1,12 à 2,22) · I² non applicable (un essai)",
+            "en": "Ear acupuncture · Hedges’ g 1.67 (95% CI 1.12 to 2.22) · I² not applicable (one trial)"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

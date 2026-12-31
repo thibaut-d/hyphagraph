@@ -7,11 +7,13 @@ these providers rather than instantiating services directly.
 
 Boundary rule: service construction logic lives here; route handlers stay thin.
 """
-from fastapi import Depends
+from fastapi import Depends, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
+from app.dependencies.auth import get_current_active_superuser
 from app.llm.client import is_llm_available
+from app.models.user import User
 from app.services.admin_service import AdminService
 from app.services.document_service import DocumentService
 from app.services.entity_service import EntityService
@@ -19,14 +21,24 @@ from app.services.entity_term_service import EntityTermService
 from app.services.export_service import ExportService
 from app.services.extraction_review_service import ExtractionReviewService
 from app.services.extraction_service import ExtractionService
+from app.services.import_service import ImportService
 from app.services.metadata_extractors import MetadataExtractorFactory
-from app.services.search_service import SearchService
 from app.services.relation_service import RelationService
 from app.services.relation_type_service import RelationTypeService
+from app.services.reviewer_checks import ReviewerChecks
+from app.services.search_service import SearchService
 from app.services.source_service import SourceService
-from app.services.import_service import ImportService
 from app.services.typedb_export_service import TypeDBExportService
 from app.utils.errors import LLMServiceUnavailableException
+
+
+def get_reviewer_checks(
+    response: Response,
+    admin: User = Depends(get_current_active_superuser),
+    db: AsyncSession = Depends(get_db),
+) -> ReviewerChecks:
+    response.headers["Cache-Control"] = "private, no-store"
+    return ReviewerChecks(db, admin)
 
 
 def get_admin_service(db: AsyncSession = Depends(get_db)) -> AdminService:

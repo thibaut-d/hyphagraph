@@ -1,0 +1,27 @@
+pmcid,table,row,column,sd_column,arm,visit,mean,sd,qualification
+PMC6165767,t1-jpr-11-2039,13,2,2,MSAT plus mCAT,baseline,71.8,12.1,table
+PMC6165767,t2-jpr-11-2039,3,2,2,MSAT plus mCAT,baseline,71.8,12.1,table
+PMC6165767,t1-jpr-11-2039,13,3,3,CAT plus mMSAT,baseline,70.9,14.0,table
+PMC6165767,t2-jpr-11-2039,3,3,3,CAT plus mMSAT,baseline,70.9,14.0,table
+PMC6165767,t1-jpr-11-2039,13,4,4,MSAT plus CAT,baseline,70.4,13.4,table
+PMC6165767,t2-jpr-11-2039,3,4,4,MSAT plus CAT,baseline,70.4,13.4,table
+PMC6165767,t1-jpr-11-2039,13,5,5,mMSAT plus mCAT,baseline,71.6,12.0,table
+PMC6165767,t2-jpr-11-2039,3,5,5,mMSAT plus mCAT,baseline,71.6,12.0,table
+PMC6165767,t2-jpr-11-2039,4,2,2,MSAT plus mCAT,week 6,33.4,19.2,table
+PMC6165767,t2-jpr-11-2039,4,3,3,CAT plus mMSAT,week 6,41.5,24.4,table
+PMC6165767,t2-jpr-11-2039,4,4,4,MSAT plus CAT,week 6,35.3,25.7,table
+PMC6165767,t2-jpr-11-2039,4,5,5,mMSAT plus mCAT,week 6,34.4,24.0,table
+PMC6165767,t2-jpr-11-2039,5,2,2,MSAT plus mCAT,week 10,27.1,21.4,table
+PMC6165767,t2-jpr-11-2039,5,3,3,CAT plus mMSAT,week 10,39.3,22.8,table
+PMC6165767,t2-jpr-11-2039,5,4,4,MSAT plus CAT,week 10,28.7,24.8,table
+PMC6165767,t2-jpr-11-2039,5,5,5,mMSAT plus mCAT,week 10,33.0,33.7,table
+PMC6165767,t2-jpr-11-2039,6,2,2,MSAT plus mCAT,week 18,22.5,23.5,table
+PMC6165767,t2-jpr-11-2039,6,3,3,CAT plus mMSAT,week 18,28.1,24.7,table
+PMC6165767,t2-jpr-11-2039,6,4,4,MSAT plus CAT,week 18,36.7,25.0,table
+PMC6165767,t2-jpr-11-2039,6,5,5,mMSAT plus mCAT,week 18,33.3,24.8,table
+PMC6954538,Tab1,29,2,2,IFC,baseline,5.25,0.63,table
+PMC6954538,Tab3,3,2,2,IFC,baseline,5.25,0.63,table
+PMC6954538,Tab1,29,3,3,acupuncture,baseline,6.90,2.67,table
+PMC6954538,Tab3,3,3,3,acupuncture,baseline,6.90,2.67,table
+PMC6954538,Tab3,4,2,2,IFC,after,3.65,0.54,table
+PMC6954538,Tab3,4,3,3,acupuncture,after,4.35,0.70,table

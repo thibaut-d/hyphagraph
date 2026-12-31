@@ -192,7 +192,9 @@ cmd_status() {
   echo "DB revision     : $(db_revision)"
   echo "Public site     : $(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$DEMO_URL/" || echo 000) ($DEMO_URL)"
   echo "Last backups    :"
-  ls -1t "$BACKUP_DIR"/*.dump 2>/dev/null | head -5 | sed 's/^/  /'
+  # Read the complete listing. Closing the pipe early can terminate ls with
+  # SIGPIPE under pipefail and skip the container status on busy hosts.
+  ls -1t "$BACKUP_DIR"/*.dump 2>/dev/null | sed -n '1,5s/^/  /p'
   if [[ -n "$current" ]]; then demo_compose "$current" ps; fi
 }
 

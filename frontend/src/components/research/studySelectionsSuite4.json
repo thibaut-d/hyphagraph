@@ -1,0 +1,191 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "7aa779a49156bcd0bcf28ea25958c798b1f045fd06483e3cf1da65f5b181370f",
+  "topics": [
+    {
+      "slug": "chronic-non-specific-low-back-pain",
+      "entity": "25814c73-c969-44cf-8f93-e05b40ae351c",
+      "question": {
+        "fr": "Ajouter une charge aux exercices réduit-il davantage la douleur à court terme et après une pause ?",
+        "en": "Does adding external resistance to exercise reduce pain more in the short term and after a break?"
+      },
+      "answer": {
+        "fr": "La revue ne montre pas d’avantage net sur la douleur par rapport aux exercices sans charge externe, ni à six semaines ou moins, ni après une pause au moins six mois après le début de l’étude.",
+        "en": "The review found no clear pain advantage over exercise without external loads, either within six weeks or after a break at least six months from study start."
+      },
+      "limits": {
+        "fr": "Les résultats varient fortement entre essais et le niveau de preuve est très faible. Les mêmes auteurs rapportent un petit avantage en fin de programme prolongé, une échéance distincte des deux présentées ici.",
+        "en": "Results varied widely across trials and certainty was very low. The same authors reported a small advantage at the end of longer programmes, a separate time point."
+      },
+      "alerts": [
+        {
+          "fr": "Les conclusions changent quand les auteurs excluent certains essais. Ces résultats ne prouvent pas que les deux façons de faire de l’exercice sont équivalentes.",
+          "en": "Excluding influential trials changed the conclusions. These findings do not establish equivalence between exercise programmes."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ee9a6bb6eba0bc3c",
+          "relation": "173efae7-9916-408e-ad65-4a76b126708b",
+          "revision": "c6e14090-50ed-47b6-9065-dfedeea3b689",
+          "source": "6dfe02fc-3be5-45b3-a5b4-5682b2ceea52",
+          "sourceRevision": "b0ac081a-c4d4-44ff-91c1-11763ae9bdc1",
+          "pmid": "41356326",
+          "pmcid": "PMC12680015",
+          "block": "s3-7-1",
+          "position": 1,
+          "column": null,
+          "document": "71b6e7e8cd9c01476177b4dd0f397e88b3307e16a9c83f4a67cbbaf97506a1f7",
+          "excerpt": "861381bd86a7fa9ff967e961c7084bbd963862fc05e3fdefd4076845b12256c3",
+          "direction": "neutral",
+          "author": "Ranzani",
+          "year": "2025",
+          "locator": {
+            "fr": "Douleur · figure 2, graphique 1a",
+            "en": "Pain intensity · Figure 2, forest plot 1a"
+          },
+          "comparator": {
+            "fr": "Exercices sans charge externe",
+            "en": "Exercise without external loads"
+          },
+          "timeframe": {
+            "fr": "Programme court, 6 semaines ou moins",
+            "en": "Short programme, 6 weeks or less"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −0,48 (IC à 95 % de −1,15 à 0,18) · I² = 97 %",
+            "en": "Pain on a 0 to 10 scale · mean difference −0.48 (95% CI −1.15 to 0.18) · I² = 97%"
+          },
+          "i2": 97
+        },
+        {
+          "claim": "ee9a6bb6eba0bc3c",
+          "relation": "5157c0ee-781d-4f96-bbb9-9c5d1fe1299f",
+          "revision": "8053e40c-4777-4735-8e4f-64a82a18438f",
+          "source": "6dfe02fc-3be5-45b3-a5b4-5682b2ceea52",
+          "sourceRevision": "b0ac081a-c4d4-44ff-91c1-11763ae9bdc1",
+          "pmid": "41356326",
+          "pmcid": "PMC12680015",
+          "block": "s3-7-1",
+          "position": 1,
+          "column": null,
+          "document": "71b6e7e8cd9c01476177b4dd0f397e88b3307e16a9c83f4a67cbbaf97506a1f7",
+          "excerpt": "03945d9c610e588a33e24e007bbfae53b5cd2138daaa7e0c0589e6fd0eaca8ec",
+          "direction": "neutral",
+          "author": "Ranzani",
+          "year": "2025",
+          "locator": {
+            "fr": "Douleur · figure 2, graphique 1c",
+            "en": "Pain intensity · Figure 2, forest plot 1c"
+          },
+          "comparator": {
+            "fr": "Exercices sans charge externe",
+            "en": "Exercise without external loads"
+          },
+          "timeframe": {
+            "fr": "Après une pause, 6 mois ou plus après le début de l’étude",
+            "en": "After a break, at least 6 months from study start"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −0,36 (IC à 95 % de −1,18 à 0,47) · I² = 97 %",
+            "en": "Pain on a 0 to 10 scale · mean difference −0.36 (95% CI −1.18 to 0.47) · I² = 97%"
+          },
+          "i2": 97
+        }
+      ]
+    },
+    {
+      "slug": "axial-spondyloarthritis",
+      "entity": "f11374fa-e629-4d57-920d-a870d587e09d",
+      "question": {
+        "fr": "Avec un entraînement neuromusculaire, que montrent les scores d’activité de la maladie et de fonction physique ?",
+        "en": "How do disease activity and physical function scores compare with neuromuscular training?"
+      },
+      "answer": {
+        "fr": "Par rapport aux soins habituels, la revue estime en moyenne 1,17 point de moins au score d’activité de la maladie (BASDAI) et 0,88 point de moins au score de difficultés fonctionnelles (BASFI). Les deux écarts sont favorables.",
+        "en": "Compared with standard care, the review estimated mean scores 1.17 points lower for disease activity (BASDAI) and 0.88 points lower for functional limitations (BASFI). Both differences favour training."
+      },
+      "limits": {
+        "fr": "Les deux scores proviennent de la même méta-analyse en réseau. Elle regroupe des pratiques différentes, dont le Pilates, le yoga et le tai-chi. Elle ne permet pas de prévoir le bénéfice individuel de chacune.",
+        "en": "Both scores come from one network meta-analysis. It groups different practices, including Pilates, yoga and tai chi. It cannot predict an individual’s benefit from each practice."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons du réseau peuvent inclure des données indirectes. Les deux scores mesurent des dimensions différentes et ne s’additionnent pas.",
+          "en": "Network comparisons can include indirect evidence. These scores measure different outcomes and should not be added together."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c7921fafe3fabd43",
+          "relation": "aa558727-7539-4cf8-b30c-281c2f26f0e4",
+          "revision": "19058fb8-0278-4fec-83a9-96298557bcec",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 6,
+          "column": 2,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "e0edf80d90194b82b171eedba8b54b5716f492ca81c67b1476eb5f180e3a9b60",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · entraînement neuromusculaire · BASDAI",
+            "en": "Table 1 · Neuromuscular training · BASDAI"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durée variable",
+            "en": "Programme end, duration varied"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne de −1,17 (IC à 95 % de −1,71 à −0,63) · I² non précisé pour cette estimation",
+            "en": "BASDAI · mean difference −1.17 (95% CI −1.71 to −0.63) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "142bd47c00091735",
+          "relation": "396d27a9-11e7-4159-805d-d2cc8e6f9688",
+          "revision": "b900a20d-43c4-4512-ba5d-7712c839b4de",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 6,
+          "column": 3,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "e0edf80d90194b82b171eedba8b54b5716f492ca81c67b1476eb5f180e3a9b60",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · entraînement neuromusculaire · BASFI",
+            "en": "Table 1 · Neuromuscular training · BASFI"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durée variable",
+            "en": "Programme end, duration varied"
+          },
+          "finding": {
+            "fr": "BASFI · différence moyenne de −0,88 (IC à 95 % de −1,38 à −0,37) · I² non précisé pour cette estimation",
+            "en": "BASFI · mean difference −0.88 (95% CI −1.38 to −0.37) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

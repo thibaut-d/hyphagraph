@@ -62,6 +62,7 @@ export interface SummaryData {
 export function formatExplanationSummary(
   summary: SummaryData,
   t: (key: string, opts?: Record<string, unknown>) => string,
+  countedStudies?: number,
 ): string {
   const direction = t(`explanation.summary_direction_${summary.direction}`);
   const confidenceLevel = t(`explanation.summary_confidence_${summary.confidence_level}`);
@@ -72,6 +73,8 @@ export function formatExplanationSummary(
     confidence_level: confidenceLevel,
     pct: summary.confidence_pct,
   });
+  // A single vote cannot establish agreement between independent votes.
+  if (countedStudies === 1) return intro;
   const disagreement = t(`explanation.summary_disagreement_${summary.disagreement_level}`);
   return `${intro} ${disagreement}`;
 }

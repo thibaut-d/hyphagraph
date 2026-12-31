@@ -1,0 +1,351 @@
+[
+  {
+    "sha256": "d1d5b0ca4e59b8a961325b596a5564ebbfec7581ad409533f2f330547f1dcfe1",
+    "identifiers": {
+      "pmcid": "PMC12432643",
+      "pmcid-ver": "PMC12432643.1",
+      "pmcaid": "12432643",
+      "pmcaiid": "12432643",
+      "pmid": "40938602",
+      "doi": "10.1001/jamanetworkopen.2025.31348",
+      "publisher-id": "zoi250888"
+    },
+    "tables": [
+      {
+        "label": "Table 1. ",
+        "id": "zoi250888t1",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 2. ",
+        "id": "zoi250888t2",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3. ",
+        "id": "zoi250888t3",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "01e9fa580cc40f63bc125c9092196775333ceb60b02af002a3e34050720647fe",
+    "identifiers": {
+      "pmcid": "PMC12410419",
+      "pmcid-ver": "PMC12410419.1",
+      "pmcaid": "12410419",
+      "pmcaiid": "12410419",
+      "pmid": "40917918",
+      "doi": "10.7759/cureus.91535"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "TAB1",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 2",
+        "id": "TAB2",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 3",
+        "id": "TAB3",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 4",
+        "id": "TAB4",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 5",
+        "id": "TAB5",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 6",
+        "id": "TAB6",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 7",
+        "id": "TAB7",
+        "cells": [],
+        "status": "no explicit header"
+      }
+    ]
+  },
+  {
+    "sha256": "9ad50b956d895edcf13ff0ab5b1e7f0c6166903713597da12fceeb4478c7ed4f",
+    "identifiers": {
+      "pmcid": "PMC12149192",
+      "pmcid-ver": "PMC12149192.1",
+      "pmcaid": "12149192",
+      "pmcaiid": "12149192",
+      "pmid": "40495966",
+      "doi": "10.3389/fmed.2025.1579318"
+    },
+    "tables": [
+      {
+        "label": "TABLE 1",
+        "id": "T1",
+        "cells": [
+          {
+            "row": 10,
+            "column": 2,
+            "stub": "VAS, mean (SD)",
+            "header": "Control (n = 53)",
+            "value": "53.92",
+            "spread": "11.23",
+            "status": "candidate"
+          },
+          {
+            "row": 10,
+            "column": 3,
+            "stub": "VAS, mean (SD)",
+            "header": "ILA (n = 53)",
+            "value": "56.42",
+            "spread": "10.52",
+            "status": "candidate"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "TABLE 2",
+        "id": "T2",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "TABLE 3",
+        "id": "T3",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "a57ebd486b7d224f79c5ac2ec41fe6c1aab373025d25bd1fe72d187993969d34",
+    "identifiers": {
+      "pmcid": "PMC12271432",
+      "pmcid-ver": "PMC12271432.1",
+      "pmcaid": "12271432",
+      "pmcaiid": "12271432",
+      "pmid": "40689022",
+      "doi": "10.1016/j.imr.2025.101180",
+      "pii": "S2213-4220(25)00060-5",
+      "publisher-id": "101180"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "tbl0001",
+        "cells": [
+          {
+            "row": 15,
+            "column": 2,
+            "stub": "Body mass index classification (IDI-WPRO) / Pain-NRS score",
+            "header": "TEA+AA(n = 42)",
+            "value": "6",
+            "spread": "0.7",
+            "status": "candidate"
+          },
+          {
+            "row": 15,
+            "column": 3,
+            "stub": "Body mass index classification (IDI-WPRO) / Pain-NRS score",
+            "header": "TEA+sham AA(n = 42)",
+            "value": "6",
+            "spread": "0.8",
+            "status": "candidate"
+          },
+          {
+            "row": 15,
+            "column": 4,
+            "stub": "Body mass index classification (IDI-WPRO) / Pain-NRS score",
+            "header": "AA+sham TEA(n = 42)",
+            "value": "6.1",
+            "spread": "0.9",
+            "status": "candidate"
+          },
+          {
+            "row": 15,
+            "column": 5,
+            "stub": "Body mass index classification (IDI-WPRO) / Pain-NRS score",
+            "header": "Sham both(n = 42)",
+            "value": "6",
+            "spread": "0.8",
+            "status": "candidate"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 2",
+        "id": "tbl0002",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3",
+        "id": "tbl0003",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "b11f7c853a90bedbc2623024d3327f7e70dd1a36948ab10acf6760fe9313e2b7",
+    "identifiers": {
+      "pmcid": "PMC10745119",
+      "pmcid-ver": "PMC10745119.1",
+      "pmcaid": "10745119",
+      "pmcaiid": "10745119",
+      "pmid": "38138244",
+      "doi": "10.3390/medicina59122141",
+      "publisher-id": "medicina-59-02141"
+    },
+    "tables": []
+  },
+  {
+    "sha256": "be06234595c529f0e861d456cf5a7c534b02b445696719249d55dab78bf833f1",
+    "identifiers": {
+      "pmcid": "PMC10945396",
+      "pmcid-ver": "PMC10945396.1",
+      "pmcaid": "10945396",
+      "pmcaiid": "10945396",
+      "pmid": "37408438",
+      "doi": "10.1111/cns.14335",
+      "publisher-id": "CNS14335",
+      "other": "CNSNT-2023-628.R1"
+    },
+    "tables": [
+      {
+        "label": "TABLE 1",
+        "id": "cns14335-tbl-0001",
+        "cells": [
+          {
+            "row": 7,
+            "column": 2,
+            "stub": "VAS scores, mm, mean (SD)",
+            "header": "TA (N = 66)",
+            "value": "58.14",
+            "spread": "13.2",
+            "status": "candidate"
+          },
+          {
+            "row": 7,
+            "column": 3,
+            "stub": "VAS scores, mm, mean (SD)",
+            "header": "SA (N = 31)",
+            "value": "54.78",
+            "spread": "13.3",
+            "status": "candidate"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "TABLE 2",
+        "id": "cns14335-tbl-0002",
+        "cells": [
+          {
+            "row": 7,
+            "column": 2,
+            "stub": "VAS scores, mm / Baseline (mean \u00b1 SD)",
+            "header": "TA (N = 66)",
+            "value": "58.14",
+            "spread": "13.2",
+            "status": "candidate"
+          },
+          {
+            "row": 7,
+            "column": 3,
+            "stub": "VAS scores, mm / Baseline (mean \u00b1 SD)",
+            "header": "SA (N = 31)",
+            "value": "54.78",
+            "spread": "13.3",
+            "status": "candidate"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "TABLE 3",
+        "id": "cns14335-tbl-0003",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "6469ee6bfaa0848f7b6ca3e275d0db47942ae49cca2e984a32c183fe6b6c9d1b",
+    "identifiers": {
+      "pmcid": "PMC9305463",
+      "pmcid-ver": "PMC9305463.1",
+      "pmcaid": "9305463",
+      "pmcaiid": "9305463",
+      "pmid": "35129852",
+      "doi": "10.1002/ejp.1924",
+      "publisher-id": "EJP1924"
+    },
+    "tables": [
+      {
+        "label": "TABLE 1",
+        "id": "ejp1924-tbl-0001",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "TABLE 2",
+        "id": "ejp1924-tbl-0002",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "TABLE 3",
+        "id": "ejp1924-tbl-0003",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "TABLE 4",
+        "id": "ejp1924-tbl-0004",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "f1e2ee534fe7ffe90b78275e861e830d2aa315aace522cca8246aa833e29f2a4",
+    "identifiers": {
+      "pmcid": "PMC7598807",
+      "pmcid-ver": "PMC7598807.1",
+      "pmcaid": "7598807",
+      "pmcaiid": "7598807",
+      "pmid": "33126334",
+      "doi": "10.1097/MD.0000000000022871",
+      "publisher-id": "MD-D-20-09350"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "T1",
+        "cells": [],
+        "status": "no unique text table"
+      }
+    ]
+  }
+]

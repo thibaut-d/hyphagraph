@@ -1,0 +1,743 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "d143c645dac268f63a265956f2f4f581fa7d1067f5ff6326924af3bf5c743650",
+  "topics": [
+    {
+      "slug": "stool-consistency",
+      "entity": "5477c3ce-c417-42c2-9a14-ea8bac4dd163",
+      "question": {
+        "fr": "Intestin irritable et alimentation — que sait-on sur la consistance des selles ?",
+        "en": "IBS and diet — what does the evidence show for stool consistency?"
+      },
+      "answer": {
+        "fr": "Pas d’écart net pour le régime pauvre en FODMAP. Pour le régime méditerranéen, l’intervalle arrondi atteint zéro.",
+        "en": "No clear difference for low FODMAP. The rounded Mediterranean diet interval reaches zero."
+      },
+      "limits": {
+        "fr": "Les signes suivent le texte. Les graphiques supplémentaires du réseau inversent le sens de certains contrastes. Les groupes mêlent diarrhée et constipation.",
+        "en": "Signs follow the text. Supplementary network plots reverse some contrasts. Samples include diarrhoea and constipation."
+      },
+      "alerts": [
+        {
+          "fr": "Les signes suivent le texte. Les graphiques supplémentaires du réseau inversent le sens de certains contrastes. Les groupes mêlent diarrhée et constipation.",
+          "en": "Signs follow the text. Supplementary network plots reverse some contrasts. Samples include diarrhoea and constipation."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9751a9bc031b8db3",
+          "relation": "20626187-1d20-45ea-a312-e6b90a76959d",
+          "revision": "6a498fab-b6f7-41f9-8695-5e932b4c2b22",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot1dot1-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "87e78f990408e5202493a367f04f2377f33f4209fe44cfc8fa6c595b493bd43a",
+          "direction": "neutral",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.1.1. Low-FODMAP Diet vs. Standard Diet · ¶ 1",
+            "en": "3.1.1. Low-FODMAP Diet vs. Standard Diet · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Pauvre en FODMAP, essais directs · différence moyenne de −0,15 (IC à 95 % de −0,44 à 0,14) · I² = 52,42 %",
+            "en": "Low FODMAP, direct trials · mean difference −0.15 (95% CI −0.44 to 0.14) · I² = 52.42%"
+          },
+          "i2": 52.42
+        },
+        {
+          "claim": "a0ca6482dd0c385f",
+          "relation": "1680f56b-25a0-4613-9219-ee0c5c4fbc8c",
+          "revision": "e77ebc99-742b-4612-82a3-c799e58799b9",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot3-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "99b8deb173dadd597d603469ba1a391077c31825ea3226b1e6d1ffc670d94024",
+          "direction": "neutral",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.3. Stool Frequency and Consistency · ¶ 1",
+            "en": "3.2.3. Stool Frequency and Consistency · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Méditerranéen, réseau · différence moyenne de 0,5 (IC à 95 % de 0,0 à 1,0) · I² du réseau = 36,9 %",
+            "en": "Mediterranean, network · mean difference 0.5 (95% CI 0.0 to 1.0) · network I² = 36.9%"
+          },
+          "i2": 36.9
+        }
+      ]
+    },
+    {
+      "slug": "mediterranean-based-diet",
+      "entity": "6537ba41-41e3-4989-9102-eeb6b1a78bb4",
+      "question": {
+        "fr": "Intestin irritable et alimentation — que sait-on sur le régime méditerranéen ?",
+        "en": "IBS and diet — what does the evidence show for the Mediterranean diet?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère une meilleure qualité de vie avec le régime méditerranéen dans les deux comparaisons indirectes.",
+        "en": "Both indirect comparisons suggest better quality of life with a Mediterranean diet."
+      },
+      "limits": {
+        "fr": "Un seul essai méditerranéen, relié aux autres par le régime standard.",
+        "en": "One Mediterranean trial linked to others via standard diet."
+      },
+      "alerts": [
+        {
+          "fr": "Un seul essai méditerranéen, relié aux autres par le régime standard.",
+          "en": "One Mediterranean trial linked to others via standard diet."
+        }
+      ],
+      "results": [
+        {
+          "claim": "96f957a239927024",
+          "relation": "320d0cef-afed-47e6-a646-f124ec8f07f1",
+          "revision": "b09a5b7d-f8f8-4876-aa41-950ec338349f",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot2-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "a61022a926bb5943e77e2d2a61d52bf931eb630084068ee5f9712fe554b0330a",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.2. IBS QOL · ¶ 1",
+            "en": "3.2.2. IBS QOL · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans gluten",
+            "en": "Gluten free"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie spécifique · différence moyenne de 12,4 (IC à 95 % de 3,2 à 21,7) · I² non vérifié pour cette estimation",
+            "en": "IBS quality of life · mean difference 12.4 (95% CI 3.2 to 21.7) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7b46c6b469e49188",
+          "relation": "2f319685-bea0-4b4e-9f76-b5eb8de64d38",
+          "revision": "0dd5fc87-6b8c-4458-9e9f-311a57660675",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot2-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "a61022a926bb5943e77e2d2a61d52bf931eb630084068ee5f9712fe554b0330a",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.2. IBS QOL · ¶ 1",
+            "en": "3.2.2. IBS QOL · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Pauvre en FODMAP",
+            "en": "Low FODMAP"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie spécifique · différence moyenne de 9,9 (IC à 95 % de 1,7 à 18,1) · I² non vérifié pour cette estimation",
+            "en": "IBS quality of life · mean difference 9.9 (95% CI 1.7 to 18.1) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-interference-with-life",
+      "entity": "2d902260-b951-4111-b2da-9669a2bd0d0b",
+      "question": {
+        "fr": "Intestin irritable et alimentation — que sait-on sur le retentissement au quotidien ?",
+        "en": "IBS and diet — what does the evidence show for interference with daily life?"
+      },
+      "answer": {
+        "fr": "Les deux régimes sont associés à une gêne moindre face au régime standard. Les écarts ne les comparent pas directement.",
+        "en": "Both diets were associated with less interference versus standard diet. These are not head-to-head estimates."
+      },
+      "limits": {
+        "fr": "Réseau de 15 essais. Les données méditerranéennes viennent d’un seul essai.",
+        "en": "Network of 15 trials. Mediterranean evidence comes from one trial."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau de 15 essais. Les données méditerranéennes viennent d’un seul essai.",
+          "en": "Network of 15 trials. Mediterranean evidence comes from one trial."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e50592afab37cb4d",
+          "relation": "76c15d0d-9c03-4c6d-be26-5895a969a400",
+          "revision": "9968ef35-1298-4f57-98e3-0adbacbb8fdf",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot5-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "cce4f9f9c95f7df4fdd185660657f90d6ae8da067e1ccce6ce11a0de6244b440",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.5. General Life Interference · ¶ 1",
+            "en": "3.2.5. General Life Interference · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Méditerranéen · différence moyenne de 24,0 (IC à 95 % de 14,2 à 33,8) · I² du réseau = 0 %",
+            "en": "Mediterranean · mean difference 24.0 (95% CI 14.2 to 33.8) · network I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "82f3554c276e84f1",
+          "relation": "eb1391f8-5a93-4e72-8167-b1c387e0146a",
+          "revision": "60d85c9f-ebf4-4d52-90ac-00bec767fa68",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot5-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "cce4f9f9c95f7df4fdd185660657f90d6ae8da067e1ccce6ce11a0de6244b440",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.5. General Life Interference · ¶ 1",
+            "en": "3.2.5. General Life Interference · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Pauvre en lactose · différence moyenne de 13,9 (IC à 95 % de 1,8 à 26,1) · I² du réseau = 0 %",
+            "en": "Low lactose · mean difference 13.9 (95% CI 1.8 to 26.1) · network I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "stool-frequency",
+      "entity": "395423fe-6986-4ecf-96e8-c45292c6929f",
+      "question": {
+        "fr": "Intestin irritable et alimentation — que sait-on sur la fréquence des selles ?",
+        "en": "IBS and diet — what does the evidence show for stool frequency?"
+      },
+      "answer": {
+        "fr": "La fréquence diminue dans les essais directs. Le réseau utilise le signe inverse et son intervalle arrondi touche zéro.",
+        "en": "Frequency fell in direct trials. The network uses the opposite sign and its rounded interval touches zero."
+      },
+      "limits": {
+        "fr": "Les signes suivent le texte. Les graphiques supplémentaires du réseau inversent le sens de certains contrastes. Les groupes mêlent diarrhée et constipation.",
+        "en": "Signs follow the text. Supplementary network plots reverse some contrasts. Samples include diarrhoea and constipation."
+      },
+      "alerts": [
+        {
+          "fr": "Les signes suivent le texte. Les graphiques supplémentaires du réseau inversent le sens de certains contrastes. Les groupes mêlent diarrhée et constipation.",
+          "en": "Signs follow the text. Supplementary network plots reverse some contrasts. Samples include diarrhoea and constipation."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c5b51d19cb8c693d",
+          "relation": "e8f7d913-6063-494a-a478-d73a3659fe44",
+          "revision": "3b56fa09-0645-4501-809f-f22be00d9d05",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot1dot1-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "631a4366266d74b60a32e40b1a66022599ecf96e5dbcb32f65e4d2485b7bdf52",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.1.1. Low-FODMAP Diet vs. Standard Diet · ¶ 1",
+            "en": "3.1.1. Low-FODMAP Diet vs. Standard Diet · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Pauvre en FODMAP, direct · différence moyenne de −0,33 (IC à 95 % de −0,59 à −0,06) · I² = 77,3 %",
+            "en": "Low FODMAP, direct · mean difference −0.33 (95% CI −0.59 to −0.06) · I² = 77.3%"
+          },
+          "i2": 77.3
+        },
+        {
+          "claim": "c5b51d19cb8c693d",
+          "relation": "4ed6ccd3-2f6d-4ba8-9d95-c73b165c2c92",
+          "revision": "d38b8dd9-97e6-4e50-bc80-4dac754ef351",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot3-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "99b8deb173dadd597d603469ba1a391077c31825ea3226b1e6d1ffc670d94024",
+          "direction": "neutral",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.3. Stool Frequency and Consistency · ¶ 1",
+            "en": "3.2.3. Stool Frequency and Consistency · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Pauvre en FODMAP, réseau · différence moyenne de 0,3 (IC à 95 % de 0,0 à 0,6) · I² du réseau = 75,6 %",
+            "en": "Low FODMAP, network · mean difference 0.3 (95% CI 0.0 to 0.6) · network I² = 75.6%"
+          },
+          "i2": 75.6
+        }
+      ]
+    },
+    {
+      "slug": "abdominal-distension",
+      "entity": "7b2daa53-438c-4712-b876-1c572868eeeb",
+      "question": {
+        "fr": "Intestin irritable et alimentation — que sait-on sur la distension abdominale ?",
+        "en": "IBS and diet — what does the evidence show for abdominal distension?"
+      },
+      "answer": {
+        "fr": "Le texte rapporte une moindre distension dans les deux cas. Un seul essai documente le régime combiné.",
+        "en": "The text reports less distension for both diets. A single trial informs the combined diet."
+      },
+      "limits": {
+        "fr": "Les signes suivent le texte. Les graphiques supplémentaires du réseau inversent le sens de certains contrastes. Les groupes mêlent diarrhée et constipation.",
+        "en": "Signs follow the text. Supplementary network plots reverse some contrasts. Samples include diarrhoea and constipation."
+      },
+      "alerts": [
+        {
+          "fr": "Les signes suivent le texte. Les graphiques supplémentaires du réseau inversent le sens de certains contrastes. Les groupes mêlent diarrhée et constipation.",
+          "en": "Signs follow the text. Supplementary network plots reverse some contrasts. Samples include diarrhoea and constipation."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7b826b7e8f79beb7",
+          "relation": "c187676c-db7e-410a-87a3-026fcb3ec36d",
+          "revision": "edb24386-576b-449e-96f3-46d3bb03fcb9",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot4-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "16640410808edad386f2acca0ac38265cc8ddb411145072edf1f47a82d183817",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.4. Abdominal Distension and Dissatisfaction with Bowel Habits · ¶ 1",
+            "en": "3.2.4. Abdominal Distension and Dissatisfaction with Bowel Habits · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Pauvre en FODMAP · différence moyenne de 10,6 (IC à 95 % de 5,3 à 16,0) · I² du réseau = 69,1 %",
+            "en": "Low FODMAP · mean difference 10.6 (95% CI 5.3 to 16.0) · network I² = 69.1%"
+          },
+          "i2": 69.1
+        },
+        {
+          "claim": "bf55c3e937544b6e",
+          "relation": "91cb5d98-15d2-4bb2-9030-dc5f89abd65d",
+          "revision": "fc53e7fc-1789-4cfb-acc9-2f63a87b58d1",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot2dot4-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "16640410808edad386f2acca0ac38265cc8ddb411145072edf1f47a82d183817",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2.4. Abdominal Distension and Dissatisfaction with Bowel Habits · ¶ 1",
+            "en": "3.2.4. Abdominal Distension and Dissatisfaction with Bowel Habits · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Régime standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "3 à 12 semaines",
+            "en": "3 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Pauvre en FODMAP et sans gluten · différence moyenne de 17,2 (IC à 95 % de 0,8 à 33,6) · I² du réseau = 69,1 %",
+            "en": "Low FODMAP and gluten free · mean difference 17.2 (95% CI 0.8 to 33.6) · network I² = 69.1%"
+          },
+          "i2": 69.1
+        }
+      ]
+    },
+    {
+      "slug": "bacillus-coagulans",
+      "entity": "d2664ccf-2ea2-429c-a0f2-0691bcc50613",
+      "question": {
+        "fr": "Intestin irritable — que rapporte le réseau sur Bacillus coagulans ?",
+        "en": "IBS — what does the network report for Bacillus coagulans?"
+      },
+      "answer": {
+        "fr": "Les deux scores sont plus bas sous B. coagulans. Le modèle du score global tient compte d’incohérences du réseau.",
+        "en": "Both scores were lower with B. coagulans. The global model accounts for network inconsistency."
+      },
+      "limits": {
+        "fr": "Souches et populations différentes, avec hétérogénéité entre comparaisons. Ne pas généraliser à tous les produits.",
+        "en": "Strains and populations differ with heterogeneity across comparisons. Findings cannot be generalised to all products."
+      },
+      "alerts": [
+        {
+          "fr": "Souches et populations différentes, avec hétérogénéité entre comparaisons. Ne pas généraliser à tous les produits.",
+          "en": "Strains and populations differ with heterogeneity across comparisons. Findings cannot be generalised to all products."
+        }
+      ],
+      "results": [
+        {
+          "claim": "563cc85c4d25c1a4",
+          "relation": "6ee1cc4c-cd41-47fe-8c73-baec114c85b4",
+          "revision": "1ba73e54-ce21-4a7e-b0bb-6f54ba7c0a36",
+          "source": "ad7d92bb-19e0-4a39-bc87-42b71d34d2b7",
+          "sourceRevision": "a780b742-56d1-4cec-8682-ade79048c2be",
+          "pmid": "35433498",
+          "pmcid": "PMC9010660",
+          "block": "s3_4",
+          "position": 1,
+          "column": null,
+          "document": "6b5f2e47f18f36b79d3899a39c412c8079a6c235c90e29fb4a1d68a37831157c",
+          "excerpt": "3a19714cf9dbf93b57831ce035c831ebb39f57d39e1098c4d15a539cab046f8e",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Primary Outcomes: Effect of Different Probiotic Species on Global Symptom Scores · ¶ 1",
+            "en": "Primary Outcomes: Effect of Different Probiotic Species on Global Symptom Scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Score global · différence moyenne standardisée de −1,99 (IC à 95 % de −2,39 à −1,59) · I² du réseau = 91,2 %",
+            "en": "Global score · standardised mean difference −1.99 (95% CI −2.39 to −1.59) · network I² = 91.2%"
+          },
+          "i2": 91.2
+        },
+        {
+          "claim": "27d846adddeff0d7",
+          "relation": "a7431f59-c017-464a-90df-2ca63be8caf0",
+          "revision": "1d92a9e0-42f7-46bb-a73a-269ecc91d734",
+          "source": "ad7d92bb-19e0-4a39-bc87-42b71d34d2b7",
+          "sourceRevision": "a780b742-56d1-4cec-8682-ade79048c2be",
+          "pmid": "35433498",
+          "pmcid": "PMC9010660",
+          "block": "s3_6",
+          "position": 1,
+          "column": null,
+          "document": "6b5f2e47f18f36b79d3899a39c412c8079a6c235c90e29fb4a1d68a37831157c",
+          "excerpt": "e0c0897fecda8997bf916de475316d7c5cbf8eb9ab9733637363b99ef6df62ed",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Primary Outcomes: Effect of Different Probiotic Species on Bloating Scores · ¶ 1",
+            "en": "Primary Outcomes: Effect of Different Probiotic Species on Bloating Scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Ballonnement · différence moyenne standardisée de −1,42 (IC à 95 % de −1,87 à −0,96) · I² du réseau = 90 %",
+            "en": "Bloating · standardised mean difference −1.42 (95% CI −1.87 to −0.96) · network I² = 90%"
+          },
+          "i2": 90
+        }
+      ]
+    },
+    {
+      "slug": "lactobacillus-acidophilus",
+      "entity": "24596002-24f5-4502-b806-d3d2e46d2ad8",
+      "question": {
+        "fr": "Intestin irritable — que rapporte le réseau sur Lactobacillus acidophilus ?",
+        "en": "IBS — what does the network report for Lactobacillus acidophilus?"
+      },
+      "answer": {
+        "fr": "Moins d’événements et plus de réponses dans ces analyses. L’intervalle du soulagement est large.",
+        "en": "Fewer events and more responses in these analyses. The relief interval is wide."
+      },
+      "limits": {
+        "fr": "Souches et populations différentes, avec hétérogénéité entre comparaisons. Ne pas généraliser à tous les produits.",
+        "en": "Strains and populations differ with heterogeneity across comparisons. Findings cannot be generalised to all products."
+      },
+      "alerts": [
+        {
+          "fr": "Souches et populations différentes, avec hétérogénéité entre comparaisons. Ne pas généraliser à tous les produits.",
+          "en": "Strains and populations differ with heterogeneity across comparisons. Findings cannot be generalised to all products."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a5d58632ec1f2241",
+          "relation": "cb6fd5f8-b7fa-43fa-ba14-8e880fe11524",
+          "revision": "a91a93c8-d542-4428-9730-5b2b22160dab",
+          "source": "ad7d92bb-19e0-4a39-bc87-42b71d34d2b7",
+          "sourceRevision": "a780b742-56d1-4cec-8682-ade79048c2be",
+          "pmid": "35433498",
+          "pmcid": "PMC9010660",
+          "block": "s3_9",
+          "position": 1,
+          "column": null,
+          "document": "6b5f2e47f18f36b79d3899a39c412c8079a6c235c90e29fb4a1d68a37831157c",
+          "excerpt": "c22ac95e2cc784798569368a24abfe94e636cc0d0a6a994059772224e8b43f82",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Secondary Outcomes: Adverse Events (AEs) · ¶ 1",
+            "en": "Secondary Outcomes: Adverse Events (AEs) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 0,47 (IC à 95 % de 0,32 à 0,67) · I² du réseau = 59,3 %",
+            "en": "Adverse events · odds ratio 0.47 (95% CI 0.32 to 0.67) · network I² = 59.3%"
+          },
+          "i2": 59.3
+        },
+        {
+          "claim": "04db9894f1feacc2",
+          "relation": "5abd26af-cc13-413b-a8fe-52358ce636bb",
+          "revision": "613453bf-7294-435a-95aa-5ff5dee60668",
+          "source": "ad7d92bb-19e0-4a39-bc87-42b71d34d2b7",
+          "sourceRevision": "a780b742-56d1-4cec-8682-ade79048c2be",
+          "pmid": "35433498",
+          "pmcid": "PMC9010660",
+          "block": "s3_3",
+          "position": 1,
+          "column": null,
+          "document": "6b5f2e47f18f36b79d3899a39c412c8079a6c235c90e29fb4a1d68a37831157c",
+          "excerpt": "5feb8539a4e4c235fe1a777e9e020739a3597d93acea58b989885823b3dafbb9",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Primary Outcomes: Effect of Different Probiotic Species on Symptom Relief Rate · ¶ 1",
+            "en": "Primary Outcomes: Effect of Different Probiotic Species on Symptom Relief Rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Soulagement · rapport de cotes de 3,00 (IC à 95 % de 1,03 à 8,68) · I² du réseau = 85,5 %",
+            "en": "Relief · odds ratio 3.00 (95% CI 1.03 to 8.68) · network I² = 85.5%"
+          },
+          "i2": 85.5
+        }
+      ]
+    },
+    {
+      "slug": "straining",
+      "entity": "6be7f233-aa1a-4cb3-ae16-8fb9d9a66d11",
+      "question": {
+        "fr": "Intestin irritable — que rapporte le réseau sur les efforts de défécation sous B. coagulans ?",
+        "en": "IBS — what does the network report for straining on B. coagulans?"
+      },
+      "answer": {
+        "fr": "Les scores baissent dans les deux analyses qui se recoupent. Le réseau par durée est incohérent.",
+        "en": "Scores fell in both overlapping analyses. The duration network is inconsistent."
+      },
+      "limits": {
+        "fr": "Souches et populations différentes, avec hétérogénéité entre comparaisons. Ne pas généraliser à tous les produits.",
+        "en": "Strains and populations differ with heterogeneity across comparisons. Findings cannot be generalised to all products."
+      },
+      "alerts": [
+        {
+          "fr": "Souches et populations différentes, avec hétérogénéité entre comparaisons. Ne pas généraliser à tous les produits.",
+          "en": "Strains and populations differ with heterogeneity across comparisons. Findings cannot be generalised to all products."
+        }
+      ],
+      "results": [
+        {
+          "claim": "402aa7d8d3cffaed",
+          "relation": "da7dd9a4-dbb2-408c-81fe-eac9d2204755",
+          "revision": "637acfaf-4f9f-4821-9df6-630264e74b58",
+          "source": "ad7d92bb-19e0-4a39-bc87-42b71d34d2b7",
+          "sourceRevision": "a780b742-56d1-4cec-8682-ade79048c2be",
+          "pmid": "35433498",
+          "pmcid": "PMC9010660",
+          "block": "s3_7",
+          "position": 1,
+          "column": null,
+          "document": "6b5f2e47f18f36b79d3899a39c412c8079a6c235c90e29fb4a1d68a37831157c",
+          "excerpt": "f1fa2ae1144a744d913a11f5581ef55a582d5243141f67419229f7d062db0bd8",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Primary Outcomes: Effect of Different Probiotic Species on Straining Scores · ¶ 1",
+            "en": "Primary Outcomes: Effect of Different Probiotic Species on Straining Scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de −1,29 (IC à 95 % de −1,63 à −0,94) · I² du réseau = 88,7 %",
+            "en": "Overall · standardised mean difference −1.29 (95% CI −1.63 to −0.94) · network I² = 88.7%"
+          },
+          "i2": 88.7
+        },
+        {
+          "claim": "384f5a9900b31d88",
+          "relation": "3c459d4d-171a-4b94-8b5b-bef6263c7403",
+          "revision": "b5a85c74-2c09-4267-9c56-2d6b825cdc84",
+          "source": "ad7d92bb-19e0-4a39-bc87-42b71d34d2b7",
+          "sourceRevision": "a780b742-56d1-4cec-8682-ade79048c2be",
+          "pmid": "35433498",
+          "pmcid": "PMC9010660",
+          "block": "s3_7",
+          "position": 2,
+          "column": null,
+          "document": "6b5f2e47f18f36b79d3899a39c412c8079a6c235c90e29fb4a1d68a37831157c",
+          "excerpt": "c0e85fd0c110fd55749521473bbc0d27eaf109277a191b5f810b8f3386d8b4a3",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Primary Outcomes: Effect of Different Probiotic Species on Straining Scores · ¶ 2",
+            "en": "Primary Outcomes: Effect of Different Probiotic Species on Straining Scores · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 semaines",
+            "en": "8 weeks"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne standardisée de −1,60 (IC à 95 % de −2,12 à −1,08) · I² non vérifié pour cette estimation",
+            "en": "Subgroup · standardised mean difference −1.60 (95% CI −2.12 to −1.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

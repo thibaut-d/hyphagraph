@@ -1,0 +1,431 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-30",
+  "topics": [
+    {
+      "slug": "sickle-cell-disease",
+      "entity": "c5c0604b-a1f0-4e14-9e62-555f09fe50f9",
+      "question": {
+        "fr": "Dans PHEDRE, combien d’utilisateurs du MEOPA remplissaient les critères d’un trouble de l’usage ?",
+        "en": "In PHEDRE, how many EMONO users met the study criteria for a use disorder?"
+      },
+      "answer": {
+        "fr": "Parmi 339 personnes atteintes de drépanocytose ayant utilisé le MEOPA dans les douze mois précédents, 38 sur 335 évaluables remplissaient au moins deux critères du DSM-5 (11,3 %). Une seconde analyse, au seuil d’un seul critère ou plus, en comptait 125 sur 336 (37,2 %).",
+        "en": "Among 339 people with sickle cell disease who used the oxygen and nitrous oxide mixture (EMONO) in the previous 12 months, 38 of 335 assessed met at least two DSM-5 criteria (11.3%). A second analysis found at least one criterion in 125 of 336 assessed (37.2%)."
+      },
+      "limits": {
+        "fr": "Ces entretiens téléphoniques auprès d’enfants et d’adultes suivis en centres spécialisés en France renseignent sur l’usage médical du mélange d’oxygène et de protoxyde d’azote. Ils ne permettent pas d’en déduire un lien de cause à effet ni d’extrapoler à un usage récréatif.",
+        "en": "These telephone interviews with children and adults attending specialist centres in France concerned medical use of the oxygen and nitrous oxide mixture. They cannot establish causation or be extrapolated to recreational use."
+      },
+      "alerts": [
+        {
+          "fr": "Le résumé indique 339 utilisateurs et arrondit à 11 %. Dans le texte, des données manquantes expliquent les effectifs de 335 et 336. Les deux seuils se recouvrent. On ne peut ni additionner ni soustraire les proportions.",
+          "en": "The abstract lists 339 users and rounds the estimate to 11%. Missing data explain the denominators of 335 and 336 in the article. The thresholds overlap. The percentages cannot be added or subtracted."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f15b422415724b83",
+          "relation": "ce491c98-f3f7-415f-aa51-2170e3353bd4",
+          "revision": "fc459458-8ddf-4688-a764-3aa61c92ad25",
+          "source": "997df335-cbbc-4678-b96d-8ba91167a4c6",
+          "sourceRevision": "99ad12d5-4306-461e-9c15-d34d81a458e7",
+          "pmid": "38500184",
+          "pmcid": "PMC10949610",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1186/s13023-024-03133-w",
+          "start": 11,
+          "block": "Sec14",
+          "position": 1,
+          "column": null,
+          "document": "3f1c465fa64d89d86cf824964e8fe3907e77df0286204e0c316cf61e74e7cda3",
+          "excerpt": "0235b2d393c488e60373d5705fc2bdd2dad648f31be5a4c31bdf4988fa9a77d5",
+          "direction": "supports",
+          "label": {
+            "fr": "Trouble de l’usage du MEOPA, au moins deux critères",
+            "en": "EMONO use disorder, at least two criteria"
+          },
+          "author": "Gérardin",
+          "year": "2024",
+          "locator": {
+            "fr": "Résultats · critère principal, premier paragraphe",
+            "en": "Results · primary outcome, first paragraph"
+          },
+          "comparator": {
+            "fr": "335 utilisateurs évaluables sur 339",
+            "en": "335 of 339 users assessed"
+          },
+          "timeframe": {
+            "fr": "Usage dans les douze mois précédents, recrutement de 2015 à 2017",
+            "en": "Use in the preceding 12 months, recruitment from 2015 to 2017"
+          },
+          "finding": {
+            "fr": "38 personnes sur 335 remplissaient au moins deux critères du DSM-5, soit 11,3 % (IC à 95 % de 8,0 à 14,7 %).",
+            "en": "38 of 335 people met at least two DSM-5 criteria, or 11.3% (95% CI 8.0–14.7%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "977cb0f2bb62f510",
+          "relation": "f3690362-78bc-4311-938c-8a7094877dd3",
+          "revision": "89f90ced-1618-4ea8-8118-fee82ef4b3ab",
+          "source": "997df335-cbbc-4678-b96d-8ba91167a4c6",
+          "sourceRevision": "99ad12d5-4306-461e-9c15-d34d81a458e7",
+          "pmid": "38500184",
+          "pmcid": "PMC10949610",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1186/s13023-024-03133-w",
+          "start": 45,
+          "block": "Sec17",
+          "position": 1,
+          "column": null,
+          "document": "3f1c465fa64d89d86cf824964e8fe3907e77df0286204e0c316cf61e74e7cda3",
+          "excerpt": "f9ac933369eeeab4a809a9142efdee4d62095ecbd3f07cddec9918b2685e11b8",
+          "direction": "supports",
+          "label": {
+            "fr": "Au moins un critère lié au MEOPA",
+            "en": "At least one criterion related to EMONO use"
+          },
+          "author": "Gérardin",
+          "year": "2024",
+          "locator": {
+            "fr": "Résultats · facteurs associés à au moins un critère, premier paragraphe",
+            "en": "Results · factors associated with at least one criterion, first paragraph"
+          },
+          "comparator": {
+            "fr": "336 utilisateurs évaluables sur 339",
+            "en": "336 of 339 users assessed"
+          },
+          "timeframe": {
+            "fr": "Usage dans les douze mois précédents, recrutement de 2015 à 2017",
+            "en": "Use in the preceding 12 months, recruitment from 2015 to 2017"
+          },
+          "finding": {
+            "fr": "125 personnes sur 336 présentaient au moins un critère (37,2 %). Ce seuil ne définit pas à lui seul un trouble de l’usage.",
+            "en": "125 of 336 people met at least one criterion (37.2%). This threshold alone does not define a use disorder."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "doctor-shopping",
+      "entity": "16941222-8131-4400-9273-7c97f8b6c7f6",
+      "question": {
+        "fr": "Comment deux cohortes françaises ont-elles repéré le nomadisme médical sous tramadol ou codéine ?",
+        "en": "How did two French cohorts identify doctor shopping for tramadol or codeine?"
+      },
+      "answer": {
+        "fr": "Les auteurs recherchaient dans les remboursements au moins un jour de chevauchement entre des ordonnances d’au moins deux prescripteurs, délivrées dans au moins trois pharmacies. L’incidence à un an était de 1,0 % dans la cohorte tramadol (2005–2013). L’étude sur la codéine (2004–2014) rapportait 4,03 % à un an.",
+        "en": "Researchers looked for prescriptions from at least two prescribers, filled at three or more pharmacies, with at least one day of overlap in claims data. One-year incidence was 1.0% in the tramadol cohort (2005–2013). The codeine study (2004–2014) reported a one-year incidence of 4.03%."
+      },
+      "limits": {
+        "fr": "Les deux études portent sur la douleur chronique hors cancer, avec des périodes et des critères de sélection propres. Elles ne comparent pas directement les médicaments. Les remboursements ne renseignent ni la prise réelle ni les intentions des personnes.",
+        "en": "Both studies concerned chronic noncancer pain, with separate time periods and selection criteria. They did not compare the drugs directly. Claims cannot establish actual intake or a person’s intentions."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe classe les deux relations sous « prévalence ». Les auteurs mesurent l’apparition du signal sur un an, donc une incidence. Ce signal ne suffit pas à diagnostiquer un trouble de l’usage.",
+          "en": "The graph labels both relations as prevalence. Both studies measured the occurrence of new cases over one year, an incidence measure. This signal cannot diagnose a use disorder."
+        }
+      ],
+      "results": [
+        {
+          "claim": "55b8f22927312412",
+          "relation": "dd0f65fe-e6b9-4414-9ad5-95c8c329c910",
+          "revision": "1ea7f8d1-0b1c-4e3d-9538-357cf2620e42",
+          "source": "15786d9a-b59d-4551-9799-09a3ba374d43",
+          "sourceRevision": "866da8bc-8776-4fc6-b3a9-7725328cbde9",
+          "pmid": "27363310",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1002/pds.4056",
+          "start": 198,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "1d08a069b9fb2a644fce6f04007a2bc09dbe025a42187671b4dfab0d57f5a48f",
+          "excerpt": "5419ba84e3554da9a07bba973f3c33450ff82e93013c7ba942a35b55ca1553bd",
+          "direction": "supports",
+          "label": {
+            "fr": "Tramadol · Incidence à un an",
+            "en": "Tramadol · One-year incidence"
+          },
+          "author": "Chenaf",
+          "year": "2016",
+          "locator": {
+            "fr": "Résumé · paragraphe 3, résultats",
+            "en": "Abstract · paragraph 3, results"
+          },
+          "comparator": {
+            "fr": "3 505 adultes traités par tramadol au moins six mois consécutifs pour une douleur chronique hors cancer",
+            "en": "3,505 adults treated with tramadol for at least six consecutive months for chronic noncancer pain"
+          },
+          "timeframe": {
+            "fr": "Suivi d’un an, données françaises de 2005 à 2013",
+            "en": "One-year follow-up, French data from 2005 to 2013"
+          },
+          "finding": {
+            "fr": "Incidence du nomadisme médical selon la définition de l’étude de 1,0 % (IC à 95 % de 0,7 à 1,5 %).",
+            "en": "The incidence of doctor shopping as defined by the study was 1.0% (95% CI 0.7–1.5%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "e738d25b9b103a57",
+          "relation": "55184be3-d43e-4681-8f3c-6ba7d06e48d8",
+          "revision": "25e6457d-8290-4c0a-8877-30d78da63039",
+          "source": "cdb24f03-62ba-4b9a-9f65-18a766b96c61",
+          "sourceRevision": "0c1a12e5-a9f8-43c2-b1c6-225499873481",
+          "pmid": "27592608",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jpain.2016.08.010",
+          "start": 695,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "a8c67a6be9d3625d4ceb07203c3ed3847aef250bb9b28aa4436bf7b8ca9a6181",
+          "excerpt": "8292943d80a1aa499b5033e395c7359cd7634f3d35033da64408a2d069b5be65",
+          "direction": "supports",
+          "label": {
+            "fr": "Codéine · Incidence à un an",
+            "en": "Codeine · One-year incidence"
+          },
+          "author": "Chenaf",
+          "year": "2016",
+          "locator": {
+            "fr": "Résumé · premier paragraphe, avant « Perspective »",
+            "en": "Abstract · first paragraph, before “Perspective”"
+          },
+          "comparator": {
+            "fr": "1 958 personnes traitées par codéine pour une douleur chronique hors cancer",
+            "en": "1,958 people treated with codeine for chronic noncancer pain"
+          },
+          "timeframe": {
+            "fr": "Suivi d’un an, données françaises de 2004 à 2014",
+            "en": "One-year follow-up, French data from 2004 to 2014"
+          },
+          "finding": {
+            "fr": "Incidence du nomadisme médical selon la définition de l’étude de 4,03 % (IC à 95 % de 3,07 à 5,28 %).",
+            "en": "The incidence of doctor shopping as defined by the study was 4.03% (95% CI 3.07–5.28%)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "high-dosage-buprenorphine",
+      "entity": "13f50d1b-2f66-4f36-affe-0882d3935422",
+      "question": {
+        "fr": "Sous buprénorphine haut dosage, que mesurent l’incidence et la prévalence du nomadisme médical ?",
+        "en": "What do incidence and prevalence measure in studies of doctor shopping for high-dose buprenorphine?"
+      },
+      "answer": {
+        "fr": "Dans une cohorte française de 2004 à 2012, le signal est apparu en un an chez 8,4 % des 1 450 personnes sous buprénorphine haut dosage. Une autre étude a mesuré la part des personnes concernées au cours d’une année donnée, soit 12,6 % en 2004 et 3,9 % en 2014.",
+        "en": "In a French cohort from 2004 to 2012, the signal appeared within one year in 8.4% of 1,450 people on high-dose buprenorphine. A separate study measured the proportion affected in a given year, reporting 12.6% in 2004 and 3.9% in 2014."
+      },
+      "limits": {
+        "fr": "Ces travaux repèrent au moins un jour de chevauchement d’ordonnances d’au moins deux prescripteurs, avec délivrance dans au moins trois pharmacies. Ces données n’établissent ni la cause de l’évolution observée ni l’effet propre de chaque traitement sur ce signal.",
+        "en": "Both studies identified at least one day of overlap between prescriptions from at least two prescribers, filled at three or more pharmacies. These data establish neither the cause of the observed trend nor the independent effect of each treatment on this pattern."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe regroupe les deux résultats sous « prévalence ». Delorme mesure une incidence à un an et Kernisant une prévalence annuelle. Les deux études utilisent des remboursements français sur des périodes qui se recouvrent. Les trois valeurs ne forment pas une série chronologique.",
+          "en": "The graph groups both findings under prevalence. Delorme measured one-year incidence and Kernisant measured annual prevalence. Both used French claims data for overlapping periods. The three values do not form a time series."
+        }
+      ],
+      "results": [
+        {
+          "claim": "14c36c3adaef2a1d",
+          "relation": "5240d260-9d3a-4991-b291-0681d0967d49",
+          "revision": "88fd7e72-39b4-4882-bd82-ad2dfb2d756d",
+          "source": "41dc6224-4eed-48c1-9bd1-3942699a0ae5",
+          "sourceRevision": "94e95f53-2b98-47a9-bfde-e5701546fe98",
+          "pmid": "27006272",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.drugalcdep.2016.02.035",
+          "start": 61,
+          "block": "abstract",
+          "position": 4,
+          "column": null,
+          "document": "7e85329a20cd45bf1328b23761d93eb8f7f2a4a7ff5082347c3bcdfd9d442603",
+          "excerpt": "b0348ecc05043e28de448ce2f0f03fe42af7942a81afc78ea7224f50698ec4dc",
+          "direction": "supports",
+          "label": {
+            "fr": "Nouveaux cas de nomadisme sur un an",
+            "en": "New cases of doctor shopping over one year"
+          },
+          "author": "Delorme",
+          "year": "2016",
+          "locator": {
+            "fr": "Résumé · paragraphe 4, résultats",
+            "en": "Abstract · paragraph 4, results"
+          },
+          "comparator": {
+            "fr": "1 450 personnes sous buprénorphine haut dosage en substitution",
+            "en": "1,450 people on high-dose buprenorphine maintenance"
+          },
+          "timeframe": {
+            "fr": "Suivi d’un an, cohorte française d’avril 2004 à décembre 2012",
+            "en": "One-year follow-up, French cohort from April 2004 to December 2012"
+          },
+          "finding": {
+            "fr": "L’incidence à un an était de 8,4 % (IC à 95 % de 7,0 à 10,1 %).",
+            "en": "One-year incidence was 8.4% (95% CI 7.0–10.1%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "14c36c3adaef2a1d",
+          "relation": "f6d49883-4655-4a9a-9630-88a7e6c2a672",
+          "revision": "406ab665-6abf-4b9e-8d24-438d928f267d",
+          "source": "27e93495-033c-4fa0-a57b-79a6ffed4f62",
+          "sourceRevision": "3f2fefee-7538-4cde-b538-c85d2c771e50",
+          "pmid": "27823911",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.lpm.2016.10.011",
+          "start": 419,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "e84a38eaefcb15d6c34b4ca3bbf268767f5e9d01465cbc88c9e0d5350da5509b",
+          "excerpt": "134d5aaabc0bb6e4fc9d4f96df1a1459bb0027c52541c2561d072858d8a8bee8",
+          "direction": "supports",
+          "label": {
+            "fr": "Prévalence annuelle du nomadisme médical",
+            "en": "Annual prevalence of doctor shopping"
+          },
+          "author": "Kernisant",
+          "year": "2016",
+          "locator": {
+            "fr": "Résumé · paragraphe 3, résultats",
+            "en": "Abstract · paragraph 3, results"
+          },
+          "comparator": {
+            "fr": "Personnes sous buprénorphine haut dosage, échantillon de l’Assurance Maladie",
+            "en": "People on high-dose buprenorphine in a French health insurance sample"
+          },
+          "timeframe": {
+            "fr": "Années 2004 et 2014, enquête sur les remboursements",
+            "en": "2004 and 2014, analysis of claims data"
+          },
+          "finding": {
+            "fr": "La prévalence annuelle était de 12,6 % en 2004 et de 3,9 % en 2014 (p < 0,001).",
+            "en": "Annual prevalence was 12.6% in 2004 and 3.9% in 2014 (p < 0.001)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "chronic-cancer-pain",
+      "entity": "07ba575e-266f-4452-9fdc-5687f3677059",
+      "question": {
+        "fr": "Dans la douleur chronique liée au cancer, les études mesurent-elles un trouble de l’usage des opioïdes ou un risque repéré par dépistage ?",
+        "en": "In chronic cancer pain, do studies measure opioid use disorder or a positive risk screen?"
+      },
+      "answer": {
+        "fr": "La revue distingue deux questions. Elle estime à 8 % la fréquence du trouble tel que le définissait chaque étude (IC à 95 % de 1 à 20 %). L’analyse des questionnaires de dépistage estime à 23,5 % la part de personnes classées à risque (IC à 95 % de 19,5 à 27,8 %).",
+        "en": "The review addressed two questions. It estimated the prevalence of opioid use disorder as defined in the individual studies at 8% (95% CI 1–20%). The analysis of screening questionnaires estimated that 23.5% screened at risk (95% CI 19.5–27.8%)."
+      },
+      "limits": {
+        "fr": "Les définitions du trouble variaient, certaines incluant des comportements de mésusage. Les outils de dépistage différaient aussi. Les auteurs ne recherchaient pas initialement la fréquence du risque repéré. Les deux estimations ne sont pas directement comparables et ne prédisent pas le risque d’une personne.",
+        "en": "Definitions of the disorder varied, with some including behaviours associated with misuse. Screening tools also differed. The authors did not initially look for the prevalence of a positive risk screen. The estimates cannot be compared directly or used to predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats varient fortement entre études. L’hétérogénéité (I²) atteint 97,8 % pour le trouble et 88,7 % pour le risque repéré. Les auteurs jugent impossible de tirer une conclusion ferme sur la fréquence du trouble.",
+          "en": "Findings varied markedly across studies. Heterogeneity (I²) was 97.8% for the disorder and 88.7% for screening risk. The authors caution that no firm conclusion can be drawn about the prevalence of the disorder."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ff76531d9b3c39a2",
+          "relation": "e9746032-ef70-46de-8cae-0c1643f267be",
+          "revision": "8bfc74ca-b1ee-4928-926f-ce8269585709",
+          "source": "4f25b086-1f9b-473c-ac97-b590cb02d3ce",
+          "sourceRevision": "7de56ed7-26a0-4a91-9893-2373c95b1dc7",
+          "pmid": "35329919",
+          "pmcid": "PMC8954099",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3390/jcm11061594",
+          "start": 0,
+          "block": "sec3-jcm-11-01594",
+          "position": 3,
+          "column": null,
+          "document": "a5b72e1cd9e4011c97546f97dd4411a06adfa58a1412288e6bf6776e35681557",
+          "excerpt": "e2cdcfeead6889d7e1355e0524ded8ee437d1b9cd44b7aeb45dbef0da519353b",
+          "direction": "supports",
+          "label": {
+            "fr": "Trouble de l’usage selon les définitions des études",
+            "en": "Use disorder as defined in the studies"
+          },
+          "author": "Preux",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats § 3 · paragraphe 3. Borne haute de l’IC à 95 % de 20,1 % en figure 2, arrondie à 20 % dans le texte.",
+            "en": "Results § 3 · paragraph 3. The upper 95% confidence limit is 20.1% in Figure 2, rounded to 20% in the text."
+          },
+          "comparator": {
+            "fr": "Douleur chronique liée au cancer, définitions du trouble variables",
+            "en": "Chronic cancer pain, varying definitions of the disorder"
+          },
+          "timeframe": {
+            "fr": "Études publiées de 2000 à 2020",
+            "en": "Studies published from 2000 to 2020"
+          },
+          "finding": {
+            "fr": "Prévalence estimée à 8 % (IC à 95 % de 1 à 20 %). Les résultats varient fortement d’une étude à l’autre (I² de 97,8 %).",
+            "en": "Estimated prevalence was 8% (95% CI 1–20%). Findings varied markedly between studies (I² of 97.8%)."
+          },
+          "i2": 97.8
+        },
+        {
+          "claim": "0606fe1280564b9d",
+          "relation": "97282e0e-9112-47a3-98a6-581c5e633e59",
+          "revision": "12d316e5-9f73-4c80-b081-932b74f37a40",
+          "source": "4f25b086-1f9b-473c-ac97-b590cb02d3ce",
+          "sourceRevision": "7de56ed7-26a0-4a91-9893-2373c95b1dc7",
+          "pmid": "35329919",
+          "pmcid": "PMC8954099",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3390/jcm11061594",
+          "start": 79,
+          "block": "sec3-jcm-11-01594",
+          "position": 3,
+          "column": null,
+          "document": "a5b72e1cd9e4011c97546f97dd4411a06adfa58a1412288e6bf6776e35681557",
+          "excerpt": "36c3eece838bd3f940d9933231a346557aa1a53953fec3609c1b46787b26078c",
+          "direction": "supports",
+          "label": {
+            "fr": "Personnes classées à risque par dépistage",
+            "en": "People screening at risk"
+          },
+          "author": "Preux",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats § 3 · troisième paragraphe, risque repéré",
+            "en": "Results § 3 · third paragraph, screening risk"
+          },
+          "comparator": {
+            "fr": "Douleur chronique liée au cancer, plusieurs outils de dépistage",
+            "en": "Chronic cancer pain, several screening tools"
+          },
+          "timeframe": {
+            "fr": "Études publiées de 2000 à 2020",
+            "en": "Studies published from 2000 to 2020"
+          },
+          "finding": {
+            "fr": "Les questionnaires classaient 23,5 % des personnes à risque (IC à 95 % de 19,5 à 27,8 %). Les résultats varient fortement entre études (I² de 88,7 %).",
+            "en": "An estimated 23.5% screened at risk (95% CI 19.5–27.8%). Findings varied markedly between studies (I² of 88.7%)."
+          },
+          "i2": 88.7
+        }
+      ]
+    }
+  ],
+  "outputSha256": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38"
+}

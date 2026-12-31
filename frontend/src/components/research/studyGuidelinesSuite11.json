@@ -1,0 +1,82 @@
+{
+  "compilationSha256": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2023-12-06",
+      "title": "AQUIPTA (atogépant) · CT-20443",
+      "url": "https://www.has-sante.fr/upload/docs/evamed/CT-20443_AQUIPTA_PIC_INS_AvisDef_CT20443.pdf#page=12",
+      "locator": "CT-20443 · p. 12 · ELEVATE · critère principal et critères secondaires 1 à 3",
+      "statement": {
+        "fr": "Sur douze semaines, ELEVATE distingue les jours mensuels de migraine, les jours mensuels de céphalée et les jours de prise d’un traitement de crise. Les jours de migraine constituent le critère principal.",
+        "en": "Over twelve weeks, ELEVATE distinguishes monthly migraine days, monthly headache days and days of acute treatment use. Monthly migraine days are the primary outcome."
+      },
+      "slug": "atogepant",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "L’essai concerne des adultes après échec de deux à quatre classes de traitements préventifs oraux. Sa moyenne sur douze semaines ne donne pas les écarts standardisés de la revue aux semaines 1 à 4 et 9 à 12.",
+        "en": "The trial enrolled adults after two to four oral preventive treatment classes had failed. Its twelve-week average does not give the review’s standardised differences for weeks 1–4 and 9–12."
+      },
+      "kind": "assessment"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "nausea",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Les fréquences réglementaires ne sont pas des risques relatifs par dose.",
+        "en": "Regulatory frequencies are not dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "constipation",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Les fréquences réglementaires ne sont pas des risques relatifs par dose.",
+        "en": "Regulatory frequencies are not dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "fatigue",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Le RCP regroupe fatigue et somnolence. La revue isole la fatigue.",
+        "en": "Product information combines fatigue and somnolence. The review examines fatigue separately."
+      },
+      "kind": "regulatory"
+    }
+  ]
+}

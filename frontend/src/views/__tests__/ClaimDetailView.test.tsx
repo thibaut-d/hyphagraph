@@ -196,6 +196,23 @@ describe("ClaimDetailView", () => {
     });
   });
 
+  it("does not present a single pooled vote as unanimous agreement", async () => {
+    vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
+    vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(
+      createMockExplanation({
+        claim: { ...mockClaim, counted_studies: 1, review_count: 2, reviews_disagreeing: 1 },
+        disagreement: 0,
+      }),
+    );
+    renderWithProviders();
+    expect(await screen.findByText("One vote in the calculation")).toBeInTheDocument();
+    expect(screen.getByText("research.pooled")).toBeInTheDocument();
+    expect(screen.queryByText(/disagreement: 0%/i)).not.toBeInTheDocument();
+    expect(explanationsApi.formatExplanationSummary).toHaveBeenCalledWith(
+      expect.anything(), expect.any(Function), 1,
+    );
+  });
+
   it("renders summary and evidence chain", async () => {
     vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
     vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(

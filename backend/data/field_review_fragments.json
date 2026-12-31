@@ -1,0 +1,21 @@
+[
+  {
+    "pmcid": "PMC8820460",
+    "pmid": "35140516",
+    "indexed_sha256": "fa26398198e70f45563f1f6fc18a07fc81634d652c8b38031484863bb0deeb8c",
+    "excerpt_xml_sha256": "6b9ca8532ef8a35db0716ad2effb5fe9dfe8bafec584bb6f8628fc696ab5b95a",
+    "block": "t0001",
+    "column": "Time Point",
+    "field": "timeframe",
+    "fragments": [
+      {
+        "row": "Vas et al, 2016",
+        "excerpt": "6 months, and 12 months after the 1st session"
+      },
+      {
+        "row": "Martin et al, 2006",
+        "excerpt": "1 month and 7 months after treatment"
+      }
+    ]
+  }
+]

@@ -1,0 +1,195 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "30f40678414642b92e875dae2e6357fde9e62970f7e2c6d1a64e3b7598bccf12",
+  "topics": [
+    {
+      "slug": "adverse-events",
+      "entity": "caa25ea3-f6d4-44b9-83dd-256baa02d1f0",
+      "question": {
+        "fr": "Dans la spondylarthrite ankylosante, observe-t-on plus d’événements indésirables sous sécukinumab que sous placebo à 16 semaines ?",
+        "en": "In ankylosing spondylitis, are adverse events more frequent with secukinumab than with placebo at 16 weeks?"
+      },
+      "answer": {
+        "fr": "Chez les adultes atteints de forme active, la revue ne met pas en évidence de différence nette avec le placebo, à 150 mg comme à 75 mg. Les deux intervalles restent compatibles avec une hausse ou une baisse du risque.",
+        "en": "In adults with active disease, the review found no clear difference from placebo at either 150 mg or 75 mg. Both intervals allow for an increase or a decrease in risk."
+      },
+      "limits": {
+        "fr": "Ces deux analyses de la même revue partagent des témoins. Elles ne permettent ni de classer les doses ni d’exclure des risques rares ou tardifs. Un événement rapporté n’est pas nécessairement causé par le médicament.",
+        "en": "These analyses from one review share controls. They cannot rank doses or rule out rare or delayed risks. A reported event need not be caused by the drug."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe indique « contredit ». L’absence de différence statistiquement significative ne prouve pas une sécurité équivalente.",
+          "en": "The graph says “contradicts”. Lack of statistical significance does not establish equivalent safety."
+        },
+        {
+          "fr": "Deux essais contribuent à cette estimation, sur les quatre mentionnés dans le graphe. L’incertitude est importante.",
+          "en": "Only two of the four trials listed in the graph contribute here. Uncertainty is substantial."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0ccd54f164caa81a",
+          "relation": "82a21129-9dca-48b4-a8db-b24f3c61ed67",
+          "revision": "6203268f-0e40-4a4f-b3ea-e63989168ce6",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.1",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "cec00775ede97e4b717fc2e1c47a8f1aee80631797a7cf55ea7460127d5f8907",
+          "direction": "contradicts",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.1 · figure 3f · tableau 2, AE",
+            "en": "§ 4.1 · Figure 3f · Table 2, AE"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "Sécukinumab 150 mg · risque relatif de 1,07 (IC à 95 % de 0,93 à 1,24) · I² = 24 %",
+            "en": "Secukinumab 150 mg · risk ratio 1.07 (95% CI 0.93 to 1.24) · I² = 24%"
+          },
+          "i2": 24
+        },
+        {
+          "claim": "ddc327de2e95d433",
+          "relation": "6cfa38f4-44ea-4ed3-a62a-0cde34fa9916",
+          "revision": "3fb8e5dd-1b9c-43af-908a-0f643dc26f80",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.2",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "e2c60005d428f011d5c5632df5498ffed7b14e769155a96cd910e363569281d9",
+          "direction": "contradicts",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.2 · figure 4f · tableau 2, AE",
+            "en": "§ 4.2 · Figure 4f · Table 2, AE"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "Sécukinumab 75 mg · risque relatif de 1,06 (IC à 95 % de 0,80 à 1,39) · I² = 64 %",
+            "en": "Secukinumab 75 mg · risk ratio 1.06 (95% CI 0.80 to 1.39) · I² = 64%"
+          },
+          "i2": 64
+        }
+      ]
+    },
+    {
+      "slug": "exercise-therapy",
+      "entity": "e348d094-b3fd-472f-bb8e-623ae9ba3d4a",
+      "question": {
+        "fr": "L’exercice réduit-il le retentissement de la fibromyalgie au quotidien pendant le suivi ?",
+        "en": "Does exercise reduce the daily impact of fibromyalgia during follow-up?"
+      },
+      "answer": {
+        "fr": "Dans une même revue, les groupes avec exercice rapportent en moyenne un retentissement moindre que les groupes témoins sans programme d’exercice. Ce résultat apparaît dans les deux périodes de suivi étudiées ici, jusqu’à 12 et jusqu’à 48 semaines.",
+        "en": "In one review, groups receiving exercise reported a lower average impact than controls without an exercise programme. This was seen in both follow-up windows shown here, up to 12 and up to 48 weeks."
+      },
+      "limits": {
+        "fr": "Le questionnaire FIQ mesure le retentissement global. Les écarts sont exprimés en unités d’écart-type, pas en points du questionnaire. Les programmes et les comparateurs varient. Le bénéfice individuel reste incertain.",
+        "en": "The FIQ questionnaire measures overall impact. Differences are expressed in standard deviation units, not questionnaire points. Programmes and comparators varied. Individual benefit remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau S2 décrit des fenêtres de suivi. Comparer les deux estimations ne permet pas de suivre les mêmes patients dans le temps.",
+          "en": "Table S2 reports follow-up windows. Comparing these estimates does not track the same patients over time."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7a7a96df138abb8e",
+          "relation": "1a80cd87-e587-43d7-abaa-44c2f30b8751",
+          "revision": "0213b5bf-a569-4d06-b1b8-fc58ed33cda7",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-6",
+          "position": 3,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "8dfb32dc9844321f02b2a433900507f54f212506c2d1d1d5789b1c4adc8f3022",
+          "direction": "supports",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.6 · tableau S2, FMS Impact, ≤ 12 semaines",
+            "en": "§ 3.6 · Table S2, FMS Impact, up to 12 weeks"
+          },
+          "comparator": {
+            "fr": "Interventions sans programme d’exercice, dont soins habituels",
+            "en": "Non-exercise interventions including usual care"
+          },
+          "timeframe": {
+            "fr": "Suivi jusqu’à 12 semaines",
+            "en": "Follow-up up to 12 weeks"
+          },
+          "finding": {
+            "fr": "FIQ · différence moyenne standardisée de −0,51 (IC à 95 % de −0,84 à −0,18) · I² non rapporté pour cette période",
+            "en": "FIQ · standardised mean difference −0.51 (95% CI −0.84 to −0.18) · I² not reported for this window"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7a7a96df138abb8e",
+          "relation": "a92bdec1-dc30-4a8e-b340-e8ade0848fab",
+          "revision": "5a59757f-89f2-4709-85aa-6cf3f1e51480",
+          "source": "fc9829cc-8f37-4122-8d5c-3baa4a8218d7",
+          "sourceRevision": "0c670937-5103-4d97-b2cb-86f6edca4d74",
+          "pmid": "37123268",
+          "pmcid": "PMC10130662",
+          "block": "s3-6",
+          "position": 3,
+          "column": null,
+          "document": "17897607c9a26818a1ee7e87b4cb3816c07a640e28b89d3b82a4c85969061d1a",
+          "excerpt": "8dfb32dc9844321f02b2a433900507f54f212506c2d1d1d5789b1c4adc8f3022",
+          "direction": "supports",
+          "author": "Rodríguez-Almagro",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.6 · tableau S2, FMS Impact, ≤ 48 semaines",
+            "en": "§ 3.6 · Table S2, FMS Impact, up to 48 weeks"
+          },
+          "comparator": {
+            "fr": "Interventions sans programme d’exercice, dont soins habituels",
+            "en": "Non-exercise interventions including usual care"
+          },
+          "timeframe": {
+            "fr": "Suivi jusqu’à 48 semaines",
+            "en": "Follow-up up to 48 weeks"
+          },
+          "finding": {
+            "fr": "FIQ · différence moyenne standardisée de −0,3 (IC à 95 % de −0,45 à −0,15) · I² non rapporté pour cette période",
+            "en": "FIQ · standardised mean difference −0.3 (95% CI −0.45 to −0.15) · I² not reported for this window"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

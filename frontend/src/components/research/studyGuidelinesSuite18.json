@@ -1,0 +1,150 @@
+{
+  "compilationSha256": "7f9214614c263057ab511747af39155b3f668f441bb3814045751166c0bac029",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "nih-cpsi-quality-of-life-subscore",
+      "source": "European Association of Urology (EAU)",
+      "edition": "2026",
+      "title": "EAU Guidelines on Chronic Pelvic Pain · Management",
+      "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+      "locator": "§ 5.4.1 · Management of primary prostate pain syndrome · Acupuncture",
+      "scope": "context",
+      "statement": {
+        "fr": "L’EAU recommande de proposer l’acupuncture dans le syndrome douloureux prostatique primaire. Elle qualifie cette recommandation de forte.",
+        "en": "The EAU makes a strong recommendation to offer acupuncture for primary prostate pain syndrome."
+      },
+      "limits": {
+        "fr": "Le guide ne fournit pas ces écarts de score et sa position ne vaut pas comparaison directe avec les ondes de choc.",
+        "en": "The guidance does not provide these score differences or a head-to-head comparison with shockwaves."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "international-prostate-symptom-score",
+      "source": "European Association of Urology (EAU)",
+      "edition": "2026",
+      "title": "EAU Guidelines on Chronic Pelvic Pain · Management",
+      "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+      "locator": "§ 5.4.1 · Management of primary prostate pain syndrome · Acupuncture",
+      "scope": "context",
+      "statement": {
+        "fr": "L’EAU recommande de proposer l’acupuncture dans le syndrome douloureux prostatique primaire. Elle qualifie cette recommandation de forte.",
+        "en": "The EAU makes a strong recommendation to offer acupuncture for primary prostate pain syndrome."
+      },
+      "limits": {
+        "fr": "Le guide ne fournit pas ces écarts de score et sa position ne vaut pas comparaison directe avec les ondes de choc.",
+        "en": "The guidance does not provide these score differences or a head-to-head comparison with shockwaves."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "nih-cpsi-pain-subscore",
+      "source": "European Association of Urology (EAU)",
+      "edition": "2026",
+      "title": "EAU Guidelines on Chronic Pelvic Pain · Management",
+      "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+      "locator": "§ 5.4.1 · Management of primary prostate pain syndrome · Acupuncture",
+      "scope": "context",
+      "statement": {
+        "fr": "L’EAU recommande de proposer l’acupuncture dans le syndrome douloureux prostatique primaire. Elle qualifie cette recommandation de forte.",
+        "en": "The EAU makes a strong recommendation to offer acupuncture for primary prostate pain syndrome."
+      },
+      "limits": {
+        "fr": "Le guide ne fournit pas ces écarts de score et sa position ne vaut pas comparaison directe avec les ondes de choc.",
+        "en": "The guidance does not provide these score differences or a head-to-head comparison with shockwaves."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "nih-cpsi-urinary-subscore",
+      "source": "European Association of Urology (EAU)",
+      "edition": "2026",
+      "title": "EAU Guidelines on Chronic Pelvic Pain · Management",
+      "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+      "locator": "§ 5.4.1 · Management of primary prostate pain syndrome · Acupuncture",
+      "scope": "context",
+      "statement": {
+        "fr": "L’EAU recommande de proposer l’acupuncture dans le syndrome douloureux prostatique primaire. Elle qualifie cette recommandation de forte.",
+        "en": "The EAU makes a strong recommendation to offer acupuncture for primary prostate pain syndrome."
+      },
+      "limits": {
+        "fr": "Le guide ne fournit pas ces écarts de score et sa position ne vaut pas comparaison directe avec les ondes de choc.",
+        "en": "The guidance does not provide these score differences or a head-to-head comparison with shockwaves."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "dysmenorrhea",
+      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
+      "edition": "2022",
+      "title": "ESHRE Guideline: Endometriosis",
+      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
+      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "scope": "context",
+      "statement": {
+        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
+        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+      },
+      "limits": {
+        "fr": "Le guide ne tranche pas entre les sous-groupes de douleur ou de traitement hormonal de la revue.",
+        "en": "The guideline does not compare the review’s pain or hormone treatment subgroups."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "dyspareunia",
+      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
+      "edition": "2022",
+      "title": "ESHRE Guideline: Endometriosis",
+      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
+      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "scope": "context",
+      "statement": {
+        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
+        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+      },
+      "limits": {
+        "fr": "Le guide ne tranche pas entre les sous-groupes de douleur ou de traitement hormonal de la revue.",
+        "en": "The guideline does not compare the review’s pain or hormone treatment subgroups."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "pelvic-pain",
+      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
+      "edition": "2022",
+      "title": "ESHRE Guideline: Endometriosis",
+      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
+      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "scope": "context",
+      "statement": {
+        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
+        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+      },
+      "limits": {
+        "fr": "Le guide ne tranche pas entre les sous-groupes de douleur ou de traitement hormonal de la revue.",
+        "en": "The guideline does not compare the review’s pain or hormone treatment subgroups."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "dietary-supplements",
+      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
+      "edition": "2022",
+      "title": "ESHRE Guideline: Endometriosis",
+      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
+      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "scope": "context",
+      "statement": {
+        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
+        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+      },
+      "limits": {
+        "fr": "Le guide ne tranche pas entre les sous-groupes de douleur ou de traitement hormonal de la revue.",
+        "en": "The guideline does not compare the review’s pain or hormone treatment subgroups."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

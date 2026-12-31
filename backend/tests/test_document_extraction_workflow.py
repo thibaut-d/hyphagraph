@@ -18,8 +18,7 @@ from app.models.relation_revision import RelationRevision
 from app.models.staged_extraction import ExtractionStatus, ExtractionType, StagedExtraction
 from app.models.ui_category import UiCategory
 from app.schemas.entity import EntityPrefillDraft
-from app.schemas.source import SourceWrite
-from app.schemas.source import DocumentExtractionPreview
+from app.schemas.source import DocumentExtractionPreview, SaveExtractionRequest, SourceWrite
 from app.services.document_extraction_discovery import (
     find_unextracted_source_candidates,
     run_bulk_source_extraction,
@@ -893,7 +892,7 @@ class TestSaveExtractionToGraph:
                 assert user_language == "en"
                 return prefill_draft
 
-        request = SimpleNamespace(
+        request = SaveExtractionRequest(
             entities_to_create=[build_extracted_entity("aspirin")],
             entity_links={"pain": linked_entity_id},
             relations_to_create=[build_extracted_relation("aspirin", "pain")],
@@ -941,7 +940,7 @@ class TestSaveExtractionToGraph:
         )
         await db_session.commit()
 
-        request = SimpleNamespace(
+        request = SaveExtractionRequest(
             entities_to_create=[],
             entity_links={"aspirin": aspirin.id, "pain": pain.id},
             relations_to_create=[
@@ -1027,7 +1026,7 @@ class TestSaveExtractionToGraph:
         )
         await db_session.commit()
 
-        request = SimpleNamespace(
+        request = SaveExtractionRequest(
             entities_to_create=[],
             entity_links={"aspirin": aspirin.id, "pain": pain.id},
             relations_to_create=[
@@ -1100,7 +1099,7 @@ class TestSaveExtractionToGraph:
         )
         await db_session.commit()
 
-        request = SimpleNamespace(
+        request = SaveExtractionRequest(
             entities_to_create=[],
             entity_links={"aspirin": aspirin.id, "pain": pain.id},
             relations_to_create=[
@@ -1187,7 +1186,7 @@ class TestSaveExtractionToGraph:
                     ui_category_id=category.id,
                 )
 
-        request = SimpleNamespace(
+        request = SaveExtractionRequest(
             entities_to_create=[build_extracted_entity("aspirin")],
             entity_links={},
             relations_to_create=[],

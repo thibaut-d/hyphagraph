@@ -1,0 +1,1159 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+  "topics": [
+    {
+      "slug": "probiotics-plus-routine-pharmacotherapy",
+      "entity": "c24da913-b323-407d-a2b5-8ac1297fcb26",
+      "question": {
+        "fr": "Intestin irritable · probiotiques et médicaments usuels associés — que rapporte la revue ?",
+        "en": "IBS · probiotics combined with usual drugs — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les auteurs décrivent plus de réponses sous traitement combiné. Le sens des rapports du tableau reste à vérifier.",
+        "en": "The authors describe more responses with combined treatment. The direction of the tabulated ratios needs checking."
+      },
+      "limits": {
+        "fr": "Le tableau 2 ne précise pas le sens des rapports. La lecture témoin sur association est déduite du texte. Comparaisons de réseau de faible certitude.",
+        "en": "Table 2 does not state the ratio direction. Control over combination is inferred from the text. Low-certainty network comparisons."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau 2 ne précise pas le sens des rapports. La lecture témoin sur association est déduite du texte. Comparaisons de réseau de faible certitude. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Table 2 does not state the ratio direction. Control over combination is inferred from the text. Low-certainty network comparisons. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0bd4bbfe8192e648",
+          "relation": "7546d76e-9c8e-477c-80cb-26963d435565",
+          "revision": "0c0ec091-5353-4916-8f46-78f63d1ecf36",
+          "source": "29ffd101-0f21-4ceb-ab62-2607ec74bf6b",
+          "sourceRevision": "20246dbd-edf9-41df-9b21-f5f3604bd718",
+          "pmid": "33244207",
+          "pmcid": "PMC7656202",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 64,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 2,
+          "column": null,
+          "document": "ba29cd57443e7a4e70dbb5317bc10807cb824e3cea5496f0db54152072b06ccf",
+          "excerpt": "47d4602150f296869edca8355aa2c90a78f1f65147d518b1a9b6e8be2c0fabf6",
+          "direction": "neutral",
+          "author": "Dai",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Association des deux",
+            "en": "Combination of both"
+          },
+          "timeframe": {
+            "fr": "4 à 12 semaines",
+            "en": "4–12 weeks"
+          },
+          "finding": {
+            "fr": "Réponse sous médicaments seuls · risque relatif de 0,81 (IC à 95 % de 0,75 à 0,88) · I² non vérifié pour cette estimation",
+            "en": "Response on medication alone · risk ratio 0.81 (95% CI 0.75 to 0.88) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0bd4bbfe8192e648",
+          "relation": "b1482a35-b589-4430-a5d6-ff8a14ab9f69",
+          "revision": "59e1ba62-a60e-4cec-b888-ac7115004041",
+          "source": "29ffd101-0f21-4ceb-ab62-2607ec74bf6b",
+          "sourceRevision": "20246dbd-edf9-41df-9b21-f5f3604bd718",
+          "pmid": "33244207",
+          "pmcid": "PMC7656202",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 64,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 2,
+          "column": null,
+          "document": "ba29cd57443e7a4e70dbb5317bc10807cb824e3cea5496f0db54152072b06ccf",
+          "excerpt": "47d4602150f296869edca8355aa2c90a78f1f65147d518b1a9b6e8be2c0fabf6",
+          "direction": "neutral",
+          "author": "Dai",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Association des deux",
+            "en": "Combination of both"
+          },
+          "timeframe": {
+            "fr": "4 à 12 semaines",
+            "en": "4–12 weeks"
+          },
+          "finding": {
+            "fr": "Réponse sous probiotiques seuls · risque relatif de 0,82 (IC à 95 % de 0,69 à 0,97) · I² non vérifié pour cette estimation",
+            "en": "Response on probiotics alone · risk ratio 0.82 (95% CI 0.69 to 0.97) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "routine-pharmacotherapy",
+      "entity": "760e9eb2-c93a-44f7-b9e6-01b95b04dc2b",
+      "question": {
+        "fr": "Intestin irritable · médicaments usuels et sévérité — que rapporte la revue ?",
+        "en": "IBS · usual drugs and severity — what did the review find?"
+      },
+      "answer": {
+        "fr": "Amélioration IBS-SSS vs Placebo — estimation plus élevée. Amélioration IBS-SSS vs Probiotiques — estimation plus élevée.",
+        "en": "IBS-SSS improvement vs Placebo — higher estimate. IBS-SSS improvement vs Probiotics — higher estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "388c5a2ae1dc204c",
+          "relation": "599e0099-feb2-4837-8cdf-4a29578f76bb",
+          "revision": "dfe18178-95f0-48f8-b8bc-a3bcb2361739",
+          "source": "29ffd101-0f21-4ceb-ab62-2607ec74bf6b",
+          "sourceRevision": "20246dbd-edf9-41df-9b21-f5f3604bd718",
+          "pmid": "33244207",
+          "pmcid": "PMC7656202",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 90,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 4,
+          "column": null,
+          "document": "ba29cd57443e7a4e70dbb5317bc10807cb824e3cea5496f0db54152072b06ccf",
+          "excerpt": "6cbc6da3d4938dac48319a6f65645a0c239f7a2c417ff838de618af6e451248f",
+          "direction": "neutral",
+          "author": "Dai",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4",
+            "en": "Table 3 · row 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 12 semaines",
+            "en": "4–12 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration IBS-SSS vs Placebo · différence moyenne standardisée de 2,15 (IC à 95 % de 1,39 à 2,90) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS improvement vs Placebo · standardised mean difference 2.15 (95% CI 1.39 to 2.90) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "be65e6073279c870",
+          "relation": "9d8daac2-3a2e-4ddc-9432-1393a26f3b13",
+          "revision": "23c46ece-17bf-4066-b877-5f656a35bdf2",
+          "source": "29ffd101-0f21-4ceb-ab62-2607ec74bf6b",
+          "sourceRevision": "20246dbd-edf9-41df-9b21-f5f3604bd718",
+          "pmid": "33244207",
+          "pmcid": "PMC7656202",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 74,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 3,
+          "column": null,
+          "document": "ba29cd57443e7a4e70dbb5317bc10807cb824e3cea5496f0db54152072b06ccf",
+          "excerpt": "047c3818ba5f812075ebff23a8f4c8090f941185b388c4b8e742cf9b5c6a33dc",
+          "direction": "neutral",
+          "author": "Dai",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3",
+            "en": "Table 3 · row 3"
+          },
+          "comparator": {
+            "fr": "Probiotiques",
+            "en": "Probiotics"
+          },
+          "timeframe": {
+            "fr": "4 à 12 semaines",
+            "en": "4–12 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration IBS-SSS vs Probiotiques · différence moyenne standardisée de 1,85 (IC à 95 % de 1,13 à 2,57) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS improvement vs Probiotics · standardised mean difference 1.85 (95% CI 1.13 to 2.57) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "wenshen-jianpi-therapy",
+      "entity": "e00724fd-2cf2-4b16-9119-a2270b83d5ef",
+      "question": {
+        "fr": "Intestin irritable · Wenshen Jianpi — que rapporte la revue ?",
+        "en": "IBS · Wenshen Jianpi — what did the review find?"
+      },
+      "answer": {
+        "fr": "Deux estimations positives, sur une échelle incertaine.",
+        "en": "Two positive estimates on an uncertain scale."
+      },
+      "limits": {
+        "fr": "Les auteurs parlent de différences standardisées mais les intervalles sont asymétriques. Échelle à vérifier.",
+        "en": "The authors report standardised differences but intervals are asymmetric. Scale needs checking."
+      },
+      "alerts": [
+        {
+          "fr": "Les auteurs parlent de différences standardisées mais les intervalles sont asymétriques. Échelle à vérifier.",
+          "en": "The authors report standardised differences but intervals are asymmetric. Scale needs checking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "dadc1228292e0ff9",
+          "relation": "9914bf6d-ebed-40c6-b72b-171c00c7fe1d",
+          "revision": "ed9629de-6ca5-4cbd-bcde-058cfa8caba4",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec016",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "2479761e0e77a6bf98a7486260fe0555059b8f00f189469bdfd69d2193175cbd",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1",
+            "en": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Smectite",
+            "en": "Smectite"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration IBS-SSS · différence moyenne standardisée de 6,86 (IC à 95 % de 2,13 à 22,12) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS improvement · standardised mean difference 6.86 (95% CI 2.13 to 22.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "5cea128d34034e9c",
+          "relation": "048a339d-323b-458b-a0f9-343cb57db830",
+          "revision": "f6bd7ee3-e552-4a50-bd51-b192a6880ca8",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec018",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "ede1b6162a5f117120b1f89a0de46b28fa33b371adb9e8168e5aff28b08da28f",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Improvement of clinical symptoms · ¶ 1",
+            "en": "Improvement of clinical symptoms · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Trimébutine",
+            "en": "Trimebutine"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Aspect des selles · différence moyenne standardisée de 3,22 (IC à 95 % de 1,23 à 8,44) · I² non vérifié pour cette estimation",
+            "en": "Stool characteristics · standardised mean difference 3.22 (95% CI 1.23 to 8.44) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "jianpi-chushi-therapy",
+      "entity": "16ef9d80-889b-481c-93b7-2d3bdf793982",
+      "question": {
+        "fr": "Intestin irritable · Jianpi Chushi et soulagement — que rapporte la revue ?",
+        "en": "IBS · Jianpi Chushi and relief — what did the review find?"
+      },
+      "answer": {
+        "fr": "Soulagement suffisant vs Placebo — estimation plus élevée. Soulagement suffisant vs Pinavérium — estimation plus élevée.",
+        "en": "Adequate relief vs Placebo — higher estimate. Adequate relief vs Pinaverium — higher estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5665bd2fdfe3e900",
+          "relation": "311bc5b7-1eb0-4860-a59c-bafd1dfe51ef",
+          "revision": "2670f3ef-f70b-4b8c-b8f3-4707010c1272",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec015",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "3eb103251a20110bedbc1a4cef99ec6f5d391e23890c2b1d0ec677521b27a770",
+          "direction": "supports",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Adequate Relief (AR) · ¶ 1",
+            "en": "Adequate Relief (AR) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Soulagement suffisant vs Placebo · risque relatif de 1,79 (IC à 95 % de 1,49 à 2,15) · I² non vérifié pour cette estimation",
+            "en": "Adequate relief vs Placebo · risk ratio 1.79 (95% CI 1.49 to 2.15) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7ce0a9d1ca0fce74",
+          "relation": "cb24ac35-2e9a-4864-9821-0e4feb8378bf",
+          "revision": "19f3b086-865b-4466-9ba4-b776431b1c6f",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec015",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "3eb103251a20110bedbc1a4cef99ec6f5d391e23890c2b1d0ec677521b27a770",
+          "direction": "supports",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Adequate Relief (AR) · ¶ 1",
+            "en": "Adequate Relief (AR) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Pinavérium",
+            "en": "Pinaverium"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Soulagement suffisant vs Pinavérium · risque relatif de 1,28 (IC à 95 % de 1,14 à 1,45) · I² non vérifié pour cette estimation",
+            "en": "Adequate relief vs Pinaverium · risk ratio 1.28 (95% CI 1.14 to 1.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "shugan-jianpi-therapy",
+      "entity": "74335d89-f87a-4bc9-901b-95bcf9acd5cb",
+      "question": {
+        "fr": "Intestin irritable · Shugan Jianpi — que rapporte la revue ?",
+        "en": "IBS · Shugan Jianpi — what did the review find?"
+      },
+      "answer": {
+        "fr": "Soulagement suffisant — estimation plus élevée. Amélioration IBS-SSS — estimation plus élevée.",
+        "en": "Adequate relief — higher estimate. IBS-SSS improvement — higher estimate."
+      },
+      "limits": {
+        "fr": "La mesure IBS-SSS est qualifiée de standardisée malgré un intervalle asymétrique. Échelle incertaine.",
+        "en": "IBS-SSS is labelled standardised despite an asymmetric interval. Scale uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "La mesure IBS-SSS est qualifiée de standardisée malgré un intervalle asymétrique. Échelle incertaine.",
+          "en": "IBS-SSS is labelled standardised despite an asymmetric interval. Scale uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "dca2b686bad69004",
+          "relation": "b80468fa-f191-47f3-b43b-a57599bed20b",
+          "revision": "c00acb82-5af6-4718-96d9-4c7ba82a595e",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec015",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "c13086688c9d39d8ae34734983186577aec483f7601de09cb5b7abce46b256f4",
+          "direction": "supports",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Adequate Relief (AR) · ¶ 1",
+            "en": "Adequate Relief (AR) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Soulagement suffisant · risque relatif de 1,52 (IC à 95 % de 1,30 à 1,78) · I² non vérifié pour cette estimation",
+            "en": "Adequate relief · risk ratio 1.52 (95% CI 1.30 to 1.78) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "022a062b77b74d4c",
+          "relation": "aca92603-084a-4482-8363-f41e0ba3e8c6",
+          "revision": "95e4b5e3-7e2a-4aab-bd04-2ebb06825ff1",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec016",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "2479761e0e77a6bf98a7486260fe0555059b8f00f189469bdfd69d2193175cbd",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1",
+            "en": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Smectite",
+            "en": "Smectite"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration IBS-SSS · différence moyenne standardisée de 8,25 (IC à 95 % de 3,34 à 20,35) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS improvement · standardised mean difference 8.25 (95% CI 3.34 to 20.35) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-symptom-severity-score",
+      "entity": "5d0340a5-d864-49ac-a902-758b40b0e043",
+      "question": {
+        "fr": "Intestin irritable · score IBS-SSS et Jianpi Chushi — que rapporte la revue ?",
+        "en": "IBS · IBS-SSS and Jianpi Chushi — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les estimations de réseau sont positives, sans traduction clinique fiable.",
+        "en": "Network estimates are positive but their clinical magnitude is unclear."
+      },
+      "limits": {
+        "fr": "Les auteurs parlent de différences standardisées mais les intervalles sont asymétriques. Échelle à vérifier.",
+        "en": "The authors report standardised differences but intervals are asymmetric. Scale needs checking."
+      },
+      "alerts": [
+        {
+          "fr": "Les auteurs parlent de différences standardisées mais les intervalles sont asymétriques. Échelle à vérifier.",
+          "en": "The authors report standardised differences but intervals are asymmetric. Scale needs checking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "59ebb8f88a2b74ac",
+          "relation": "217237e4-1ac1-483c-8523-56c86633e29d",
+          "revision": "fcf9852a-7caa-4650-b847-effe40b5b1d2",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec016",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "99619d8eff94bd4f643d3880a03f76a2383368917acc4015fa4318ae1f166b27",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1",
+            "en": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Trimébutine",
+            "en": "Trimebutine"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration IBS-SSS · différence moyenne standardisée de 2,93 (IC à 95 % de 1,16 à 7,39) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS improvement · standardised mean difference 2.93 (95% CI 1.16 to 7.39) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6c81dc95b821d8e3",
+          "relation": "99a663f6-008a-4a8c-b85e-c50ac56b6952",
+          "revision": "da43e1fd-d155-47ba-bd77-03758dc5b21d",
+          "source": "7a467e5e-6149-4a76-8435-2180048de79d",
+          "sourceRevision": "dd69d2fa-59b4-455e-b66c-018107a53ccc",
+          "pmid": "34358263",
+          "pmcid": "PMC8345858",
+          "anchorOrigin": "snapshot",
+          "block": "sec016",
+          "position": 1,
+          "column": null,
+          "document": "5f7edd5f796667e02389d272dda75e6ccd5535cfe87bdedb8b4eccd004d5a87b",
+          "excerpt": "99619d8eff94bd4f643d3880a03f76a2383368917acc4015fa4318ae1f166b27",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2021",
+          "locator": {
+            "fr": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1",
+            "en": "Irritable bowel syndrome—severity scoring system (IBS-SSS) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Smectite",
+            "en": "Smectite"
+          },
+          "timeframe": {
+            "fr": "Surtout 4 à 8 semaines",
+            "en": "Mostly 4–8 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration IBS-SSS · différence moyenne standardisée de 14,01 (IC à 95 % de 3,42 à 57,50) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS improvement · standardised mean difference 14.01 (95% CI 3.42 to 57.50) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "acupuncture-based-combined-therapy",
+      "entity": "93a6abb1-cc91-453f-89d4-49d60d04b24b",
+      "question": {
+        "fr": "Intestin irritable · acupuncture combinée et dépression dans la forme diarrhéique — que rapporte la revue ?",
+        "en": "IBS · combined acupuncture and depression in diarrhoeal IBS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux estimations sont négatives. Leur unité reste incertaine.",
+        "en": "Both estimates are negative. Their unit remains unclear."
+      },
+      "limits": {
+        "fr": "Les méthodes indiquent DMS et le tableau 3 indique RR ou DM. Ne pas convertir ces valeurs en points.",
+        "en": "Methods state SMD while Table 3 states RR or MD. Do not convert these values to points."
+      },
+      "alerts": [
+        {
+          "fr": "Les méthodes indiquent DMS et le tableau 3 indique RR ou DM. Ne pas convertir ces valeurs en points.",
+          "en": "Methods state SMD while Table 3 states RR or MD. Do not convert these values to points."
+        }
+      ],
+      "results": [
+        {
+          "claim": "195e6a326dd610ec",
+          "relation": "1c4862c8-0d0e-4c2e-9ce8-7c5311b66feb",
+          "revision": "d502bb69-6cb2-4169-aea6-b29feaeea2ff",
+          "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
+          "sourceRevision": "8fa41d1a-a633-49a7-9186-55bb87a5610d",
+          "pmid": "36620677",
+          "pmcid": "PMC9816906",
+          "anchorOrigin": "snapshot",
+          "block": "S3.SS3.SSS1",
+          "position": 1,
+          "column": null,
+          "document": "5b92c314e9a1046e99b64fb1331345822fdcdc9cf2287257266d6ae712b2d400",
+          "excerpt": "4f4c46d38f0819f6582135e89aa9e71312687b7d8e4b59329f8f99b2464ac124",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 1",
+            "en": "3.3.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement médicamenteux",
+            "en": "Drug therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 10 semaines",
+            "en": "2–10 weeks"
+          },
+          "finding": {
+            "fr": "Dépression SDS · différence moyenne standardisée de −7,739 (IC à 95 % de −11,306 à −4,171) · I² non vérifié pour cette estimation",
+            "en": "Depression SDS · standardised mean difference −7.739 (95% CI −11.306 to −4.171) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2adecf6028dfd5b2",
+          "relation": "4382bea2-b74b-42e7-bca8-76d97df9ee34",
+          "revision": "715571d8-ed41-466b-b7d7-83480c90ce3f",
+          "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
+          "sourceRevision": "8fa41d1a-a633-49a7-9186-55bb87a5610d",
+          "pmid": "36620677",
+          "pmcid": "PMC9816906",
+          "anchorOrigin": "snapshot",
+          "block": "S3.SS3.SSS1",
+          "position": 1,
+          "column": null,
+          "document": "5b92c314e9a1046e99b64fb1331345822fdcdc9cf2287257266d6ae712b2d400",
+          "excerpt": "d912ed0c675854e531a8c8fa9df57ba5e8c31e0dff23ea7f4fe8adc6d1fa6213",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 1",
+            "en": "3.3.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement médicamenteux",
+            "en": "Drug therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 10 semaines",
+            "en": "2–10 weeks"
+          },
+          "finding": {
+            "fr": "Dépression HAMD · différence moyenne standardisée de −4,573 (IC à 95 % de −8,735 à −0,411) · I² non vérifié pour cette estimation",
+            "en": "Depression HAMD · standardised mean difference −4.573 (95% CI −8.735 to −0.411) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "diarrhea-predominant-irritable-bowel-syndrome",
+      "entity": "57874505-cf51-4ee8-a761-be623d1f5778",
+      "question": {
+        "fr": "Intestin irritable · anxiété et dépression dans la forme diarrhéique — que rapporte la revue ?",
+        "en": "IBS · anxiety and depression in diarrhoeal IBS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Deux valeurs négatives de portée incertaine, sans comparaison directe des techniques.",
+        "en": "Two negative estimates of uncertain meaning without a direct comparison of techniques."
+      },
+      "limits": {
+        "fr": "Les méthodes indiquent DMS et le tableau 3 indique RR ou DM. Comparaisons différentes.",
+        "en": "Methods state SMD while Table 3 states RR or MD. Contrasts differ."
+      },
+      "alerts": [
+        {
+          "fr": "Les méthodes indiquent DMS et le tableau 3 indique RR ou DM. Comparaisons différentes.",
+          "en": "Methods state SMD while Table 3 states RR or MD. Contrasts differ."
+        }
+      ],
+      "results": [
+        {
+          "claim": "84ed65e9139d4f39",
+          "relation": "0cfde251-b660-4812-afdc-f0ece5267e58",
+          "revision": "61192b1d-c1ff-44e8-94e7-45abb38c803a",
+          "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
+          "sourceRevision": "8fa41d1a-a633-49a7-9186-55bb87a5610d",
+          "pmid": "36620677",
+          "pmcid": "PMC9816906",
+          "anchorOrigin": "snapshot",
+          "block": "S3.SS4.SSS1",
+          "position": 3,
+          "column": null,
+          "document": "5b92c314e9a1046e99b64fb1331345822fdcdc9cf2287257266d6ae712b2d400",
+          "excerpt": "6a672b843c6a6b4dcf59544d6861c9f930cb6b4a366c1a0255bd3967577ce52d",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.4.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 3",
+            "en": "3.4.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Simulation ou absence de traitement",
+            "en": "Sham or no treatment"
+          },
+          "timeframe": {
+            "fr": "2 à 10 semaines",
+            "en": "2–10 weeks"
+          },
+          "finding": {
+            "fr": "Moxibustion, anxiété HAMA · différence moyenne standardisée de −8,66 (IC à 95 % de −16,64 à −0,38) · I² non vérifié pour cette estimation",
+            "en": "Moxibustion, HAMA anxiety · standardised mean difference −8.66 (95% CI −16.64 to −0.38) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f0513ac5fde42d6a",
+          "relation": "6e4e5ac6-6cd5-4d6e-8a2a-bca357d47497",
+          "revision": "b78bff08-3486-4a37-9feb-32dcd628fc5e",
+          "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
+          "sourceRevision": "8fa41d1a-a633-49a7-9186-55bb87a5610d",
+          "pmid": "36620677",
+          "pmcid": "PMC9816906",
+          "anchorOrigin": "snapshot",
+          "block": "S3.SS3.SSS1",
+          "position": 1,
+          "column": null,
+          "document": "5b92c314e9a1046e99b64fb1331345822fdcdc9cf2287257266d6ae712b2d400",
+          "excerpt": "4f4c46d38f0819f6582135e89aa9e71312687b7d8e4b59329f8f99b2464ac124",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 1",
+            "en": "3.3.1 Primary outcome: SAS, SDS, HAMA, and HAMD scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement médicamenteux",
+            "en": "Drug therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 10 semaines",
+            "en": "2–10 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture, dépression SDS · différence moyenne standardisée de −9,455 (IC à 95 % de −17,207 à −1,702) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture, SDS depression · standardised mean difference −9.455 (95% CI −17.207 to −1.702) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "si-shen-wan",
+      "entity": "40ba72e2-6028-41ed-aa99-7850b3d9a79d",
+      "question": {
+        "fr": "Intestin irritable · Si Shen Wan et douleur dans la forme diarrhéique — que rapporte la revue ?",
+        "en": "IBS · Si Shen Wan and pain in diarrhoeal IBS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur, seul ou en complément — estimation plus basse. Douleur, seul — estimation plus basse.",
+        "en": "Pain, alone or added — lower estimate. Pain, alone — lower estimate."
+      },
+      "limits": {
+        "fr": "Le sous-groupe recoupe les 12 essais de l’ensemble. Forte hétérogénéité.",
+        "en": "The subgroup overlaps the 12 trials in the full analysis. High heterogeneity."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe recoupe les 12 essais de l’ensemble. Forte hétérogénéité.",
+          "en": "The subgroup overlaps the 12 trials in the full analysis. High heterogeneity."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9ae4807382156aec",
+          "relation": "6d063f2a-e3f7-400b-ab95-f5367135d514",
+          "revision": "e0f63e75-fc1d-407a-b82b-c5855dc8f0af",
+          "source": "6813074b-7d24-4f2d-89ef-ea6f53d9f545",
+          "sourceRevision": "037c5e1a-aa54-49dc-88cb-39678cec105e",
+          "pmid": "40529486",
+          "pmcid": "PMC12171203",
+          "anchorOrigin": "snapshot",
+          "block": "s3-4-3",
+          "position": 1,
+          "column": null,
+          "document": "89ca6aeced23a6070c69e11c68020153dcc8fd94e1d39760e223c7e564df230a",
+          "excerpt": "e0a7a999df66d5d09a2bb2e51f691c3e3307069a72bda87410d1cfeb80d9b16d",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2025",
+          "locator": {
+            "fr": "3.4.3 Abdominal pain score · ¶ 1",
+            "en": "3.4.3 Abdominal pain score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional care"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Douleur, seul ou en complément · différence moyenne de −0,66 (IC à 95 % de −0,76 à −0,56) · I² = 83,0 %",
+            "en": "Pain, alone or added · mean difference −0.66 (95% CI −0.76 to −0.56) · I² = 83.0%"
+          },
+          "i2": 83
+        },
+        {
+          "claim": "e8490ab6c69707b4",
+          "relation": "72adb357-0417-4743-81b7-c6962d025900",
+          "revision": "76d5a2d6-e49f-441b-82ed-70cacb0b57f1",
+          "source": "6813074b-7d24-4f2d-89ef-ea6f53d9f545",
+          "sourceRevision": "037c5e1a-aa54-49dc-88cb-39678cec105e",
+          "pmid": "40529486",
+          "pmcid": "PMC12171203",
+          "anchorOrigin": "snapshot",
+          "block": "s3-4-3",
+          "position": 1,
+          "column": null,
+          "document": "89ca6aeced23a6070c69e11c68020153dcc8fd94e1d39760e223c7e564df230a",
+          "excerpt": "56a0539271abcb4a7d37f290ceae997e029d9967a4b7c04a9215bbcd00e6ecbb",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2025",
+          "locator": {
+            "fr": "3.4.3 Abdominal pain score · ¶ 1",
+            "en": "3.4.3 Abdominal pain score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional care"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Douleur, seul · différence moyenne de −0,58 (IC à 95 % de −0,85 à −0,30) · I² non vérifié pour cette estimation",
+            "en": "Pain, alone · mean difference −0.58 (95% CI −0.85 to −0.30) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "standard-tongxie-yaofang",
+      "entity": "8b67e83a-7fd1-4f3d-9af4-b9a07fc314ab",
+      "question": {
+        "fr": "Intestin irritable · Tongxie Yaofang standard et douleur dans la forme diarrhéique — que rapporte la revue ?",
+        "en": "IBS · standard Tongxie Yaofang and pain in diarrhoeal IBS — what did the review find?"
+      },
+      "answer": {
+        "fr": "La douleur moyenne est plus basse sous Tongxie Yaofang à 3 semaines et au suivi à 12 semaines dans cet essai.",
+        "en": "Mean pain was lower with Tongxie Yaofang at week 3 and at week 12 follow-up in this trial."
+      },
+      "limits": {
+        "fr": "Un seul essai. Moyennes ± écarts-types par bras, en cm sur échelle visuelle. Traitement de quatre semaines.",
+        "en": "One trial. Arm means ± standard deviations in cm on a visual scale. Treatment lasted four weeks."
+      },
+      "alerts": [
+        {
+          "fr": "Un seul essai. Moyennes ± écarts-types par bras, en cm sur échelle visuelle. Traitement de quatre semaines.",
+          "en": "One trial. Arm means ± standard deviations in cm on a visual scale. Treatment lasted four weeks."
+        }
+      ],
+      "results": [
+        {
+          "claim": "008b5fa56cac114d",
+          "relation": "be94d79c-fe28-49f8-89a0-26805b174981",
+          "revision": "7cceaa8f-d93a-425d-bae9-c81f04f41980",
+          "source": "ed249732-f59e-4ded-99a9-62be0b1dca64",
+          "sourceRevision": "4a614e31-b160-49ea-b5c5-aec7ffbf24b0",
+          "pmid": "36091782",
+          "pmcid": "PMC9452967",
+          "anchorOrigin": "snapshot",
+          "block": "s3-4-2-3",
+          "position": 1,
+          "column": null,
+          "document": "3d45a06a5dcd1b4f1549e2291e2f557f7f59506c03da3c4a489da1478435c367",
+          "excerpt": "4304fb01df302772cf132edbc75cf886d4109127ae2c018c7942e07c28fb91a1",
+          "direction": "supports",
+          "author": "Liang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.4.2.3 Abdominal pain · ¶ 1",
+            "en": "3.4.2.3 Abdominal pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Granulés placebo",
+            "en": "Placebo granules"
+          },
+          "timeframe": {
+            "fr": "3 semaines",
+            "en": "3 weeks"
+          },
+          "finding": {
+            "fr": "Douleur à 3 semaines, 3,3 ± 1,0 contre 4,1 ± 1,1 cm, p < 0,001",
+            "en": "Pain at 3 weeks, 3.3 ± 1.0 versus 4.1 ± 1.1 cm, p < 0.001"
+          },
+          "i2": null
+        },
+        {
+          "claim": "008b5fa56cac114d",
+          "relation": "69e78597-50fc-4db6-8428-e770923525dd",
+          "revision": "c1ffa45d-ed7f-4504-9a32-85ec95723472",
+          "source": "ed249732-f59e-4ded-99a9-62be0b1dca64",
+          "sourceRevision": "4a614e31-b160-49ea-b5c5-aec7ffbf24b0",
+          "pmid": "36091782",
+          "pmcid": "PMC9452967",
+          "anchorOrigin": "snapshot",
+          "block": "s3-4-2-3",
+          "position": 1,
+          "column": null,
+          "document": "3d45a06a5dcd1b4f1549e2291e2f557f7f59506c03da3c4a489da1478435c367",
+          "excerpt": "4304fb01df302772cf132edbc75cf886d4109127ae2c018c7942e07c28fb91a1",
+          "direction": "supports",
+          "author": "Liang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.4.2.3 Abdominal pain · ¶ 1",
+            "en": "3.4.2.3 Abdominal pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Granulés placebo",
+            "en": "Placebo granules"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur à 12 semaines, 3,1 ± 0,8 contre 4,2 ± 0,9 cm, p < 0,001",
+            "en": "Pain at 12 weeks, 3.1 ± 0.8 versus 4.2 ± 0.9 cm, p < 0.001"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "shugan-jianpi-zhixie-therapy",
+      "entity": "7b4ee55d-0420-4496-8480-cb744a4dad96",
+      "question": {
+        "fr": "Intestin irritable · Shugan Jianpi Zhixie dans la forme diarrhéique — que rapporte la revue ?",
+        "en": "IBS · Shugan Jianpi Zhixie in diarrhoeal IBS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Amélioration de la douleur — estimation plus élevée. Amélioration globale — estimation plus élevée.",
+        "en": "Pain improvement — higher estimate. Global improvement — higher estimate."
+      },
+      "limits": {
+        "fr": "Le texte indique RR pour le résultat global. Le tableau 3 indique aussi « Pooled OR » malgré son en-tête RR. Le texte est retenu.",
+        "en": "The global result is a risk ratio in the text. Table 3 also says “Pooled OR” despite its RR header. The text is retained."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte indique RR pour le résultat global. Le tableau 3 indique aussi « Pooled OR » malgré son en-tête RR. Le texte est retenu. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The global result is a risk ratio in the text. Table 3 also says “Pooled OR” despite its RR header. The text is retained. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "821324977ef3498e",
+          "relation": "32d1fa4c-bc14-4c42-b997-6e5248e476cb",
+          "revision": "47fe1ed2-1f50-41a3-bf4c-fbf956a4ebad",
+          "source": "c7adbea6-fa26-4d59-b8e7-e26f168cef3b",
+          "sourceRevision": "10475902-358b-423b-a52c-c60097f20a00",
+          "pmid": "25853241",
+          "pmcid": "PMC4390216",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 267,
+          "contextKind": "paragraph",
+          "block": "sec015",
+          "position": 1,
+          "column": null,
+          "document": "c2bdce3d99a1f5e2236155f1e9bddb8bfad53ad288ce0194d5094920237460f7",
+          "excerpt": "02d2fa75623902adc5ea7fdfe663e23c5679dcf8754b0e43ceba4acb0f403aa8",
+          "direction": "supports",
+          "author": "Xiao",
+          "year": "2015",
+          "locator": {
+            "fr": "Abdominal pain improvement · ¶ 1",
+            "en": "Abdominal pain improvement · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 à 16 semaines",
+            "en": "3–16 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration de la douleur · risque relatif de 4,34 (IC à 95 % de 2,64 à 7,14) · I² non vérifié pour cette estimation",
+            "en": "Pain improvement · risk ratio 4.34 (95% CI 2.64 to 7.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2cd752cbd9dfda06",
+          "relation": "0ba598dc-7cf6-4395-a672-7135f1d433e2",
+          "revision": "7c156a73-983d-443e-8d11-6142a21d5c55",
+          "source": "c7adbea6-fa26-4d59-b8e7-e26f168cef3b",
+          "sourceRevision": "10475902-358b-423b-a52c-c60097f20a00",
+          "pmid": "25853241",
+          "pmcid": "PMC4390216",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1209,
+          "contextKind": "paragraph",
+          "block": "sec012",
+          "position": 1,
+          "column": null,
+          "document": "c2bdce3d99a1f5e2236155f1e9bddb8bfad53ad288ce0194d5094920237460f7",
+          "excerpt": "aecac0be250f8ccecefd84bcc2ede8dc9e03bb4b797e196149910e0fa7d7c6f4",
+          "direction": "supports",
+          "author": "Xiao",
+          "year": "2015",
+          "locator": {
+            "fr": "Primary outcome: global symptom improvement · ¶ 1",
+            "en": "Primary outcome: global symptom improvement · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 à 16 semaines",
+            "en": "3–16 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration globale · risque relatif de 1,61 (IC à 95 % de 1,24 à 2,10) · I² non vérifié pour cette estimation",
+            "en": "Global improvement · risk ratio 1.61 (95% CI 1.24 to 2.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "atractylodes-macrocephala-paeonia-lactiflora-formula",
+      "entity": "939372a7-d6ca-45b8-8b10-8dc97807dae8",
+      "question": {
+        "fr": "Intestin irritable · formule Atractylodes macrocephala et Paeonia lactiflora — que rapporte la revue ?",
+        "en": "IBS · Atractylodes macrocephala and Paeonia lactiflora formula — what did the review find?"
+      },
+      "answer": {
+        "fr": "Soulagement global (0 à 16 semaines) — estimation plus élevée. Soulagement global (12 à 24 semaines) — estimation plus élevée.",
+        "en": "Global relief (0–16 weeks) — higher estimate. Global relief (12–24 weeks) — higher estimate."
+      },
+      "limits": {
+        "fr": "Sous-groupes distincts, sans comparaison directe entre eux.",
+        "en": "Separate subgroups without a direct comparison between them."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes distincts, sans comparaison directe entre eux. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Separate subgroups without a direct comparison between them. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c75e3858b4097960",
+          "relation": "097c91f7-28e9-4c09-b2f3-5f9afbc2de8d",
+          "revision": "bd1f2e58-144d-48b7-875b-9de2115e9142",
+          "source": "9cfab120-c1e0-4918-9acb-00f7b7b35473",
+          "sourceRevision": "4e4b1c93-852a-49e6-965a-fe3716ec0a08",
+          "pmid": "38186470",
+          "pmcid": "PMC10769129",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 229,
+          "contextKind": "row",
+          "block": "TAB6",
+          "position": 5,
+          "column": null,
+          "document": "eca47e0ff44c129c1734ba95668274838f21aed75d18235f57fc084ca5aff4e0",
+          "excerpt": "78cc3805be8a0d37c32a27bb90fc9d55e08d407a35f2f86af9ee38292bd8385d",
+          "direction": "supports",
+          "author": "Muacevic",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 6 · ligne 5",
+            "en": "Table 6 · row 5"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "0 à 16 semaines",
+            "en": "0–16 weeks"
+          },
+          "finding": {
+            "fr": "Soulagement global (0 à 16 semaines) · risque relatif de 1,55 (IC à 95 % de 1,21 à 1,99) · I² = 69,0 %",
+            "en": "Global relief (0–16 weeks) · risk ratio 1.55 (95% CI 1.21 to 1.99) · I² = 69.0%"
+          },
+          "i2": 69
+        },
+        {
+          "claim": "0bf1481842cb113a",
+          "relation": "d7aeba7c-5867-40b9-8e12-d96ecf854192",
+          "revision": "243a9b43-8334-4060-b44e-67ff880e0c70",
+          "source": "9cfab120-c1e0-4918-9acb-00f7b7b35473",
+          "sourceRevision": "4e4b1c93-852a-49e6-965a-fe3716ec0a08",
+          "pmid": "38186470",
+          "pmcid": "PMC10769129",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 228,
+          "contextKind": "row",
+          "block": "TAB6",
+          "position": 13,
+          "column": null,
+          "document": "eca47e0ff44c129c1734ba95668274838f21aed75d18235f57fc084ca5aff4e0",
+          "excerpt": "b62170d48085d536bd029b29041ce25bf75df66e4d447d8d0412884186045581",
+          "direction": "supports",
+          "author": "Muacevic",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 6 · ligne 13",
+            "en": "Table 6 · row 13"
+          },
+          "comparator": {
+            "fr": "Médicaments conventionnels",
+            "en": "Conventional drugs"
+          },
+          "timeframe": {
+            "fr": "12 à 24 semaines",
+            "en": "12–24 weeks"
+          },
+          "finding": {
+            "fr": "Soulagement global (12 à 24 semaines) · risque relatif de 1,15 (IC à 95 % de 1,03 à 1,29) · I² = 59,0 %",
+            "en": "Global relief (12–24 weeks) · risk ratio 1.15 (95% CI 1.03 to 1.29) · I² = 59.0%"
+          },
+          "i2": 59
+        }
+      ]
+    }
+  ]
+}

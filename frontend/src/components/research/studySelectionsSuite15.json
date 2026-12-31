@@ -1,0 +1,927 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "247b45f1f4560987ad2c80655871d2a5c5f45c24c1fc62331730ce173af2f5f5",
+  "topics": [
+    {
+      "slug": "overall-survival",
+      "entity": "64eae882-8665-4dab-b4a9-3182dd7981f2",
+      "question": {
+        "fr": "Cancer ovarien — l’endométriose est-elle associée à la survie globale selon le stade ?",
+        "en": "Is endometriosis associated with overall survival by ovarian cancer stage?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne montre pas de différence nette de survie selon la présence d’endométriose.",
+        "en": "Both intervals include 1. The review found no clear survival difference by endometriosis status."
+      },
+      "limits": {
+        "fr": "Ces analyses observationnelles ne donnent ni une durée de survie ni un pronostic individuel. Les sous-groupes ne sont pas comparés directement.",
+        "en": "These observational analyses provide neither survival time nor an individual prognosis. Subgroups are not compared directly."
+      },
+      "alerts": [
+        {
+          "fr": "Ces analyses observationnelles ne donnent ni une durée de survie ni un pronostic individuel. Les sous-groupes ne sont pas comparés directement.",
+          "en": "These observational analyses provide neither survival time nor an individual prognosis. Subgroups are not compared directly."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c64da0737516708a",
+          "relation": "5b536007-c6d3-4211-b9de-595f4bebf5f8",
+          "revision": "f8bb6695-06f7-475b-bc2a-319d57260579",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl2",
+          "position": 11,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "763daa5c6b18f7ee742fdff4ac9ff7b950090784582a38e4a32ae0a939c8c9e4",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 2 · ligne 11",
+            "en": "Table 2 · row 11"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied by study"
+          },
+          "finding": {
+            "fr": "FIGO I–II · rapport de risques instantanés de 0,753 (IC à 95 % de 0,494 à 1,147) · I² = 0 %",
+            "en": "FIGO I–II · hazard ratio 0.753 (95% CI 0.494 to 1.147) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "1d4fd124cfccde41",
+          "relation": "ca5b7603-070c-4e9f-aa4c-d3fc67108689",
+          "revision": "fb627a04-3e40-4713-8afc-f0b47a6b1cd9",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl2",
+          "position": 12,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "fcbb530376731996872e82274164b5d0efde7fec17ceb20350976cfbebc46c0b",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied by study"
+          },
+          "finding": {
+            "fr": "FIGO III–IV · rapport de risques instantanés de 0,908 (IC à 95 % de 0,590 à 1,397) · I² = 0 %",
+            "en": "FIGO III–IV · hazard ratio 0.908 (95% CI 0.590 to 1.397) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "clear-cell-ovarian-cancer",
+      "entity": "e794f690-5556-4b0c-9e1d-b0daee785982",
+      "question": {
+        "fr": "Carcinome ovarien à cellules claires — quelle fréquence parmi les cancers épithéliaux de l’ovaire associés à l’endométriose ?",
+        "en": "Clear cell ovarian carcinoma — how common is this among endometriosis-associated epithelial ovarian cancers?"
+      },
+      "answer": {
+        "fr": "Cette caractéristique est plus fréquente parmi les cancers associés à l’endométriose dans les deux types d’études.",
+        "en": "This feature was more frequent among cancers associated with endometriosis in both study designs."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0943415cd7ffbd72",
+          "relation": "1e2a3347-f0d9-458b-b94b-5f49db3b9ad2",
+          "revision": "93bcb2e4-2105-491f-a3f4-e3ade56e6f29",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 42,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "6d46df6d07fc1315ef7385f2df3044da7a3622c0a568dc719c1478fa93df7e02",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 42",
+            "en": "Table 4 · row 42"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de fréquences de 2,454 (IC à 95 % de 2,077 à 2,899) · I² = 0 %",
+            "en": "Case-control studies · frequency ratio 2.454 (95% CI 2.077 to 2.899) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "d7efeabe90119ced",
+          "relation": "218ba2d5-0bbe-4160-90b1-ae7fbc142dd9",
+          "revision": "d03ed3a9-da8d-4035-8c7f-73edf6ececd5",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 43,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "a632eca42e54801d6b965c9a799be51bf433350fb29c3e1621664b58a2a0a845",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 43",
+            "en": "Table 4 · row 43"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études de cohorte · rapport de fréquences de 4,514 (IC à 95 % de 1,905 à 10,693) · I² = 66,234 %",
+            "en": "Cohort studies · frequency ratio 4.514 (95% CI 1.905 to 10.693) · I² = 66.234%"
+          },
+          "i2": 66.234
+        }
+      ]
+    },
+    {
+      "slug": "endometrioid-ovarian-cancer",
+      "entity": "39366d11-244b-49c4-a007-9903ea93d1ea",
+      "question": {
+        "fr": "Carcinome ovarien endométrioïde — quelle fréquence parmi les cancers épithéliaux de l’ovaire associés à l’endométriose ?",
+        "en": "Endometrioid ovarian carcinoma — how common is this among endometriosis-associated epithelial ovarian cancers?"
+      },
+      "answer": {
+        "fr": "Cette caractéristique est plus fréquente parmi les cancers associés à l’endométriose dans les deux types d’études.",
+        "en": "This feature was more frequent among cancers associated with endometriosis in both study designs."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a9be9fec5df1f566",
+          "relation": "34a34098-3309-46e3-bcd1-92dc51f59c9b",
+          "revision": "d2b47618-5f2d-46f5-ad79-1b6c3ffb5b44",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 29,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "d6aa495f852da89ca5f9706504b7412fe550e42016e2c827ff29955be9fe9ac3",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 29",
+            "en": "Table 4 · row 29"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de fréquences de 1,684 (IC à 95 % de 1,479 à 1,917) · I² = 0 %",
+            "en": "Case-control studies · frequency ratio 1.684 (95% CI 1.479 to 1.917) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "be24228ae06bab81",
+          "relation": "c1c95059-ff42-4243-967b-5075e5de6798",
+          "revision": "faa5cd33-43a5-4952-94eb-577ccae50a64",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 30,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "baac229f7fee421b5fcfea2074f5334be5b1203774b9b762693b201b15929880",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 30",
+            "en": "Table 4 · row 30"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études de cohorte · rapport de fréquences de 3,886 (IC à 95 % de 1,457 à 10,360) · I² = 70,206 %",
+            "en": "Cohort studies · frequency ratio 3.886 (95% CI 1.457 to 10.360) · I² = 70.206%"
+          },
+          "i2": 70.206
+        }
+      ]
+    },
+    {
+      "slug": "mucinous-ovarian-cancer",
+      "entity": "7ecc0451-545f-4551-b078-d5de5c0a2dc3",
+      "question": {
+        "fr": "Carcinome ovarien mucineux — quelle fréquence parmi les cancers épithéliaux de l’ovaire associés à l’endométriose ?",
+        "en": "Mucinous ovarian carcinoma — how common is this among endometriosis-associated epithelial ovarian cancers?"
+      },
+      "answer": {
+        "fr": "Aucune différence nette ne ressort des deux analyses. Les intervalles sont compatibles avec une fréquence plus haute ou plus basse.",
+        "en": "Neither analysis shows a clear difference. Intervals allow for higher or lower frequency."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "53388583ea45ef22",
+          "relation": "4c31d2a9-2c03-4989-8599-0982912c140a",
+          "revision": "d9a8faf1-c079-4ba4-9407-7ddb49fdd763",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 16,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "3086cccb4e6606b718d22a52b195b92303bcf14b59fdd047b1b8d82364201358",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 16",
+            "en": "Table 4 · row 16"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de fréquences de 0,777 (IC à 95 % de 0,559 à 1,080) · I² = 0 %",
+            "en": "Case-control studies · frequency ratio 0.777 (95% CI 0.559 to 1.080) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "8b33afe83a6edb59",
+          "relation": "2722ff26-df29-48ba-977e-0124feafac28",
+          "revision": "9efd72ad-9c59-4f74-8b19-fdd290ce1186",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 17,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "d4e27a0e5fc6fcb75fa7a9433bdd9f686a96adc56ea08925dcf126d158ee4004",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 17",
+            "en": "Table 4 · row 17"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études de cohorte · rapport de fréquences de 1,475 (IC à 95 % de 0,377 à 5,768) · I² = 31,613 %",
+            "en": "Cohort studies · frequency ratio 1.475 (95% CI 0.377 to 5.768) · I² = 31.613%"
+          },
+          "i2": 31.613
+        }
+      ]
+    },
+    {
+      "slug": "figo-stage-i-ii",
+      "entity": "973a8d7c-38f2-40a5-ba9e-a0b74ceed01c",
+      "question": {
+        "fr": "Stade FIGO I ou II — quelle fréquence parmi les cancers épithéliaux de l’ovaire associés à l’endométriose ?",
+        "en": "FIGO stage I or II — how common is this among endometriosis-associated epithelial ovarian cancers?"
+      },
+      "answer": {
+        "fr": "Cette caractéristique est plus fréquente parmi les cancers associés à l’endométriose dans les deux types d’études.",
+        "en": "This feature was more frequent among cancers associated with endometriosis in both study designs."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "91cc82bb75c20bf7",
+          "relation": "b5d94ae1-b098-4c01-b617-90ab1fed04ce",
+          "revision": "f5dd706b-fb7d-443d-aaf7-a7b56e6d6209",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 3,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "73a0dc509c27eeeb9c1f3f21bb3111c1cbc5194fe329ad9f7643f7634d8ab3e1",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3",
+            "en": "Table 3 · row 3"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de fréquences de 1,983 (IC à 95 % de 1,683 à 2,336) · I² = 0 %",
+            "en": "Case-control studies · frequency ratio 1.983 (95% CI 1.683 to 2.336) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "ecb1b9f26b0b2360",
+          "relation": "7382d1a8-9127-43be-b07d-42bd4ca5e6b3",
+          "revision": "f72e2632-8639-4bdf-98b6-e77a32e132f0",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 4,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "c83e8f88d1e67438b6d94fdfc91523c92790bbd960f035846ee2b8c85c10c0c6",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4",
+            "en": "Table 3 · row 4"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études de cohorte · rapport de fréquences de 1,920 (IC à 95 % de 1,020 à 3,616) · I² = 91,975 %",
+            "en": "Cohort studies · frequency ratio 1.920 (95% CI 1.020 to 3.616) · I² = 91.975%"
+          },
+          "i2": 91.975
+        }
+      ]
+    },
+    {
+      "slug": "histologic-grade-1",
+      "entity": "90f83608-da9a-470c-8ccb-63237984d922",
+      "question": {
+        "fr": "Grade histologique 1 — quelle fréquence parmi les cancers épithéliaux de l’ovaire associés à l’endométriose ?",
+        "en": "Histological grade 1 — how common is this among endometriosis-associated epithelial ovarian cancers?"
+      },
+      "answer": {
+        "fr": "Les études cotées au moins 7 sur l’échelle de Newcastle–Ottawa retrouvent davantage de grades 1 avec endométriose. Le résultat est incertain dans les autres études.",
+        "en": "Studies scoring at least 7 on the Newcastle–Ottawa scale found more grade 1 disease with endometriosis. The other studies were inconclusive."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f18e840513ed30da",
+          "relation": "83a3514a-89bd-4a5d-9afd-872c866652db",
+          "revision": "d5440638-843d-4ba2-ad37-2438caddadba",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 11,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "2b2cdaac4deb42a6973ee7ba1a3d570b6535995e90e7c2ec3f0402c1f9487035",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 11",
+            "en": "Table 3 · row 11"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Newcastle–Ottawa ≥ 7 · rapport de fréquences de 1,328 (IC à 95 % de 1,155 à 1,528) · I² = 0 %",
+            "en": "Newcastle–Ottawa ≥ 7 · frequency ratio 1.328 (95% CI 1.155 to 1.528) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "d2e0767ed9268690",
+          "relation": "c50be744-bff3-412d-9f96-d14b491683fe",
+          "revision": "4bdb1703-682f-4f06-b19a-9984ff5477d4",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 12,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "bb2a60a8bee0d1dc906b84bae550836c0bd1f6039f9594e91673eb505b325354",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 12",
+            "en": "Table 3 · row 12"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Newcastle–Ottawa < 7 · rapport de fréquences de 1,087 (IC à 95 % de 0,518 à 2,280) · I² = 0 %",
+            "en": "Newcastle–Ottawa < 7 · frequency ratio 1.087 (95% CI 0.518 to 2.280) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "nulliparity",
+      "entity": "f2f0d8d2-67be-4e99-b3a0-930e77191e8f",
+      "question": {
+        "fr": "Cancer ovarien — la nulliparité est-elle plus fréquente en cas d’endométriose associée ?",
+        "en": "In ovarian cancer, is nulliparity more common with associated endometriosis?"
+      },
+      "answer": {
+        "fr": "La nulliparité est plus fréquente avec endométriose dans ces deux analyses. Leurs critères de sélection diffèrent et des études peuvent se recouper.",
+        "en": "Nulliparity was more frequent with endometriosis in these analyses. Selection criteria differ and studies may overlap."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ce670c500aa1b071",
+          "relation": "ff08309a-8ebc-474f-a597-3b99d4093d21",
+          "revision": "ff3e1bc3-d385-4d9a-938c-c09028f9f262",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 21,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "dcd6a8b7377aca5fe52d57f0072820fa78a9993b1a9d8816738ab71b9504d539",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 21",
+            "en": "Table 3 · row 21"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Antécédents obstétricaux",
+            "en": "Obstetric history"
+          },
+          "finding": {
+            "fr": "Endométriose confirmée par histologie · rapport de fréquences de 1,648 (IC à 95 % de 1,212 à 2,241) · I² = 47,262 %",
+            "en": "Histologically confirmed endometriosis · frequency ratio 1.648 (95% CI 1.212 to 2.241) · I² = 47.262%"
+          },
+          "i2": 47.262
+        },
+        {
+          "claim": "f77cd8ff131d81f2",
+          "relation": "32744119-37f2-4b43-91c0-db86fe4da5db",
+          "revision": "a0685caf-cd73-40bc-8baf-42883c559d8b",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 23,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "a7496445b084b27099436e76197ba28d87bf958c5e67d424d198e7dcaeaa454c",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 23",
+            "en": "Table 3 · row 23"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Antécédents obstétricaux",
+            "en": "Obstetric history"
+          },
+          "finding": {
+            "fr": "Ajustement sur l’âge · rapport de fréquences de 1,319 (IC à 95 % de 1,237 à 1,407) · I² = 15,038 %",
+            "en": "Age adjustment · frequency ratio 1.319 (95% CI 1.237 to 1.407) · I² = 15.038%"
+          },
+          "i2": 15.038
+        }
+      ]
+    },
+    {
+      "slug": "optimal-debulking-surgery",
+      "entity": "a7f93d95-8686-49a1-ab07-71861a4aa5d3",
+      "question": {
+        "fr": "Cytoréduction optimale — quelle fréquence parmi les cancers épithéliaux de l’ovaire associés à l’endométriose ?",
+        "en": "Optimal cytoreduction — how common is this among endometriosis-associated epithelial ovarian cancers?"
+      },
+      "answer": {
+        "fr": "Aucune différence nette ne ressort des deux analyses. Les intervalles sont compatibles avec une fréquence plus haute ou plus basse.",
+        "en": "Neither analysis shows a clear difference. Intervals allow for higher or lower frequency."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "20e34d318681224f",
+          "relation": "84a32cbe-d5cd-4492-ac01-1128798411b6",
+          "revision": "8d11d2b9-381c-4772-90bf-8a715127bdbc",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 26,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "fd4ff0d4f1d4d815846f77c4fddf43b26d12cffd8aad9d4663c84795159c5672",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 26",
+            "en": "Table 3 · row 26"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Lors de la chirurgie",
+            "en": "At surgery"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de fréquences de 1,739 (IC à 95 % de 0,630 à 4,799) · I² = 97,838 %",
+            "en": "Case-control studies · frequency ratio 1.739 (95% CI 0.630 to 4.799) · I² = 97.838%"
+          },
+          "i2": 97.838
+        },
+        {
+          "claim": "1d251e4864549fa6",
+          "relation": "83740937-752e-4220-a9db-cd8df97c8cbc",
+          "revision": "c48dac59-8a87-4645-8f7d-4663c4cd93af",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl3",
+          "position": 27,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "587cf5d0a8329723090ef9ad713c015c8625eec5624bdacde43399b77f466504",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 3 · ligne 27",
+            "en": "Table 3 · row 27"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Lors de la chirurgie",
+            "en": "At surgery"
+          },
+          "finding": {
+            "fr": "Études de cohorte · rapport de fréquences de 1,147 (IC à 95 % de 0,973 à 1,352) · I² = 30,192 %",
+            "en": "Cohort studies · frequency ratio 1.147 (95% CI 0.973 to 1.352) · I² = 30.192%"
+          },
+          "i2": 30.192
+        }
+      ]
+    },
+    {
+      "slug": "serous-ovarian-cancer",
+      "entity": "51f2b244-fd20-4bec-9a04-944f2c1ab999",
+      "question": {
+        "fr": "Carcinome ovarien séreux — quelle fréquence parmi les cancers épithéliaux de l’ovaire associés à l’endométriose ?",
+        "en": "Serous ovarian carcinoma — how common is this among endometriosis-associated epithelial ovarian cancers?"
+      },
+      "answer": {
+        "fr": "Le type séreux est moins fréquent parmi les cancers associés à l’endométriose dans les deux types d’études.",
+        "en": "Serous tumours were less frequent among endometriosis-associated cancers in both study designs."
+      },
+      "limits": {
+        "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+        "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Ces rapports comparent des personnes ayant déjà un cancer ovarien. Ils ne mesurent pas la probabilité de développer ce cancer en cas d’endométriose.",
+          "en": "These ratios compare people who already have ovarian cancer. They do not measure the risk of developing cancer with endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cac21a90ec70d3ec",
+          "relation": "6501b021-315f-4c2a-b5be-1f7103188ba2",
+          "revision": "014bf15f-61f6-4a15-8268-d275b47af7c3",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 3,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "c16d6186bedc77131451b79e3a2eabce2f579e76e8c70688bcc585ad24549d71",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 3",
+            "en": "Table 4 · row 3"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de fréquences de 0,774 (IC à 95 % de 0,654 à 0,915) · I² = 66,897 %",
+            "en": "Case-control studies · frequency ratio 0.774 (95% CI 0.654 to 0.915) · I² = 66.897%"
+          },
+          "i2": 66.897
+        },
+        {
+          "claim": "401de7c5c42a18d2",
+          "relation": "2a5f8b42-9db3-4741-af8f-df13e54a116c",
+          "revision": "c46a1377-b13b-49ff-afa9-56fce2f81615",
+          "source": "caee8c09-9297-4b8a-94c4-0178dd2d6622",
+          "sourceRevision": "5dba7852-48a7-400d-92e2-288e6990e44f",
+          "pmid": "24518590",
+          "pmcid": "PMC3974076",
+          "block": "tbl4",
+          "position": 4,
+          "column": null,
+          "document": "4047b98bdc3eb9bc8e6248833be01cf2d76be87dd10383c7c1e738d119b1a338",
+          "excerpt": "268fc717692c81a3c888c01e569e2063a7b72e2ff22a3de37d7dcad0030db6e9",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau 4 · ligne 4",
+            "en": "Table 4 · row 4"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Caractéristiques au diagnostic",
+            "en": "Characteristics at diagnosis"
+          },
+          "finding": {
+            "fr": "Études de cohorte · rapport de fréquences de 0,371 (IC à 95 % de 0,218 à 0,642) · I² = 0 %",
+            "en": "Cohort studies · frequency ratio 0.371 (95% CI 0.218 to 0.642) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "disease-free-survival",
+      "entity": "a0c9aa9f-08f1-4f4b-a56d-e4972d421ec6",
+      "question": {
+        "fr": "Cancer ovarien à cellules claires — l’endométriose est-elle associée à la survie sans maladie ?",
+        "en": "Is endometriosis associated with disease-free survival in clear cell ovarian cancer?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne montre pas de différence nette de survie selon la présence d’endométriose.",
+        "en": "Both intervals include 1. The review found no clear survival difference by endometriosis status."
+      },
+      "limits": {
+        "fr": "Ces analyses observationnelles ne donnent ni une durée de survie ni un pronostic individuel. Les sous-groupes ne sont pas comparés directement.",
+        "en": "These observational analyses provide neither survival time nor an individual prognosis. Subgroups are not compared directly."
+      },
+      "alerts": [
+        {
+          "fr": "Ces analyses observationnelles ne donnent ni une durée de survie ni un pronostic individuel. Les sous-groupes ne sont pas comparés directement.",
+          "en": "These observational analyses provide neither survival time nor an individual prognosis. Subgroups are not compared directly."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cd3ec34ebfc69f7a",
+          "relation": "8a096899-8757-4e2e-9a1d-b56333318786",
+          "revision": "fefd5555-be2f-42a6-8447-832ca5d58ed3",
+          "source": "5d58ffd1-6380-4af8-8ed5-0abb123a2b3b",
+          "sourceRevision": "3a488f50-bdf7-49e8-9c8a-9766b95a4ce9",
+          "pmid": "41244554",
+          "pmcid": "PMC12616349",
+          "block": "T4",
+          "position": 22,
+          "column": 4,
+          "document": "5053b9b0404deef255981da5e35fcd5bdf42ac1e79d297ed4f1ec17a82aa8c8a",
+          "excerpt": "8765d4858c76c6ce94beea3f58619dd024027f0604d7b886b3b0c4ce80671bec",
+          "direction": "neutral",
+          "author": "Zhou",
+          "year": "2025",
+          "locator": {
+            "fr": "Supplementary Tableau -III · ligne 22 · colonne 4",
+            "en": "Supplementary Table -III · row 22 · column 4"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi inférieur à 5 ans",
+            "en": "Follow-up under 5 years"
+          },
+          "finding": {
+            "fr": "Carcinome à cellules claires · rapport de risques instantanés de 0,80 (IC à 95 % de 0,54 à 1,19) · I² = 39 %",
+            "en": "Clear cell carcinoma · hazard ratio 0.80 (95% CI 0.54 to 1.19) · I² = 39%"
+          },
+          "i2": 39
+        },
+        {
+          "claim": "cd3ec34ebfc69f7a",
+          "relation": "fbfac21e-24b8-4af9-8ccf-1119609a6232",
+          "revision": "eceabdc0-c2ef-4aac-8165-dfaf603886d2",
+          "source": "5d58ffd1-6380-4af8-8ed5-0abb123a2b3b",
+          "sourceRevision": "3a488f50-bdf7-49e8-9c8a-9766b95a4ce9",
+          "pmid": "41244554",
+          "pmcid": "PMC12616349",
+          "block": "T4",
+          "position": 23,
+          "column": 4,
+          "document": "5053b9b0404deef255981da5e35fcd5bdf42ac1e79d297ed4f1ec17a82aa8c8a",
+          "excerpt": "0c3f9b672cef52c434c545f7ad5c03d9a7cf7151689c0768d9250daa3e5fe750",
+          "direction": "neutral",
+          "author": "Zhou",
+          "year": "2025",
+          "locator": {
+            "fr": "Supplementary Tableau -III · ligne 23 · colonne 4",
+            "en": "Supplementary Table -III · row 23 · column 4"
+          },
+          "comparator": {
+            "fr": "Cancer ovarien sans endométriose associée",
+            "en": "Ovarian cancer without associated endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi supérieur à 5 ans",
+            "en": "Follow-up over 5 years"
+          },
+          "finding": {
+            "fr": "Carcinome à cellules claires · rapport de risques instantanés de 0,81 (IC à 95 % de 0,60 à 1,07) · I² = 47 %",
+            "en": "Clear cell carcinoma · hazard ratio 0.81 (95% CI 0.60 to 1.07) · I² = 47%"
+          },
+          "i2": 47
+        }
+      ]
+    }
+  ]
+}

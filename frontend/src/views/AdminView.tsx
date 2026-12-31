@@ -67,6 +67,7 @@ import {
 } from "../api/graphCleaning";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { AdminEditDialog } from "../components/admin/AdminEditDialog";
+import { ReviewerChecksButton } from "../components/admin/ReviewerChecksButton";
 import { AdminDeleteDialog } from "../components/admin/AdminDeleteDialog";
 import {
   GraphCleaningPanel,
@@ -1099,6 +1100,7 @@ export function AdminView() {
                     >
                       <EditIcon fontSize="small" />
                     </IconButton>
+                    <ReviewerChecksButton user={user} />
                     <IconButton
                       size="small"
                       color="error"

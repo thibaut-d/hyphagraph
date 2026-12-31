@@ -1,0 +1,927 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e82bb137f98e6ac8e5ab1663e8605a7c06a891db73cd8a1f97a91a8e363780b0",
+  "topics": [
+    {
+      "slug": "treatment-related-adverse-events",
+      "entity": "eee49213-a4bd-440a-9c6c-8cdf06f441e7",
+      "question": {
+        "fr": "Prévention de la migraine par atogépant — quel risque pour le critère « Événements attribués au traitement » ?",
+        "en": "Atogepant for migraine prevention — what is the risk of treatment-related events?"
+      },
+      "answer": {
+        "fr": "La revue ne relève pas de différence nette face au placebo dans ces deux analyses. Les intervalles restent compatibles avec une hausse ou une baisse du risque.",
+        "en": "Neither analysis shows a clear difference from placebo. Intervals allow for increased or reduced risk."
+      },
+      "limits": {
+        "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+        "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+      },
+      "alerts": [
+        {
+          "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+          "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+        }
+      ],
+      "results": [
+        {
+          "claim": "448c7a75b435190a",
+          "relation": "ab1ac2d1-df91-4122-b829-76c82f69b7ad",
+          "revision": "8d2642a2-d624-4445-9dfd-11851eab4782",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 7,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "9d5f294b2acb1ff90857bc37ddb9d1782d1e48e3644e9646e4deb08023ece632",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 7",
+            "en": "Table 2 · row 7"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Toutes doses · risque relatif de 1,09 (IC à 95 % de 0,98 à 1,21) · I² = 51 %",
+            "en": "All doses · risk ratio 1.09 (95% CI 0.98 to 1.21) · I² = 51%"
+          },
+          "i2": 51
+        },
+        {
+          "claim": "c9f8fe55d87058fd",
+          "relation": "ed698ad3-92b7-4fe6-b68d-9d4a39ddcb30",
+          "revision": "bd86f203-1e69-40b2-b520-eb3581210e5a",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 10,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "75af30651a7eb78f0a6b0daeb374a53b5b2a9011509b1380495d390d0bceddf4",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 10",
+            "en": "Table 2 · row 10"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "60 mg par jour · risque relatif de 1,10 (IC à 95 % de 0,91 à 1,33) · I² = 68 %",
+            "en": "60 mg daily · risk ratio 1.10 (95% CI 0.91 to 1.33) · I² = 68%"
+          },
+          "i2": 68
+        }
+      ]
+    },
+    {
+      "slug": "urinary-tract-infection",
+      "entity": "5063cfd8-ed72-4bf1-9f38-0b749eaeb8a2",
+      "question": {
+        "fr": "Prévention de la migraine par atogépant — quel risque pour le critère « Infection urinaire » ?",
+        "en": "Atogepant for migraine prevention — what is the risk of urinary tract infection?"
+      },
+      "answer": {
+        "fr": "La revue ne relève pas de différence nette face au placebo dans ces deux analyses. Les intervalles restent compatibles avec une hausse ou une baisse du risque.",
+        "en": "Neither analysis shows a clear difference from placebo. Intervals allow for increased or reduced risk."
+      },
+      "limits": {
+        "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+        "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+      },
+      "alerts": [
+        {
+          "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+          "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+        }
+      ],
+      "results": [
+        {
+          "claim": "509100f27e516b5b",
+          "relation": "d23789b1-a6d0-4806-9b34-d02086b71f82",
+          "revision": "7a28e8a9-80b6-45c2-b9f9-1ff09fced061",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 38,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "539b2c87bae62a10e2e237b37ea4609ba7985134cc4805189ecffa7bf9efd3c6",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 38",
+            "en": "Table 2 · row 38"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "10 mg par jour · risque relatif de 0,53 (IC à 95 % de 0,19 à 1,46) · I² = 0 %",
+            "en": "10 mg daily · risk ratio 0.53 (95% CI 0.19 to 1.46) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "3a40c6eac6615b8b",
+          "relation": "b01d5e5f-0168-4550-83fe-7d37a8acecd7",
+          "revision": "aa90e3e3-53fd-4522-aad8-8a4b1cb03c32",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 40,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "2a032069f132bebc06d5970886031dc7f5792b87f3eccabec2b6b4a44529dc80",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 40",
+            "en": "Table 2 · row 40"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "60 mg par jour · risque relatif de 1,45 (IC à 95 % de 0,82 à 2,57) · I² = 0 %",
+            "en": "60 mg daily · risk ratio 1.45 (95% CI 0.82 to 2.57) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "nasopharyngitis",
+      "entity": "fd3dffb4-6245-4e6c-8ca3-d2798aa88b5b",
+      "question": {
+        "fr": "Prévention de la migraine par atogépant — quel risque pour le critère « Rhinopharyngite » ?",
+        "en": "Atogepant for migraine prevention — what is the risk of nasopharyngitis?"
+      },
+      "answer": {
+        "fr": "La revue ne relève pas de différence nette face au placebo dans ces deux analyses. Les intervalles restent compatibles avec une hausse ou une baisse du risque.",
+        "en": "Neither analysis shows a clear difference from placebo. Intervals allow for increased or reduced risk."
+      },
+      "limits": {
+        "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+        "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+      },
+      "alerts": [
+        {
+          "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+          "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bfb90cc1afec045a",
+          "relation": "df06227d-ad8e-4f96-a08a-919e77b6b483",
+          "revision": "f24d652c-b496-44ed-96b4-e805d853ce4e",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 43,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "207503c60c3da118f9165d7b0c07abaa7b6c94a80aa2c2ec0beef87c0f15336a",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 43",
+            "en": "Table 2 · row 43"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Toutes doses · risque relatif de 1,12 (IC à 95 % de 0,82 à 1,52) · I² = 10 %",
+            "en": "All doses · risk ratio 1.12 (95% CI 0.82 to 1.52) · I² = 10%"
+          },
+          "i2": 10
+        },
+        {
+          "claim": "fc98d83bad64a325",
+          "relation": "2ec81284-2c25-434f-9b68-198b66fcce2c",
+          "revision": "0aa8a722-06f1-49f6-85e7-9e9289ef5971",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 46,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "acfc156a94a316f6ae306bd1adafc64b22923fe6f42f049f2e7a9e6c20d2f943",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 46",
+            "en": "Table 2 · row 46"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "60 mg par jour · risque relatif de 1,16 (IC à 95 % de 0,74 à 1,80) · I² = 48 %",
+            "en": "60 mg daily · risk ratio 1.16 (95% CI 0.74 to 1.80) · I² = 48%"
+          },
+          "i2": 48
+        }
+      ]
+    },
+    {
+      "slug": "upper-respiratory-tract-infection",
+      "entity": "27fa7a2a-68c2-41a3-8498-7a8c6e7183f1",
+      "question": {
+        "fr": "Prévention de la migraine par atogépant — quel risque pour le critère « Infection respiratoire haute » ?",
+        "en": "Atogepant for migraine prevention — what is the risk of upper respiratory tract infection?"
+      },
+      "answer": {
+        "fr": "La revue ne relève pas de différence nette face au placebo dans ces deux analyses. Les intervalles restent compatibles avec une hausse ou une baisse du risque.",
+        "en": "Neither analysis shows a clear difference from placebo. Intervals allow for increased or reduced risk."
+      },
+      "limits": {
+        "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+        "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+      },
+      "alerts": [
+        {
+          "fr": "Les témoins peuvent être partagés entre doses. Ces estimations ne permettent pas de classer les doses ni d’exclure des risques tardifs.",
+          "en": "Controls may be shared across doses. The estimates cannot rank doses or rule out delayed risks."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b9eeef8c2f9bae6a",
+          "relation": "167ffd5d-2e44-4e7f-a8f1-af095588135a",
+          "revision": "042edf9e-3730-4f50-94e0-d3ece2b11cd8",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 49,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "e3279219f0773790b7da706b0251d9800d553a9373bd1b3e1d0dcdf2be1090fa",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 49",
+            "en": "Table 2 · row 49"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Toutes doses · risque relatif de 0,86 (IC à 95 % de 0,65 à 1,13) · I² = 0 %",
+            "en": "All doses · risk ratio 0.86 (95% CI 0.65 to 1.13) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "be28e94d011a179f",
+          "relation": "17c1832b-8634-486c-ae83-0e0ba7e6a001",
+          "revision": "d9b61f18-a371-4833-9ba5-fd698da2bfbd",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 52,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "9491191e48f73bf07b274658f6423edd698de0fe897ba8c98883b3a59b5a8c27",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · ligne 52",
+            "en": "Table 2 · row 52"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "60 mg par jour · risque relatif de 0,67 (IC à 95 % de 0,39 à 1,14) · I² = 0 %",
+            "en": "60 mg daily · risk ratio 0.67 (95% CI 0.39 to 1.14) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "yoga",
+      "entity": "da4cf0b3-031d-424f-b06a-d7308c9a29d4",
+      "question": {
+        "fr": "Yoga — quels effets sur les limitations et la douleur lombaire chronique ?",
+        "en": "Yoga — how are disability and chronic low back pain affected?"
+      },
+      "answer": {
+        "fr": "La revue rapporte moins de limitations et de douleur en fin de programme. Les différences sont exprimées en unités d’écart-type.",
+        "en": "The review reports less disability and pain at programme end. Differences are expressed in standard deviation units."
+      },
+      "limits": {
+        "fr": "La revue écarte certaines comparaisons après examen des graphiques en entonnoir. La robustesse de ces estimations reste incertaine.",
+        "en": "The review excludes some comparisons after funnel plot inspection. Robustness remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "La revue écarte certaines comparaisons après examen des graphiques en entonnoir. La robustesse de ces estimations reste incertaine.",
+          "en": "The review excludes some comparisons after funnel plot inspection. Robustness remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "00cdc2baead18586",
+          "relation": "6f379026-e91e-4696-9177-917267c99796",
+          "revision": "6b851dc0-b153-47f2-8bc7-4ab509c1b2f8",
+          "source": "c3ad4254-379a-40ed-bc52-c6e4db5b0e5c",
+          "sourceRevision": "b119a9ff-3963-49fa-b74d-2e38dae7f750",
+          "pmid": "31072005",
+          "pmcid": "PMC6571780",
+          "block": "jcm-08-00628-t003",
+          "position": 8,
+          "column": null,
+          "document": "4d9537c4580014dccd14ecf9daae8fd6265bbba9827ae9aa359e2b491ff89c27",
+          "excerpt": "cbb13bd66066926dae08f522a40c223cf2a0ec11a4ef1e9ee61aa5eb33f4e465",
+          "direction": "neutral",
+          "author": "Zou",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 8",
+            "en": "Table 3 · row 8"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou passifs selon les essais",
+            "en": "Active or passive controls depending on trial"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in the review"
+          },
+          "finding": {
+            "fr": "Limitations fonctionnelles · différence moyenne standardisée de −0,38 (IC à 95 % de −0,50 à −0,26) · I² = 0 %",
+            "en": "Disability · standardised mean difference −0.38 (95% CI −0.50 to −0.26) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "4412b50e11f6937e",
+          "relation": "1eff53ca-ef0f-4801-8435-70a748a09dc3",
+          "revision": "ed45a73d-a128-4875-8607-67e7934b46e4",
+          "source": "c3ad4254-379a-40ed-bc52-c6e4db5b0e5c",
+          "sourceRevision": "b119a9ff-3963-49fa-b74d-2e38dae7f750",
+          "pmid": "31072005",
+          "pmcid": "PMC6571780",
+          "block": "jcm-08-00628-t003",
+          "position": 5,
+          "column": null,
+          "document": "4d9537c4580014dccd14ecf9daae8fd6265bbba9827ae9aa359e2b491ff89c27",
+          "excerpt": "09c745f8f37931694333b00258317ddd6d3a7467e490f4283e42ed770a9c2ad2",
+          "direction": "neutral",
+          "author": "Zou",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 5",
+            "en": "Table 3 · row 5"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou passifs selon les essais",
+            "en": "Active or passive controls depending on trial"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in the review"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,33 (IC à 95 % de −0,47 à −0,19) · I² = 33,7 %",
+            "en": "Pain · standardised mean difference −0.33 (95% CI −0.47 to −0.19) · I² = 33.7%"
+          },
+          "i2": 33.7
+        }
+      ]
+    },
+    {
+      "slug": "mind-body-exercise",
+      "entity": "60453e23-70b1-4dd3-a1aa-db842647ed84",
+      "question": {
+        "fr": "Exercices corps-esprit — quels effets sur les limitations et la douleur lombaire chronique ?",
+        "en": "Mind-body exercise — how are disability and chronic low back pain affected?"
+      },
+      "answer": {
+        "fr": "La revue rapporte moins de limitations et de douleur en fin de programme. Les différences sont exprimées en unités d’écart-type.",
+        "en": "The review reports less disability and pain at programme end. Differences are expressed in standard deviation units."
+      },
+      "limits": {
+        "fr": "La revue écarte certaines comparaisons après examen des graphiques en entonnoir. La robustesse de ces estimations reste incertaine.",
+        "en": "The review excludes some comparisons after funnel plot inspection. Robustness remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "La revue écarte certaines comparaisons après examen des graphiques en entonnoir. La robustesse de ces estimations reste incertaine.",
+          "en": "The review excludes some comparisons after funnel plot inspection. Robustness remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4d3e9af7a9ac6596",
+          "relation": "ecf8def1-3c20-4338-872a-85496f07946e",
+          "revision": "63df0d84-91dd-4ce5-bd35-b1b2fd2ccf7c",
+          "source": "c3ad4254-379a-40ed-bc52-c6e4db5b0e5c",
+          "sourceRevision": "b119a9ff-3963-49fa-b74d-2e38dae7f750",
+          "pmid": "31072005",
+          "pmcid": "PMC6571780",
+          "block": "jcm-08-00628-t003",
+          "position": 3,
+          "column": null,
+          "document": "4d9537c4580014dccd14ecf9daae8fd6265bbba9827ae9aa359e2b491ff89c27",
+          "excerpt": "6fe8fecca12f8576b718a9fabdf6d990dc6f36d44ebbcfc928ba5bd506b2d74b",
+          "direction": "neutral",
+          "author": "Zou",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3",
+            "en": "Table 3 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoins actifs",
+            "en": "Active controls"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in the review"
+          },
+          "finding": {
+            "fr": "Limitations fonctionnelles · différence moyenne standardisée de −0,28 (IC à 95 % de −0,47 à −0,09) · I² = 0 %",
+            "en": "Disability · standardised mean difference −0.28 (95% CI −0.47 to −0.09) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "c60334b40414ebd8",
+          "relation": "d9d8a3b2-09e6-4013-81fc-b53b0d1db30d",
+          "revision": "f5daefb9-f376-48ac-9318-385302bcc3e1",
+          "source": "c3ad4254-379a-40ed-bc52-c6e4db5b0e5c",
+          "sourceRevision": "b119a9ff-3963-49fa-b74d-2e38dae7f750",
+          "pmid": "31072005",
+          "pmcid": "PMC6571780",
+          "block": "jcm-08-00628-t003",
+          "position": 1,
+          "column": null,
+          "document": "4d9537c4580014dccd14ecf9daae8fd6265bbba9827ae9aa359e2b491ff89c27",
+          "excerpt": "3669a8346bc4f45f8d1a1a93b8b79a5fba6653a644270fe8cdbbcf5378284f7a",
+          "direction": "neutral",
+          "author": "Zou",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1",
+            "en": "Table 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Témoins actifs",
+            "en": "Active controls"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in the review"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,40 (IC à 95 % de −0,48 à −0,20) · I² = 53,2 %",
+            "en": "Pain · standardised mean difference −0.40 (95% CI −0.48 to −0.20) · I² = 53.2%"
+          },
+          "i2": 53.2
+        }
+      ]
+    },
+    {
+      "slug": "tai-chi",
+      "entity": "16ef38d6-4733-436c-806c-a1fa17a916b4",
+      "question": {
+        "fr": "Tai-chi — quels effets sur les limitations et la douleur lombaire chronique ?",
+        "en": "Tai chi — how are disability and chronic low back pain affected?"
+      },
+      "answer": {
+        "fr": "La revue rapporte moins de limitations et de douleur en fin de programme. Les différences sont exprimées en unités d’écart-type.",
+        "en": "The review reports less disability and pain at programme end. Differences are expressed in standard deviation units."
+      },
+      "limits": {
+        "fr": "Une seule comparaison pour les limitations. Le zéro affiché pour I² ne démontre pas une homogénéité des essais.",
+        "en": "Only one comparison for disability. The displayed zero for I² does not establish homogeneity across trials."
+      },
+      "alerts": [
+        {
+          "fr": "Une seule comparaison pour les limitations. Le zéro affiché pour I² ne démontre pas une homogénéité des essais.",
+          "en": "Only one comparison for disability. The displayed zero for I² does not establish homogeneity across trials."
+        }
+      ],
+      "results": [
+        {
+          "claim": "393cef1b92c3c120",
+          "relation": "0a34f197-c3a4-4272-acd3-209a5de9d85f",
+          "revision": "ad6a643f-009d-4ff9-b9a3-35882e30dd03",
+          "source": "c3ad4254-379a-40ed-bc52-c6e4db5b0e5c",
+          "sourceRevision": "b119a9ff-3963-49fa-b74d-2e38dae7f750",
+          "pmid": "31072005",
+          "pmcid": "PMC6571780",
+          "block": "jcm-08-00628-t003",
+          "position": 9,
+          "column": null,
+          "document": "4d9537c4580014dccd14ecf9daae8fd6265bbba9827ae9aa359e2b491ff89c27",
+          "excerpt": "f33dc6fe4fb1254324dd15feb1b8f9617e4257b981f58870a0ae0d096416b8fb",
+          "direction": "neutral",
+          "author": "Zou",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9",
+            "en": "Table 3 · row 9"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou passifs selon les essais",
+            "en": "Active or passive controls depending on trial"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in the review"
+          },
+          "finding": {
+            "fr": "Limitations fonctionnelles · différence moyenne standardisée de −0,41 (IC à 95 % de −0,72 à −0,10) · I² = 0 %",
+            "en": "Disability · standardised mean difference −0.41 (95% CI −0.72 to −0.10) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "39e56218a192eeea",
+          "relation": "cc657a5b-992d-472a-b0c4-d6a6bce6761e",
+          "revision": "afa07fb8-3069-4756-a59a-3c50f27406fc",
+          "source": "c3ad4254-379a-40ed-bc52-c6e4db5b0e5c",
+          "sourceRevision": "b119a9ff-3963-49fa-b74d-2e38dae7f750",
+          "pmid": "31072005",
+          "pmcid": "PMC6571780",
+          "block": "jcm-08-00628-t003",
+          "position": 6,
+          "column": null,
+          "document": "4d9537c4580014dccd14ecf9daae8fd6265bbba9827ae9aa359e2b491ff89c27",
+          "excerpt": "42c1acee6ac11002ffd5f925eeff173825608b56f56758f6edf3b0f6d45a0229",
+          "direction": "neutral",
+          "author": "Zou",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6",
+            "en": "Table 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou passifs selon les essais",
+            "en": "Active or passive controls depending on trial"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in the review"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,75 (IC à 95 % de −1,05 à −0,46) · I² = 0 %",
+            "en": "Pain · standardised mean difference −0.75 (95% CI −1.05 to −0.46) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "mbr-work-conditioning",
+      "entity": "96e549bf-508c-4db3-bd00-d3a8282e9d74",
+      "question": {
+        "fr": "Réadaptation orientée vers le travail — quel effet sur la douleur lombaire chronique à court terme ?",
+        "en": "Work conditioning rehabilitation — what is the short-term effect on chronic low back pain?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Aucun avantage net ne ressort dans ces comparaisons du réseau.",
+        "en": "Both intervals include zero. Neither network comparison shows a clear advantage."
+      },
+      "limits": {
+        "fr": "Les valeurs positives favorisent la réadaptation multidisciplinaire. Les études sont hétérogènes et cet effet ne peut être attribué à une seule composante.",
+        "en": "Positive estimates favour multidisciplinary rehabilitation. Trials are heterogeneous and the effect cannot be assigned to one component."
+      },
+      "alerts": [
+        {
+          "fr": "Les valeurs positives favorisent la réadaptation multidisciplinaire. Les études sont hétérogènes et cet effet ne peut être attribué à une seule composante.",
+          "en": "Positive estimates favour multidisciplinary rehabilitation. Trials are heterogeneous and the effect cannot be assigned to one component."
+        }
+      ],
+      "results": [
+        {
+          "claim": "172cd86abd609919",
+          "relation": "92250b01-4ba4-41d5-a5a2-232a105de854",
+          "revision": "104bc4a4-b60d-4943-acc9-75597094b405",
+          "source": "3b5c1d4e-0244-44c2-85ff-f7e587af7122",
+          "sourceRevision": "2627663f-bb82-4691-a2d5-ad54cbe1b627",
+          "pmid": "38068539",
+          "pmcid": "PMC10707228",
+          "block": "jcm-12-07489-t002",
+          "position": 4,
+          "column": 2,
+          "document": "bab23cc77e32d78dffa7ee9ba70fd4ab5b036c6e56952f6c89905d28d678ed27",
+          "excerpt": "d6798170e3888bec03d04d30b92fdfdac29a8bb56a14ab814f12218193aa9edf",
+          "direction": "neutral",
+          "author": "Jurak",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 4 · colonne 2",
+            "en": "Table 2 · row 4 · column 2"
+          },
+          "comparator": {
+            "fr": "Soins usuels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in review"
+          },
+          "finding": {
+            "fr": "Douleur sur 100 · différence moyenne de 7,84 (IC à 95 % de −1,99 à 17,68) · I² non rapporté pour cette estimation",
+            "en": "Pain on a 100-point scale · mean difference 7.84 (95% CI −1.99 to 17.68) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "172cd86abd609919",
+          "relation": "e01e5f47-740e-4cb9-8c69-50ec26f365ba",
+          "revision": "678ef200-8acf-451b-97bf-20996fd8688b",
+          "source": "3b5c1d4e-0244-44c2-85ff-f7e587af7122",
+          "sourceRevision": "2627663f-bb82-4691-a2d5-ad54cbe1b627",
+          "pmid": "38068539",
+          "pmcid": "PMC10707228",
+          "block": "jcm-12-07489-t002",
+          "position": 4,
+          "column": 3,
+          "document": "bab23cc77e32d78dffa7ee9ba70fd4ab5b036c6e56952f6c89905d28d678ed27",
+          "excerpt": "d6798170e3888bec03d04d30b92fdfdac29a8bb56a14ab814f12218193aa9edf",
+          "direction": "neutral",
+          "author": "Jurak",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 4 · colonne 3",
+            "en": "Table 2 · row 4 · column 3"
+          },
+          "comparator": {
+            "fr": "Exercices thérapeutiques",
+            "en": "Exercise therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in review"
+          },
+          "finding": {
+            "fr": "Douleur sur 100 · différence moyenne de 0,27 (IC à 95 % de −9,19 à 9,73) · I² non rapporté pour cette estimation",
+            "en": "Pain on a 100-point scale · mean difference 0.27 (95% CI −9.19 to 9.73) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "mbr-behavioral",
+      "entity": "987dbaa8-e0d8-450b-b497-1582fee39079",
+      "question": {
+        "fr": "Réadaptation comportementale — quel effet sur la douleur lombaire chronique à court terme ?",
+        "en": "Behavioural rehabilitation — what is the short-term effect on chronic low back pain?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère un soulagement supérieur aux soins usuels. Face aux exercices, la différence reste incertaine.",
+        "en": "The network suggests greater relief than usual care. The difference versus exercise remains uncertain."
+      },
+      "limits": {
+        "fr": "Les valeurs positives favorisent la réadaptation multidisciplinaire. Les études sont hétérogènes et cet effet ne peut être attribué à une seule composante.",
+        "en": "Positive estimates favour multidisciplinary rehabilitation. Trials are heterogeneous and the effect cannot be assigned to one component."
+      },
+      "alerts": [
+        {
+          "fr": "Les valeurs positives favorisent la réadaptation multidisciplinaire. Les études sont hétérogènes et cet effet ne peut être attribué à une seule composante.",
+          "en": "Positive estimates favour multidisciplinary rehabilitation. Trials are heterogeneous and the effect cannot be assigned to one component."
+        }
+      ],
+      "results": [
+        {
+          "claim": "25839fd4871a80eb",
+          "relation": "4e08feda-6873-4372-9a08-ceac3e57ca2a",
+          "revision": "f9cf111f-8394-4c45-94ea-9d5fce51afb0",
+          "source": "3b5c1d4e-0244-44c2-85ff-f7e587af7122",
+          "sourceRevision": "2627663f-bb82-4691-a2d5-ad54cbe1b627",
+          "pmid": "38068539",
+          "pmcid": "PMC10707228",
+          "block": "jcm-12-07489-t002",
+          "position": 5,
+          "column": 2,
+          "document": "bab23cc77e32d78dffa7ee9ba70fd4ab5b036c6e56952f6c89905d28d678ed27",
+          "excerpt": "28dab11cfb22ad5208d53316dc2a2d8e215fed701532cf699046a68fe48d15f8",
+          "direction": "supports",
+          "author": "Jurak",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 5 · colonne 2",
+            "en": "Table 2 · row 5 · column 2"
+          },
+          "comparator": {
+            "fr": "Soins usuels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in review"
+          },
+          "finding": {
+            "fr": "Douleur sur 100 · différence moyenne de 12,36 (IC à 95 % de 7,52 à 17,20) · I² non rapporté pour cette estimation",
+            "en": "Pain on a 100-point scale · mean difference 12.36 (95% CI 7.52 to 17.20) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "25839fd4871a80eb",
+          "relation": "113ca629-9037-4922-9aca-8bde3388b912",
+          "revision": "2bdf04fe-7ca0-4e62-ba9d-ff89a970ca3b",
+          "source": "3b5c1d4e-0244-44c2-85ff-f7e587af7122",
+          "sourceRevision": "2627663f-bb82-4691-a2d5-ad54cbe1b627",
+          "pmid": "38068539",
+          "pmcid": "PMC10707228",
+          "block": "jcm-12-07489-t002",
+          "position": 5,
+          "column": 3,
+          "document": "bab23cc77e32d78dffa7ee9ba70fd4ab5b036c6e56952f6c89905d28d678ed27",
+          "excerpt": "28dab11cfb22ad5208d53316dc2a2d8e215fed701532cf699046a68fe48d15f8",
+          "direction": "neutral",
+          "author": "Jurak",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 5 · colonne 3",
+            "en": "Table 2 · row 5 · column 3"
+          },
+          "comparator": {
+            "fr": "Exercices thérapeutiques",
+            "en": "Exercise therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in review"
+          },
+          "finding": {
+            "fr": "Douleur sur 100 · différence moyenne de 4,79 (IC à 95 % de −0,36 à 9,93) · I² non rapporté pour cette estimation",
+            "en": "Pain on a 100-point scale · mean difference 4.79 (95% CI −0.36 to 9.93) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "mbr-education",
+      "entity": "0bcdfcbf-9482-49b2-b35f-acf647d41b47",
+      "question": {
+        "fr": "Réadaptation éducative — quel effet sur la douleur lombaire chronique à court terme ?",
+        "en": "Educational rehabilitation — what is the short-term effect on chronic low back pain?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère un soulagement supérieur aux soins usuels et aux exercices en fin de programme.",
+        "en": "The network suggests greater relief than usual care and exercise at programme end."
+      },
+      "limits": {
+        "fr": "Les valeurs positives favorisent la réadaptation multidisciplinaire. Les études sont hétérogènes et cet effet ne peut être attribué à une seule composante.",
+        "en": "Positive estimates favour multidisciplinary rehabilitation. Trials are heterogeneous and the effect cannot be assigned to one component."
+      },
+      "alerts": [
+        {
+          "fr": "Les valeurs positives favorisent la réadaptation multidisciplinaire. Les études sont hétérogènes et cet effet ne peut être attribué à une seule composante.",
+          "en": "Positive estimates favour multidisciplinary rehabilitation. Trials are heterogeneous and the effect cannot be assigned to one component."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8bcfcf1a921ad188",
+          "relation": "baf5833f-ded6-45ac-bc64-1916c5f9d5e3",
+          "revision": "6c1d4869-b6d1-4178-82f4-fe009f7cb763",
+          "source": "3b5c1d4e-0244-44c2-85ff-f7e587af7122",
+          "sourceRevision": "2627663f-bb82-4691-a2d5-ad54cbe1b627",
+          "pmid": "38068539",
+          "pmcid": "PMC10707228",
+          "block": "jcm-12-07489-t002",
+          "position": 6,
+          "column": 2,
+          "document": "bab23cc77e32d78dffa7ee9ba70fd4ab5b036c6e56952f6c89905d28d678ed27",
+          "excerpt": "64e4c2e046f26b6bc9fde8db4f6da00248a3798191411a8073c8844cd3013a1c",
+          "direction": "supports",
+          "author": "Jurak",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 2",
+            "en": "Table 2 · row 6 · column 2"
+          },
+          "comparator": {
+            "fr": "Soins usuels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in review"
+          },
+          "finding": {
+            "fr": "Douleur sur 100 · différence moyenne de 13,49 (IC à 95 % de 8,42 à 18,55) · I² non rapporté pour cette estimation",
+            "en": "Pain on a 100-point scale · mean difference 13.49 (95% CI 8.42 to 18.55) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8bcfcf1a921ad188",
+          "relation": "3266d500-bea9-44b5-a377-842802274478",
+          "revision": "f01abf0f-e3a7-4ff0-bb35-98eda6d6e9c6",
+          "source": "3b5c1d4e-0244-44c2-85ff-f7e587af7122",
+          "sourceRevision": "2627663f-bb82-4691-a2d5-ad54cbe1b627",
+          "pmid": "38068539",
+          "pmcid": "PMC10707228",
+          "block": "jcm-12-07489-t002",
+          "position": 6,
+          "column": 3,
+          "document": "bab23cc77e32d78dffa7ee9ba70fd4ab5b036c6e56952f6c89905d28d678ed27",
+          "excerpt": "64e4c2e046f26b6bc9fde8db4f6da00248a3798191411a8073c8844cd3013a1c",
+          "direction": "supports",
+          "author": "Jurak",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 3",
+            "en": "Table 2 · row 6 · column 3"
+          },
+          "comparator": {
+            "fr": "Exercices thérapeutiques",
+            "en": "Exercise therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, 1 à 24 semaines dans la revue",
+            "en": "Programme end, 1 to 24 weeks in review"
+          },
+          "finding": {
+            "fr": "Douleur sur 100 · différence moyenne de 5,91 (IC à 95 % de 1,67 à 10,16) · I² non rapporté pour cette estimation",
+            "en": "Pain on a 100-point scale · mean difference 5.91 (95% CI 1.67 to 10.16) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

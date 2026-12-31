@@ -1,0 +1,79 @@
+{
+  "checkedOn": "2026-12-28",
+  "reader": "pypdf 6.5.0",
+  "pdfSha256": "ba8b6ba65f6fd244dc330840afe5633bbd9f6f28e652c937c93039bf568ca948",
+  "pdfUrl": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf",
+  "source": {
+    "source_id": "3fdb6ec1-6e6e-417c-8579-7653a5743e52",
+    "source_revision_id": null,
+    "issuer": "HAS",
+    "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+    "edition": 2025,
+    "scope": "Adultes. Les 114 recommandations reposent sur un accord professionnel (AE, p. 5).",
+    "grade": "AE",
+    "basis": "document",
+    "recorded": "2026-12-21T00:44:09.522979Z"
+  },
+  "passages": [
+    {
+      "relation_id": "907276d5-7995-4060-9ba3-cb0e103d5309",
+      "relation_revision_id": "3f80c4f1-0536-4781-aee9-bf6c0bac4143",
+      "digest": "56f0b50fe542096a969d62ee3f89d9246ac788a803e6516e9eb69299d9595770",
+      "span_sha256": "10feac9b4e49f04175c420d40df79f6c666f39b07dc34ce021d67808f9f48e92",
+      "locator": "R.5",
+      "page": 8,
+      "start": 2031,
+      "end": 2316
+    },
+    {
+      "relation_id": "5890aa2f-e88e-4e56-a07f-d9db2c40c716",
+      "relation_revision_id": "87644305-f56d-4d64-9eb7-b97553f519a5",
+      "digest": "dfd64925169e0f829cfba4a1a579fb5926c91476cdb98babcfc360daf34b699f",
+      "span_sha256": "6159654ad91829b429fdb064c358594c455a91590405002bf1221c5958163094",
+      "locator": "R.6",
+      "page": 9,
+      "start": 96,
+      "end": 297
+    },
+    {
+      "relation_id": "519a47ac-38f3-44bc-8d9d-cf1c5554ce02",
+      "relation_revision_id": "3b8693d0-45ea-4a42-96de-61c912edda88",
+      "digest": "9f094a5aaf177a1b1e2a05322020642378b699823fbeeb97767f27fc8b851133",
+      "span_sha256": "8f57f3fd1c18cc9edb30ddf7a989c597a6ba2ae9eee833db0757772418c3265c",
+      "locator": "R.11",
+      "page": 10,
+      "start": 599,
+      "end": 1371
+    },
+    {
+      "relation_id": "72824d1e-54ab-46d0-9b75-c8cde3d49352",
+      "relation_revision_id": "cf9eec2d-0b64-400b-a803-9a6cde4af8da",
+      "digest": "98b4b6a8584fbdac531d4a3e434906785d1a94e9e84c120630536889eb68c8b3",
+      "span_sha256": "71423eb8ede3d0338ac2df3b0eb42379025e7d91613a54a3cbf220018a954e14",
+      "locator": "R.28",
+      "page": 14,
+      "start": 1862,
+      "end": 2575
+    },
+    {
+      "relation_id": "f009468f-49a5-4431-ac99-341e96726769",
+      "relation_revision_id": "92b531ad-9030-41ce-9ae5-36023f86e178",
+      "digest": "71bfcc9d9d8a7ce589729339ed81f28734e655dbc95ba6c37320375948dd87bd",
+      "span_sha256": "bb77c62ccf5c9b7c22e125c697a232a57e581528d303eb29191639d895e61c2a",
+      "locator": "R.103",
+      "page": 30,
+      "start": 559,
+      "end": 950
+    },
+    {
+      "relation_id": "e3786f1c-0f03-430a-98b5-5f445f0a1525",
+      "relation_revision_id": "e5767849-4975-4413-abf6-491c1308789e",
+      "digest": "e6f7724b01c00319f13180e46f2d770223213f63d703aad1537c29c1089ce53c",
+      "span_sha256": "475195c1aca017d4dfd8e4effd3b780505656278f8432c0b16d8dbce7850822d",
+      "locator": "R.104",
+      "page": 30,
+      "start": 951,
+      "end": 1209
+    }
+  ]
+}

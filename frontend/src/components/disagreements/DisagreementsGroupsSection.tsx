@@ -164,8 +164,8 @@ export function DisagreementsGroupsSection({
         {groups.map((group, index) => (
           <Accordion key={index} defaultExpanded={index === 0}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 2, width: "100%" }}>
-                <Typography variant="h6" sx={{ flexGrow: 1 }}>
+              <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: { xs: 1, sm: 2 }, width: "100%" }}>
+                <Typography variant="h6" sx={{ flexGrow: 1, overflowWrap: "anywhere" }}>
                   {group.kind}
                 </Typography>
                 <Chip
