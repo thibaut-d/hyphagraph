@@ -65,7 +65,7 @@ async def register_user(
         user = await user_service.create(payload)
         if settings.EMAIL_VERIFICATION_REQUIRED:
             token = await user_service.create_verification_token(user.id)
-            await send_verification_email(user.email, token)
+            await send_verification_email(user.email, token, payload.language)
 
         await log_registration(
             db=db,
@@ -263,7 +263,7 @@ async def resend_verification(
 
     token = await user_service.create_verification_token(user.id)
     if settings.EMAIL_ENABLED:
-        await send_verification_email(user.email, token)
+        await send_verification_email(user.email, token, payload.language)
     return None
 
 
@@ -275,7 +275,7 @@ async def request_reset(
 ) -> None:
     token = await user_service.request_password_reset(payload.email)
     if token and settings.EMAIL_ENABLED:
-        await send_password_reset_email(payload.email, token)
+        await send_password_reset_email(payload.email, token, payload.language)
     return None
 
 

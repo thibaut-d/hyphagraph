@@ -107,151 +107,113 @@ async def send_email(
         return False
 
 
-async def send_verification_email(to_email: str, verification_token: str) -> bool:
-    """
-    Send email verification link to user.
+# {site} is the public name of the instance, {hours} the lifetime of the link.
+_VERIFICATION_TEXTS = {
+    "en": {
+        "subject": "Verify your {site} account",
+        "title": "Welcome to {site}!",
+        "intro": "Thank you for registering. Please verify your email address to complete your registration.",
+        "action": "Verify email address",
+        "fallback": "If the button doesn't work, copy and paste this link into your browser:",
+        "expiry": "This link expires in {hours} hours.",
+        "ignore": "If you didn't create an account with {site}, you can safely ignore this email.",
+    },
+    "fr": {
+        "subject": "Confirmez votre adresse e-mail pour {site}",
+        "title": "Bienvenue sur {site}",
+        "intro": "Merci pour votre inscription. Confirmez votre adresse e-mail pour la terminer.",
+        "action": "Confirmer mon adresse",
+        "fallback": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur\u00a0:",
+        "expiry": "Ce lien expire dans {hours} heures.",
+        "ignore": "Si vous n’avez pas créé de compte sur {site}, ignorez cet e-mail.",
+    },
+}
 
-    Args:
-        to_email: Recipient email address
-        verification_token: Verification token
+_PASSWORD_RESET_TEXTS = {
+    "en": {
+        "subject": "Reset your {site} password",
+        "title": "Reset your password",
+        "intro": "We received a request to reset your {site} password.",
+        "action": "Reset password",
+        "fallback": "If the button doesn't work, copy and paste this link into your browser:",
+        "expiry": "This link expires in 1 hour.",
+        "ignore": "If you didn't request this, you can safely ignore this email. Your password will remain unchanged.",
+    },
+    "fr": {
+        "subject": "Réinitialisez votre mot de passe {site}",
+        "title": "Réinitialisez votre mot de passe",
+        "intro": "Nous avons reçu une demande de réinitialisation de votre mot de passe {site}.",
+        "action": "Choisir un nouveau mot de passe",
+        "fallback": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur\u00a0:",
+        "expiry": "Ce lien expire dans 1 heure.",
+        "ignore": "Si vous n’avez pas fait cette demande, ignorez cet e-mail. Votre mot de passe reste inchangé.",
+    },
+}
 
-    Returns:
-        True if email sent successfully, False otherwise
-    """
-    verification_url = f"{settings.FRONTEND_URL}/verify-email?token={verification_token}"
 
-    subject = f"Verify your {settings.EMAIL_FROM_NAME} account"
+async def _send_account_email(
+    to_email: str, texts: dict[str, dict[str, str]], language: str, url: str, button_color: str
+) -> bool:
+    """Send an email with a single action link, written in the given language."""
+    values = {
+        "site": settings.EMAIL_FROM_NAME,
+        "hours": settings.EMAIL_VERIFICATION_TOKEN_EXPIRE_HOURS,
+    }
+    text = {key: value.format(**values) for key, value in texts[language].items()}
 
-    html_content = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Verify Your Email</title>
-    </head>
-    <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <div style="background-color: #f4f4f4; padding: 20px; border-radius: 5px;">
-            <h1 style="color: #2c3e50; margin-top: 0;">Welcome to {settings.EMAIL_FROM_NAME}!</h1>
+    html_content = f"""<!DOCTYPE html>
+<html lang="{language}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{text["title"]}</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background-color: #f4f4f4; padding: 20px; border-radius: 5px;">
+        <h1 style="color: #2c3e50; margin-top: 0;">{text["title"]}</h1>
 
-            <p>Thank you for registering. Please verify your email address to complete your registration.</p>
+        <p>{text["intro"]}</p>
 
-            <div style="text-align: center; margin: 30px 0;">
-                <a href="{verification_url}"
-                   style="background-color: #3498db; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
-                    Verify Email Address
-                </a>
-            </div>
-
-            <p style="color: #666; font-size: 14px;">
-                If the button above doesn't work, copy and paste this link into your browser:
-            </p>
-            <p style="background-color: #fff; padding: 10px; border-radius: 3px; word-break: break-all; font-size: 12px;">
-                {verification_url}
-            </p>
-
-            <p style="color: #666; font-size: 14px; margin-top: 30px;">
-                This verification link will expire in {settings.EMAIL_VERIFICATION_TOKEN_EXPIRE_HOURS} hours.
-            </p>
-
-            <p style="color: #999; font-size: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
-                If you didn't create an account with {settings.EMAIL_FROM_NAME}, you can safely ignore this email.
-            </p>
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{url}"
+               style="background-color: {button_color}; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
+                {text["action"]}
+            </a>
         </div>
-    </body>
-    </html>
-    """
 
-    text_content = f"""
-    Welcome to {settings.EMAIL_FROM_NAME}!
+        <p style="color: #666; font-size: 14px;">{text["fallback"]}</p>
+        <p style="background-color: #fff; padding: 10px; border-radius: 3px; word-break: break-all; font-size: 12px;">
+            {url}
+        </p>
 
-    Thank you for registering. Please verify your email address to complete your registration.
+        <p style="color: #666; font-size: 14px; margin-top: 30px;">{text["expiry"]}</p>
 
-    Click the following link to verify your email:
-    {verification_url}
-
-    This verification link will expire in {settings.EMAIL_VERIFICATION_TOKEN_EXPIRE_HOURS} hours.
-
-    If you didn't create an account with {settings.EMAIL_FROM_NAME}, you can safely ignore this email.
-    """
+        <p style="color: #999; font-size: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+            {text["ignore"]}
+        </p>
+    </div>
+</body>
+</html>
+"""
+    text_content = "\n\n".join(
+        [text["title"], text["intro"], f"{text['action']}\n{url}", text["expiry"], text["ignore"]]
+    )
 
     return await send_email(
         to_email=to_email,
-        subject=subject,
+        subject=text["subject"],
         html_content=html_content,
         text_content=text_content,
     )
 
 
-async def send_password_reset_email(to_email: str, reset_token: str) -> bool:
-    """
-    Send password reset link to user.
+async def send_verification_email(to_email: str, verification_token: str, language: str) -> bool:
+    """Send the email verification link. Returns True if the email was sent."""
+    url = f"{settings.FRONTEND_URL}/verify-email?token={verification_token}"
+    return await _send_account_email(to_email, _VERIFICATION_TEXTS, language, url, "#3498db")
 
-    Args:
-        to_email: Recipient email address
-        reset_token: Password reset token
 
-    Returns:
-        True if email sent successfully, False otherwise
-    """
-    reset_url = f"{settings.FRONTEND_URL}/reset-password?token={reset_token}"
-
-    subject = f"Reset your {settings.EMAIL_FROM_NAME} password"
-
-    html_content = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Reset Your Password</title>
-    </head>
-    <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <div style="background-color: #f4f4f4; padding: 20px; border-radius: 5px;">
-            <h1 style="color: #2c3e50; margin-top: 0;">Password Reset Request</h1>
-
-            <p>We received a request to reset your password. Click the button below to create a new password:</p>
-
-            <div style="text-align: center; margin: 30px 0;">
-                <a href="{reset_url}"
-                   style="background-color: #e74c3c; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
-                    Reset Password
-                </a>
-            </div>
-
-            <p style="color: #666; font-size: 14px;">
-                If the button above doesn't work, copy and paste this link into your browser:
-            </p>
-            <p style="background-color: #fff; padding: 10px; border-radius: 3px; word-break: break-all; font-size: 12px;">
-                {reset_url}
-            </p>
-
-            <p style="color: #666; font-size: 14px; margin-top: 30px;">
-                This password reset link will expire in 1 hour.
-            </p>
-
-            <p style="color: #999; font-size: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
-                If you didn't request a password reset, you can safely ignore this email. Your password will remain unchanged.
-            </p>
-        </div>
-    </body>
-    </html>
-    """
-
-    text_content = f"""
-    Password Reset Request
-
-    We received a request to reset your password. Click the following link to create a new password:
-    {reset_url}
-
-    This password reset link will expire in 1 hour.
-
-    If you didn't request a password reset, you can safely ignore this email. Your password will remain unchanged.
-    """
-
-    return await send_email(
-        to_email=to_email,
-        subject=subject,
-        html_content=html_content,
-        text_content=text_content,
-    )
+async def send_password_reset_email(to_email: str, reset_token: str, language: str) -> bool:
+    """Send the password reset link. Returns True if the email was sent."""
+    url = f"{settings.FRONTEND_URL}/reset-password?token={reset_token}"
+    return await _send_account_email(to_email, _PASSWORD_RESET_TEXTS, language, url, "#e74c3c")

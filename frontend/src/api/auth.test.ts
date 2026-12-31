@@ -9,6 +9,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import * as authApi from './auth';
+import i18n from '../i18n';
 
 // Mock the apiFetch function
 vi.mock('./client', () => ({
@@ -87,7 +88,7 @@ describe('Auth API Client', () => {
 
       expect(apiFetch).toHaveBeenCalledWith('/auth/register', {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, language: 'en' }),
       });
 
       expect(result).toEqual(mockResponse);
@@ -198,7 +199,23 @@ describe('Auth API Client', () => {
 
       expect(apiFetch).toHaveBeenCalledWith('/auth/request-password-reset', {
         method: 'POST',
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, language: 'en' }),
+      });
+    });
+
+    it('should ask for the email in the language used on the site', async () => {
+      vi.mocked(apiFetch).mockResolvedValue(undefined);
+      await i18n.changeLanguage('fr');
+
+      try {
+        await authApi.requestPasswordReset('test@example.com');
+      } finally {
+        await i18n.changeLanguage('en');
+      }
+
+      expect(apiFetch).toHaveBeenCalledWith('/auth/request-password-reset', {
+        method: 'POST',
+        body: JSON.stringify({ email: 'test@example.com', language: 'fr' }),
       });
     });
 
@@ -291,7 +308,7 @@ describe('Auth API Client', () => {
 
       expect(apiFetch).toHaveBeenCalledWith('/auth/resend-verification', {
         method: 'POST',
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, language: 'en' }),
       });
     });
 

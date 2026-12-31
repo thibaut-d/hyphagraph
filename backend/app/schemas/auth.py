@@ -3,8 +3,11 @@ Authentication schemas for request/response validation.
 """
 from uuid import UUID
 from datetime import datetime
+from typing import Literal
 from pydantic import EmailStr, Field, model_validator
 from app.schemas.base import Schema
+
+EmailLanguage = Literal["en", "fr"]
 
 
 class UserRegister(Schema):
@@ -12,6 +15,7 @@ class UserRegister(Schema):
     email: EmailStr
     password: str = Field(min_length=8, description="Password must be at least 8 characters")
     password_confirmation: str = Field(min_length=8, description="Must match password")
+    language: EmailLanguage = Field(default="en", description="Language of the email sent")
 
     @model_validator(mode="after")
     def passwords_match(self) -> "UserRegister":
@@ -90,11 +94,13 @@ class VerifyEmail(Schema):
 class ResendVerificationEmail(Schema):
     """Schema for resending verification email."""
     email: EmailStr = Field(description="Email address to resend verification to")
+    language: EmailLanguage = Field(default="en", description="Language of the email sent")
 
 
 class RequestPasswordReset(Schema):
     """Schema for requesting password reset."""
     email: EmailStr = Field(description="Email address to send password reset link")
+    language: EmailLanguage = Field(default="en", description="Language of the email sent")
 
 
 class ResetPassword(Schema):

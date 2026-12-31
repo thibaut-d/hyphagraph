@@ -1,3 +1,4 @@
+import i18n from "../i18n";
 import { apiFetch } from "./client";
 import { buildFormUrlEncoded } from "./queryString";
 import type { UserRead } from "../types/auth";
@@ -18,6 +19,11 @@ export type TokenResponse = {
   token_type: string;
 };
 
+/** Language of the emails the server sends: the one the reader uses on the site. */
+function emailLanguage(): "en" | "fr" {
+  return i18n.language.startsWith("fr") ? "fr" : "en";
+}
+
 export function login(payload: LoginPayload): Promise<TokenResponse> {
   const body = buildFormUrlEncoded({
     username: payload.username,
@@ -36,7 +42,7 @@ export function login(payload: LoginPayload): Promise<TokenResponse> {
 export function register(payload: RegisterPayload): Promise<UserRead> {
   return apiFetch<UserRead>("/auth/register", {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...payload, language: emailLanguage() }),
   });
 }
 
@@ -61,7 +67,7 @@ export function logout(): Promise<void> {
 export function requestPasswordReset(email: string): Promise<void> {
   return apiFetch("/auth/request-password-reset", {
     method: "POST",
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, language: emailLanguage() }),
   });
 }
 
@@ -82,7 +88,7 @@ export function verifyEmail(token: string): Promise<UserRead> {
 export function resendVerificationEmail(email: string): Promise<void> {
   return apiFetch("/auth/resend-verification", {
     method: "POST",
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, language: emailLanguage() }),
   });
 }
 
