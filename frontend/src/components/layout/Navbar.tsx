@@ -67,12 +67,12 @@ export function Navbar({ user, onOpenMenu, onOpenSearch, pageSearch }: NavbarPro
       crumbs.push({ label: t("journeys.prepare", "Prepare") });
     } else if (home?.has("review")) {
       crumbs.push({ label: t("journeys.review", "Review") });
-    } else if (home?.get("topic")) {
+    } else if (home && ["topic", "area", "goal", "facet", "catalog"].some((key) => home.get(key))) {
       if (home.get("mode") === "physician") {
         crumbs.push({ label: t("journeys.physician", "Physician") });
       } else {
         crumbs.push({ label: t("journeys.research", "Researcher") });
-        if (home.get("work") === "1") crumbs.push({ label: t("workGraph.title", "My graph") });
+        if (home.get("topic") && home.get("work") === "1") crumbs.push({ label: t("workGraph.title", "My graph") });
       }
     } else {
       crumbs.push({ label: t(active.item.labelKey, active.item.labelFallback), to: active.item.path });
