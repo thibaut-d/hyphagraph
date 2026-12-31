@@ -1274,5 +1274,49 @@
         "en": "In the same survey, 46.9% of students considered opioid agonist therapy effective. This perception does not measure treatment effectiveness. The abstract does not cross-tabulate responses to the two questions."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41429020/",
+    "title": "Cannabis-Based Products for Chronic Pain : An Updated Systematic Review.",
+    "year": 2026,
+    "finding_sha256": "45a74ab37bcd9c84821546e7db6358f045017cd2d703e30ab0ed7027d098bfbd",
+    "passage": {
+      "doi": "10.7326/ANNALS-25-03152",
+      "document_sha256": "ccaa35d0cbaf29548341204b13ea036adaa152ed47dae78b07bf8e9d0425fe60",
+      "block": "abstract",
+      "position": 6,
+      "column": null,
+      "locator": "PubMed · Data synthesis · nabilone",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41429020/#abstract",
+      "excerpt": "Among THC-only products, nabilone moderately reduced pain severity but dronabinol did not (pooled differences, -1.59 and -0.23 points, respectively).",
+      "start": 432,
+      "assessment": "scope",
+      "note": {
+        "fr": "La première estimation concerne la nabilone (−1,59 point), la seconde le dronabinol (−0,23 point). Chaque produit est comparé au placebo sur une échelle de douleur de 0 à 10. Les essais durent de 1 à 6 mois. Le résumé ne donne pas les intervalles de confiance.",
+        "en": "The first estimate is for nabilone (−1.59 points), the second for dronabinol (−0.23 points). Each drug is compared with placebo on a 0 to 10 pain scale. Trials lasted 1 to 6 months. The abstract does not report confidence intervals."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41429020/",
+    "title": "Cannabis-Based Products for Chronic Pain : An Updated Systematic Review.",
+    "year": 2026,
+    "finding_sha256": "0454fad154d198ac8bc94721c97a2bdcbd706a5ef591693d3cb37071fd805f4f",
+    "passage": {
+      "doi": "10.7326/ANNALS-25-03152",
+      "document_sha256": "ccaa35d0cbaf29548341204b13ea036adaa152ed47dae78b07bf8e9d0425fe60",
+      "block": "abstract",
+      "position": 6,
+      "column": null,
+      "locator": "PubMed · Data synthesis · dronabinol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41429020/#abstract",
+      "excerpt": "Among THC-only products, nabilone moderately reduced pain severity but dronabinol did not (pooled differences, -1.59 and -0.23 points, respectively).",
+      "start": 432,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le dronabinol correspond au second chiffre (−0,23 point). Le premier concerne la nabilone (−1,59 point). Chaque produit est comparé au placebo sur une échelle de douleur de 0 à 10. Les essais de 1 à 6 mois ne démontrent pas de réduction avec le dronabinol. Le résumé ne donne pas les intervalles de confiance.",
+        "en": "The second estimate is for dronabinol (−0.23 points). The first is for nabilone (−1.59 points). Each drug is compared with placebo on a 0 to 10 pain scale. Trials lasting 1 to 6 months did not establish pain relief with dronabinol. The abstract does not report confidence intervals."
+      }
+    }
   }
 ]
