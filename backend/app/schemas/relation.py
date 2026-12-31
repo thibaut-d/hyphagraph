@@ -22,7 +22,7 @@ class RoleRevisionRead(RoleRevisionWrite):
     id: UUID
     relation_revision_id: UUID
     entity_slug: Optional[str] = None  # Resolved entity slug for display
-    # Current labels for source navigation only. Keep other read payloads unchanged.
+    # Current labels, filled by the relation lists only. Keep other read payloads unchanged.
     display_names: I18nText = Field(default_factory=dict, exclude_if=lambda names: not names)
     disagreement: Optional[float] = None  # Per-role computed disagreement
 
