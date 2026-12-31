@@ -69,6 +69,7 @@ class TestExplainEndpoint:
                 kind="effect",
                 confidence=0.9,
                 direction="supports",
+                evidence_context={"assertion_text": "Aspirin reduced pain versus placebo."},
                 roles=[
                     RoleWrite(role_type="drug", entity_id=str(entity.id)),
                     RoleWrite(role_type="condition", entity_id=str(condition_entity.id)),
@@ -108,6 +109,7 @@ class TestExplainEndpoint:
         assert source_contrib["source_authors"] == ["Smith J."]
         assert source_contrib["source_year"] == 2020
         assert source_contrib["relation_confidence"] == 0.9
+        assert source_contrib["relation_assertion"] == "Aspirin reduced pain versus placebo."
 
         assert slug_response.status_code == 200
         assert slug_response.json()["entity_id"] == str(entity.id)

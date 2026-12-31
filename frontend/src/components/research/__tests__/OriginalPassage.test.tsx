@@ -157,6 +157,26 @@ describe('reading a passage', () => {
       abstractLocation({ ...abstract, frozen: { relation: 'r', source: 'old' } }),
     ).toBeUndefined();
   });
+  it('names an AI-located candidate without quoting it as the source passage', () => {
+    const ref = {
+      line: 9,
+      source_revision_id: 's',
+      relation_revision_id: 'r',
+      pmid: '123',
+      pmcid: 'PMC987',
+      article: null,
+      article_candidate: {
+        kind: 'row', block: 'T1', position: 14, column: null, label: 'League table',
+        preceding_label: null, start: 0, length: 4, excerpt: '1.07 (0.74, 1.55)',
+        excerpt_sha256: 'a', context_sha256: 'a', document_sha256: 'b',
+        status: 'candidate', model: 'GPT', checked_on: '2026-12-27', human_reviewed: false,
+      },
+    };
+    render(<OriginalPassage relation={{ ...relation, passage: null, transcription_ref: ref } as never} />);
+    expect(screen.getByText('abstractMatch.transcriptCandidate')).toBeVisible();
+    expect(screen.queryByText('abstractMatch.transcriptLimit')).toBeNull();
+    expect(screen.queryByText('1.07 (0.74, 1.55)')).toBeNull();
+  });
   it('never promotes an import transcription to a publisher quote', () => {
     const ref = {
       line: 2,
