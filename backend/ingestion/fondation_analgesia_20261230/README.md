@@ -116,10 +116,56 @@ Couverture : les 54 patronymes ont été recomptés contre PubMed (`Nom I[au]`).
 homonymes que la collecte n'avait pas à retenir ; aucune publication d'un membre identifié ne
 manquait. Les errata et avis de correction ne sont retenus nulle part dans la collecte.
 
+## FA-8 · couverture des sources sans relation, 31 décembre 2026
+
+Contrôle croisé du registre et du graphe le 31 décembre 2026 : sur 1 905 sources, 1 483
+portent au moins une relation et 422 n'en portent aucune. 225 de ces dernières ont déjà
+une ligne de lecture dans `deferrals.csv`. Les 197 restantes n'en avaient aucune : elles
+n'étaient jamais passées par un lot d'extraction. Elles ont été reprises.
+
+- 184 sont référencées sans résumé. Les 184 notices ont été redemandées à PubMed : 182
+  n'ont effectivement aucun résumé, ce qui confirme l'import. Les deux autres n'ont pas de
+  résumé des auteurs : 12348806 ne porte qu'un résumé d'indexation PIP écrit par un tiers,
+  43071363 qu'un résumé en langage clair qui annonce le contenu sans énoncer de résultat.
+- 32 de ces 184 ont un identifiant PMC. 28 textes intégraux ont été lus. Dix-sept sont le
+  même éditorial conjoint republié dans plusieurs revues de la douleur, onze sur l'intégrité
+  scientifique et six sur l'inclusion. Les dix autres sont des éditoriaux, des commentaires,
+  deux lettres de réponse de Bouhassira et Attal sur l'algorithme NeuPSIG, une présentation
+  de consortium (ENIGMA-Chronic Pain), une série de trois cas et le résumé des Standards,
+  Options et Recommandations sur la douleur du cancer, dont les recommandations relèvent du
+  registre `pain_guidance` et de son empreinte de passage. Quatre notices n'ont qu'une fiche
+  PMC sans texte libre.
+- 13 ont un résumé : elles viennent de la collection Authier, dont le registre ne journalise
+  pas la lecture source par source. Lecture faite : revues narratives, compte rendu de
+  réunion du CEIP, deux articles de mise au point de méthode analytique, un article de
+  perspective et trois protocoles d'essai (EDONOT, IBSET, RILUZOX-01). Aucun résultat à
+  saisir.
+- Une seule notice rapporte un résultat exploitable, PMID 36526921, lettre de recherche lue
+  en texte intégral sur PMC.
+
+Lot `g61` : 2 relations sur 36526921. L'anesthésie paravertébrale ne diminue ni la douleur
+chronique ni la douleur neuropathique à 20-22 mois d'une chirurgie mammaire carcinologique,
+face à l'anesthésie générale seule ou avec bloc de plan fascial (179 patientes, p = 0,53 et
+p = 0,64). Les deux relations sont neutres, d'après un test à trois groupes, sur une étude
+rétrospective exploratoire que ses auteurs disent non dimensionnée pour cette question.
+
+`deferrals.csv` journalise les sources lues lot par lot ; seule la ligne de 36526921 y est
+ajoutée. Le sort des 196 autres est décrit ici par catégorie, sans ligne par notice.
+
+## Provenance des lots g57 à g61
+
+`created_with_llm` portait « Claude Code (sub-agents, FA-2-g<n>) » sur les 72 relations des
+lots g57 à g61, et `review_notes` la même mention datée du 30 décembre. Ces cinq lots ont été
+rédigés dans la session principale, pas par des sous-agents, et g58 à g61 le 31 décembre. Les
+72 étiquettes ont été corrigées le 31 décembre 2026 en « Claude Code (main session, FA-<n>-g<n>) »,
+avec la date réelle du lot. Aucun énoncé, portée ou polarité n'est touché. Les lots g01 à g56
+gardent leur étiquette, qui est exacte.
+
 ## Limites
 
-- 182 notices retenues n'ont pas de résumé sur PubMed : elles sont référencées sans texte,
-  donc sans relations.
+- 182 notices retenues n'ont pas de résumé sur PubMed, vérifié une seconde fois le
+  31 décembre 2026 : elles sont référencées sans texte. Trente-deux d'entre elles ont une
+  fiche PMC ; une seule, 36526921, portait un résultat.
 - Le recensement s'arrête au 30 décembre 2026. Il n'y a pas de mise à jour automatique.
 - Les pages de la Fondation ne datent pas leurs listes. La composition du conseil
   d'administration et de l'équipe est celle affichée le 30 décembre 2026 ; celle du conseil
