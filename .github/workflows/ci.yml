@@ -26,15 +26,19 @@ jobs:
         run: pip install uv
 
       - name: Install dependencies
-        run: uv sync --frozen
+        run: uv sync --frozen --extra dev
 
       - name: Run tests with coverage
-        run: uv run pytest -q --tb=short --cov=app --cov-report=xml --cov-report=term-missing
+        env:
+          ENV: test
+          DATABASE_URL: sqlite+aiosqlite:///${{ runner.temp }}/hyphagraph-test.db
+          SECRET_KEY: hyphagraph-ci-only-test-signing-key
+        run: uv run --no-sync pytest -q --tb=short --cov=app --cov-report=xml --cov-report=term-missing
 
       - name: Write coverage summary
         run: |
           echo "## Backend Coverage" >> $GITHUB_STEP_SUMMARY
-          uv run coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
+          uv run --no-sync coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
