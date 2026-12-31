@@ -68,6 +68,8 @@ export interface SearchResponse {
   entity_count: number;
   source_count: number;
   relation_count: number;
+  /** Recorded names of the concepts named in the query, also searched. */
+  equivalents: { term: string; names: string[] }[];
 }
 
 export interface SearchSuggestion {

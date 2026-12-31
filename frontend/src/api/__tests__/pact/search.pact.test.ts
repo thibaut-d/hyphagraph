@@ -42,6 +42,7 @@ describe('Search API — consumer contract', () => {
             entity_count: like(1),
             source_count: like(0),
             relation_count: like(0),
+            equivalents: like([]),
           })
         )
       })

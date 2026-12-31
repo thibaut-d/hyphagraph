@@ -2307,6 +2307,7 @@
         "body": {
           "content": {
             "entity_count": 1,
+            "equivalents": [],
             "limit": 20,
             "offset": 0,
             "query": "aspirin",
@@ -2340,6 +2341,14 @@
               ]
             },
             "$.entity_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.equivalents": {
               "combine": "AND",
               "matchers": [
                 {
