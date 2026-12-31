@@ -3690,6 +3690,57 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   questions en rapport avec son volume de preuves, et les trois trous
   ci-dessus ramènent au moins une question.
 
+  **Plan d'action arrêté avec Thibaut le 31 décembre 2026.** Cause racine établie
+  en remontant la chaîne de fabrication : les 442 lectures de pratique sont ancrées
+  sur des recommandations (HAS 456 citations, Assurance Maladie 110, NICE 76,
+  ANSM 40, SFEMC 34, SFETD 17) et 24 seulement portent un lien `studies` vers le
+  graphe. Les 11 thèmes du site reproduisent exactement les 33 documents de
+  `backend/ingestion/pain_guidance/sources.json`. Aucun ne porte sur la douleur
+  neuropathique : c'est pourquoi elle n'a pas de thème, et non un oubli de rédaction.
+  Mais les ancres de niveau recommandation sont déjà dans le graphe, apportées par
+  la collection Analgesia : 34332778 (French guidelines for neuropathic pain, update
+  and commentary, 9 relations), 38641202 (Evidence based recommendations, 12),
+  20402746 (EFNS 2010, 11), 30318260 (latest recommendations, 9), 40252663
+  (Lancet Neurology 2025, Soliman, Moisset et Attal, pharmacothérapie et
+  neuromodulation non invasive), 25034472 et 27866120 (Lefaucheur, rTMS et tDCS,
+  6 chacune), 17718686 (EFNS neurostimulation, 9). Aucune nouvelle ingestion PubMed
+  n'est nécessaire pour les phases 1 et 2.
+
+  - Phase 0, arbitrages. (a) Sortir la douleur neuropathique en thème propre, ou la
+    laisser dans « Douleur chronique et autres situations ». **Non tranché**, la
+    phase 1 est écrite sous le thème existant pour ne pas préjuger du découpage.
+    (b) Ancrer sur des recommandations publiées en revue plutôt que sur des
+    documents HAS. **Accepté**, précédent existant avec European Pain Federation
+    (9 citations) et International Headache Society (7).
+  - Phase 1, douleur neuropathique, environ 35 questions : repérage (DN4, examen
+    sensitif, place de l'ENMG), étiologies (diabète, zona et névralgie
+    post-zostérienne, post-AVC, sclérose en plaques, trijumeau, post-chirurgie,
+    chimio-induite), première ligne (duloxétine, prégabaline, gabapentine,
+    tricycliques), topiques (emplâtre de lidocaïne, capsaïcine), deuxième et
+    troisième ligne, orientation. Absorbe les trois trous à zéro question.
+  - Phase 2, neuromodulation, environ 10 questions, sur Lefaucheur et l'EFNS.
+    La rTMS est aujourd'hui classée sous Fibromyalgie. Conserver 34561393 comme
+    essai négatif du tDCS.
+  - Phase 3, douleur postopératoire, environ 10 questions. Ancres plus fragiles,
+    travaux primaires et non recommandations (37192204, 22560289, 26164589).
+    À reporter si aucun document de parcours chirurgical n'est disponible.
+  - Phase 4, contrôle : rejouer la mesure ci-dessus après chaque phase.
+
+  Vérification par lot : empreinte de révision et date Paris par question, chaque
+  source ouvre sur son passage avec son repère, bilingue FR/EN complet, tests
+  `PracticeGuide`, `PhysicianReading`, `physicianDiscovery` et `WorkbenchHome`,
+  puis recherche publique sur les trois trous.
+  Risques : environ 55 questions cliniques rédigées par IA sur un sujet où l'erreur
+  se paie, devant des auteurs des recommandations citées le 12 janvier ; une
+  relecture humaine reste à décider. La file de déploiement est partagée
+  (CANN-97-B, PERS-09) et ces lots s'y insèrent sans la court-circuiter.
+  Hypothèse non vérifiée : qu'aucun document HAS sur la douleur neuropathique
+  n'existe. Seule son absence de notre registre est constatée.
+
+- [ ] FA-10-P1 · Phase 1 de FA-10, douleur neuropathique. Lot de questions de
+  pratique sous le thème `chronic-pain`, ancré sur les recommandations ci-dessus.
+  En cours.
+
 ## Primary chronic pain guidance · 21 December 2026
 
 Objective. Index adult French HAS and US guidance as traceable statements in
