@@ -25,6 +25,7 @@ import data from './practiceReadings.json';
 import archive from './practiceArchive.json';
 import { practiceRecord } from './practiceRecord';
 import { ReadingResults } from './ReadingResults';
+import { normal, withEquivalents } from './searchEquivalents';
 import styles from './DiscoveryGuide.module.css';
 import css from './PracticeGuide.module.css';
 
@@ -213,14 +214,6 @@ function searchSubject(c: (typeof allQuestions)[number]) {
       : 'lombalgie douleurs du dos bas du dos low back pain';
   return [label(c.area, 'fr'), label(c.area, 'en'), topicTerms[c.area]].join(' ');
 }
-const normal = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-
 // Vocabulary of the question titles and their topic labels, keyed by the normalised
 // spelling and keeping the first accented form for display.
 let vocabulary: Map<string, string> | null = null;
@@ -382,17 +375,7 @@ const reformulations = [
   },
 ];
 
-// Keep the decision visible for searches that mention the clinical situation
-// or a type of exercise. Exact scientific searches still have their own list.
-export function PracticeMatches({
-  term,
-  lang,
-  onChoose,
-}: {
-  term: string;
-  lang: Language;
-  onChoose: () => void;
-}) {
+function matchQuestions(term: string, lang: Language) {
   // Keep the version suffix and single-digit code groups before dropping short words.
   const query = normal(term)
     .replace(/\bpomi 5f\b/g, 'pomi5f')
@@ -753,6 +736,52 @@ export function PracticeMatches({
     scores.set(c.id, exact ? 0 : includes(subject) ? 1 : 2);
     return true;
   });
+  return { query, matches, scores };
+}
+
+// Add the questions found under another name. The typed words keep their own matches.
+function matchWithEquivalents(term: string, lang: Language) {
+  const typed = matchQuestions(term, lang);
+  const other = withEquivalents(term, lang);
+  const renamed = other && matchQuestions(other.query, lang);
+  if (!renamed) return typed && { ...typed, equivalents: [] };
+  const scores = new Map(typed?.scores);
+  const floor = other.used.some(({ kind }) => kind === 'broader') ? 2 : 1;
+  for (const [id, score] of renamed.scores)
+    if (!scores.has(id)) scores.set(id, Math.max(floor, score));
+  return {
+    query: typed?.query ?? normal(term),
+    matches: allQuestions.filter((c) => scores.has(c.id)),
+    scores,
+    equivalents: other.used,
+  };
+}
+
+// Keep the decision visible for searches that mention the clinical situation
+// or a type of exercise. Exact scientific searches still have their own list.
+export function PracticeMatches({
+  term,
+  lang,
+  onChoose,
+}: {
+  term: string;
+  lang: Language;
+  onChoose: () => void;
+}) {
+  const found = matchWithEquivalents(term, lang);
+  if (!found) return null;
+  const { query, matches, scores, equivalents } = found;
+  const names = equivalents.length > 0 && (
+    <p data-search-equivalents="">
+      {equivalents
+        .map(({ typed, search, kind }) =>
+          lang === 'fr'
+            ? `«\u00a0${typed}\u00a0», recherché aussi ${kind === 'broader' ? 'plus largement ' : ''}comme «\u00a0${search}\u00a0»`
+            : `“${typed}”, also searched ${kind === 'broader' ? 'more broadly ' : ''}as “${search}”`,
+        )
+        .join(' · ')}
+    </p>
+  );
   const alternative =
     reformulations.find((entry) => entry.expressions.includes(query))?.[lang] ??
     (matches.length ? null : spellingCorrection(query));
@@ -767,6 +796,7 @@ export function PracticeMatches({
   if (!matches.length) {
     return (
       <div>
+        {names}
         <p role="status">
           {lang === 'fr'
             ? 'Aucune question pratique avec tous ces mots.'
@@ -778,6 +808,7 @@ export function PracticeMatches({
   }
   return (
     <section data-practice-search="">
+      {names}
       {suggestion}
       <ClinicalList
         lang={lang}

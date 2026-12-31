@@ -1,4 +1,4 @@
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import case, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.relation import Relation
@@ -6,13 +6,24 @@ from app.models.relation_revision import RelationRevision
 from app.models.relation_role_revision import RelationRoleRevision
 from app.schemas.search import RelationSearchResult, SearchFilters
 
-from .common import build_snippet, json_text_contains, text_contains
+from .common import (
+    QueryPart,
+    build_snippet,
+    equals,
+    fetch_ranked_page,
+    fold,
+    has_phrase,
+    in_fields,
+    json_text,
+    matches_parts,
+)
 
 
 async def search_relations(
-    db: AsyncSession, filters: SearchFilters
+    db: AsyncSession, filters: SearchFilters, parts: list[QueryPart]
 ) -> tuple[list[RelationSearchResult], int]:
-    query_lower = filters.query.lower()
+    phrase = fold(filters.query)
+    kind, notes = RelationRevision.kind, json_text(RelationRevision.notes)
 
     base_query = (
         select(Relation, RelationRevision)
@@ -20,33 +31,25 @@ async def search_relations(
         .where(RelationRevision.is_current == True)
         .where(RelationRevision.status == "confirmed")
         .where(Relation.is_rejected == False)
-        .where(
-            or_(
-                text_contains(RelationRevision.kind, query_lower),
-                json_text_contains(RelationRevision.notes, query_lower),
-            )
-        )
+        .where(matches_parts(parts, in_fields(kind, notes)))
     )
 
     relevance_score = case(
-        (func.lower(RelationRevision.kind) == query_lower, 1.0),
-        (text_contains(RelationRevision.kind, query_lower), 0.8),
+        (equals(kind, phrase), 1.0),
+        (has_phrase(kind, phrase), 0.8),
+        (has_phrase(notes, phrase), 0.6),
         else_=0.5,
-    ).label("relevance")
-
-    # Count total
-    count_stmt = select(func.count()).select_from(base_query.subquery())
-    count_result = await db.execute(count_stmt)
-    total = count_result.scalar() or 0
-
-    # Paginated rows
-    query_with_score = (
-        base_query.add_columns(relevance_score)
-        .order_by(relevance_score.desc(), Relation.created_at.desc())
-        .limit(filters.limit)
-        .offset(filters.offset)
     )
-    rows = (await db.execute(query_with_score)).all()
+
+    rows, total = await fetch_ranked_page(
+        db,
+        base_query=base_query,
+        row_id=Relation.id,
+        relevance_score=relevance_score,
+        order_by=(relevance_score.desc(), Relation.created_at.desc(), Relation.id),
+        limit=filters.limit,
+        offset=filters.offset,
+    )
 
     if not rows:
         return [], total

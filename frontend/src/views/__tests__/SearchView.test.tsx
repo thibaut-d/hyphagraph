@@ -36,7 +36,7 @@ describe("SearchView", () => {
   it("offers a clinical search with the same terms when the corpus has no result", async () => {
     vi.mocked(searchApi.search).mockResolvedValue({
       query: "pieds qui brûlent", results: [], total: 0, entity_count: 0,
-      source_count: 0, relation_count: 0, limit: 20, offset: 0,
+      source_count: 0, relation_count: 0, limit: 20, offset: 0, equivalents: [],
     });
     render(<MemoryRouter initialEntries={["/search?q=pieds+qui+br%C3%BBlent"]}>
       <SearchView />
@@ -44,6 +44,20 @@ describe("SearchView", () => {
     await waitFor(() => expect(searchApi.search).toHaveBeenCalled());
     expect(await screen.findByRole("link", { name: /Search clinical questions/ }))
       .toHaveAttribute("href", "/?mode=physician&q=pieds+qui+br%C3%BBlent");
+  });
+
+  it("tells the reader which recorded names were also searched", async () => {
+    vi.mocked(searchApi.search).mockResolvedValue({
+      query: "fibromyalgie", results: [], total: 0, entity_count: 0, source_count: 0,
+      relation_count: 0, limit: 20, offset: 0,
+      equivalents: [{ term: "fibromyalgie", names: ["fibromyalgia"] }],
+    });
+    const { container } = render(<MemoryRouter initialEntries={["/search?q=fibromyalgie"]}>
+      <SearchView />
+    </MemoryRouter>);
+    await waitFor(() =>
+      expect(container.querySelector("[data-search-equivalents]")).toHaveTextContent(/also searched/),
+    );
   });
 
   it("renders the parsed backend error message inline", async () => {
@@ -84,6 +98,7 @@ describe("SearchView", () => {
       entity_count: 0,
       source_count: 0,
       relation_count: 1,
+      equivalents: [{ term: "aspirine", names: ["aspirin"] }],
       results: [
         {
           id: "rel-1",

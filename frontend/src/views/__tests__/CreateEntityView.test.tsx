@@ -74,6 +74,7 @@ describe('CreateEntityView', () => {
       entity_count: 0,
       source_count: 0,
       relation_count: 0,
+      equivalents: [],
     });
   });
 
@@ -111,6 +112,7 @@ describe('CreateEntityView', () => {
       entity_count: 1,
       source_count: 0,
       relation_count: 0,
+      equivalents: [],
     });
 
     renderWithProviders();

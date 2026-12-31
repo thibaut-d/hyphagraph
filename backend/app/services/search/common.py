@@ -1,7 +1,10 @@
+import unicodedata
 from collections.abc import Awaitable, Callable, Sequence
+from dataclasses import dataclass
 from typing import Protocol, TypeVar
 
-from sqlalchemy import String, func, select
+from sqlalchemy import String, and_, cast, false, func, or_, select, true
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql import ColumnElement, Select
 
@@ -13,12 +16,104 @@ class SupportsStringValues(Protocol):
     def values(self) -> object: ...
 
 
-def json_text_contains(column: object, query_lower: str) -> ColumnElement[bool]:
-    return func.lower(func.cast(column, String)).contains(query_lower)
+_VARIANTS = {
+    "a": "àáâãäå", "c": "ç", "e": "èéêë", "i": "ìíîï", "n": "ñ", "o": "òóôõö", "u": "ùúûü", "y": "ýÿ",
+}
+_SEPARATOR = r"(?:\W|_)"
 
 
-def text_contains(column: object, query_lower: str) -> ColumnElement[bool]:
-    return func.lower(column).contains(query_lower)
+def fold(text: str) -> str:
+    """Lower-case, unaccented words separated by single spaces."""
+    plain = "".join(
+        char for char in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(char)
+    ).replace("œ", "oe").replace("æ", "ae")
+    return " ".join("".join(char if char.isalnum() else " " for char in plain).split())
+
+
+def _pattern(phrase: str) -> str:
+    """Regular expression finding a folded phrase in text as it was written.
+
+    Folding the columns instead, with translate(), took 20 times longer on the relations.
+    A folded phrase holds only letters, digits and spaces, so nothing needs escaping.
+    """
+    pattern = ""
+    for char in phrase.replace("oe", "œ").replace("ae", "æ"):
+        if char == " ":
+            pattern += f"{_SEPARATOR}+"
+        elif char in "œæ":
+            first, second = ("oe" if char == "œ" else "ae")
+            pattern += f"(?:{char}|[{first}{_VARIANTS[first]}][{second}{_VARIANTS[second]}])"
+        elif char in _VARIANTS:
+            pattern += f"[{char}{_VARIANTS[char]}]"
+        else:
+            pattern += char
+    return pattern
+
+
+def _matches(text: ColumnElement[str], pattern: str) -> ColumnElement[bool]:
+    return func.coalesce(text, "").regexp_match(f"(?i){pattern}")
+
+
+def json_text(column: object) -> ColumnElement[str]:
+    return cast(cast(column, JSONB), String)
+
+
+def equals(text: ColumnElement[str], phrase: str) -> ColumnElement[bool]:
+    return _matches(text, f"^{_SEPARATOR}*{_pattern(phrase)}{_SEPARATOR}*$")
+
+
+def made_only_of(text: ColumnElement[str], words: Sequence[str]) -> ColumnElement[bool]:
+    choices = "|".join(_pattern(word) for word in words)
+    return and_(
+        # Implied by the second test, and ten times faster to rule a row out.
+        _matches(text, f"^{_SEPARATOR}*(?:{choices})"),
+        _matches(text, f"^{_SEPARATOR}*(?:(?:{choices}){_SEPARATOR}*)+$"),
+    )
+
+
+def starts_with(text: ColumnElement[str], phrase: str) -> ColumnElement[bool]:
+    return _matches(text, f"^{_SEPARATOR}*{_pattern(phrase)}")
+
+
+def has_word_start(text: ColumnElement[str], *phrases: str) -> ColumnElement[bool]:
+    choices = "|".join(_pattern(phrase) for phrase in phrases)
+    return _matches(text, f"(?:^|{_SEPARATOR})(?:{choices})")
+
+
+def has_phrase(text: ColumnElement[str], phrase: str) -> ColumnElement[bool]:
+    return _matches(text, _pattern(phrase)) if len(phrase) > 3 else has_word_start(text, phrase)
+
+
+@dataclass(frozen=True)
+class QueryPart:
+    """Consecutive query words, with the other recorded names of the concept they name."""
+
+    words: tuple[str, ...]
+    names: tuple[str, ...] = ()
+
+
+def matches_parts(
+    parts: Sequence[QueryPart],
+    matches: Callable[[Callable[[ColumnElement[str]], ColumnElement[bool]]], ColumnElement[bool]],
+) -> ColumnElement[bool]:
+    """Every part must match, by all its words or by another complete name.
+
+    `matches` applies a text condition to the searchable fields of a row.
+    """
+    if not parts:
+        return false()
+
+    def part_matches(part: QueryPart) -> ColumnElement[bool]:
+        typed = and_(*(matches(lambda text, word=word: has_phrase(text, word)) for word in part.words))
+        if not part.names:
+            return typed
+        return or_(typed, matches(lambda text: has_word_start(text, *part.names)))
+
+    return and_(*(part_matches(part) for part in parts))
+
+
+def in_fields(*fields: ColumnElement[str]):
+    return lambda condition: or_(*(condition(field) for field in fields))
 
 
 def build_snippet(
@@ -38,24 +133,67 @@ def build_snippet(
     return f"{text[:max_length]}..." if len(text) > max_length else text
 
 
+async def fetch_ranked_page(
+    db: AsyncSession,
+    *,
+    base_query: Select[tuple[RowT]],
+    row_id: ColumnElement[object],
+    relevance_score: ColumnElement[float],
+    order_by: Sequence[ColumnElement[object]],
+    limit: int,
+    offset: int,
+) -> tuple[list[RowT], int]:
+    """Rows of one page, each followed by its score, and the number of matches.
+
+    The text conditions read whole tables, so one statement both counts and ranks.
+    """
+    ranked = base_query.with_only_columns(
+        row_id.label("id"),
+        relevance_score.label("score"),
+        func.row_number().over(order_by=order_by).label("position"),
+    ).cte("ranked")
+    total = select(func.count().label("matches")).select_from(ranked).subquery()
+    page = (
+        select(ranked)
+        .where(ranked.c.position > offset, ranked.c.position <= offset + limit)
+        .subquery()
+    )
+    # The outer join keeps the total when the page is beyond the last match.
+    found = (
+        await db.execute(
+            select(total.c.matches, page.c.id, page.c.score)
+            .select_from(total.outerjoin(page, true()))
+            .order_by(page.c.position)
+        )
+    ).all()
+    scores = {found_id: score for _, found_id, score in found if found_id is not None}
+    if not scores:
+        return [], found[0].matches
+    loaded = await db.execute(base_query.add_columns(row_id.label("id")).where(row_id.in_(scores)))
+    by_id = {row.id: row for row in loaded.all()}
+    return [(*by_id[found_id][:-1], score) for found_id, score in scores.items()], found[0].matches
+
+
 async def execute_ranked_query(
     db: AsyncSession,
     *,
     base_query: Select[tuple[RowT]],
+    row_id: ColumnElement[object],
     relevance_score: ColumnElement[float],
     order_by: Sequence[ColumnElement[object]],
     limit: int,
     offset: int,
     map_row: Callable[[RowT], Awaitable[ResultT] | ResultT],
 ) -> tuple[list[ResultT], int]:
-    count_stmt = select(func.count()).select_from(base_query.subquery())
-    count_result = await db.execute(count_stmt)
-    total = count_result.scalar() or 0
-
-    query_with_score = base_query.add_columns(relevance_score).order_by(*order_by)
-    query_with_score = query_with_score.limit(limit).offset(offset)
-
-    rows = (await db.execute(query_with_score)).all()
+    rows, total = await fetch_ranked_page(
+        db,
+        base_query=base_query,
+        row_id=row_id,
+        relevance_score=relevance_score,
+        order_by=order_by,
+        limit=limit,
+        offset=offset,
+    )
 
     results: list[ResultT] = []
     for row in rows:

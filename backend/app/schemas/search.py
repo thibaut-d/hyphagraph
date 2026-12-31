@@ -142,6 +142,14 @@ class RelationSearchResult(SearchResultBase):
 SearchResult = EntitySearchResult | SourceSearchResult | RelationSearchResult
 
 
+class QueryEquivalent(BaseModel):
+    """
+    Words of the query that name a concept, with its other recorded names.
+    """
+    term: str = Field(..., description="Query words, lower-case and without accents")
+    names: List[str] = Field(..., description="Other names searched in sources and relations")
+
+
 class SearchResponse(BaseModel):
     """
     Unified search response containing results of different types.
@@ -156,6 +164,9 @@ class SearchResponse(BaseModel):
     entity_count: int = Field(0, description="Number of entity results")
     source_count: int = Field(0, description="Number of source results")
     relation_count: int = Field(0, description="Number of relation results")
+    equivalents: List[QueryEquivalent] = Field(
+        default_factory=list, description="Recorded names used to extend the query"
+    )
 
 
 class SearchSuggestion(BaseModel):
