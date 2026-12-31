@@ -87,13 +87,13 @@ describe("InferenceBlock", () => {
       screen.getByText(/computed reading of the evidence, not an unquestionable conclusion/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Introduction and method statements are shown but not counted/i)).toBeInTheDocument();
-    expect(screen.getByText(/the score \(from -1 to \+1\) shows whether the findings support/i)).toBeInTheDocument();
+    expect(screen.getByText(/the score does not measure effect size/i)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "aspirin treats migraine" })).toBeInTheDocument();
     expect(screen.getByText("vs placebo")).toBeInTheDocument();
     expect(screen.getByText("More contradicting evidence")).toBeInTheDocument();
     expect(screen.getByText("Mixed or limited signal")).toBeInTheDocument();
     expect(screen.getByText("More supporting evidence")).toBeInTheDocument();
-    expect(screen.getByText("3 supporting · 1 null · 0 contradicting")).toBeInTheDocument();
+    expect(screen.getByText("3 supporting · 1 neutral · 0 contradicting")).toBeInTheDocument();
     expect(screen.getByText("3 source(s)")).toBeInTheDocument();
     expect(screen.getByText("1 context statement(s), not counted")).toBeInTheDocument();
     expect(screen.getByText("83% confidence")).toBeInTheDocument();
@@ -209,6 +209,6 @@ describe("InferenceBlock", () => {
     expect(screen.getByRole("link", { name: "acute low back pain (subtype)" })).toHaveAttribute(
       "href", "/entities/acute-low-back-pain",
     );
-    expect(screen.getByText("0 supporting · 0 null · 1 contradicting")).toBeInTheDocument();
+    expect(screen.getByText("0 supporting · 0 neutral · 1 contradicting")).toBeInTheDocument();
   });
 });
