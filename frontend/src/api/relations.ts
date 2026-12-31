@@ -1,4 +1,5 @@
 import { apiFetch } from "./client";
+import { appendOptionalNumber, appendOptionalParam, buildQueryString, createSearchParams } from "./queryString";
 import type { RelationRead } from "../types/relation";
 import type { JsonObject } from "../types/json";
 
@@ -31,8 +32,24 @@ export function listRelationsBySource(sourceId: string): Promise<RelationRead[]>
   return apiFetch(`/relations/by-source/${sourceId}`);
 }
 
-export function listRelations(limit = 50, offset = 0): Promise<PaginatedResponse<RelationRead>> {
-  return apiFetch(`/relations/?limit=${limit}&offset=${offset}`);
+export interface RelationListFilters {
+  /** Relations naming this entity, in any role. */
+  entityId?: string;
+  kind?: string;
+}
+
+export function listRelations(
+  limit = 50,
+  offset = 0,
+  filters: RelationListFilters = {},
+): Promise<PaginatedResponse<RelationRead>> {
+  const params = createSearchParams((query) => {
+    appendOptionalNumber(query, "limit", limit);
+    appendOptionalNumber(query, "offset", offset);
+    appendOptionalParam(query, "entity_id", filters.entityId);
+    appendOptionalParam(query, "kind", filters.kind);
+  });
+  return apiFetch(`/relations/${buildQueryString(params)}`);
 }
 
 export function getRelation(relationId: string): Promise<RelationRead> {

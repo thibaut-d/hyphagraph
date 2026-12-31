@@ -67,6 +67,19 @@ class TestRelationEndpoints:
         finally:
             app.dependency_overrides.clear()
 
+    async def test_list_relations_filters(self, override_get_db):
+        """Filters are accepted, and a malformed entity id is refused rather than ignored."""
+        app.dependency_overrides[get_db] = override_get_db
+        try:
+            async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+                response = await client.get("/api/relations/", params={"entity_id": str(uuid4()), "kind": "causes"})
+                assert response.status_code == status.HTTP_200_OK
+                assert response.json()["total"] == 0
+                response = await client.get("/api/relations/", params={"entity_id": "pregabalin"})
+                assert response.status_code == 422
+        finally:
+            app.dependency_overrides.clear()
+
     async def test_get_nonexistent_relation(self, override_get_db):
         """Test getting non-existent relation returns 404."""
         app.dependency_overrides[get_db] = override_get_db

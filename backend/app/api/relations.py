@@ -22,9 +22,11 @@ async def create_relation(
 async def list_relations(
     limit: int = Query(50, description="Maximum number of results", ge=1, le=100),
     offset: int = Query(0, description="Number of results to skip", ge=0),
+    entity_id: UUID | None = Query(None, description="Only relations naming this entity, in any role"),
+    kind: str | None = Query(None, description="Only relations of this kind", max_length=100),
     service: RelationService = Depends(get_relation_service),
 ):
-    return await service.list_all(limit=limit, offset=offset)
+    return await service.list_all(limit=limit, offset=offset, entity_id=entity_id, kind=kind)
 
 @router.get("/by-source/{source_id}", response_model=list[RelationRead])
 async def list_relations_by_source(
