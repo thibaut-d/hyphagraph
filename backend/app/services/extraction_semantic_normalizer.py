@@ -14,12 +14,31 @@ import re
 
 from app.llm.schemas import (
     BatchExtractionResponse,
+    ComputedRiskDifference,
     ExtractedEntity,
     ExtractedRelation,
     ExtractedRelationEvidenceContext,
     ExtractedRole,
     get_missing_required_relation_roles,
 )
+from app.utils.arm_counts import METHOD, counts_printed_in, newcombe_risk_difference
+
+# A test, an interval or an author conclusion outranks a calculation from raw counts.
+_REPORTED_TEST_PATTERN = re.compile(
+    r"\bp\s*(?:-?\s*values?)?\s*[<>=≤≥]|\bCIs?\b|\bconfidence intervals?\b|signific"
+    r"|\b(?:odds|risk|hazard|rate) ratios?\b|\brelative risks?\b",
+    re.IGNORECASE,
+)
+# Adding up arms across trials ignores the randomisation inside each trial.
+_POOLED_COUNTS_PATTERN = re.compile(
+    r"\bpool(?:ed|ing)\b|\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:\w+\s+)?(?:trials|studies|RCTs)\b",
+    re.IGNORECASE,
+)
+# Crude counts from these designs are confounded.
+_UNRANDOMIZED_DESIGNS = {
+    "nonrandomized_trial", "cohort_study", "case_control_study", "cross_sectional_study",
+    "case_series", "case_report",
+}
 
 _GROUP_SUFFIX_PATTERN = re.compile(r"\s+(group|groups|arm|arms)\s*$", re.IGNORECASE)
 _PLURAL_GROUP_WRAPPER_PATTERN = re.compile(r"\s+(groups|arms)\s*$", re.IGNORECASE)
@@ -422,6 +441,12 @@ class ExtractionSemanticNormalizer:
             relation_type=normalized_relation_type,
             text_span=relation.text_span,
         )
+        normalized_evidence_context = self._apply_arm_counts(
+            normalized_evidence_context,
+            relation_type=normalized_relation_type,
+            roles=normalized_roles,
+            text_span=relation.text_span,
+        )
 
         return relation.model_copy(
             update={
@@ -649,6 +674,72 @@ class ExtractionSemanticNormalizer:
             return evidence_context
 
         return evidence_context.model_copy(update={"finding_polarity": "neutral"})
+
+    def _apply_arm_counts(
+        self,
+        context: ExtractedRelationEvidenceContext | None,
+        *,
+        relation_type: str,
+        roles: list[ExtractedRole],
+        text_span: str,
+    ) -> ExtractedRelationEvidenceContext | None:
+        """Read a harm finding printed as raw counts only.
+
+        A 95% interval above zero supports the harm. Anything else stays uncertain: the
+        clinical threshold needed to count against a harm is not the software's to choose.
+        """
+        if context is None:
+            return None
+        previous = context.computed_risk_difference
+        computed = self._computed_risk_difference(
+            context, relation_type=relation_type, roles=roles, text_span=text_span
+        )
+        if context.finding_polarity == "uncertain" and computed is not None:
+            polarity = "supports" if computed.ci_low > 0 else "uncertain"
+            return context.model_copy(
+                update={"computed_risk_difference": computed, "finding_polarity": polarity}
+            )
+        if previous is None or (
+            previous == computed and context.finding_polarity == "supports" and computed.ci_low > 0
+        ):
+            return context
+        return context.model_copy(update={"computed_risk_difference": None})
+
+    def _computed_risk_difference(
+        self,
+        context: ExtractedRelationEvidenceContext,
+        *,
+        relation_type: str,
+        roles: list[ExtractedRole],
+        text_span: str,
+    ) -> ComputedRiskDifference | None:
+        counts = context.arm_counts
+        if counts is None or relation_type != "causes" or context.statement_kind != "finding":
+            return None
+        if context.study_design in _UNRANDOMIZED_DESIGNS:
+            return None
+        role_types = [role.role_type for role in roles]
+        # The counts describe one intervention, one harm and one comparator.
+        if (
+            role_types.count("agent") != 1
+            or role_types.count("control_group") != 1
+            or role_types.count("target") + role_types.count("outcome") != 1
+        ):
+            return None
+        source_wording = f"{text_span} {context.statistical_support or ''}"
+        if _REPORTED_TEST_PATTERN.search(source_wording) or _POOLED_COUNTS_PATTERN.search(source_wording):
+            return None
+        values = (counts.agent_events, counts.agent_total, counts.control_events, counts.control_total)
+        if not counts_printed_in(text_span, values):
+            return None
+        difference, low, high = newcombe_risk_difference(*values)
+        return ComputedRiskDifference(
+            method=METHOD,
+            difference=round(difference, 4),
+            ci_low=round(low, 4),
+            ci_high=round(high, 4),
+            reported_polarity="uncertain",
+        )
 
     def _should_drop_ambiguous_other_relation(
         self,

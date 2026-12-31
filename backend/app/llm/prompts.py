@@ -267,6 +267,10 @@ For each relation, provide:
   - assertion_text: faithful source-bounded statement for this relation
   - methodology_text: short methodology/applicability note when explicitly stated
   - statistical_support: exact p-value / CI / RR / effect-size wording when explicitly stated
+  - arm_counts: only for a harm printed as raw counts without a test, an interval or a conclusion:
+    agent_events, agent_total, control_events, control_total as whole numbers printed in text_span.
+    Events are participants with the harm, not episodes. Omit arm_counts when a number is missing
+    or only a percentage is printed, or when the counts add up several studies
 
 RELATION EXTRACTION RULES:
 - Extract only relations that are explicitly stated in the text
@@ -312,7 +316,8 @@ RELATION EXTRACTION RULES:
     ruled out, for example with a prespecified margin. When it reports significantly less of the
     harm than the comparator, use "decreases_risk" instead
   - "uncertain" when only raw counts or percentages are printed, without a test, an interval or
-    an author conclusion. Copy the counts of both arms to statistical_support
+    an author conclusion. Copy the counts of both arms to statistical_support and fill
+    arm_counts; the software calculates the interval
   Do not calculate an interval and do not choose a clinical threshold yourself.
 - Generic safety conclusions such as "safe for use", "well tolerated", or "no safety concerns"
   are NOT valid causes relations unless the same local span names a concrete adverse event, harm,
@@ -680,7 +685,8 @@ Extract:
        ruled out, for example with a prespecified margin. When it reports significantly less of the
        harm than the comparator, use "decreases_risk" instead
      - "uncertain" when only raw counts or percentages are printed, without a test, an interval or
-       an author conclusion. Copy the counts of both arms to statistical_support
+       an author conclusion. Copy the counts of both arms to statistical_support and fill
+       arm_counts; the software calculates the interval
      Do not calculate an interval and do not choose a clinical threshold yourself.
    - Generic safety conclusions such as "safe for use", "well tolerated", or "no safety
      concerns" are NOT valid causes relations unless the same local span names a concrete adverse
@@ -722,6 +728,10 @@ Extract:
      anecdotal → single case report or expert opinion without measured data
      Omit evidence_strength entirely when the source does not state or directly signal the study type.
    - study_design, sample_size, and statistical_support should only be included when the source text states them or directly signals them
+   - arm_counts: only for a harm printed as raw counts without a test, an interval or a conclusion:
+     agent_events, agent_total, control_events, control_total as whole numbers printed in text_span.
+     Events are participants with the harm, not episodes. Omit arm_counts when a number is missing
+     or only a percentage is printed, or when the counts add up several studies
    - do not create vague duration or dosage role entities from labels like "short-term", "long-term", "high dose", or "standard dose"
    - assertion_text should be a faithful, source-bounded paraphrase; do not upgrade certainty, magnitude, or recommendation strength
    - text_span, sample_size_text, and statistical_support should copy or minimally trim the source wording; assertion_text may paraphrase conservatively

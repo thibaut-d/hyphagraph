@@ -128,6 +128,9 @@ def test_relation_and_batch_prompts_share_the_adverse_event_polarity_rule():
             '"contradicts" only when the source itself states that a clinically important increase is ruled out',
             'When it reports significantly less of the harm than the comparator, use "decreases_risk"',
             '"uncertain" when only raw counts or percentages are printed',
+            "fill arm_counts; the software calculates the interval",
+            "agent_events, agent_total, control_events, control_total",
+            "Events are participants with the harm, not episodes",
             "Do not calculate an interval and do not choose a clinical threshold yourself",
         ]:
             assert rule in prompt, f"{label}: {rule}"

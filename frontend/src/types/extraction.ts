@@ -110,6 +110,22 @@ export interface ExtractedRole {
   source_mention?: string | null;
 }
 
+export interface ExtractedArmCounts {
+  agent_events: number;
+  agent_total: number;
+  control_events: number;
+  control_total: number;
+}
+
+/** Computed by the backend from arm_counts, never by the model. */
+export interface ComputedRiskDifference {
+  method: "newcombe_wilson_95";
+  difference: number;
+  ci_low: number;
+  ci_high: number;
+  reported_polarity: FindingPolarity;
+}
+
 export interface ExtractedRelationEvidenceContext {
   statement_kind: StatementKind;
   finding_polarity?: FindingPolarity | null;
@@ -120,6 +136,8 @@ export interface ExtractedRelationEvidenceContext {
   assertion_text?: string | null;
   methodology_text?: string | null;
   statistical_support?: string | null;
+  arm_counts?: ExtractedArmCounts | null;
+  computed_risk_difference?: ComputedRiskDifference | null;
 }
 
 export type RelationScopeValue = string | number | boolean | null;

@@ -3,6 +3,7 @@
  *
  * Displays extracted relations and allows user to select which ones to create.
  */
+import { ComputedRiskDifferenceNote } from "./extraction/ComputedRiskDifferenceNote";
 import React from "react";
 import {
   Box,
@@ -403,6 +404,8 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                         </Typography>
                       </Box>
                     )}
+
+                    <ComputedRiskDifferenceNote evidenceContext={evidenceContext} />
                   </Box>
 
                   {/* Confidence */}

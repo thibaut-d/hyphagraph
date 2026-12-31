@@ -567,6 +567,33 @@ StudyDesign = Literal[
 ]
 
 
+class ExtractedArmCounts(BaseModel):
+    """Participants with the event and participants analysed, copied from the source."""
+
+    agent_events: int = Field(..., ge=0, le=10000000)
+    agent_total: int = Field(..., ge=1, le=10000000)
+    control_events: int = Field(..., ge=0, le=10000000)
+    control_total: int = Field(..., ge=1, le=10000000)
+
+    @model_validator(mode="after")
+    def events_within_totals(self) -> "ExtractedArmCounts":
+        if self.agent_events > self.agent_total or self.control_events > self.control_total:
+            raise ValueError("an arm cannot have more events than participants")
+        return self
+
+
+class ComputedRiskDifference(BaseModel):
+    """Agent risk minus control risk, computed by the software from arm_counts."""
+
+    method: Literal["newcombe_wilson_95"]
+    difference: float
+    ci_low: float
+    ci_high: float
+    reported_polarity: FindingPolarity = Field(
+        ..., description="Polarity read in the source before the calculation"
+    )
+
+
 class ExtractedRelationEvidenceContext(BaseModel):
     """Structured context describing the evidentiary status of an extracted relation."""
 
@@ -594,6 +621,19 @@ class ExtractedRelationEvidenceContext(BaseModel):
     @classmethod
     def normalize_sample_size(cls, value: object) -> object:
         return _normalize_sample_size(_null_like_to_none(value))
+
+    @field_validator("arm_counts", mode="before")
+    @classmethod
+    def drop_unusable_arm_counts(cls, value: object) -> object:
+        """Unusable counts must not lose the relation; they are logged and left out."""
+        value = _null_like_to_none(value)
+        if value is None or isinstance(value, ExtractedArmCounts):
+            return value
+        try:
+            return ExtractedArmCounts.model_validate(value)
+        except ValidationError as exc:
+            logger.warning("Ignoring unusable arm_counts %r: %s", value, exc.errors()[0]["msg"])
+            return None
 
     statement_kind: StatementKind = Field(
         ...,
@@ -645,6 +685,14 @@ class ExtractedRelationEvidenceContext(BaseModel):
         min_length=2,
         max_length=200,
         description="Statistical support snippet when the source provides one, such as p-values or effect sizes",
+    )
+    arm_counts: ExtractedArmCounts | None = Field(
+        None,
+        description="Counts printed for both arms when the source gives no test, interval or conclusion",
+    )
+    computed_risk_difference: ComputedRiskDifference | None = Field(
+        None,
+        description="Set by the software from arm_counts; any value supplied by the model is discarded",
     )
 
 
