@@ -1,8 +1,13 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "../../i18n";
+import { getRelationKey } from "../../utils/extractionRelation";
+import { ALL_RELATION_TYPES } from "../../types/extraction";
 
 import { ExtractedRelationsList } from "../ExtractedRelationsList";
 import type { ExtractedEntity, ExtractedRelation } from "../../types/extraction";
+
+vi.unmock("react-i18next");
 
 const naryRelation: ExtractedRelation = {
   relation_type: "treats",
@@ -72,6 +77,30 @@ const extractedEntities: ExtractedEntity[] = [
 ];
 
 describe("ExtractedRelationsList", () => {
+  beforeEach(async () => { await i18n.changeLanguage("en"); });
+
+  it("uses French labels without translating the evidence or changing selection keys", async () => {
+    await i18n.changeLanguage("fr");
+    const onToggle = vi.fn();
+    const key = getRelationKey(naryRelation);
+    render(<ExtractedRelationsList relations={[naryRelation]} selectedRelations={new Set([key])} onToggle={onToggle} />);
+    for (const label of [
+      "Effet thérapeutique étudié", "Résultat", "Soutient", "Niveau de preuve · fort",
+      "Essai randomisé", "Durée · 12 weeks", "Groupe témoin", "Confiance élevée", "Énoncé principal",
+      "Données et méthode", "Résultats statistiques", "p=0.01", `"${naryRelation.text_span}"`,
+    ]) expect(screen.getByText(label)).toBeVisible();
+    const checkbox = screen.getByRole("checkbox", { name: "Sélectionner la relation 1" });
+    expect(checkbox).toBeChecked();
+    fireEvent.click(checkbox);
+    expect(onToggle).toHaveBeenCalledWith(key);
+  });
+
+  it.each(["fr", "en"])("names every supported relation in %s", (lang) => {
+    for (const kind of ALL_RELATION_TYPES) {
+      expect(i18n.getResource(lang, "translation", "extraction_preview.relation.relationType." + kind)).toBeTruthy();
+    }
+  });
+
   it("renders n-ary relation roles directly instead of reducing the relation to subject and object", () => {
     render(
       <ExtractedRelationsList
@@ -92,14 +121,14 @@ describe("ExtractedRelationsList", () => {
     expect(screen.getByText("adolescents")).toBeInTheDocument();
     expect(screen.getByText("outcome")).toBeInTheDocument();
     expect(screen.getByText("pain intensity")).toBeInTheDocument();
-    expect(screen.getByText("control_group")).toBeInTheDocument();
+    expect(screen.getByText("control group")).toBeInTheDocument();
     expect(screen.getByText("placebo")).toBeInTheDocument();
     expect(screen.getByText("Finding")).toBeInTheDocument();
     expect(screen.getByText("Supports")).toBeInTheDocument();
     expect(screen.getByText("Evidence: strong")).toBeInTheDocument();
     expect(screen.getByText("Randomized trial")).toBeInTheDocument();
     expect(screen.getByText("n=120")).toBeInTheDocument();
-    expect(screen.getByText("Duration: 12 weeks")).toBeInTheDocument();
+    expect(screen.getByText("Duration · 12 weeks")).toBeInTheDocument();
     expect(screen.getByText("Core statement")).toBeInTheDocument();
     expect(
       screen.getByText(

@@ -1,0 +1,204 @@
+{
+  "compilationSha256": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "hydrotherapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "core-muscle-training",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "kinesiophobia",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "active-physical-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "direct",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La HAS précise le contenu des soins. Les estimations de la revue restent à relire du fait de l’inclusion d’un essai rétracté.",
+        "en": "HAS describes the content of care. The review estimates still require scrutiny because a retracted trial was included."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "stabilization-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "qigong-and-tai-chi",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Activités physiques adaptées · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Après diagnostic de lombalgie commune, la HAS place les activités physiques adaptées en première intention. L’activité est progressive, fractionnée et choisie selon les préférences de la personne.",
+        "en": "Once non-specific low back pain has been diagnosed, HAS places adapted physical activity in first-line care. Activity is gradual, spread over shorter periods and guided by the person’s preferences."
+      },
+      "limits": {
+        "fr": "La HAS traite de l’activité physique sans se prononcer ici sur cette pratique particulière ni sur les scores de la revue.",
+        "en": "HAS discusses physical activity in general without assessing this specific practice or the scores in the review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "multidisciplinary-biopsychosocial-rehabilitation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Réadaptation pluridisciplinaire · grade B",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS envisage en troisième intention une réadaptation pluridisciplinaire pour une lombalgie ou une douleur radiculaire persistante, si des obstacles psychosociaux freinent le rétablissement ou après échec des soins actifs recommandés.",
+        "en": "HAS considers multidisciplinary rehabilitation as a third-line option for persistent low back or radicular pain when psychosocial barriers hinder recovery or recommended active care has failed."
+      },
+      "limits": {
+        "fr": "Le tableau décrit les conditions de recours au programme. Il ne permet pas de trancher la discordance des bornes d’intervalle publiée dans la revue.",
+        "en": "The table describes when to consider the programme. It does not resolve the discrepancy in the interval bounds reported by the review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "proprioceptive-neuromuscular-facilitation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "spinal-manipulation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Techniques manuelles · grade B",
+      "scope": "direct",
+      "statement": {
+        "fr": "Dans la lombalgie commune, la HAS envisage les manipulations et mobilisations en deuxième intention, uniquement au sein d’une prise en charge multimodale incluant des exercices supervisés.",
+        "en": "For non-specific low back pain, HAS considers manipulation and mobilisation as second-line options only within multimodal care that includes supervised exercise."
+      },
+      "limits": {
+        "fr": "La recommandation ne porte pas sur des manipulations isolées et ne chiffre pas leurs effets sur la douleur ou l’incapacité.",
+        "en": "The guidance does not address manipulation alone or quantify effects on pain or disability."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mhealth-based-physiotherapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La poursuite des exercices à domicile ne démontre ni l’efficacité d’une application mobile ni celle d’un programme numérique particulier.",
+        "en": "Continuing exercise at home does not establish the effectiveness of an app or a specific digital programme."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "core-training",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

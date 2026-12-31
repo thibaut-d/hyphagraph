@@ -1,0 +1,697 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+  "topics": [
+    {
+      "slug": "arthrocentesis-with-injectable-platelet-rich-fibrin",
+      "entity": "9f9bec9f-8d09-40bf-81b9-89dc15d3f67d",
+      "question": {
+        "fr": "Articulation temporo-mandibulaire · arthrocentèse et fibrine injectable riche en plaquettes — que rapporte la revue ?",
+        "en": "Temporomandibular joint · arthrocentesis with injectable platelet-rich fibrin — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Ouverture sans assistance — estimation plus élevée.",
+        "en": "Pain — lower estimate. Unassisted opening — higher estimate."
+      },
+      "limits": {
+        "fr": "La revue affiche des différences moyennes mais ses méthodes laissent une incertitude sur la standardisation.",
+        "en": "The review labels mean differences but its methods leave uncertainty about standardisation."
+      },
+      "alerts": [
+        {
+          "fr": "La revue affiche des différences moyennes mais ses méthodes laissent une incertitude sur la standardisation. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The review labels mean differences but its methods leave uncertainty about standardisation. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "596668c0eda82c3f",
+          "relation": "e1da270f-0c53-48da-bb41-ebbf7d240b1b",
+          "revision": "7c756efb-760a-4cf8-8392-cd57074dfe11",
+          "source": "f666c711-b05c-4772-afd8-5fa1864ce86a",
+          "sourceRevision": "720813ba-b419-4470-bd2d-64ba804e2d9c",
+          "pmid": "39294620",
+          "pmcid": "PMC11411967",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1887,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 1,
+          "column": null,
+          "document": "583b15e8af7848031fd658213515ca6fbf88ba6a0d9c69b36f363743d500aecf",
+          "excerpt": "fbbfc6356b9d7fff3a94eebfbf57055e03e490913b63dc6e8d3d75330840f56d",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Improvement of TMDs curative effect (3-month follow-up) · ¶ 1",
+            "en": "Improvement of TMDs curative effect (3-month follow-up) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Lavage témoin",
+            "en": "Control lavage"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −1,10 (IC à 95 % de −2,12 à −0,08) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −1.10 (95% CI −2.12 to −0.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "3a09fe5eae6cd456",
+          "relation": "fad89c1a-56bb-4f43-9574-b12f650ed471",
+          "revision": "7ac55df4-37ee-4ed2-b253-1674f261620d",
+          "source": "f666c711-b05c-4772-afd8-5fa1864ce86a",
+          "sourceRevision": "720813ba-b419-4470-bd2d-64ba804e2d9c",
+          "pmid": "39294620",
+          "pmcid": "PMC11411967",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1772,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "583b15e8af7848031fd658213515ca6fbf88ba6a0d9c69b36f363743d500aecf",
+          "excerpt": "11e308a9fc28b21cb6ad732dbc94a33527e3eb20437a423114c0c6abcd9f6d6d",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Improvement of TMDs curative effect (1-month follow-up) · ¶ 1",
+            "en": "Improvement of TMDs curative effect (1-month follow-up) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Lavage témoin",
+            "en": "Control lavage"
+          },
+          "timeframe": {
+            "fr": "1 mois",
+            "en": "1 months"
+          },
+          "finding": {
+            "fr": "Ouverture sans assistance · différence moyenne de 1,20 (IC à 95 % de 0,27 à 2,12) · I² non vérifié pour cette estimation",
+            "en": "Unassisted opening · mean difference 1.20 (95% CI 0.27 to 2.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "arthrocentesis",
+      "entity": "1d84e412-5cdc-4e62-9ba3-d8b26bbebcab",
+      "question": {
+        "fr": "Articulation temporo-mandibulaire · arthrocentèse — que rapporte la revue ?",
+        "en": "Temporomandibular joint · arthrocentesis — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — écart incertain. Mobilité mandibulaire — écart incertain.",
+        "en": "Pain — uncertain difference. Jaw movement — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les mouvements regroupés peuvent compter plusieurs fois les mêmes patients. Certitude très faible.",
+        "en": "Pooling movement directions may count patients multiple times. Very low certainty."
+      },
+      "alerts": [
+        {
+          "fr": "Les mouvements regroupés peuvent compter plusieurs fois les mêmes patients. Certitude très faible. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Pooling movement directions may count patients multiple times. Very low certainty. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "29d1e39587ffe590",
+          "relation": "aa9b4dba-e453-4ff2-9927-43ab4a4c0d4f",
+          "revision": "34a112cd-d09a-4337-bee6-6e7c315831c2",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1253,
+          "contextKind": "paragraph",
+          "block": "sec0075",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "3ca138c9f3592382c8e5ec9989c71aa35391b915cd5fad0eb6d8e09c2afa830a",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "3.4.1.1 · ¶ 1",
+            "en": "3.4.1.1 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements",
+            "en": "Other treatments"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −0,25 (IC à 95 % de −1,09 à 0,59) · I² = 96,0 %",
+            "en": "Pain · mean difference −0.25 (95% CI −1.09 to 0.59) · I² = 96.0%"
+          },
+          "i2": 96
+        },
+        {
+          "claim": "ad9685c02b4b42b2",
+          "relation": "cb78d053-dacc-42f2-9bc1-d4195b775c11",
+          "revision": "b0ac0ee5-8a96-4493-9a70-0ff2a2e92961",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1068,
+          "contextKind": "paragraph",
+          "block": "sec0165",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "28442b707d2f1f769e8d77fe2af70645a752e0881e8642939605a26adf2c760e",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "3.4.4.1 · ¶ 1",
+            "en": "3.4.4.1 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements",
+            "en": "Other treatments"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Mobilité mandibulaire · différence moyenne de −0,40 (IC à 95 % de −0,93 à 0,14) · I² = 100,0 %",
+            "en": "Jaw movement · mean difference −0.40 (95% CI −0.93 to 0.14) · I² = 100.0%"
+          },
+          "i2": 100
+        }
+      ]
+    },
+    {
+      "slug": "arthrocentesis-with-platelet-rich-plasma",
+      "entity": "be5c56f6-e3ef-4582-a5a0-81bb89f39e52",
+      "question": {
+        "fr": "Articulation temporo-mandibulaire · arthrose et plasma riche en plaquettes après lavage — que rapporte la revue ?",
+        "en": "Temporomandibular joint · osteoarthritis and platelet-rich plasma after lavage — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur (1 mois) — estimation plus basse. Douleur (6 mois) — estimation plus basse.",
+        "en": "Pain (1 months) — lower estimate. Pain (6 months) — lower estimate."
+      },
+      "limits": {
+        "fr": "Trois essais. Des traitements associés peuvent contribuer aux résultats.",
+        "en": "Three trials. Co-interventions may contribute to results."
+      },
+      "alerts": [
+        {
+          "fr": "Trois essais. Des traitements associés peuvent contribuer aux résultats. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Three trials. Co-interventions may contribute to results. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Trois essais. Des traitements associés peuvent contribuer aux résultats.",
+          "en": "Three trials. Co-interventions may contribute to results."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9d513c46a493772c",
+          "relation": "18420b26-eb16-4136-b9fc-813883ea1859",
+          "revision": "79473ba5-601d-4142-9474-cfec2a9b4590",
+          "source": "dc36132c-5423-4f72-b4aa-2e2cfe54a9d1",
+          "sourceRevision": "1f5642f2-29c7-4077-bd94-72bde67879e6",
+          "pmid": "40181345",
+          "pmcid": "PMC11967027",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1046,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 3,
+          "column": null,
+          "document": "6b9a7815565e9889febf67b1a06350fd8faccb32711b6eeeaaf76a87210166e9",
+          "excerpt": "7ee5d17c4f4563041bd3d71f7f9eebe6329ccf78d96b6513932d34f8fd6d684c",
+          "direction": "supports",
+          "author": "Xu",
+          "year": "2025",
+          "locator": {
+            "fr": "Analysis of pain · ¶ 3",
+            "en": "Analysis of pain · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Arthrocentèse avec ou sans acide hyaluronique",
+            "en": "Arthrocentesis with or without hyaluronic acid"
+          },
+          "timeframe": {
+            "fr": "1 mois",
+            "en": "1 months"
+          },
+          "finding": {
+            "fr": "Douleur (1 mois) · différence moyenne standardisée de −1,13 (IC à 95 % de −1,55 à −0,70) · I² = 0,0 %",
+            "en": "Pain (1 months) · standardised mean difference −1.13 (95% CI −1.55 to −0.70) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "9d513c46a493772c",
+          "relation": "8f35defd-3d8f-4674-9285-8caf15f7d14c",
+          "revision": "5624ce3b-93bf-4097-903c-4870381dfb3f",
+          "source": "dc36132c-5423-4f72-b4aa-2e2cfe54a9d1",
+          "sourceRevision": "1f5642f2-29c7-4077-bd94-72bde67879e6",
+          "pmid": "40181345",
+          "pmcid": "PMC11967027",
+          "anchorOrigin": "snapshot",
+          "block": "Sec13",
+          "position": 3,
+          "column": null,
+          "document": "6b9a7815565e9889febf67b1a06350fd8faccb32711b6eeeaaf76a87210166e9",
+          "excerpt": "b78a97528598ac938f7e81081309930e014fe045f461ffecc30fc19c065ca9c4",
+          "direction": "supports",
+          "author": "Xu",
+          "year": "2025",
+          "locator": {
+            "fr": "Analysis of pain · ¶ 3",
+            "en": "Analysis of pain · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Arthrocentèse avec ou sans acide hyaluronique",
+            "en": "Arthrocentesis with or without hyaluronic acid"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Douleur (6 mois) · différence moyenne standardisée de −0,93 (IC à 95 % de −1,39 à −0,48) · I² = 11,0 %",
+            "en": "Pain (6 months) · standardised mean difference −0.93 (95% CI −1.39 to −0.48) · I² = 11.0%"
+          },
+          "i2": 11
+        }
+      ]
+    },
+    {
+      "slug": "temporomandibular-joint-mobilization",
+      "entity": "1aa34dcb-fc5a-455e-a32a-29787a579c38",
+      "question": {
+        "fr": "Articulation temporo-mandibulaire · mobilisation articulaire — que rapporte la revue ?",
+        "en": "Temporomandibular joint · joint mobilisation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Ouverture maximale (mm) — estimation plus élevée.",
+        "en": "Pain — lower estimate. Maximum opening (mm) — higher estimate."
+      },
+      "limits": {
+        "fr": "Deux essais très hétérogènes avec risque de biais.",
+        "en": "Two highly heterogeneous trials with risk of bias."
+      },
+      "alerts": [
+        {
+          "fr": "Deux essais très hétérogènes avec risque de biais.",
+          "en": "Two highly heterogeneous trials with risk of bias."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a3487c30e2b79868",
+          "relation": "f2d79d4c-d67f-4b78-8470-574ab3e235a4",
+          "revision": "c10c9494-6d31-4de7-a346-8fc24ee19d28",
+          "source": "e619364d-0df2-49a5-9730-971f3fb9c6c3",
+          "sourceRevision": "b7e88899-facc-41bc-ae44-58edda44904e",
+          "pmid": "41036244",
+          "pmcid": "PMC12481914",
+          "anchorOrigin": "snapshot",
+          "block": "sec0105",
+          "position": 2,
+          "column": null,
+          "document": "a3d383e7bbc32a1f330d333664e4a5b0a4e5bcef1a899d4825341c9f8f9b538a",
+          "excerpt": "24b08c69efef270191d48bd05f44e2e45b79ebbd87de8915ff7a6c9ac64d9d7a",
+          "direction": "supports",
+          "author": "Potewiratnanond",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain intensity · ¶ 2",
+            "en": "Pain intensity · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie usuelle ou exercices à domicile",
+            "en": "Routine physiotherapy or home exercises"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −2,90 (IC à 95 % de −3,96 à −1,85) · I² = 89,0 %",
+            "en": "Pain · mean difference −2.90 (95% CI −3.96 to −1.85) · I² = 89.0%"
+          },
+          "i2": 89
+        },
+        {
+          "claim": "55975df9b2e5b7e3",
+          "relation": "3df5a0e4-0bdf-409f-b04d-1bb0c9ceda64",
+          "revision": "d9e91a89-33e7-4f87-9622-03baa4ce7066",
+          "source": "e619364d-0df2-49a5-9730-971f3fb9c6c3",
+          "sourceRevision": "b7e88899-facc-41bc-ae44-58edda44904e",
+          "pmid": "41036244",
+          "pmcid": "PMC12481914",
+          "anchorOrigin": "snapshot",
+          "block": "sec0120",
+          "position": 2,
+          "column": null,
+          "document": "a3d383e7bbc32a1f330d333664e4a5b0a4e5bcef1a899d4825341c9f8f9b538a",
+          "excerpt": "3e9612fc1115bd6e62ea7841e9cc2e35cf293bf2743af290587cc47fd7c178db",
+          "direction": "supports",
+          "author": "Potewiratnanond",
+          "year": "2025",
+          "locator": {
+            "fr": "Range of jaw movement · ¶ 2",
+            "en": "Range of jaw movement · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie usuelle ou exercices à domicile",
+            "en": "Routine physiotherapy or home exercises"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Ouverture maximale (mm) · différence moyenne de 10,76 (IC à 95 % de 1,70 à 19,82) · I² = 96,0 %",
+            "en": "Maximum opening (mm) · mean difference 10.76 (95% CI 1.70 to 19.82) · I² = 96.0%"
+          },
+          "i2": 96
+        }
+      ]
+    },
+    {
+      "slug": "arthrocentesis-with-ozonated-water",
+      "entity": "ccf272ad-40c6-4961-b33a-ffe03024baa2",
+      "question": {
+        "fr": "Articulation temporo-mandibulaire · lavage à l’eau ozonée — que rapporte la revue ?",
+        "en": "Temporomandibular joint · ozonated water lavage — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Aucun écart net d’ouverture.",
+        "en": "Both intervals include zero. No clear difference in opening."
+      },
+      "limits": {
+        "fr": "Les valeurs en z ne se lisent pas en millimètres.",
+        "en": "The z values cannot be read as millimetres."
+      },
+      "alerts": [
+        {
+          "fr": "Les valeurs en z ne se lisent pas en millimètres. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The z values cannot be read as millimetres. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a77857b55222546d",
+          "relation": "02194fc9-c5be-4e29-bd7d-f8012bd9429e",
+          "revision": "60ad48b3-61c9-46a5-93a3-f9d8a5af9f7e",
+          "source": "f9579128-efd2-47b0-a5c1-3b87e2723f80",
+          "sourceRevision": "dcd7d098-1b3b-459e-9254-d61c7a082a42",
+          "pmid": "41375631",
+          "pmcid": "PMC12692754",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 366,
+          "contextKind": "paragraph",
+          "block": "sec4dot2-jcm-14-08327",
+          "position": 3,
+          "column": null,
+          "document": "03df1e69ed12e5c6c490a4755e1dfa68ef0b7694557820a6be79f3427cda3878",
+          "excerpt": "8987797d6e7ecab5b9517e42e0e695f8f9fd9304a176c3a0bf702d69eab28239",
+          "direction": "neutral",
+          "author": "Miškinytė",
+          "year": "2025",
+          "locator": {
+            "fr": "4.2. Quantitative Synthesis—Discussion of Results · ¶ 3",
+            "en": "4.2. Quantitative Synthesis—Discussion of Results · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Lavage au Ringer lactate ou sérum physiologique",
+            "en": "Lactated Ringer or saline lavage"
+          },
+          "timeframe": {
+            "fr": "Première semaine",
+            "en": "First week"
+          },
+          "finding": {
+            "fr": "Ouverture maximale, z de Fisher · estimation publiée de 0,04 (IC à 95 % de −0,14 à 0,21) · I² non vérifié pour cette estimation",
+            "en": "Maximum opening, Fisher z · reported estimate 0.04 (95% CI −0.14 to 0.21) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a77857b55222546d",
+          "relation": "771efbc7-f796-49b3-91e8-bf4029d60f7f",
+          "revision": "75f87f80-dca3-4428-9b58-e5cd972fb608",
+          "source": "f9579128-efd2-47b0-a5c1-3b87e2723f80",
+          "sourceRevision": "dcd7d098-1b3b-459e-9254-d61c7a082a42",
+          "pmid": "41375631",
+          "pmcid": "PMC12692754",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 352,
+          "contextKind": "paragraph",
+          "block": "sec4dot2-jcm-14-08327",
+          "position": 4,
+          "column": null,
+          "document": "03df1e69ed12e5c6c490a4755e1dfa68ef0b7694557820a6be79f3427cda3878",
+          "excerpt": "ceb0e4d7aec7067871700ac3c2ac1377b9f210b4fa9af9d9970384a875eed609",
+          "direction": "neutral",
+          "author": "Miškinytė",
+          "year": "2025",
+          "locator": {
+            "fr": "4.2. Quantitative Synthesis—Discussion of Results · ¶ 4",
+            "en": "4.2. Quantitative Synthesis—Discussion of Results · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Lavage au Ringer lactate ou sérum physiologique",
+            "en": "Lactated Ringer or saline lavage"
+          },
+          "timeframe": {
+            "fr": "3 à 6 mois",
+            "en": "3–6 months"
+          },
+          "finding": {
+            "fr": "Ouverture maximale, z de Fisher · estimation publiée de 0,05 (IC à 95 % de −0,13 à 0,22) · I² non vérifié pour cette estimation",
+            "en": "Maximum opening, Fisher z · reported estimate 0.05 (95% CI −0.13 to 0.22) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "anterior-repositioning-splint",
+      "entity": "b1259a84-5be6-4f99-8a5a-847db08a5667",
+      "question": {
+        "fr": "Articulation temporo-mandibulaire · gouttière de repositionnement antérieur — que rapporte la revue ?",
+        "en": "Temporomandibular joint · anterior repositioning splint — what did the review find?"
+      },
+      "answer": {
+        "fr": "Ouverture maximale (mm) (0 à 3 mois) — écart incertain. Ouverture maximale (mm) (Plus de 3 mois) — estimation plus élevée.",
+        "en": "Maximum opening (mm) (0–3 months) — uncertain difference. Maximum opening (mm) (Over 3 months) — higher estimate."
+      },
+      "limits": {
+        "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+        "en": "Protocols and populations varied. The average cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+          "en": "Protocols and populations varied. The average cannot predict individual response."
+        },
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Protocols and populations varied. The average cannot predict individual response. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fd6d9933781e8fb0",
+          "relation": "2d73c387-7151-4b34-b30f-5d0e72307190",
+          "revision": "352cb837-2175-46d0-89fb-db0796e161bd",
+          "source": "9e1f955e-6c64-4cb3-8b7c-ff953de3d5b2",
+          "sourceRevision": "ee939601-2433-4ff3-9ec8-bff7f233107d",
+          "pmid": "40721772",
+          "pmcid": "PMC12302905",
+          "anchorOrigin": "snapshot",
+          "block": "Sec25",
+          "position": 3,
+          "column": null,
+          "document": "55949d90207968ea8a585ef653724572557f98ab7959a39d4b07c7525faf5ad3",
+          "excerpt": "58fecf41414dfda71cb98b6c3ebc7fa72497e4ec4e52f7e8be1efa7c2c464382",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2025",
+          "locator": {
+            "fr": "ARS group vs. physical therapy group · ¶ 3",
+            "en": "ARS group vs. physical therapy group · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie",
+            "en": "Physical therapy"
+          },
+          "timeframe": {
+            "fr": "0 à 3 mois",
+            "en": "0–3 months"
+          },
+          "finding": {
+            "fr": "Ouverture maximale (mm) (0 à 3 mois) · différence moyenne de 2,46 (IC à 95 % de −0,44 à 5,36) · I² = 65,0 %",
+            "en": "Maximum opening (mm) (0–3 months) · mean difference 2.46 (95% CI −0.44 to 5.36) · I² = 65.0%"
+          },
+          "i2": 65
+        },
+        {
+          "claim": "fd6d9933781e8fb0",
+          "relation": "c0e1b1cc-5412-4eb6-b431-16641aaa5f90",
+          "revision": "2519fd7a-da8f-4727-8d08-0a21f2612211",
+          "source": "9e1f955e-6c64-4cb3-8b7c-ff953de3d5b2",
+          "sourceRevision": "ee939601-2433-4ff3-9ec8-bff7f233107d",
+          "pmid": "40721772",
+          "pmcid": "PMC12302905",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1183,
+          "contextKind": "paragraph",
+          "block": "Sec25",
+          "position": 5,
+          "column": null,
+          "document": "55949d90207968ea8a585ef653724572557f98ab7959a39d4b07c7525faf5ad3",
+          "excerpt": "3cd192d009ec655e78717e418992d86f741e5ba566b36b72dc3b6080b1bb029b",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2025",
+          "locator": {
+            "fr": "ARS group vs. physical therapy group · ¶ 5",
+            "en": "ARS group vs. physical therapy group · ¶ 5"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie",
+            "en": "Physical therapy"
+          },
+          "timeframe": {
+            "fr": "Plus de 3 mois",
+            "en": "Over 3 months"
+          },
+          "finding": {
+            "fr": "Ouverture maximale (mm) (Plus de 3 mois) · différence moyenne de 3,10 (IC à 95 % de 1,05 à 5,15) · I² = 77,0 %",
+            "en": "Maximum opening (mm) (Over 3 months) · mean difference 3.10 (95% CI 1.05 to 5.15) · I² = 77.0%"
+          },
+          "i2": 77
+        }
+      ]
+    },
+    {
+      "slug": "temporomandibular-joint-ankylosis",
+      "entity": "3c22ee4b-c508-453d-98b5-43415a6acef2",
+      "question": {
+        "fr": "Articulation temporo-mandibulaire · ankylose et arthroplastie — que rapporte la revue ?",
+        "en": "Temporomandibular joint · ankylosis and arthroplasty — what did the review find?"
+      },
+      "answer": {
+        "fr": "Ouverture après interposition (mm) — estimation plus élevée. Ouverture avec lambeau temporal (mm) — estimation plus élevée.",
+        "en": "Opening after interposition (mm) — higher estimate. Opening with temporalis flap (mm) — higher estimate."
+      },
+      "limits": {
+        "fr": "Cohortes rétrospectives. Les bras du tableau totalisent 283 patients contre 272 dans le texte. Le sous-groupe recoupe l’ensemble.",
+        "en": "Retrospective cohorts. Table arms total 283 patients versus 272 in the text. The subgroup overlaps the overall analysis."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes rétrospectives. Les bras du tableau totalisent 283 patients contre 272 dans le texte. Le sous-groupe recoupe l’ensemble.",
+          "en": "Retrospective cohorts. Table arms total 283 patients versus 272 in the text. The subgroup overlaps the overall analysis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "393b72686952c335",
+          "relation": "8ae747ec-54ff-4df4-ac86-b9c0fec2bb69",
+          "revision": "e4183e45-6871-4d50-8998-1d87cd310b3a",
+          "source": "a4e9662d-316d-41eb-8045-b721e0e6e059",
+          "sourceRevision": "cdbadf0b-c1fc-4b07-9dd1-be2f2ad54cb0",
+          "pmid": "26010224",
+          "pmcid": "PMC4444315",
+          "anchorOrigin": "snapshot",
+          "block": "sec013",
+          "position": 1,
+          "column": null,
+          "document": "90e9270d4caf50bdedb0d88433d61ac651442e318c4b3d8e19f4a88f0b664f04",
+          "excerpt": "13970b8f94efaad44385874305b2e9ef534ec6b5b59cea04f10c4ed7beb4b1da",
+          "direction": "supports",
+          "author": "Ma",
+          "year": "2015",
+          "locator": {
+            "fr": "The secondary outcome (the MIO) · ¶ 1",
+            "en": "The secondary outcome (the MIO) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Arthroplastie par résection seule",
+            "en": "Gap arthroplasty"
+          },
+          "timeframe": {
+            "fr": "Suivi postopératoire variable",
+            "en": "Variable postoperative follow-up"
+          },
+          "finding": {
+            "fr": "Ouverture après interposition (mm) · différence moyenne de 1,96 (IC à 95 % de 0,21 à 3,72) · I² = 0,0 %",
+            "en": "Opening after interposition (mm) · mean difference 1.96 (95% CI 0.21 to 3.72) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "5757b39deb54aed6",
+          "relation": "04585857-46b6-4143-b3b4-989277dbdc18",
+          "revision": "829dc315-2c9c-42ff-9996-8e962333947d",
+          "source": "a4e9662d-316d-41eb-8045-b721e0e6e059",
+          "sourceRevision": "cdbadf0b-c1fc-4b07-9dd1-be2f2ad54cb0",
+          "pmid": "26010224",
+          "pmcid": "PMC4444315",
+          "anchorOrigin": "snapshot",
+          "block": "sec013",
+          "position": 1,
+          "column": null,
+          "document": "90e9270d4caf50bdedb0d88433d61ac651442e318c4b3d8e19f4a88f0b664f04",
+          "excerpt": "0b637258328254736b4d88de141909a6f424dc7d943016dbca3e8646c991d055",
+          "direction": "neutral",
+          "author": "Ma",
+          "year": "2015",
+          "locator": {
+            "fr": "The secondary outcome (the MIO) · ¶ 1",
+            "en": "The secondary outcome (the MIO) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Arthroplastie par résection seule",
+            "en": "Gap arthroplasty"
+          },
+          "timeframe": {
+            "fr": "Suivi postopératoire variable",
+            "en": "Variable postoperative follow-up"
+          },
+          "finding": {
+            "fr": "Ouverture avec lambeau temporal (mm) · différence moyenne de 2,01 (IC à 95 % de 0,03 à 3,98) · I² non vérifié pour cette estimation",
+            "en": "Opening with temporalis flap (mm) · mean difference 2.01 (95% CI 0.03 to 3.98) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

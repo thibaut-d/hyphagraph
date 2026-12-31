@@ -4,18 +4,20 @@ Admin API endpoints - User management for superusers.
 Provides administrative functions for managing users, accessible only
 to users with superuser privileges.
 """
-from fastapi import APIRouter, Depends, Query
 from uuid import UUID
 
+from fastapi import APIRouter, Depends, Query
+
+from app.api.reviewer_checks import router as reviewer_checks
 from app.api.service_dependencies import get_admin_service
 from app.dependencies.auth import get_current_active_superuser
 from app.models.user import User
 from app.schemas.admin import UserListItemRead, UserStatsRead, UserUpdate
-from app.schemas.ui_category import UICategoryWrite, UICategoryRead
+from app.schemas.ui_category import UICategoryRead, UICategoryWrite
 from app.services.admin_service import AdminService
 
-
 router = APIRouter(tags=["admin"])
+router.include_router(reviewer_checks)
 
 
 # =============================================================================

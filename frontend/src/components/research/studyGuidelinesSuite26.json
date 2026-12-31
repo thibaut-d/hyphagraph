@@ -1,0 +1,204 @@
+{
+  "compilationSha256": "8feba4e9f61d75208d0a406bb79883c55d7207feea3ddae1602e8582d1f0b6b9",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "traditional-chinese-herbal-medicine",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Ce passage sur la TCC ne porte pas sur les plantes.",
+        "en": "This CBT passage does not address herbal treatment."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "chalder-fatigue-scale-total-score",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Ce passage sur la TCC ne porte pas sur les plantes.",
+        "en": "This CBT passage does not address herbal treatment."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "cfs-clinical-symptom-score",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Ce passage sur la TCC ne porte pas sur les plantes.",
+        "en": "This CBT passage does not address herbal treatment."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "total-effective-rate",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Ce passage sur la TCC ne porte pas sur les plantes.",
+        "en": "This CBT passage does not address herbal treatment."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "alosetron",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "cilansetron",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "ramosetron",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "internet-based-self-help",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "visceral-sensitivity",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "antispasmodics",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "drotaverine",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "CG61 · 2015",
+      "title": "Irritable bowel syndrome in adults: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+      "locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE envisage les tricycliques en deuxième intention si les laxatifs, le lopéramide ou les antispasmodiques n’ont pas aidé. Il ne propose d’envisager les ISRS qu’en cas d’inefficacité des tricycliques.",
+        "en": "NICE considers tricyclics as second-line treatment if laxatives, loperamide or antispasmodics have not helped. It considers SSRIs only if tricyclics are ineffective."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

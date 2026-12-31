@@ -1,0 +1,1077 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+  "topics": [
+    {
+      "slug": "ivf-general-protocol-without-pretreatment",
+      "entity": "80fc8793-7f87-4cb2-bee8-a6ac0cea0699",
+      "question": {
+        "fr": "Endométriose · FIV sans prétraitement — que rapporte la revue ?",
+        "en": "Endometriosis · IVF without pretreatment — what did the review find?"
+      },
+      "answer": {
+        "fr": "Naissance vivante — estimation plus élevée. Dose de gonadotrophines — estimation plus basse.",
+        "en": "Live birth — higher estimate. Gonadotropin dose — lower estimate."
+      },
+      "limits": {
+        "fr": "Quatre essais rapportent les naissances. L’unité de dose manque. Deux comparateurs différents.",
+        "en": "Four trials report births. Dose unit missing. Comparators differ."
+      },
+      "alerts": [
+        {
+          "fr": "Quatre essais rapportent les naissances. L’unité de dose manque. Deux comparateurs différents. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Four trials report births. Dose unit missing. Comparators differ. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "44ea6f2b6024474c",
+          "relation": "aaa5c52e-018c-4f04-903e-fcf3c546a2e0",
+          "revision": "1e793b2a-2992-403e-8c99-fe3253817166",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 702,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "861c58420428b664ab8b65f3bda5f99431b2c5cfccaa7def47e7834ffa96688e",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Live birth rate · ¶ 1",
+            "en": "Live birth rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Prétraitement par agoniste GnRH",
+            "en": "GnRH agonist pretreatment"
+          },
+          "timeframe": {
+            "fr": "Issue du cycle",
+            "en": "Cycle outcome"
+          },
+          "finding": {
+            "fr": "Naissance vivante · risque relatif de 2,12 (IC à 95 % de 1,05 à 4,31) · I² non vérifié pour cette estimation",
+            "en": "Live birth · risk ratio 2.12 (95% CI 1.05 to 4.31) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b10915e412314146",
+          "relation": "08dde16e-0fa2-4bac-9fa1-4007a10fa112",
+          "revision": "e37d6787-23d3-4504-a019-cc6998c584f6",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 788,
+          "contextKind": "paragraph",
+          "block": "Sec17",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "4b70ae0fa1c8d57238ff6ef1c8d7cedc6ac5f3f97d01257da38b12ba2487c2f9",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Dose of gonadotropin · ¶ 1",
+            "en": "Dose of gonadotropin · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Prétraitement par diénogest",
+            "en": "Dienogest pretreatment"
+          },
+          "timeframe": {
+            "fr": "Stimulation ovarienne",
+            "en": "Ovarian stimulation"
+          },
+          "finding": {
+            "fr": "Dose de gonadotrophines · différence moyenne de −2,45 (IC à 95 % de −3,50 à −1,40) · I² non vérifié pour cette estimation",
+            "en": "Gonadotropin dose · mean difference −2.45 (95% CI −3.50 to −1.40) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "leuprolide",
+      "entity": "a51a8961-1397-4d28-9e49-103c6647f0af",
+      "question": {
+        "fr": "Endométriose · leuproréline après chirurgie conservatrice — que rapporte la revue ?",
+        "en": "Endometriosis · leuprolide after conservative surgery — what did the review find?"
+      },
+      "answer": {
+        "fr": "Grossesse vs Mifépristone — estimation plus élevée. Grossesse vs Placebo ou absence de médicament — estimation plus élevée.",
+        "en": "Pregnancy vs Mifepristone — higher estimate. Pregnancy vs Placebo or no drug — higher estimate."
+      },
+      "limits": {
+        "fr": "Réseau chez les femmes souhaitant une grossesse. Une grossesse ne garantit pas une naissance vivante.",
+        "en": "Network in women seeking pregnancy. Pregnancy does not imply live birth."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau chez les femmes souhaitant une grossesse. Une grossesse ne garantit pas une naissance vivante. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network in women seeking pregnancy. Pregnancy does not imply live birth. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fe66e13e29f12258",
+          "relation": "fa52e9eb-4fce-44c5-bbab-89d7b694c4c1",
+          "revision": "e1f7a149-aa07-40af-bd1d-3313255677df",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 94,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 22,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "df2ea35368a169e41333c02655db2a97aad41403a18487c3aebd99e3ce8ba73f",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 22",
+            "en": "Table 2 · row 22"
+          },
+          "comparator": {
+            "fr": "Mifépristone",
+            "en": "Mifepristone"
+          },
+          "timeframe": {
+            "fr": "Suivi postopératoire",
+            "en": "Postoperative follow-up"
+          },
+          "finding": {
+            "fr": "Grossesse vs Mifépristone · odds ratio de 2,68 (IC à 95 % de 1,60 à 4,50) · I² non vérifié pour cette estimation",
+            "en": "Pregnancy vs Mifepristone · odds ratio 2.68 (95% CI 1.60 to 4.50) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "62aa28617d31de8c",
+          "relation": "dd5b8243-1f69-4063-bf43-848b28a4a426",
+          "revision": "0a3662ff-82ac-43e4-9da7-497c33b8f777",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 102,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 23,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "c0389f3355488aa2e3d0210e1b4c28eafa1f9df8738529ee1068ba9fe3b33c0e",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 23",
+            "en": "Table 2 · row 23"
+          },
+          "comparator": {
+            "fr": "Placebo ou absence de médicament",
+            "en": "Placebo or no drug"
+          },
+          "timeframe": {
+            "fr": "Suivi postopératoire",
+            "en": "Postoperative follow-up"
+          },
+          "finding": {
+            "fr": "Grossesse vs Placebo ou absence de médicament · odds ratio de 3,02 (IC à 95 % de 2,02 à 4,53) · I² non vérifié pour cette estimation",
+            "en": "Pregnancy vs Placebo or no drug · odds ratio 3.02 (95% CI 2.02 to 4.53) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "salvia-miltiorrhiza-chm-plus-gnrh-agonist",
+      "entity": "eeedb600-5ba3-409c-a27a-d210b6032119",
+      "question": {
+        "fr": "Endométriose opérée et ajout de Salvia miltiorrhiza à un agoniste GnRH — que rapporte la revue ?",
+        "en": "Postoperative endometriosis and Salvia miltiorrhiza added to GnRH agonist — what did the review find?"
+      },
+      "answer": {
+        "fr": "CA-125 — estimation plus basse. Récidive — estimation plus basse.",
+        "en": "CA-125 — lower estimate. Recurrence — lower estimate."
+      },
+      "limits": {
+        "fr": "Le CA-125 est un marqueur. L’analyse de récidive concerne un sous-groupe de cinq essais.",
+        "en": "CA-125 is a marker. Recurrence analysis covers a five-trial subgroup."
+      },
+      "alerts": [
+        {
+          "fr": "Le CA-125 est un marqueur. L’analyse de récidive concerne un sous-groupe de cinq essais.",
+          "en": "CA-125 is a marker. Recurrence analysis covers a five-trial subgroup."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f7025b365c363800",
+          "relation": "009747ff-4a6b-4e59-be38-fbe07f8a9ec1",
+          "revision": "436b7323-0408-4af2-9db8-388b7deafe8c",
+          "source": "37bd4596-0004-4ef3-9c81-7654cbb6c9c3",
+          "sourceRevision": "9963bd90-9bda-469f-b17f-0519e50fae82",
+          "pmid": "35250579",
+          "pmcid": "PMC8889030",
+          "anchorOrigin": "snapshot",
+          "block": "s3-4",
+          "position": 1,
+          "column": null,
+          "document": "066ebb76b150c5311add0fbe8f8a93e08d9eb204218c88aa466a2bb7eb6e9c1b",
+          "excerpt": "17765979220e2ec47f13724e18f638c5b8dff4413b0ae8faabcc1d2f7ba44d21",
+          "direction": "neutral",
+          "author": "Gao",
+          "year": "2022",
+          "locator": {
+            "fr": "Pregnancy Rate and Serum Level of CA-125 · ¶ 1",
+            "en": "Pregnancy Rate and Serum Level of CA-125 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Agoniste GnRH seul",
+            "en": "GnRH agonist alone"
+          },
+          "timeframe": {
+            "fr": "Traitement 3 à 6 mois, suivi 6 à 36 mois",
+            "en": "Treatment 3–6 months, follow-up 6–36 months"
+          },
+          "finding": {
+            "fr": "CA-125 · différence moyenne standardisée de −0,79 (IC à 95 % de −1,11 à −0,47) · I² non vérifié pour cette estimation",
+            "en": "CA-125 · standardised mean difference −0.79 (95% CI −1.11 to −0.47) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "359f34503ef8c2f9",
+          "relation": "030a5122-cf75-43fd-8780-c6630ae3856a",
+          "revision": "75c6682f-2363-4683-95b0-7bc7e52dce90",
+          "source": "37bd4596-0004-4ef3-9c81-7654cbb6c9c3",
+          "sourceRevision": "9963bd90-9bda-469f-b17f-0519e50fae82",
+          "pmid": "35250579",
+          "pmcid": "PMC8889030",
+          "anchorOrigin": "snapshot",
+          "block": "s3-6",
+          "position": 1,
+          "column": null,
+          "document": "066ebb76b150c5311add0fbe8f8a93e08d9eb204218c88aa466a2bb7eb6e9c1b",
+          "excerpt": "e680d325fecd115a6684d0432bd53f237e80598e810ca925be44387a14f152b9",
+          "direction": "neutral",
+          "author": "Gao",
+          "year": "2022",
+          "locator": {
+            "fr": "Subgroup Analyses and Sensitivity Analysis · ¶ 1",
+            "en": "Subgroup Analyses and Sensitivity Analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Agoniste GnRH seul",
+            "en": "GnRH agonist alone"
+          },
+          "timeframe": {
+            "fr": "Traitement de 6 mois",
+            "en": "6 months of treatment"
+          },
+          "finding": {
+            "fr": "Récidive · risque relatif de 0,28 (IC à 95 % de 0,16 à 0,48) · I² non vérifié pour cette estimation",
+            "en": "Recurrence · risk ratio 0.28 (95% CI 0.16 to 0.48) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "prior-surgery-for-endometriosis-before-art",
+      "entity": "d3ed2f36-7d1d-431a-aff8-5ff76e80eecb",
+      "question": {
+        "fr": "Endométriose · chirurgie avant assistance médicale à la procréation — que rapporte la revue ?",
+        "en": "Endometriosis · surgery before assisted reproduction — what did the review find?"
+      },
+      "answer": {
+        "fr": "Grossesse clinique — écart incertain. Naissance vivante — estimation plus basse.",
+        "en": "Clinical pregnancy — uncertain difference. Live birth — lower estimate."
+      },
+      "limits": {
+        "fr": "Comparaison non randomisée. La sévérité peut influencer le recours à la chirurgie.",
+        "en": "Nonrandomised comparison. Severity may influence selection for surgery."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaison non randomisée. La sévérité peut influencer le recours à la chirurgie. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Nonrandomised comparison. Severity may influence selection for surgery. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ccb3767dedceb877",
+          "relation": "e1d5b1db-5869-424d-b30f-5c4c2767efdc",
+          "revision": "65ace31c-e4f6-4d74-b8cd-681549386bfe",
+          "source": "5565d04c-f49f-4f54-8685-8030e0b9e639",
+          "sourceRevision": "be2a5c1e-ca04-4f19-82e1-cccc26140fd0",
+          "pmid": "40748500",
+          "pmcid": "PMC12414075",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 689,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 6,
+          "column": null,
+          "document": "fd4e637aaa454eecd53db7f052456537c7ff6f750f48e63dd4ac8a83f588d9ba",
+          "excerpt": "4cb9908aa496db2f7b78022a0ed4c0972f0526fd46e14f1bd2bb12db0b367a03",
+          "direction": "neutral",
+          "author": "Liao",
+          "year": "2025",
+          "locator": {
+            "fr": "Primary outcome · ¶ 6",
+            "en": "Primary outcome · ¶ 6"
+          },
+          "comparator": {
+            "fr": "Sans chirurgie préalable",
+            "en": "No prior surgery"
+          },
+          "timeframe": {
+            "fr": "Issue de la FIV ou ICSI",
+            "en": "IVF or ICSI outcome"
+          },
+          "finding": {
+            "fr": "Grossesse clinique · odds ratio de 0,79 (IC à 95 % de 0,49 à 1,25) · I² non vérifié pour cette estimation",
+            "en": "Clinical pregnancy · odds ratio 0.79 (95% CI 0.49 to 1.25) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8358a1bc84dc2618",
+          "relation": "1c95dd5d-4d40-40a3-88fb-d15b094417b2",
+          "revision": "56f70fe7-1878-453d-bfd4-0935ba461b2e",
+          "source": "5565d04c-f49f-4f54-8685-8030e0b9e639",
+          "sourceRevision": "be2a5c1e-ca04-4f19-82e1-cccc26140fd0",
+          "pmid": "40748500",
+          "pmcid": "PMC12414075",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 628,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 7,
+          "column": null,
+          "document": "fd4e637aaa454eecd53db7f052456537c7ff6f750f48e63dd4ac8a83f588d9ba",
+          "excerpt": "012e154103c15fa69f8c8d914daef79ddc46795af65e07bb1e9049309996065f",
+          "direction": "contradicts",
+          "author": "Liao",
+          "year": "2025",
+          "locator": {
+            "fr": "Primary outcome · ¶ 7",
+            "en": "Primary outcome · ¶ 7"
+          },
+          "comparator": {
+            "fr": "Sans chirurgie préalable",
+            "en": "No prior surgery"
+          },
+          "timeframe": {
+            "fr": "Issue de la FIV ou ICSI",
+            "en": "IVF or ICSI outcome"
+          },
+          "finding": {
+            "fr": "Naissance vivante · odds ratio de 0,67 (IC à 95 % de 0,50 à 0,91) · I² non vérifié pour cette estimation",
+            "en": "Live birth · odds ratio 0.67 (95% CI 0.50 to 0.91) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ultra-long-gnrh-agonist-ivf-protocol",
+      "entity": "93e06e16-2c60-4dde-a27f-b5b0280e026e",
+      "question": {
+        "fr": "Endométriose · protocole ultralong par agoniste GnRH en FIV — que rapporte la revue ?",
+        "en": "Endometriosis · ultra-long GnRH agonist protocol for IVF — what did the review find?"
+      },
+      "answer": {
+        "fr": "Implantation vs Protocole long — écart incertain. Implantation vs Protocole court — écart incertain.",
+        "en": "Implantation vs Long protocol — uncertain difference. Implantation vs Short protocol — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cf531e666d84fae1",
+          "relation": "c4694f9c-c3fa-4207-8771-7474583e35db",
+          "revision": "bc0b886e-8aa0-41c9-8f7f-a094ffdbb748",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1483,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "18671e0762ce071b5f4d39510afd4c5cf20b024cbfc7b94675f862da66297def",
+          "direction": "neutral",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Implantation rate · ¶ 1",
+            "en": "Implantation rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Protocole long",
+            "en": "Long protocol"
+          },
+          "timeframe": {
+            "fr": "Après transfert",
+            "en": "After transfer"
+          },
+          "finding": {
+            "fr": "Implantation vs Protocole long · risque relatif de 1,37 (IC à 95 % de 0,78 à 2,38) · I² non vérifié pour cette estimation",
+            "en": "Implantation vs Long protocol · risk ratio 1.37 (95% CI 0.78 to 2.38) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a3550eae65d3d262",
+          "relation": "2f66ed36-901e-4f83-8ba6-21a3da9bbf6f",
+          "revision": "f40ee7d8-a85e-4d42-857f-a531dca3f46c",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1483,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "18671e0762ce071b5f4d39510afd4c5cf20b024cbfc7b94675f862da66297def",
+          "direction": "neutral",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Implantation rate · ¶ 1",
+            "en": "Implantation rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Protocole court",
+            "en": "Short protocol"
+          },
+          "timeframe": {
+            "fr": "Après transfert",
+            "en": "After transfer"
+          },
+          "finding": {
+            "fr": "Implantation vs Protocole court · risque relatif de 1,85 (IC à 95 % de 0,58 à 5,90) · I² non vérifié pour cette estimation",
+            "en": "Implantation vs Short protocol · risk ratio 1.85 (95% CI 0.58 to 5.90) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "dane-fukang-soft-extract",
+      "entity": "6741d465-ee15-41c2-b6ed-1d53f94c0095",
+      "question": {
+        "fr": "Endométriose et extrait Dane Fukang — que rapporte la revue ?",
+        "en": "Endometriosis and Dane Fukang extract — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse globale vs Danazol — écart incertain. Réponse globale vs Mifépristone — écart incertain.",
+        "en": "Overall response vs Danazol — uncertain difference. Overall response vs Mifepristone — uncertain difference."
+      },
+      "limits": {
+        "fr": "Critère composite des essais chinois. Les intervalles ne prouvent pas une équivalence.",
+        "en": "Composite outcome from Chinese trials. Intervals do not prove equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Critère composite des essais chinois. Les intervalles ne prouvent pas une équivalence.",
+          "en": "Composite outcome from Chinese trials. Intervals do not prove equivalence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "516af68cc5215c1c",
+          "relation": "51fcd680-ee10-480f-a39b-86bc490a216f",
+          "revision": "8b2af44d-9f28-4927-ae17-30dffbac9c9a",
+          "source": "8bb80c02-cc16-4a57-a8b5-edfea25026c9",
+          "sourceRevision": "561c2c2e-7049-4158-8bc5-b4a115c8be08",
+          "pmid": "28337228",
+          "pmcid": "PMC5350406",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.4.1",
+          "position": 1,
+          "column": null,
+          "document": "4970d5a5f5b0904842577d22e0deacdec9ffd886eb47e16f3980d370d6e98fe6",
+          "excerpt": "e5bfe460b74e76ed1d2c00ed13cc02b7dccd3f9a8b5665e775789805181ffe87",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2017",
+          "locator": {
+            "fr": "3.4.1. Efficiency · ¶ 1",
+            "en": "3.4.1. Efficiency · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Danazol",
+            "en": "Danazol"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse globale vs Danazol · risque relatif de 0,99 (IC à 95 % de 0,96 à 1,01) · I² = 0,0 %",
+            "en": "Overall response vs Danazol · risk ratio 0.99 (95% CI 0.96 to 1.01) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "33df407b33310fc5",
+          "relation": "f355cd55-94a0-4a3a-b22e-9016e2e6bd0f",
+          "revision": "d6f202c6-95dd-4614-b5e8-7111f21653bb",
+          "source": "8bb80c02-cc16-4a57-a8b5-edfea25026c9",
+          "sourceRevision": "561c2c2e-7049-4158-8bc5-b4a115c8be08",
+          "pmid": "28337228",
+          "pmcid": "PMC5350406",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.4.1",
+          "position": 1,
+          "column": null,
+          "document": "4970d5a5f5b0904842577d22e0deacdec9ffd886eb47e16f3980d370d6e98fe6",
+          "excerpt": "a26e9801a777213c0bf108118f17417e44a8a9c7bd39e79038dec199e69c10e5",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2017",
+          "locator": {
+            "fr": "3.4.1. Efficiency · ¶ 1",
+            "en": "3.4.1. Efficiency · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Mifépristone",
+            "en": "Mifepristone"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse globale vs Mifépristone · risque relatif de 1,02 (IC à 95 % de 0,95 à 1,10) · I² = 0,0 %",
+            "en": "Overall response vs Mifepristone · risk ratio 1.02 (95% CI 0.95 to 1.10) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "adenomyosis",
+      "entity": "122fc39e-8f71-4c77-8ae2-75fba4b68a20",
+      "question": {
+        "fr": "Adénomyose ou endométriose et contractions utérines en début de cycle — que rapporte la revue ?",
+        "en": "Adenomyosis or endometriosis and early-cycle uterine contractions — what did the review find?"
+      },
+      "answer": {
+        "fr": "Contractions par minute (Menstruations) — écart incertain. Contractions par minute (Phase folliculaire) — écart incertain.",
+        "en": "Contractions per minute (Menstruation) — uncertain difference. Contractions per minute (Follicular phase) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Femmes non enceintes. Les résultats regroupés ne permettent pas d’isoler l’adénomyose.",
+        "en": "Nonpregnant women. Pooled estimates cannot isolate adenomyosis."
+      },
+      "alerts": [
+        {
+          "fr": "Femmes non enceintes. Les résultats regroupés ne permettent pas d’isoler l’adénomyose. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Nonpregnant women. Pooled estimates cannot isolate adenomyosis. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "337f964d7bc53cf1",
+          "relation": "5aa2b4bc-b7e6-4473-9720-eba6eabcf512",
+          "revision": "6d9ca3a1-e2fd-46f4-b23f-b55ef3ebd912",
+          "source": "dbfc5c81-0844-40a6-9d19-fa6a385e1a16",
+          "sourceRevision": "38061cb8-e832-4fa0-a5c4-4582abf2d2c0",
+          "pmid": "39067674",
+          "pmcid": "PMC11624067",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 637,
+          "contextKind": "paragraph",
+          "block": "S22",
+          "position": 1,
+          "column": null,
+          "document": "54b512d3feb78bce059047c630cbe963103d4eb0971889b7f791370c91a03d97",
+          "excerpt": "c3491f5aba76ec0e564eef340603ed7595919095eb9a6e1a5a3680309174ae5c",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2024",
+          "locator": {
+            "fr": "Menstrual phase · ¶ 1",
+            "en": "Menstrual phase · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans ces diagnostics",
+            "en": "Neither diagnosis"
+          },
+          "timeframe": {
+            "fr": "Menstruations",
+            "en": "Menstruation"
+          },
+          "finding": {
+            "fr": "Contractions par minute (Menstruations) · différence moyenne de 0,45 (IC à 95 % de −0,24 à 1,15) · I² = 71,2 %",
+            "en": "Contractions per minute (Menstruation) · mean difference 0.45 (95% CI −0.24 to 1.15) · I² = 71.2%"
+          },
+          "i2": 71.2
+        },
+        {
+          "claim": "dd45324848278100",
+          "relation": "2cac09fc-136a-4904-a46c-45299c32af84",
+          "revision": "5624bc51-c5b0-4566-bfda-6517ea442013",
+          "source": "dbfc5c81-0844-40a6-9d19-fa6a385e1a16",
+          "sourceRevision": "38061cb8-e832-4fa0-a5c4-4582abf2d2c0",
+          "pmid": "39067674",
+          "pmcid": "PMC11624067",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 442,
+          "contextKind": "paragraph",
+          "block": "S23",
+          "position": 1,
+          "column": null,
+          "document": "54b512d3feb78bce059047c630cbe963103d4eb0971889b7f791370c91a03d97",
+          "excerpt": "c4823cc14809d08c8608424c0747a7c1b99546d7ef7def8c4d03862aec0b5414",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2024",
+          "locator": {
+            "fr": "Follicular phase · ¶ 1",
+            "en": "Follicular phase · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans ces diagnostics",
+            "en": "Neither diagnosis"
+          },
+          "timeframe": {
+            "fr": "Phase folliculaire",
+            "en": "Follicular phase"
+          },
+          "finding": {
+            "fr": "Contractions par minute (Phase folliculaire) · différence moyenne de −0,15 (IC à 95 % de −0,29 à 0,00) · I² = 0,0 %",
+            "en": "Contractions per minute (Follicular phase) · mean difference −0.15 (95% CI −0.29 to 0.00) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "uterine-contraction-frequency",
+      "entity": "4e2ee5d3-5e9f-4501-aa11-cf2d2fa209d4",
+      "question": {
+        "fr": "Endométriose ou adénomyose et contractions utérines autour et après l’ovulation — que rapporte la revue ?",
+        "en": "Endometriosis or adenomyosis and uterine contractions around and after ovulation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Contractions par minute (Phase périovulatoire) — écart incertain. Contractions par minute (Phase lutéale) — écart incertain.",
+        "en": "Contractions per minute (Periovulatory phase) — uncertain difference. Contractions per minute (Luteal phase) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Données hors grossesse. Les diagnostics sont regroupés.",
+        "en": "Data outside pregnancy. Diagnoses were pooled."
+      },
+      "alerts": [
+        {
+          "fr": "Données hors grossesse. Les diagnostics sont regroupés. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Data outside pregnancy. Diagnoses were pooled. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2c54d518f25d04a6",
+          "relation": "a895d7eb-8d84-4026-918d-9b36d605d13e",
+          "revision": "4b431199-76eb-4059-953b-bdecdbd0cb5a",
+          "source": "dbfc5c81-0844-40a6-9d19-fa6a385e1a16",
+          "sourceRevision": "38061cb8-e832-4fa0-a5c4-4582abf2d2c0",
+          "pmid": "39067674",
+          "pmcid": "PMC11624067",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 581,
+          "contextKind": "paragraph",
+          "block": "S24",
+          "position": 1,
+          "column": null,
+          "document": "54b512d3feb78bce059047c630cbe963103d4eb0971889b7f791370c91a03d97",
+          "excerpt": "b538d5b9def46881a988cd54e8ce8faa472d413f680df2d426feb9ebc27cb7ef",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2024",
+          "locator": {
+            "fr": "Peri-ovulatory phase · ¶ 1",
+            "en": "Peri-ovulatory phase · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans ces diagnostics",
+            "en": "Neither diagnosis"
+          },
+          "timeframe": {
+            "fr": "Phase périovulatoire",
+            "en": "Periovulatory phase"
+          },
+          "finding": {
+            "fr": "Contractions par minute (Phase périovulatoire) · différence moyenne de −0,15 (IC à 95 % de −0,84 à 0,54) · I² = 73,18 %",
+            "en": "Contractions per minute (Periovulatory phase) · mean difference −0.15 (95% CI −0.84 to 0.54) · I² = 73.18%"
+          },
+          "i2": 73.18
+        },
+        {
+          "claim": "638f15b103b149fe",
+          "relation": "86426513-fe63-4311-ba75-dd5ef2205d8c",
+          "revision": "537d109b-7134-42aa-93a8-883c7133fef0",
+          "source": "dbfc5c81-0844-40a6-9d19-fa6a385e1a16",
+          "sourceRevision": "38061cb8-e832-4fa0-a5c4-4582abf2d2c0",
+          "pmid": "39067674",
+          "pmcid": "PMC11624067",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 652,
+          "contextKind": "paragraph",
+          "block": "S25",
+          "position": 1,
+          "column": null,
+          "document": "54b512d3feb78bce059047c630cbe963103d4eb0971889b7f791370c91a03d97",
+          "excerpt": "ca2bd426f2e32968f73e837ccee5c82855cfff305be4ac54bac994c5c47b6a71",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2024",
+          "locator": {
+            "fr": "Luteal phase · ¶ 1",
+            "en": "Luteal phase · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans ces diagnostics",
+            "en": "Neither diagnosis"
+          },
+          "timeframe": {
+            "fr": "Phase lutéale",
+            "en": "Luteal phase"
+          },
+          "finding": {
+            "fr": "Contractions par minute (Phase lutéale) · différence moyenne de 0,27 (IC à 95 % de −0,23 à 0,77) · I² = 89,0 %",
+            "en": "Contractions per minute (Luteal phase) · mean difference 0.27 (95% CI −0.23 to 0.77) · I² = 89.0%"
+          },
+          "i2": 89
+        }
+      ]
+    },
+    {
+      "slug": "freeze-all-embryo-transfer",
+      "entity": "b9d0cfc0-96aa-406a-a451-25bb9b59c8aa",
+      "question": {
+        "fr": "Endométriose · congélation de tous les embryons et transfert différé — que rapporte la revue ?",
+        "en": "Endometriosis · freeze-all and deferred embryo transfer — what did the review find?"
+      },
+      "answer": {
+        "fr": "Implantation par embryon — estimation plus élevée. Grossesse extra-utérine — écart incertain.",
+        "en": "Implantation per embryo — higher estimate. Ectopic pregnancy — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "064547350503af61",
+          "relation": "69bbcca5-a737-4f9b-98fb-ecd829f5177e",
+          "revision": "397b4093-90ed-42e7-ac02-b9b5d3bee526",
+          "source": "65c396e4-48e3-4915-81ed-b8a3218f6fa2",
+          "sourceRevision": "dae5d948-eead-4c4c-ad42-7edfd0ee32a9",
+          "pmid": "40438397",
+          "pmcid": "PMC12116353",
+          "anchorOrigin": "snapshot",
+          "block": "s3_3_4",
+          "position": 1,
+          "column": null,
+          "document": "417b5e4cf74ba360ab8bb77b30534f779c000e1c6f4916933862cfd4a39c3223",
+          "excerpt": "12c3329f341a89578d48755fb74b660200b6e6aa708143df309b1a47f1942236",
+          "direction": "supports",
+          "author": "Han",
+          "year": "2025",
+          "locator": {
+            "fr": "Implantation rate · ¶ 1",
+            "en": "Implantation rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Transfert frais",
+            "en": "Fresh transfer"
+          },
+          "timeframe": {
+            "fr": "Après transfert",
+            "en": "After transfer"
+          },
+          "finding": {
+            "fr": "Implantation par embryon · odds ratio de 1,27 (IC à 95 % de 1,05 à 1,54) · I² non vérifié pour cette estimation",
+            "en": "Implantation per embryo · odds ratio 1.27 (95% CI 1.05 to 1.54) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1a522386654276e0",
+          "relation": "415e9648-4d6e-4f1c-87ad-1eee795bdeaa",
+          "revision": "b4410d40-2ed2-4979-bcf2-0e8810f73687",
+          "source": "65c396e4-48e3-4915-81ed-b8a3218f6fa2",
+          "sourceRevision": "dae5d948-eead-4c4c-ad42-7edfd0ee32a9",
+          "pmid": "40438397",
+          "pmcid": "PMC12116353",
+          "anchorOrigin": "snapshot",
+          "block": "s3_3_5",
+          "position": 1,
+          "column": null,
+          "document": "417b5e4cf74ba360ab8bb77b30534f779c000e1c6f4916933862cfd4a39c3223",
+          "excerpt": "475668ac3d877cf1ff465a5c82bdfadcaf56e377e3381ef164bea2d0cf26ea6a",
+          "direction": "contradicts",
+          "author": "Han",
+          "year": "2025",
+          "locator": {
+            "fr": "Ectopic pregnancy rate · ¶ 1",
+            "en": "Ectopic pregnancy rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Transfert frais",
+            "en": "Fresh transfer"
+          },
+          "timeframe": {
+            "fr": "Après transfert",
+            "en": "After transfer"
+          },
+          "finding": {
+            "fr": "Grossesse extra-utérine · odds ratio de 0,51 (IC à 95 % de 0,24 à 1,07) · I² non vérifié pour cette estimation",
+            "en": "Ectopic pregnancy · odds ratio 0.51 (95% CI 0.24 to 1.07) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "assisted-reproductive-technology",
+      "entity": "d076b860-af0f-43d8-89a1-cb36346d9c17",
+      "question": {
+        "fr": "Assistance médicale à la procréation et placenta prævia en population obstétricale générale — que rapporte la revue ?",
+        "en": "Assisted reproduction and placenta previa in the general obstetric population — what did the review find?"
+      },
+      "answer": {
+        "fr": "Estimation brute — estimation plus élevée. Estimation ajustée — estimation plus élevée.",
+        "en": "Unadjusted estimate — higher estimate. Adjusted estimate — higher estimate."
+      },
+      "limits": {
+        "fr": "Très forte hétérogénéité. La population ne se limite pas à l’endométriose, contrairement au contexte ESHRE.",
+        "en": "Very high heterogeneity. Unlike the ESHRE context, the population is not limited to endometriosis."
+      },
+      "alerts": [
+        {
+          "fr": "Très forte hétérogénéité. La population ne se limite pas à l’endométriose, contrairement au contexte ESHRE.",
+          "en": "Very high heterogeneity. Unlike the ESHRE context, the population is not limited to endometriosis."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ff6e6000f39e22c7",
+          "relation": "45a8cec2-82ba-43bc-a1ab-2f618bd884d9",
+          "revision": "a9e5833d-579b-4bc0-a995-32e0225d05e9",
+          "source": "cdcab25d-c19f-4c00-8192-c8130e08c69d",
+          "sourceRevision": "e95bbcd1-164b-4490-b818-4f3ee257a964",
+          "pmid": "35203599",
+          "pmcid": "PMC8962380",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot4-biomedicines-10-00390",
+          "position": 1,
+          "column": null,
+          "document": "01bf5aa5e13132fe6887f2186346d57f193b3343a35277964d5c55b5d272c039",
+          "excerpt": "b7efe58a813120b78e7e9d4ec04711decacffbe5011fb975d38796bd33a819b2",
+          "direction": "supports",
+          "author": "Matsuzaki",
+          "year": "2022",
+          "locator": {
+            "fr": "3.4. Primary Outcome: Association between ART and Placenta Previa · ¶ 1",
+            "en": "3.4. Primary Outcome: Association between ART and Placenta Previa · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Conception sans AMP",
+            "en": "Conception without ART"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Estimation brute · odds ratio de 3,47 (IC à 95 % de 2,74 à 4,39) · I² = 99,0 %",
+            "en": "Unadjusted estimate · odds ratio 3.47 (95% CI 2.74 to 4.39) · I² = 99.0%"
+          },
+          "i2": 99
+        },
+        {
+          "claim": "19c9b11a073df7cb",
+          "relation": "e711a774-1714-4413-ac1e-b32fa9d61102",
+          "revision": "256ccd03-a76b-4c0e-8db5-f87daa6ebade",
+          "source": "cdcab25d-c19f-4c00-8192-c8130e08c69d",
+          "sourceRevision": "e95bbcd1-164b-4490-b818-4f3ee257a964",
+          "pmid": "35203599",
+          "pmcid": "PMC8962380",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot4-biomedicines-10-00390",
+          "position": 2,
+          "column": null,
+          "document": "01bf5aa5e13132fe6887f2186346d57f193b3343a35277964d5c55b5d272c039",
+          "excerpt": "5b112bf3df7e58c1bb6f7bdca1b4d0f85504cef1213d769a22db813ba9eeab85",
+          "direction": "supports",
+          "author": "Matsuzaki",
+          "year": "2022",
+          "locator": {
+            "fr": "3.4. Primary Outcome: Association between ART and Placenta Previa · ¶ 2",
+            "en": "3.4. Primary Outcome: Association between ART and Placenta Previa · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Conception sans AMP",
+            "en": "Conception without ART"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Estimation ajustée · odds ratio de 2,96 (IC à 95 % de 2,43 à 3,60) · I² = 92,0 %",
+            "en": "Adjusted estimate · odds ratio 2.96 (95% CI 2.43 to 3.60) · I² = 92.0%"
+          },
+          "i2": 92
+        }
+      ]
+    },
+    {
+      "slug": "endometrioma-cystectomy",
+      "entity": "c28b2f23-fb04-4db4-aac9-62105f44f3d8",
+      "question": {
+        "fr": "Endométriose · kystectomie d’endométriome et stimulation ovarienne — que rapporte la revue ?",
+        "en": "Endometriosis · endometrioma cystectomy and ovarian stimulation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Dose de gonadotrophines — estimation plus élevée. Ovocytes recueillis — estimation plus basse.",
+        "en": "Gonadotropin dose — higher estimate. Oocytes retrieved — lower estimate."
+      },
+      "limits": {
+        "fr": "Échelle de dose à vérifier. Comparaison entre patientes puis entre ovaires d’une même patiente.",
+        "en": "Dose scale needs checking. Comparisons are between patients and then between ovaries within patients."
+      },
+      "alerts": [
+        {
+          "fr": "Échelle de dose à vérifier. Comparaison entre patientes puis entre ovaires d’une même patiente.",
+          "en": "Dose scale needs checking. Comparisons are between patients and then between ovaries within patients."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f1618678d7467173",
+          "relation": "553be7d3-639e-4374-a7eb-b8cc428f28a8",
+          "revision": "320b299c-f287-42cc-a29f-d1da8fe11a86",
+          "source": "f3697286-eaf0-413e-9a6e-5f1a19a3ff8d",
+          "sourceRevision": "2f20cd31-55db-4ad0-ad60-abae400e117c",
+          "pmid": "28574993",
+          "pmcid": "PMC5456033",
+          "anchorOrigin": "snapshot",
+          "block": "sec015",
+          "position": 1,
+          "column": null,
+          "document": "66cd571b98a33a649918effc7907ae5e260310516cbc0c5b0ffd43cdec4bd92f",
+          "excerpt": "ecb1f4a5a3fc559651e723845a3a41f60a1ef2a1234418b110d878e29012a9a9",
+          "direction": "neutral",
+          "author": "Tao",
+          "year": "2017",
+          "locator": {
+            "fr": "TOG: Total amount of Gn used · ¶ 1",
+            "en": "TOG: Total amount of Gn used · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Patientes sans kystectomie",
+            "en": "Patients without cystectomy"
+          },
+          "timeframe": {
+            "fr": "Stimulation ovarienne",
+            "en": "Ovarian stimulation"
+          },
+          "finding": {
+            "fr": "Dose de gonadotrophines · différence moyenne pondérée de 0,84 (IC à 95 % de 0,17 à 1,51) · I² = 97,0 %",
+            "en": "Gonadotropin dose · weighted mean difference 0.84 (95% CI 0.17 to 1.51) · I² = 97.0%"
+          },
+          "i2": 97
+        },
+        {
+          "claim": "50c475e659a15f46",
+          "relation": "401c1daf-ed0a-4ceb-939f-756141562967",
+          "revision": "47db2632-9b03-4b12-87ea-59646620de31",
+          "source": "f3697286-eaf0-413e-9a6e-5f1a19a3ff8d",
+          "sourceRevision": "2f20cd31-55db-4ad0-ad60-abae400e117c",
+          "pmid": "28574993",
+          "pmcid": "PMC5456033",
+          "anchorOrigin": "snapshot",
+          "block": "sec025",
+          "position": 1,
+          "column": null,
+          "document": "66cd571b98a33a649918effc7907ae5e260310516cbc0c5b0ffd43cdec4bd92f",
+          "excerpt": "db743d864e2876c87e7f4937b4f7d7c9ebba2c3445c32ff604636a01703e804d",
+          "direction": "contradicts",
+          "author": "Tao",
+          "year": "2017",
+          "locator": {
+            "fr": "NOR:Total number of oocytes retrieved · ¶ 1",
+            "en": "NOR:Total number of oocytes retrieved · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Ovaire opposé non opéré",
+            "en": "Contralateral unoperated ovary"
+          },
+          "timeframe": {
+            "fr": "Stimulation ovarienne",
+            "en": "Ovarian stimulation"
+          },
+          "finding": {
+            "fr": "Ovocytes recueillis · différence moyenne de −3,48 (IC à 95 % de −4,77 à −2,19) · I² = 0,0 %",
+            "en": "Oocytes retrieved · mean difference −3.48 (95% CI −4.77 to −2.19) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

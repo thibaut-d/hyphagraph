@@ -1,0 +1,1968 @@
+{
+  "date": "2026-12-28",
+  "model": "GPT-6 (Codex)",
+  "readings": {
+    "abdominal-pain": {
+      "compilation": "7b0da13a69577ac3d6a4e78eec41f0d50721753a502cab4dc8a588d191934a57",
+      "version": "9168df310fd3128a0bf41899db296a2843484f2232a5144869b1eb18866cba11",
+      "question": {
+        "fr": "Dans l’intestin irritable, le soulagement sous probiotiques est-il encore visible après huit semaines ?",
+        "en": "In IBS, is pain relief with probiotics still apparent after eight weeks?"
+      },
+      "answer": {
+        "fr": "Jusqu’à huit semaines, la revue rapporte une douleur abdominale moins intense en moyenne qu’avec un placebo. Entre 9 et 16 semaines, la différence reste incertaine.",
+        "en": "Up to eight weeks, the review found lower average abdominal pain severity with probiotics than with placebo. Between weeks 9 and 16, the difference was uncertain."
+      },
+      "limits": {
+        "fr": "Les deux périodes regroupent des essais différents. Ces résultats ne montrent ni que l’effet disparaît à huit semaines ni quelle durée serait préférable.",
+        "en": "Different trials contributed to each period. These results cannot show that relief wears off at eight weeks or establish an optimal duration."
+      }
+    },
+    "absenteeism": {
+      "compilation": "76f9c357f1a0c56ff7a256940bbbf33853aa917860f62dd49d87010981808292",
+      "version": "4af668b348e0e853b2f1d592d5403e6e8b0e52cc00165035ec4717b510c68ade",
+      "question": {
+        "fr": "Dans la spondyloarthrite axiale, les patients manquent-ils moins d’heures de travail sous traitement ?",
+        "en": "Do people with axial spondyloarthritis miss less work during treatment?"
+      },
+      "answer": {
+        "fr": "Après 12 à 16 semaines, la part du temps de travail perdu avait diminué en moyenne de 3 points de pourcentage sous traitement de fond biologique ou synthétique ciblé. Sous placebo, elle était presque inchangée par rapport au début.",
+        "en": "After 12 to 16 weeks, the share of working time missed fell by an average of 3 percentage points with a biologic or targeted synthetic disease-modifying drug. With placebo it was virtually unchanged from baseline."
+      },
+      "limits": {
+        "fr": "Chaque groupe est comparé à son propre départ. Ces chiffres ne mesurent pas directement la différence entre traitement et placebo.",
+        "en": "Each group was compared with its own starting point. These figures do not directly measure the difference between treatment and placebo."
+      }
+    },
+    "active-physical-therapy": {
+      "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+      "version": "16e48dc66c8ad087f3889a1e30b4e2bd4e0f160a41fc823c0207cf3ff165134a",
+      "question": {
+        "fr": "Pour une personne qui a mal au dos depuis plusieurs mois, la kinésithérapie active réduit-elle la douleur et les difficultés au quotidien ?",
+        "en": "Does active physiotherapy help people with persistent low back pain have less pain and manage daily activities more easily?"
+      },
+      "answer": {
+        "fr": "Au dernier suivi, après 6,2 mois en moyenne dans la revue, la kinésithérapie active ne se distinguait pas clairement du groupe témoin pour la douleur ni pour les difficultés dans les activités quotidiennes. Les écarts possibles restent très larges.",
+        "en": "At the last follow-up, after an average of 6.2 months in the review, there was no clear difference between active physiotherapy and the control group in pain or difficulty with daily activities. The range of possible differences was wide."
+      },
+      "limits": {
+        "fr": "La revue inclut l’essai Monticone de 2013, rétracté en 2024. Son poids dans ces chiffres reste inconnu. Aucun recalcul sans cet essai n’est présenté ici.",
+        "en": "The review includes the 2013 Monticone trial, retracted in 2024. Its contribution to these figures is unclear. The results have not been recalculated here without that trial."
+      }
+    },
+    "active-therapy-based-training": {
+      "compilation": "4f7dfe0f066d494bc67eb5787ef08e547117d9b9db66bf9cdca36a420ca1dd06",
+      "version": "f2551d354ef456861d913803c48054ef9b9ad66b0ed3c78748514f309f250c29",
+      "question": {
+        "fr": "Pour une personne atteinte de fibromyalgie, les exercices améliorent-ils l’équilibre sur un pied et en mouvement ?",
+        "en": "For someone with fibromyalgia, does exercise improve balance while standing on one leg and while moving?"
+      },
+      "answer": {
+        "fr": "À la fin de programmes de durée variable, les participants aux exercices obtenaient en moyenne de meilleurs résultats aux tests d’équilibre sur un pied et en mouvement que les groupes recevant une autre intervention ou aucun traitement.",
+        "en": "At the end of programmes of varying lengths, people who exercised performed better on average on tests of single-leg balance and balance while moving than those receiving another intervention or no treatment."
+      },
+      "limits": {
+        "fr": "Les participants étaient surtout des femmes. Les données sont moins solides pour l’appui sur un pied. De meilleurs résultats aux tests ne démontrent pas une diminution des chutes.",
+        "en": "Most participants were women. The evidence was less certain for standing on one leg. Better balance test results do not establish that people fell less often."
+      }
+    },
+    "activity-impairment": {
+      "compilation": "76f9c357f1a0c56ff7a256940bbbf33853aa917860f62dd49d87010981808292",
+      "version": "b405f3680f4785ea585ecdab624ce82455668802cd9df01d74986fcdbe58dcf0",
+      "question": {
+        "fr": "Dans la spondyloarthrite axiale, les activités hors travail deviennent-elles plus faciles ?",
+        "en": "Do activities outside work become easier in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Après 12 à 16 semaines, la gêne déclarée dans les activités hors travail avait diminué en moyenne de 21,8 points de pourcentage sous traitement de fond biologique ou synthétique ciblé et de 11,2 points sous placebo.",
+        "en": "After 12 to 16 weeks, reported impairment in activities outside work fell by an average of 21.8 percentage points with a biologic or targeted synthetic disease-modifying drug and 11.2 points with placebo."
+      },
+      "limits": {
+        "fr": "Ces évolutions partent du niveau initial de chaque groupe. On ne peut pas attribuer toute la baisse au traitement ni déduire une reprise du travail.",
+        "en": "Changes are measured from each group’s baseline. They cannot establish how much of the improvement was due to treatment or whether people returned to work."
+      }
+    },
+    "acupuncture": {
+      "compilation": "8f7ba8f23a6df39fdeb48fab8cab6222c8ea9bde7de0af4b6bc2276457dacc2d",
+      "version": "65b9dd3df43fa9159c066d33ea309d1c740e3859a67e200e227c7d1cb867b35c",
+      "question": {
+        "fr": "Quand l’endométriose rend les règles douloureuses, quel soulagement observe-t-on avec l’acupuncture ?",
+        "en": "When endometriosis makes periods painful, does acupuncture offer relief?"
+      },
+      "answer": {
+        "fr": "Dans un essai, les participantes ayant reçu de l’acupuncture manuelle en plus des soins habituels signalaient moins de douleur après 8 semaines qu’avec les soins seuls. Dans un autre, après 12 semaines, les règles étaient moins douloureuses avec l’acupuncture de l’oreille qu’avec des plantes médicinales chinoises.",
+        "en": "In one trial, participants who had manual acupuncture alongside usual care reported less period pain after 8 weeks than those receiving usual care alone. In another trial, participants reported less period pain after 12 weeks of ear acupuncture than with Chinese herbal medicine."
+      },
+      "limits": {
+        "fr": "Chaque comparaison repose sur un seul petit essai et le niveau de preuve est très faible. Les essais ne comparent pas directement les deux techniques et ne disent pas si le soulagement dure.",
+        "en": "Each comparison comes from a single small trial and the evidence is very uncertain. The trials did not compare the two techniques directly or establish whether relief lasts."
+      }
+    },
+    "adapted-physical-exercise": {
+      "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+      "version": "020112207d3bd85e48e684de768345864bda268eeccea9c0a69941abb0a8e56b",
+      "question": {
+        "fr": "Quand le mal de dos persiste, l’activité physique adaptée réduit-elle la douleur et facilite-t-elle les gestes quotidiens ?",
+        "en": "For someone with persistent low back pain, does adapted exercise reduce pain and make daily activities easier?"
+      },
+      "answer": {
+        "fr": "Au dernier suivi, après 4,3 mois en moyenne dans la revue, aucune différence nette avec le groupe témoin ne se dégage pour la douleur ou les difficultés au quotidien. Les estimations sont trop imprécises pour écarter une amélioration ou une aggravation.",
+        "en": "At the last follow-up, after an average of 4.3 months in the review, there was no clear difference from the control group in pain or difficulty with daily activities. The estimates are too imprecise to rule out either improvement or worsening."
+      },
+      "limits": {
+        "fr": "La revue inclut l’essai Monticone de 2013, rétracté en 2024. Son poids dans ces chiffres reste inconnu. Aucun recalcul sans cet essai n’est présenté ici.",
+        "en": "The review includes the 2013 Monticone trial, retracted in 2024. Its contribution to these figures is unclear. The results have not been recalculated here without that trial."
+      }
+    },
+    "aerobic-plus-resistance-exercise": {
+      "compilation": "0a4f374d4fbbea5506c172396390687bc067f04c1402bc58ad4a57465dc578cd",
+      "version": "893a695c7758e34efe19637630be9e4a7d8969daa54fa8e4c7489acadd236101",
+      "question": {
+        "fr": "Chez une personne atteinte de fibromyalgie, que change un programme associant endurance et renforcement pour la sensibilité à la pression et la marche ?",
+        "en": "For someone with fibromyalgia, how does combined aerobic and strength training affect tenderness and walking distance?"
+      },
+      "answer": {
+        "fr": "Par rapport à l’absence d’exercice, la revue estime qu’à la fin des programmes de moins de 24 semaines, on retrouvait en moyenne cinq points sensibles de moins à l’examen. À la fin des programmes d’au moins 24 semaines, les participants parcouraient en moyenne 75 mètres de plus en six minutes.",
+        "en": "Compared with no exercise, the review estimates an average of five fewer tender points on examination at the end of programmes lasting under 24 weeks. At the end of programmes lasting at least 24 weeks, participants walked an average of 75 metres farther in six minutes."
+      },
+      "limits": {
+        "fr": "Les deux durées concernent des mesures différentes. On ne peut en déduire qu’un programme plus long est meilleur, ni traduire le nombre de points sensibles en soulagement ressenti. Les chiffres suivent le texte de la revue, dont les légendes et le classement pour la marche sont discordants.",
+        "en": "Different outcomes were measured over the two durations. This cannot establish that longer programmes work better or tell us how much pain relief people felt. The figures follow the review’s results text, as its table captions and walking rankings are inconsistent."
+      }
+    },
+    "alpha-blocker": {
+      "compilation": "a6a58a0fd9a58fb3081c10566ed1ae21d215eb7cbf73e2b4020de84c2ffb8c7c",
+      "version": "20e05335477ae5f9ae3f8b814e16ca4cc8a2bb1940aabe94ec7bdc1ff7e8fc5c",
+      "question": {
+        "fr": "Chez les hommes souffrant de douleurs pelviennes chroniques, que changent les alpha-bloquants sur la douleur et la qualité de vie ?",
+        "en": "How do alpha blockers affect pain and quality of life in men with chronic pelvic pain?"
+      },
+      "answer": {
+        "fr": "Entre 6 et 24 semaines, les hommes sous alpha-bloquant rapportaient en moyenne moins de douleur que sous placebo. L’analyse de la qualité de vie était également en faveur des alpha-bloquants.",
+        "en": "At 6 to 24 weeks, men taking an alpha blocker reported less pain on average than those taking placebo. The quality-of-life analysis also favoured alpha blockers over placebo."
+      },
+      "limits": {
+        "fr": "La douleur a été comparée directement. Pour la qualité de vie, les auteurs ont aussi utilisé des comparaisons indirectes. L’amélioration individuelle reste difficile à prévoir.",
+        "en": "Pain was compared directly. For quality of life, the authors also used indirect comparisons. Individual improvement remains hard to predict."
+      }
+    },
+    "ankylosing-spondylitis": {
+      "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+      "version": "f35274f7f142dd03e291852473d9c6b7790c53cfef31c16a8a0e99ea8efd9a1f",
+      "question": {
+        "fr": "Dans la spondylarthrite ankylosante, que change l’encadrement des exercices par un kinésithérapeute ?",
+        "en": "In ankylosing spondylitis, what difference does supervised physiotherapy make to symptoms?"
+      },
+      "answer": {
+        "fr": "En fin de programme, les auteurs rapportent moins de symptômes avec la kinésithérapie supervisée qu’avec les soins habituels ou les exercices classiques. Par rapport aux exercices à domicile, la différence reste incertaine.",
+        "en": "At the end of treatment, the authors report fewer symptoms with supervised physiotherapy than with usual care or conventional exercise. The difference compared with home exercise remains uncertain."
+      },
+      "limits": {
+        "fr": "Le résumé compte seulement les patients des groupes traités, les résultats comptent tous les participants des mêmes essais. Les durées variaient.",
+        "en": "The abstract counts only patients in the treated groups, the results count all participants in the same trials. Programme duration varied."
+      }
+    },
+    "antibiotics": {
+      "compilation": "72fa8daaa4c91ebdb9ba27de4fc3b8db6f1f3fee8479f37c2efbd66b930c21ed",
+      "version": "ba88bf0238901fcc39e3ddd3053636cfdaea39fb77e7eea5a4c38448ed6ae3e8",
+      "question": {
+        "fr": "Chez les hommes souffrant de douleurs pelviennes chroniques, les antibiotiques soulagent-ils la douleur et améliorent-ils la qualité de vie ?",
+        "en": "Do antibiotics relieve pain and improve quality of life in men with chronic pelvic pain?"
+      },
+      "answer": {
+        "fr": "À la fin des essais, aucune différence nette entre antibiotiques et placebo ne se dégageait pour la douleur ou pour la qualité de vie.",
+        "en": "At the end of the trials, there was no clear difference between antibiotics and placebo in either pain or quality of life."
+      },
+      "limits": {
+        "fr": "Les durées et les résultats variaient beaucoup entre essais. L’incertitude ne permet pas de conclure que les deux options se valent.",
+        "en": "Duration and results varied substantially across trials. The uncertainty does not establish that the two options are equivalent."
+      }
+    },
+    "anxiety-depression-symptoms": {
+      "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+      "version": "5f8b6a0190570bd23ef649a72439db998e0771da30302352c8a2184b91a3a6cb",
+      "question": {
+        "fr": "Avec les traitements de la fibromyalgie, ressent-on moins de symptômes d’anxiété ou de dépression ?",
+        "en": "Do people with fibromyalgia report fewer symptoms of anxiety or depression with the treatments studied?"
+      },
+      "answer": {
+        "fr": "Après au moins huit semaines de traitement, les symptômes sont en moyenne moins marqués que chez les témoins. La revue observe cet écart pour les traitements de ville et pour les traitements spécialisés, chacun comparé à ses propres témoins.",
+        "en": "After at least eight weeks of treatment, symptoms were less severe on average than in the control groups. This pattern appeared for both primary care and specialist treatments, each compared with its own controls."
+      },
+      "limits": {
+        "fr": "La revue regroupe des traitements variés et ne compare pas directement les deux cadres de soins. Les scores de symptômes ne permettent pas de poser un diagnostic de dépression.",
+        "en": "The review grouped different treatments and did not directly compare the two care settings. Symptom scores alone cannot establish a diagnosis of depression."
+      }
+    },
+    "asqol": {
+      "compilation": "159178cc3be1861827574fad4f463dcde0df4c605a7d6e117c9d98b4d564610b",
+      "version": "25e49ce36d2d414e8e4975062856f05985fd4ba5bca46cc3462df60a9d613d90",
+      "question": {
+        "fr": "Dans la spondylarthrite ankylosante, la qualité de vie évolue-t-elle sous sécukinumab ?",
+        "en": "How does quality of life change with secukinumab in ankylosing spondylitis?"
+      },
+      "answer": {
+        "fr": "À 16 semaines, la qualité de vie s’était davantage améliorée sous sécukinumab que sous placebo. Le score de gêne avait baissé en moyenne de 2,22 points de plus à 150 mg et de 2,33 points de plus à 75 mg.",
+        "en": "At week 16, quality of life improved more with secukinumab than with placebo. The score for the negative impact of the disease fell by an additional 2.22 points on average at 150 mg and 2.33 points at 75 mg."
+      },
+      "limits": {
+        "fr": "Des groupes placebo sont communs aux deux comparaisons. Seuls deux essais renseignent la dose de 75 mg. Ces résultats ne permettent pas de choisir entre les doses.",
+        "en": "The comparisons share placebo groups. Only two trials contributed to the 75 mg estimate. These results do not establish which dose is preferable."
+      }
+    },
+    "atogepant": {
+      "compilation": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+      "version": "cfc3e03407ec31252a891ec35e21ac82094320fb4b6239ac9e48ff47068ad8f6",
+      "question": {
+        "fr": "Avec l’atogépant, les personnes suivies ont-elles moins de jours de migraine dès le premier mois ?",
+        "en": "Do people taking atogepant have fewer migraine days in the first month?"
+      },
+      "answer": {
+        "fr": "Oui. Le nombre de jours de migraine a davantage diminué sous atogépant que sous placebo, pendant les semaines 1 à 4 et pendant les semaines 9 à 12.",
+        "en": "Yes. Migraine days fell more with atogepant than with placebo in weeks 1 to 4 and in weeks 9 to 12."
+      },
+      "limits": {
+        "fr": "La revue exprime les écarts sur une échelle commune qui ne permet pas de les traduire en jours évités. Elle ne compare pas directement les deux périodes. Plusieurs doses partagent le même groupe placebo, ce qui peut exagérer la précision des résultats.",
+        "en": "The review uses a common scale that cannot be read as days avoided. It does not compare the two periods directly. Reusing the same placebo group for several doses may make the estimates look more precise than they are."
+      }
+    },
+    "axial-spondyloarthritis": {
+      "compilation": "7aa779a49156bcd0bcf28ea25958c798b1f045fd06483e3cf1da65f5b181370f",
+      "version": "f3f090059cef1e3de7fe1922d66e215f81d51cac9e08c2c30168260efa1d2823",
+      "question": {
+        "fr": "Dans la spondyloarthrite axiale, l’entraînement neuromusculaire facilite-t-il les gestes du quotidien ?",
+        "en": "Does neuromuscular training make everyday tasks easier in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "En fin de programme, les patients rapportaient moins de difficultés au quotidien et moins de symptômes qu’avec les soins habituels. En moyenne, le score de difficulté était inférieur de 0,88 point et celui d’activité de la maladie de 1,17 point.",
+        "en": "At the end of training, patients reported less difficulty with daily tasks and fewer symptoms than with usual care. On average, scores were 0.88 points lower for functional difficulty and 1.17 points lower for disease activity."
+      },
+      "limits": {
+        "fr": "Les programmes et leur durée variaient. Ces moyennes ne disent pas quelle amélioration chaque personne ressentira.",
+        "en": "Programmes and their duration varied. These averages cannot predict how much improvement an individual will notice."
+      }
+    },
+    "basdai": {
+      "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+      "version": "a7d594ec694d09d6a1504ba1f245b225cb7cb5dbe4762386c995058d181e4a02",
+      "question": {
+        "fr": "Les symptômes de spondyloarthrite axiale diminuent-ils avec l’exercice ?",
+        "en": "Does exercise ease symptoms of axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "En fin de programme, avec l’exercice intense par intervalles, le score d’activité de la maladie rapporté par les patients était en moyenne inférieur de 1,37 point à celui des soins habituels. Avec les exercices classiques, la différence de 0,22 point en leur faveur reste incertaine.",
+        "en": "At the end of training, patients doing high-intensity interval exercise reported disease activity scores averaging 1.37 points below those with usual care. For conventional exercise, the 0.22-point difference in its favour remains uncertain."
+      },
+      "limits": {
+        "fr": "La durée variait. Ces résultats portent sur les symptômes et ne comparent pas directement les deux programmes entre eux.",
+        "en": "Duration varied. These findings concern symptoms and do not compare the two programmes directly."
+      }
+    },
+    "basmi": {
+      "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+      "version": "d8326b01be6bfd9fd60709562e9009fafa1297bb274798c142cdcac1ebcd0f30",
+      "question": {
+        "fr": "Dans la spondyloarthrite axiale, quels exercices aident à mieux bouger le dos ?",
+        "en": "In axial spondyloarthritis, which exercises may help the spine move more freely?"
+      },
+      "answer": {
+        "fr": "En fin de programme, la mobilité était meilleure avec l’entraînement neuromusculaire qu’avec les soins habituels. Le score de limitation baissait de 1,35 point en moyenne par rapport à ces soins. Pour les exercices classiques, l’écart de 0,52 point en leur faveur reste incertain.",
+        "en": "At the end of training, spinal mobility was better with neuromuscular training than with usual care. The mobility limitation score was 1.35 points lower on average. For conventional exercise, the 0.52-point difference in its favour remains uncertain."
+      },
+      "limits": {
+        "fr": "Les programmes duraient plus ou moins longtemps. Les deux comparaisons aux soins habituels ne permettent pas de classer les exercices.",
+        "en": "Programme length varied. The two comparisons with usual care do not establish which exercise works better."
+      }
+    },
+    "biofeedback": {
+      "compilation": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+      "version": "0a184e41bcd882e7fe21e19013c74f90fd058d098f3c108848dadfd13a246d1a",
+      "question": {
+        "fr": "Avec le biofeedback, a-t-on moins mal à la fin des séances et au suivi ?",
+        "en": "Do people with fibromyalgia report less pain with biofeedback, and how long does the difference last?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, les personnes ayant reçu le biofeedback signalent en moyenne moins de douleur que les témoins. Au dernier suivi, entre une semaine et six mois selon les essais, les résultats sont trop imprécis pour savoir si l’écart persiste.",
+        "en": "At the end of treatment, people who received biofeedback reported less pain on average than controls. At the last follow-up, ranging from one week to six months across trials, the results were too imprecise to tell whether the difference lasted."
+      },
+      "limits": {
+        "fr": "Les résultats varient beaucoup. Les deux études du suivi comparent la douleur du groupe biofeedback à celle des témoins mesurée plus tôt, en fin de traitement.",
+        "en": "Only two studies contributed to the follow-up result. They compared pain at follow-up in the biofeedback group with pain measured earlier, at the end of treatment, in controls. Results varied widely."
+      }
+    },
+    "bloating": {
+      "compilation": "7b0da13a69577ac3d6a4e78eec41f0d50721753a502cab4dc8a588d191934a57",
+      "version": "4e0e18bd91dc3193212ed479fd1a0917bceae1b496901d3e63fff307f9af1889",
+      "question": {
+        "fr": "Dans l’intestin irritable, supprimer le gluten soulage-t-il les ballonnements ?",
+        "en": "Does avoiding gluten relieve bloating in irritable bowel syndrome (IBS)?"
+      },
+      "answer": {
+        "fr": "La revue ne trouve pas de différence nette entre alimentation avec et sans gluten, que les essais durent jusqu’à quatre semaines ou davantage.",
+        "en": "The review found no clear difference in bloating between diets with and without gluten, either in trials lasting up to four weeks or in longer trials."
+      },
+      "limits": {
+        "fr": "Chaque durée regroupe trois essais. Au-delà de quatre semaines, leurs résultats divergent fortement. On ignore si prolonger le régime change son effet.",
+        "en": "Each duration group included three trials. Results varied widely beyond four weeks. Whether a longer diet changes the effect remains unclear."
+      }
+    },
+    "chalder-mental-fatigue-score": {
+      "compilation": "f492e6682f35ec1d516fa1c65ec9508af833d5df3d0f6e497579cb92a431e9ae",
+      "version": "32b1ab5a4f535459c24435a5bd4d62b5bade0731386bdfc4725814deeaffba10",
+      "question": {
+        "fr": "Dans le syndrome de fatigue chronique, l’acupuncture ou la moxibustion réduisent-elles la fatigue mentale ressentie ?",
+        "en": "Do acupuncture or moxibustion reduce perceived mental fatigue in chronic fatigue syndrome?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, la revue rapporte une amélioration moyenne plus marquée du score de fatigue mentale pour chacune de ces techniques que sans traitement ajouté. La durée médiane des traitements était de quatre semaines.",
+        "en": "At treatment end, the review found a greater average improvement in self-rated mental fatigue with each technique than with no added treatment. Median treatment duration was four weeks."
+      },
+      "limits": {
+        "fr": "Ces deux comparaisons à court terme ne montrent pas si une technique est préférable à l’autre ni si l’amélioration persiste.",
+        "en": "These two short-term comparisons cannot establish which technique works better or whether improvement lasts."
+      }
+    },
+    "chalder-physical-fatigue-score": {
+      "compilation": "f492e6682f35ec1d516fa1c65ec9508af833d5df3d0f6e497579cb92a431e9ae",
+      "version": "180ccb722fac816536c7704f0851d8b6f779f02fd65160fac65237df40792dbc",
+      "question": {
+        "fr": "Syndrome de fatigue chronique, que sait-on de l’effet de l’acupuncture sur la fatigue physique ?",
+        "en": "In chronic fatigue syndrome, does acupuncture reduce physical fatigue?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, la revue rapporte une amélioration plus marquée de la fatigue physique ressentie avec l’acupuncture que sans traitement ajouté. Pour les soins regroupés sous le terme « médecine occidentale », l’écart avec ce même témoin reste incertain.",
+        "en": "At treatment end, the review reported greater improvement in self-rated physical fatigue with acupuncture than with no added treatment. For treatments grouped as “Western medicine”, the difference from the same control was uncertain."
+      },
+      "limits": {
+        "fr": "La durée médiane des traitements était de quatre semaines. Certaines comparaisons de la revue se contredisent et le tableau diffère du texte. L’ampleur et la durée du bénéfice restent incertaines.",
+        "en": "Median treatment duration was four weeks. Some comparisons were inconsistent and the table differed from the text. The size and durability of any benefit remain uncertain."
+      }
+    },
+    "chronic-migraine": {
+      "compilation": "e7ae6d87e6dbf05528f69068037b486a47838436e6bbd48f91945f233ef4616e",
+      "version": "7c037a7230123462f5ee60c260ce54aa0bf6bd733dff3ab0da20f731b3c6e174",
+      "question": {
+        "fr": "En cas de migraine chronique, combien de jours de douleur en moins observe-t-on après les injections de toxine botulique A ?",
+        "en": "For people with chronic migraine, how many fewer days of pain were reported after botulinum toxin A injections?"
+      },
+      "answer": {
+        "fr": "Douze semaines après le dernier cycle d’injections, les personnes traitées avaient en moyenne 3,1 jours de migraine de moins par mois qu’avec les injections placebo. En comptant tous les maux de tête, l’écart était de 1,9 jour par mois.",
+        "en": "Twelve weeks after the last round of injections, people who received botulinum toxin A averaged 3.1 fewer migraine days per month than those given placebo injections. For all headache days, the difference was 1.9 fewer days per month."
+      },
+      "limits": {
+        "fr": "Les essais ne sont pas les mêmes et un même jour peut compter dans les deux calculs. Les écarts ne s’additionnent pas et ne donnent pas le nombre de crises. Écarter les petits essais réduit l’écart sur les jours de migraine.",
+        "en": "The estimates come from different sets of trials. A day can count in both, so the differences cannot be added. They do not tell us how many attacks occurred. Excluding small trials reduced the difference in migraine days."
+      }
+    },
+    "chronic-non-specific-low-back-pain": {
+      "compilation": "7aa779a49156bcd0bcf28ea25958c798b1f045fd06483e3cf1da65f5b181370f",
+      "version": "60cc0b88a64f0c12ef73aa5efcec5971f80af9de859ff84e7c3b2ee90f23202d",
+      "question": {
+        "fr": "Quand une douleur du bas du dos persiste sans cause précise, faire les exercices avec une charge soulage-t-il davantage ?",
+        "en": "For someone with persistent low back pain and no specific cause, does exercising with added resistance provide more relief?"
+      },
+      "answer": {
+        "fr": "Après six semaines ou moins, la douleur était en moyenne inférieure d’environ un demi-point sur 10 avec une charge par rapport aux exercices sans charge. Après une pause, au moins six mois après le début de l’étude, l’écart était d’environ un tiers de point. Le bénéfice supplémentaire reste incertain aux deux évaluations.",
+        "en": "People exercising with added resistance reported about half a point less pain on a 10-point scale after six weeks or less than those exercising without it. After a break, at least six months from the start of the study, the gap was about a third of a point. Extra relief remains uncertain at both assessments."
+      },
+      "limits": {
+        "fr": "Les essais donnent des résultats très différents. Le niveau de preuve est très faible et on ne peut pas conclure que les deux façons de faire de l’exercice se valent.",
+        "en": "Results varied widely across trials. The evidence is very uncertain and cannot establish that the two approaches are equally effective."
+      }
+    },
+    "chronic-prostatitis-chronic-pelvic-pain-syndrome": {
+      "compilation": "89681b0ee0baa19d3babb46fc70a7bab2496aeda413d46490a4e60457141715b",
+      "version": "ffe1197c9db3c8fb5e98a1a050f56d1ef2f88b355da99fc2488568fd9a3851ad",
+      "question": {
+        "fr": "Chez les hommes souffrant de prostatite chronique avec douleurs pelviennes, que sait-on du soulagement et des effets indésirables de l’acupuncture ?",
+        "en": "What is known about symptom relief and side effects of acupuncture in men with chronic prostatitis and pelvic pain?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, une amélioration d’au moins 6 points du score global de douleur, de troubles urinaires et de qualité de vie était plus fréquente avec l’acupuncture qu’avec une procédure simulée. La différence de fréquence des effets indésirables pendant les essais reste incertaine.",
+        "en": "At the end of treatment, a gain of at least 6 points on the combined measure of pain, urinary symptoms and quality of life was more common with acupuncture than with a sham procedure. The difference in adverse event rates during the trials remains uncertain."
+      },
+      "limits": {
+        "fr": "Les durées variaient. Une amélioration globale ne signifie pas que chaque symptôme s’améliore. La sécurité des deux procédures n’est pas démontrée équivalente.",
+        "en": "Duration varied. An overall improvement does not mean every symptom improved. The two procedures have not been shown to be equally safe."
+      }
+    },
+    "circuit-based-exercise": {
+      "compilation": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+      "version": "e4ce805ca111a877672d8a78a53b5c4cac60149543601f0b0eccab65aadb7ee8",
+      "question": {
+        "fr": "Chez les personnes atteintes de fibromyalgie, comment évoluent l’anxiété et la santé physique ressentie après des exercices en circuit ?",
+        "en": "How do people with fibromyalgia rate their anxiety and physical health after circuit training?"
+      },
+      "answer": {
+        "fr": "À la fin de programmes de durée variable, les personnes ayant enchaîné plusieurs exercices en circuit rapportaient en moyenne moins d’anxiété et une meilleure santé physique que celles ayant reçu des soins sans programme d’exercice.",
+        "en": "At the end of programmes of varying lengths, people who completed exercise circuits reported less anxiety and better physical health on average than those receiving care without an exercise programme."
+      },
+      "limits": {
+        "fr": "Les deux résultats proviennent de groupes d’essais différents. On ignore combien de personnes ont ressenti les deux améliorations et si elles ont duré.",
+        "en": "The two outcomes come from different sets of trials. We do not know how many people experienced both improvements or whether they lasted."
+      }
+    },
+    "clinical-pregnancy": {
+      "compilation": "ab220f9963b551b0fb4ebe1dd9415bce4687b3080bc40b0319fedbd6d278fcdc",
+      "version": "e55809fe277e1d0fd1226abea2f0c75bab2b1b82f321c8ae75947ac11fe8b557",
+      "question": {
+        "fr": "Pour une femme atteinte d’endométriose, une préparation hormonale plus longue avant une fécondation in vitro augmente-t-elle les chances de grossesse ?",
+        "en": "For a woman with endometriosis, does longer hormone preparation before in vitro fertilisation increase the chance of pregnancy?"
+      },
+      "answer": {
+        "fr": "Au cours du cycle de fécondation in vitro, les essais avec tirage au sort rapportent davantage de grossesses confirmées cliniquement avec le protocole hormonal dit « ultra-long » qu’avec le protocole long. Ce constat vaut pour l’ensemble des participantes et pour celles atteintes d’endométriose de stade III ou IV.",
+        "en": "During the in vitro fertilisation cycle, randomised trials reported more clinically confirmed pregnancies with the ultra-long hormone regimen than with the long one. This was seen both overall and among women with stage III or IV endometriosis."
+      },
+      "limits": {
+        "fr": "Les deux protocoles utilisent un agoniste de la GnRH. Les femmes de stade III ou IV sont déjà comptées dans l’ensemble. Ces résultats ne précisent pas combien de grossesses ont abouti à une naissance vivante.",
+        "en": "Both regimens use a GnRH agonist. Women with stage III or IV disease were already counted in the overall group. These results do not show how many pregnancies led to a live birth."
+      }
+    },
+    "combined-alpha-blocker-antibiotic-or-nsaid-therapy": {
+      "compilation": "a6a58a0fd9a58fb3081c10566ed1ae21d215eb7cbf73e2b4020de84c2ffb8c7c",
+      "version": "5d99b5b0acfcbbb61e91396c16e0315b9b22dcceec41352077239a47a6901887",
+      "question": {
+        "fr": "Chez les hommes souffrant de douleurs pelviennes chroniques, associer deux médicaments améliore-t-il les troubles urinaires et la qualité de vie ?",
+        "en": "In men with chronic pelvic pain, do two-drug combinations improve urinary symptoms and quality of life?"
+      },
+      "answer": {
+        "fr": "Entre 6 et 24 semaines, les hommes recevant deux médicaments parmi les alpha-bloquants, les antibiotiques et les anti-inflammatoires non stéroïdiens présentaient en moyenne moins de troubles urinaires et une meilleure qualité de vie que sous placebo.",
+        "en": "At 6 to 24 weeks, men receiving two drugs drawn from alpha blockers, antibiotics and nonsteroidal anti-inflammatory drugs had fewer urinary symptoms and better quality of life on average than those receiving placebo."
+      },
+      "limits": {
+        "fr": "L’analyse regroupe plusieurs associations et utilise des comparaisons indirectes. Elle ne permet pas d’isoler le rôle de chaque médicament ni de distinguer la meilleure association.",
+        "en": "The analysis pools different combinations and uses indirect comparisons. It cannot isolate each drug’s contribution or identify the best combination."
+      }
+    },
+    "complex-regional-pain-syndrome": {
+      "compilation": "89681b0ee0baa19d3babb46fc70a7bab2496aeda413d46490a4e60457141715b",
+      "version": "1d854cb30352ecb5ac337c29b8c3d2cfe4a0389442a399a415eac5e3819d716e",
+      "question": {
+        "fr": "Après un AVC, quels signes sont plus fréquents en cas de syndrome douloureux régional complexe ?",
+        "en": "After a stroke, which findings are more common in people with complex regional pain syndrome?"
+      },
+      "answer": {
+        "fr": "Parmi les personnes ayant eu un AVC, celles qui présentaient ce syndrome avaient plus souvent une épaule partiellement déboîtée (subluxation) ou une raideur musculaire liée à la spasticité que celles qui ne le présentaient pas. Les études ne portaient pas toutes sur le même délai après l’AVC.",
+        "en": "Among stroke survivors, a partly dislocated shoulder (subluxation) and muscle stiffness due to spasticity were each more common in people with the syndrome than in those without it. Studies assessed people at different times after the stroke."
+      },
+      "limits": {
+        "fr": "Ces signes ne suffisent pas à poser un diagnostic ni à prévoir qui développera le syndrome. La gravité de la paralysie peut expliquer une partie du lien observé pour l’épaule.",
+        "en": "These findings alone cannot diagnose the syndrome or predict who will develop it. The severity of weakness may partly explain the association with shoulder subluxation."
+      }
+    },
+    "core-stability-exercise": {
+      "compilation": "4fd0190fb6538748e43dd1b03c4d05469aa3ad1185ef04364cfc249cd77d8405",
+      "version": "4af63c1b670177f002bb2ac1c0493fa3792be8e3064f16e79e6a6ea987ae8c78",
+      "question": {
+        "fr": "Les exercices qui visent à stabiliser le tronc soulagent-ils les personnes qui ont une douleur persistante du bas du dos ?",
+        "en": "Do exercises to improve trunk stability relieve pain in people with persistent low back pain?"
+      },
+      "answer": {
+        "fr": "Les personnes qui travaillaient la stabilité du tronc signalaient en moyenne moins de douleur que celles qui suivaient une rééducation habituelle ou ne recevaient aucune intervention. La revue retient la dernière mesure de chaque essai, avec des programmes de 7 jours à 24 semaines.",
+        "en": "People doing trunk stability exercises reported less pain on average than those having usual rehabilitation or no intervention. The review used the last assessment in each trial, with programmes lasting from 7 days to 24 weeks."
+      },
+      "limits": {
+        "fr": "Les comparaisons reposent en partie sur des essais différents. Le texte et la figure 4 divergent sur les unités et les marges d’incertitude. L’écart en points de douleur reste donc indéterminé.",
+        "en": "Some comparisons draw on separate trials. The text and Figure 4 disagree on the units and how uncertainty was measured, so the size of the difference in pain points remains unclear."
+      }
+    },
+    "depression": {
+      "compilation": "8f7ba8f23a6df39fdeb48fab8cab6222c8ea9bde7de0af4b6bc2276457dacc2d",
+      "version": "ff903ce738b68fa658ae2b004dd2a6d18172ea44ee833b1b8cc3eca521f1a1ec",
+      "question": {
+        "fr": "Le biofeedback atténue-t-il les symptômes dépressifs chez les personnes atteintes de fibromyalgie ?",
+        "en": "Does biofeedback ease symptoms of depression in people with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "La comparaison avec les témoins ne montre pas de différence nette dans les symptômes dépressifs, ni en fin de traitement ni au dernier suivi. Le délai de suivi varie selon les études.",
+        "en": "There was no clear difference in depressive symptoms compared with controls at the end of treatment or at the last follow-up. Follow-up times varied across studies."
+      },
+      "limits": {
+        "fr": "Les résultats varient beaucoup. Au suivi, la revue compare le groupe biofeedback à des témoins évalués plus tôt, en fin de traitement. Ces scores ne disent pas si le biofeedback traite un épisode dépressif caractérisé.",
+        "en": "Results varied widely. At follow-up, the review compared the biofeedback group with controls assessed earlier, at the end of treatment. These scores cannot tell us whether biofeedback treats a major depressive episode."
+      }
+    },
+    "dysmenorrhea": {
+      "compilation": "7f9214614c263057ab511747af39155b3f668f441bb3814045751166c0bac029",
+      "version": "34d8b55c77da61760b4b7d3b0bfb8e32a278b80cf28dff55042930b759834715",
+      "question": {
+        "fr": "En cas d’endométriose, les compléments alimentaires soulagent-ils les règles douloureuses selon l’intensité de la douleur au départ ?",
+        "en": "For someone with endometriosis, does relief from period pain with dietary supplements depend on how severe the pain is at first?"
+      },
+      "answer": {
+        "fr": "Après 6 à 24 semaines selon l’essai, aucun soulagement supplémentaire clair ne ressort par rapport au placebo. C’est le cas dans les essais qui acceptaient toute intensité de douleur et dans ceux qui exigeaient une douleur initiale d’au moins 3 sur 10.",
+        "en": "After 6 to 24 weeks, depending on the trial, there was no clear extra relief compared with placebo. This applied both to trials accepting any level of pain and to those requiring an initial pain score of at least 3 out of 10."
+      },
+      "limits": {
+        "fr": "Il y a peu d’essais et les compléments diffèrent. On ne peut pas dire si l’intensité de la douleur au départ permet de prévoir qui sera soulagé.",
+        "en": "There were few trials and they tested different supplements. It remains unclear whether the initial level of pain predicts who will experience relief."
+      }
+    },
+    "dyspareunia": {
+      "compilation": "7f9214614c263057ab511747af39155b3f668f441bb3814045751166c0bac029",
+      "version": "7bd82581e15ef38ccfe906a7646504dcddd25cb3b1acd4c362477f7b32ce5eb5",
+      "question": {
+        "fr": "Les compléments alimentaires soulagent-ils les douleurs pendant les rapports sexuels chez les personnes atteintes d’endométriose ?",
+        "en": "Do dietary supplements ease pain during sex for people with endometriosis?"
+      },
+      "answer": {
+        "fr": "Au bout de 6 à 24 semaines selon l’essai, le soulagement par rapport au placebo reste incertain. Les essais sans seuil de douleur à l’entrée et ceux qui exigeaient une douleur d’au moins 3 sur 10 ne montrent aucun avantage net.",
+        "en": "After 6 to 24 weeks, depending on the trial, extra relief compared with placebo remained uncertain. Neither trials with no minimum pain score nor those requiring a score of at least 3 out of 10 showed a clear advantage."
+      },
+      "limits": {
+        "fr": "Les quelques essais disponibles portent sur des produits différents. Ils ne permettent pas de savoir si le bénéfice varie selon la douleur au départ.",
+        "en": "The few available trials tested different products. They cannot establish whether the benefit varies with the initial level of pain."
+      }
+    },
+    "endometriosis": {
+      "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+      "version": "367120b3f1422e7b0e86d64bf6cfb6cc54d9bb42002750584dfe03bffd097fdb",
+      "question": {
+        "fr": "Chez une personne atteinte d’endométriose, les compléments alimentaires soulagent-ils les douleurs du bas-ventre selon la durée de prise ?",
+        "en": "For someone with endometriosis, does relief from pelvic pain with dietary supplements depend on how long they are taken?"
+      },
+      "answer": {
+        "fr": "À la fin de la prise, les essais ne montrent pas de soulagement supplémentaire clair par rapport au placebo. C’est le cas pour les prises de 60 jours ou moins comme pour celles de plus de 60 jours.",
+        "en": "At the end of treatment, trials found no clear extra pain relief with supplements compared with placebo. This was true both for courses lasting 60 days or less and for those lasting more than 60 days."
+      },
+      "limits": {
+        "fr": "Les produits étudiés diffèrent. Les résultats varient beaucoup au-delà de 60 jours. Ces comparaisons ne permettent pas de savoir si prolonger la prise du même produit change son effet.",
+        "en": "The products differed across trials, and results varied widely beyond 60 days. These comparisons cannot tell us whether taking the same product for longer changes its effect."
+      }
+    },
+    "endometriosis-recurrence": {
+      "compilation": "82d39b09fded3f7894249120f6eb7f3a02908ccd01b3c245cff8c066b1ff80b9",
+      "version": "9ab772f7f41676043181bf4ef3f202819660930783daf4df888bd9e7a02a8374",
+      "question": {
+        "fr": "Après une opération qui préserve la fertilité, l’endométriose revient-elle moins souvent avec le diénogest ?",
+        "en": "After fertility-preserving surgery, is endometriosis less likely to return with dienogest?"
+      },
+      "answer": {
+        "fr": "Chez les femmes de 20 à 40 ans étudiées, la revue rapporte moins de récidives avec le diénogest qu’avec le danazol ou la gestrinone. La durée du suivi variait selon les études. Une récidive pouvait correspondre au retour de règles douloureuses ou à la découverte d’une masse dans le bassin.",
+        "en": "Among the women aged 20 to 40 studied, the review reported fewer recurrences with dienogest than with danazol or gestrinone. Follow-up varied across studies. Recurrence could mean the return of painful periods or detection of a pelvic mass."
+      },
+      "limits": {
+        "fr": "Certaines comparaisons sont indirectes. Les noms des médicaments comparés ne concordent pas toujours dans le texte de la revue. Les deux comparaisons présentées ici suivent le tableau 2.",
+        "en": "Some comparisons are indirect. The review’s text is inconsistent about which medicines were compared. Both comparisons here follow Table 2."
+      }
+    },
+    "erenumab": {
+      "compilation": "c848a96a79dbc0db7b91fa85f18d2b014c19b2d93e6dcf11d9ad597713a311db",
+      "version": "6320580eec281a69b669a8ca6a397076549c37ed5412be540795032904d3e900",
+      "question": {
+        "fr": "Quand un traitement de fond a déjà échoué, combien de jours de migraine en moins observe-t-on avec l’érénumab ?",
+        "en": "After a previous preventive treatment has failed, how many fewer migraine days do people have with erenumab?"
+      },
+      "answer": {
+        "fr": "À trois mois, les personnes qui avaient déjà connu un échec avaient en moyenne 2,58 jours de migraine de moins par mois sous érénumab que sous placebo. Chez celles sans échec antérieur, l’écart était de 1,24 jour par mois.",
+        "en": "At three months, people whose earlier preventive treatment had failed averaged 2.58 fewer migraine days per month with erenumab than with placebo. In people with no previous treatment failure, the difference was 1.24 fewer days per month."
+      },
+      "limits": {
+        "fr": "Les deux groupes différaient dès le départ par leur histoire de traitement. Ces moyennes ne permettent pas de prédire qui répondra le mieux à l’érénumab.",
+        "en": "The groups differed in their treatment history from the start. These averages cannot predict who will respond best to erenumab."
+      }
+    },
+    "exercise-movement-techniques": {
+      "compilation": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+      "version": "d5e2b094acab3e243f269208d5e4bdb9c85cefe3b579ff534e9224cbcfcec970",
+      "question": {
+        "fr": "En cas de fibromyalgie, les pratiques comme le tai-chi, le yoga ou le Pilates changent-elles l’anxiété et la gêne quotidienne ?",
+        "en": "For people with fibromyalgia, do activities such as tai chi, yoga or Pilates affect anxiety and the impact of symptoms on daily life?"
+      },
+      "answer": {
+        "fr": "À la fin de programmes de durée variable, les participants à ces activités rapportaient en moyenne moins d’anxiété et un moindre retentissement global de la fibromyalgie que les personnes ayant reçu des soins sans programme d’exercice.",
+        "en": "At the end of programmes of varying lengths, participants in these activities reported less anxiety and less overall impact from fibromyalgia on average than people receiving care without an exercise programme."
+      },
+      "limits": {
+        "fr": "La revue regroupe plusieurs pratiques et les essais diffèrent selon le critère. Ces deux résultats ne permettent pas de privilégier une pratique ni de prévoir le bénéfice individuel.",
+        "en": "The review groups several activities together, and the trials differ by outcome. These findings cannot identify a preferred activity or predict an individual’s benefit."
+      }
+    },
+    "exercise-therapy": {
+      "compilation": "30f40678414642b92e875dae2e6357fde9e62970f7e2c6d1a64e3b7598bccf12",
+      "version": "165309448286dfebc717896532a4b7f2e9cc1523421aff682ed817d9a424cce6",
+      "question": {
+        "fr": "Après un programme d’exercice, la fibromyalgie gêne-t-elle moins la vie quotidienne ?",
+        "en": "Does fibromyalgia interfere less with daily life after an exercise programme?"
+      },
+      "answer": {
+        "fr": "En moyenne, les personnes ayant suivi un programme d’exercice disent être moins gênées que celles qui n’en ont pas suivi. On retrouve cet écart dans les évaluations faites jusqu’à 12 semaines et dans celles allant jusqu’à 48 semaines.",
+        "en": "On average, people who took part in an exercise programme reported less disruption to daily life than those without a programme. Both sets of follow-up assessments showed this difference, one covering up to 12 weeks and the other up to 48 weeks."
+      },
+      "limits": {
+        "fr": "Le questionnaire porte sur l’ensemble des difficultés liées à la fibromyalgie. Les programmes et les soins des groupes témoins varient. Les deux périodes ne suivent pas forcément les mêmes personnes.",
+        "en": "The questionnaire covers the overall impact of fibromyalgia. Exercise programmes and care in the comparison groups varied. The two follow-up periods may include different people."
+      }
+    },
+    "fatigue": {
+      "compilation": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+      "version": "86836e27b8964030c1152bbcdc9fe5f6dcf5bdfe1dbaec48507fc54d92c75453",
+      "question": {
+        "fr": "Les personnes sous atogépant pour prévenir la migraine signalent-elles plus souvent de la fatigue ?",
+        "en": "Do people taking atogepant to prevent migraine report fatigue more often?"
+      },
+      "answer": {
+        "fr": "Sur 12 semaines, la revue ne met pas en évidence de différence nette de fréquence de la fatigue par rapport au placebo. C’est le cas pour l’ensemble des doses étudiées et pour la dose de 60 mg une fois par jour.",
+        "en": "Over 12 weeks, the review found no clear difference from placebo in how often people reported fatigue. This was true both across all doses and for 60 mg once daily."
+      },
+      "limits": {
+        "fr": "Une hausse reste possible. Le groupe à 60 mg fait partie du total. Les mêmes personnes sous placebo ont pu être comptées plusieurs fois, ce qui rend la précision de l’estimation incertaine.",
+        "en": "An increase remains possible. The 60 mg group is included in the overall result. Some people on placebo may have been counted more than once, which could make the estimate look too precise."
+      }
+    },
+    "fear-avoidance-beliefs": {
+      "compilation": "e50f4c3b3218fe318ad1eb676b17f4a843c89fcae516284433fdae624624156b",
+      "version": "f4de6ef2562bb98d60ac4622f1315f5d1344b04202b2cd6e4979075ce567773f",
+      "question": {
+        "fr": "Quand une personne craint que l’activité physique aggrave son mal de dos persistant, la thérapie cognitive fonctionnelle change-t-elle cette crainte ?",
+        "en": "When someone worries that physical activity will worsen persistent low back pain, does cognitive functional therapy ease that concern?"
+      },
+      "answer": {
+        "fr": "Les personnes ayant suivi cette thérapie craignaient en moyenne moins l’activité physique que celles ayant reçu d’autres soins actifs, comme des exercices en groupe. Entre 3 et moins de 12 mois comme à partir de 12 mois, l’écart restait inférieur au seuil jugé important dans la revue.",
+        "en": "Compared with other active treatments such as group exercise, people receiving this therapy reported less fear of physical activity on average from 3 to under 12 months and at 12 months or later. The average difference fell below the threshold the review considered meaningful."
+      },
+      "limits": {
+        "fr": "Seuls deux essais alimentent ces résultats, très incertains. Le texte et le tableau 3 divergent sur les unités. Une baisse du score de peur ne renseigne pas sur la reprise effective des activités.",
+        "en": "These findings come from only two trials and are very uncertain. The text and Table 3 disagree on the units. Lower fear scores do not show whether people resumed their activities."
+      }
+    },
+    "fertilization-rate": {
+      "compilation": "ab220f9963b551b0fb4ebe1dd9415bce4687b3080bc40b0319fedbd6d278fcdc",
+      "version": "d429cdd384d3fb5be2ef085231293d4a93fe2535bb27d3cdab0edc07c4ce00f8",
+      "question": {
+        "fr": "Chez une femme atteinte d’endométriose, prolonger la préparation hormonale avant une fécondation in vitro augmente-t-il la proportion d’ovules fécondés ?",
+        "en": "For a woman with endometriosis, does longer hormone preparation before in vitro fertilisation increase the proportion of eggs fertilised?"
+      },
+      "answer": {
+        "fr": "Pendant le cycle de fécondation in vitro, un essai avec tirage au sort ne trouve pas de différence nette entre les préparations hormonales dites « ultra-longue » et « longue ». Des études sans tirage au sort rapportent une proportion plus élevée d’ovules fécondés avec la préparation ultra-longue qu’avec la courte.",
+        "en": "During the in vitro fertilisation cycle, one randomised trial found no clear difference between the hormone regimens known as ultra-long and long. Observational studies reported a higher proportion of eggs fertilised with the ultra-long regimen than with the short one."
+      },
+      "limits": {
+        "fr": "Les études portent sur des protocoles utilisant un agoniste de la GnRH. Les durées comparées et la façon de constituer les groupes diffèrent. Ces résultats ne renseignent pas sur les chances de naissance vivante.",
+        "en": "These regimens use a GnRH agonist. Studies differed in which durations they compared and how groups were formed. The results cannot tell us whether more babies were born alive."
+      }
+    },
+    "fibromyalgia": {
+      "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+      "version": "750e5759f03ad9ca21ef370f6a35e66756666b29cf819e5aa20f1c7711891502",
+      "question": {
+        "fr": "La douleur de la fibromyalgie diminue-t-elle après l’acupuncture et au dernier suivi ?",
+        "en": "Do people with fibromyalgia report less pain after acupuncture and at their last follow-up?"
+      },
+      "answer": {
+        "fr": "À la fin des séances, une revue rapporte en moyenne moins de douleur avec l’acupuncture qu’avec l’acupuncture simulée. Au dernier suivi, une autre revue retrouve un écart dans le même sens face aux témoins, qui avaient surtout reçu une acupuncture simulée.",
+        "en": "At the end of treatment, one review found that people reported less pain on average with acupuncture than with sham acupuncture. At the last follow-up, another review found a similar pattern compared with controls, most of whom had received sham acupuncture."
+      },
+      "limits": {
+        "fr": "Le résultat au suivi dépend des essais retenus. Les délais varient et sont comptés depuis la première ou la dernière séance. Ces deux analyses ne montrent pas si la différence persiste un an.",
+        "en": "The follow-up result depends on which trials are included. Timing varied and was measured from either the first or the last session. These analyses cannot tell us whether the difference lasts a year."
+      }
+    },
+    "fibromyalgia-impact-questionnaire": {
+      "compilation": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+      "version": "de50d2517d1119b9ddc4479f66880e0deadcde7e227d909f1ee1f593c1570587",
+      "question": {
+        "fr": "La fibromyalgie pèse-t-elle moins sur le quotidien après stimulation magnétique du cerveau ?",
+        "en": "How do people rate the overall impact of fibromyalgia after magnetic brain stimulation?"
+      },
+      "answer": {
+        "fr": "À la fin des séances répétées de stimulation magnétique, les personnes décrivent en moyenne moins de difficultés liées à la fibromyalgie qu’avec une stimulation simulée ou aucune stimulation. On retrouve cet écart entre deux semaines et un mois après la dernière séance.",
+        "en": "At the end of repeated magnetic stimulation sessions, people reported less overall disruption from fibromyalgia on average than those who received sham stimulation or no stimulation. The difference was also seen two weeks to one month after the last session."
+      },
+      "limits": {
+        "fr": "Ce score global ne précise pas quelles difficultés se sont atténuées. Les résultats varient entre les essais en fin de traitement. Ces deux mesures ne renseignent pas sur le long terme.",
+        "en": "The overall score does not tell us which difficulties eased. Results varied across trials at the end of treatment. These two assessments do not show what happens in the long term."
+      }
+    },
+    "fricton-disability-index": {
+      "compilation": "20870297415dbc3539f62147d784b500179c28d55ba951b519539d9b2d79fc20",
+      "version": "ebced9273c0dabbe74fd35371d23ab2cebf55c604514474e43a17c60fb7823d7",
+      "question": {
+        "fr": "Pour mieux utiliser la mâchoire, l’acupuncture combinée ou la kinésithérapie font-elles mieux que l’acupuncture classique ?",
+        "en": "Does combining acupuncture with other care or using several physiotherapy techniques improve jaw function more than standard acupuncture?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, après environ dix jours à douze semaines, les résultats de la revue ne montrent pas d’avantage clair sur la gêne fonctionnelle, ni pour l’acupuncture associée à d’autres soins ni pour la kinésithérapie combinant plusieurs techniques.",
+        "en": "At treatment end, after about ten days to twelve weeks, the review found no clear advantage for either approach over standard acupuncture on a measure of jaw disability."
+      },
+      "limits": {
+        "fr": "Certaines comparaisons sont indirectes. Les arrondis et le sens des écarts diffèrent entre le texte et le tableau. Les deux estimations restent compatibles avec une absence de différence.",
+        "en": "Some comparisons were indirect. Rounding and the direction of differences vary between the text and table. Both estimates remain compatible with no difference."
+      }
+    },
+    "galcanezumab": {
+      "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+      "version": "835de083c089c8379726c8b15fdc282bf3cc61aae7714c2aa94b705c9a5e9bc1",
+      "question": {
+        "fr": "Après une injection de galcanézumab, les personnes traitées signalent-elles davantage de réactions locales ?",
+        "en": "Do people receiving galcanezumab report more reactions at the injection site?"
+      },
+      "answer": {
+        "fr": "Oui. Dans les essais de 12 à 24 semaines, le risque de rougeur au point d’injection était 2,44 fois celui observé sous placebo. Pour les événements classés comme réactions au point d’injection, le risque estimé était 4,87 fois celui du placebo.",
+        "en": "Yes. In trials lasting 12 to 24 weeks, redness at the injection site was 2.44 times as likely with galcanezumab as with placebo. The estimated risk of a reported injection-site reaction was 4.87 times that with placebo."
+      },
+      "limits": {
+        "fr": "Le second chiffre est très imprécis. Une rougeur peut aussi être comptée comme réaction locale. Il ne faut donc pas additionner ces résultats. La revue ne les attribue pas à une dose précise.",
+        "en": "The second estimate is very imprecise. Redness can also count as a local reaction, so the figures cannot be added. These findings are not specific to one dose."
+      }
+    },
+    "health-related-quality-of-life": {
+      "compilation": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+      "version": "44c1f8da0f7927b44c3fc77309a9b9dfec44f8825e1c97653ce92adffe4774de",
+      "question": {
+        "fr": "Le biofeedback améliore-t-il la qualité de vie des personnes atteintes de fibromyalgie ?",
+        "en": "Do people with fibromyalgia report a better quality of life with biofeedback?"
+      },
+      "answer": {
+        "fr": "À la fin des séances, les personnes ayant reçu le biofeedback jugent leur qualité de vie liée à la santé meilleure qu’au départ. À la même date, la comparaison avec les groupes témoins ne montre pas de différence nette.",
+        "en": "At the end of the sessions, people who received biofeedback rated their health-related quality of life higher than before treatment. At that same point, there was no clear difference compared with the control groups."
+      },
+      "limits": {
+        "fr": "Les résultats diffèrent beaucoup selon les essais. L’amélioration ressentie au fil du temps ne suffit pas à montrer que le biofeedback en est la cause.",
+        "en": "Results varied widely across trials. Improvement over time alone cannot establish that biofeedback was responsible."
+      }
+    },
+    "hormonal-suppression": {
+      "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+      "version": "3f8db2619df8fd53994410d12268b0fc6fa408c41cec881bccf55b4c6cd2ce5a",
+      "question": {
+        "fr": "Après une opération de l’endométriose qui conserve au moins un ovaire, un traitement hormonal réduit-il les récidives et la douleur ?",
+        "en": "After surgery for endometriosis that preserves at least one ovary, does hormone treatment reduce recurrence and pain?"
+      },
+      "answer": {
+        "fr": "Après au moins 12 mois de suivi, les femmes non ménopausées qui avaient reçu un traitement hormonal après l’opération avaient moins de récidives et rapportaient en moyenne moins de douleur que celles qui avaient reçu un placebo ou une simple surveillance.",
+        "en": "After at least 12 months of follow-up, premenopausal women who received hormone treatment after surgery had fewer recurrences and reported less pain on average than those who received placebo or monitoring alone."
+      },
+      "limits": {
+        "fr": "Les traitements hormonaux et la façon de définir une récidive variaient selon les études. Ces résultats d’ensemble ne précisent pas le bénéfice attendu d’un traitement particulier pour une personne donnée.",
+        "en": "Hormone treatments and definitions of recurrence varied between studies. These overall results do not tell us how much benefit an individual might have from a particular treatment."
+      }
+    },
+    "implantation-rate": {
+      "compilation": "796e045dee46ccd8138171c4331a17211a7d5bd1bcdb07c91ee559fb3aa60933",
+      "version": "a2ac80e1d776d5eecf431a0c94f2fc2f85fdd713e6b9f1bd4a37b294c905738e",
+      "question": {
+        "fr": "En cas d’endométriose, prendre du diénogest avant une fécondation in vitro favorise-t-il l’implantation de l’embryon dans l’utérus ?",
+        "en": "For someone with endometriosis, does taking dienogest before in vitro fertilisation help an embryo implant in the uterus?"
+      },
+      "answer": {
+        "fr": "Au cours du cycle de fécondation in vitro, la proportion d’embryons qui s’implantent ne diffère pas clairement entre le diénogest et une autre préparation hormonale par agoniste de la GnRH. La comparaison avec l’absence de préparation donne aussi un résultat incertain.",
+        "en": "During the in vitro fertilisation cycle, there was no clear difference in the proportion of embryos that implanted with dienogest compared with another hormone treatment, a GnRH agonist. The comparison with no pretreatment was also inconclusive."
+      },
+      "limits": {
+        "fr": "Les estimations sont imprécises et les auteurs ne précisent pas toujours quel groupe sert de référence. Ces données sur l’implantation ne disent pas combien de grossesses ou de naissances ont suivi.",
+        "en": "The estimates are imprecise and the authors do not always identify the reference group. These implantation results do not tell us how many pregnancies or births followed."
+      }
+    },
+    "insomnia": {
+      "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+      "version": "738ae5d1d43a5c797c51e158426f6ebe9a8e88687b30c5182f596a232fc4c75b",
+      "question": {
+        "fr": "Les traitements étudiés pour la fibromyalgie atténuent-ils l’insomnie ?",
+        "en": "Do people with fibromyalgia report fewer insomnia symptoms with the treatments studied?"
+      },
+      "answer": {
+        "fr": "Dans les essais d’au moins huit semaines, les personnes recevant les traitements que la revue classe en soins de ville rapportent en moyenne moins d’insomnie que les témoins. Pour les traitements spécialisés, la différence avec les témoins reste incertaine.",
+        "en": "In trials lasting at least eight weeks, people receiving treatments classified as primary care reported fewer insomnia symptoms on average than controls. For treatments classified as specialist care, the difference from controls was uncertain."
+      },
+      "limits": {
+        "fr": "Les auteurs ont regroupé des traitements différents selon le cadre de soins. Ces résultats ne comparent pas directement la médecine de ville et les soins spécialisés.",
+        "en": "The authors grouped different treatments by care setting. These results do not directly compare primary and specialist care."
+      }
+    },
+    "international-prostate-symptom-score": {
+      "compilation": "7f9214614c263057ab511747af39155b3f668f441bb3814045751166c0bac029",
+      "version": "025403d0a469f2521386ec49b1f86d0c809b2aceb7b0918e646fda7a6d6aed0d",
+      "question": {
+        "fr": "Chez les hommes souffrant de douleurs pelviennes chroniques, que changent les ondes de choc sur les troubles urinaires à court terme ?",
+        "en": "How do shock waves affect short-term urinary symptoms in men with chronic pelvic pain?"
+      },
+      "answer": {
+        "fr": "Avant 4 semaines, le tableau indique un score de symptômes urinaires inférieur en moyenne de 9,95 points avec les ondes de choc par rapport au traitement simulé et de 8,76 points par rapport à l’acupuncture.",
+        "en": "Before 4 weeks, the table reports an average urinary symptom score 9.95 points lower with shock waves than with sham treatment and 8.76 points lower than with acupuncture."
+      },
+      "limits": {
+        "fr": "La comparaison avec l’acupuncture est indirecte. Le texte répète le nom d’un groupe. Les comparaisons indiquées ici reposent sur le tableau et restent à vérifier.",
+        "en": "The comparison with acupuncture is indirect. The text repeats a group name. The comparisons here follow the table and need confirmation."
+      }
+    },
+    "irritable-bowel-syndrome": {
+      "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+      "version": "b535b9b265d1152304731eb5681e2d6606e71326ab9a1ffa072aeb41c4551c37",
+      "question": {
+        "fr": "Les probiotiques soulagent-ils les douleurs abdominales de l’intestin irritable ?",
+        "en": "Do probiotics relieve abdominal pain in IBS?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, les deux revues estiment une légère baisse moyenne de la douleur par rapport au placebo. Seule celle de Li distingue clairement cette baisse d’une absence d’effet.",
+        "en": "At the end of treatment, both reviews estimated a small average reduction in pain compared with placebo. Only Li’s review clearly distinguished that reduction from no effect."
+      },
+      "limits": {
+        "fr": "La durée du traitement et les résultats varient entre essais. Ces moyennes ne disent pas quelle souche serait efficace ni si les autres symptômes s’améliorent.",
+        "en": "Treatment duration and results varied across trials. These averages cannot identify an effective strain or tell us whether other symptoms improve."
+      }
+    },
+    "jaw-function": {
+      "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+      "version": "c0994c3105c69941a95d4b25f1daf0ca6265fd40fa40809eede9c3cd8154686d",
+      "question": {
+        "fr": "L’âge ou l’anxiété aident-ils à prévoir l’évolution des difficultés à utiliser la mâchoire ?",
+        "en": "Do age or anxiety help predict how jaw function will change?"
+      },
+      "answer": {
+        "fr": "Dans les études de la revue, suivies de six mois à onze ans, les comparaisons tenant compte d’autres facteurs ne montrent pas de lien net entre une évolution défavorable et l’âge ou l’anxiété.",
+        "en": "Across studies with follow-up ranging from six months to eleven years, comparisons accounting for other factors showed no clear link between poorer jaw function later and either age or anxiety."
+      },
+      "limits": {
+        "fr": "Ces études observent des différences entre personnes. Elles ne permettent ni d’exclure tout lien ni de déterminer une cause.",
+        "en": "These observational comparisons cannot rule out a link or establish cause and effect."
+      }
+    },
+    "kinesiophobia": {
+      "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+      "version": "986bf22a9941fd077eca14b621ff5322a400a1571f34128f21937675cdb23465",
+      "question": {
+        "fr": "Quand une personne a peur de bouger à cause d’un mal de dos persistant, que change la réalité virtuelle ?",
+        "en": "When persistent low back pain makes someone afraid to move, what difference does virtual reality make?"
+      },
+      "answer": {
+        "fr": "À la fin du traitement, les personnes ayant utilisé la réalité virtuelle avaient en moyenne environ 9 points de moins au questionnaire de Tampa que celles traitées sans elle, signe d’une moindre peur de bouger. À six mois, l’écart était d’environ 12 points par rapport aux exercices et à la kinésithérapie sans réalité virtuelle.",
+        "en": "At the end of treatment, people using virtual reality scored about 9 points lower on the Tampa questionnaire on average than those treated without it, indicating less fear of movement. At six months, the gap was about 12 points compared with exercise and physiotherapy without virtual reality."
+      },
+      "limits": {
+        "fr": "Les résultats variaient beaucoup selon les essais et les soins comparés. Plusieurs essais portaient sur des footballeurs. Le questionnaire ne dit pas si les personnes ont repris leurs activités.",
+        "en": "Results varied widely across trials and comparison treatments. Several trials involved football players. The questionnaire does not show whether people resumed their activities."
+      }
+    },
+    "lateral-jaw-excursion": {
+      "compilation": "20870297415dbc3539f62147d784b500179c28d55ba951b519539d9b2d79fc20",
+      "version": "c17c55a37a81a8acb349c84c18357eaa45b0466b159bf238e1d2e57d8f2cb675",
+      "question": {
+        "fr": "Le lavage de l’articulation de la mâchoire améliore-t-il les mouvements de côté ?",
+        "en": "Does flushing the jaw joint help people move their jaw sideways?"
+      },
+      "answer": {
+        "fr": "Aux différentes dates de suivi, la revue ne trouve pas d’avantage net du lavage articulaire, ou arthrocentèse, sur les autres traitements. Ce constat vaut pour les mouvements sans côté précisé et pour ceux vers la droite.",
+        "en": "At varying follow-up times, the review found no clear advantage of joint flushing, or arthrocentesis, over other treatments. This applied both to movement with no side specified and to movement to the right."
+      },
+      "limits": {
+        "fr": "Les traitements comparés et les résultats varient beaucoup. Ces mesures de mobilité ne permettent pas de conclure à un soulagement de la douleur.",
+        "en": "Other treatments and study results varied widely. These mobility measurements cannot establish pain relief."
+      }
+    },
+    "live-birth": {
+      "compilation": "796e045dee46ccd8138171c4331a17211a7d5bd1bcdb07c91ee559fb3aa60933",
+      "version": "bc877e7614dd69b3754344967e2e9772c4ce8618692953a191352a8795c38e14",
+      "question": {
+        "fr": "Après une assistance médicale à la procréation, les chances de naissance vivante sont-elles différentes en cas d’endométriose ?",
+        "en": "After assisted reproduction, does the chance of a live birth differ between women with and without endometriosis?"
+      },
+      "answer": {
+        "fr": "Au cours du suivi, les femmes atteintes d’endométriose ont eu moins souvent une naissance vivante que les femmes sans endométriose. La revue rapporte cette association dans l’ensemble des études et dans le sous-groupe que les auteurs qualifient de « caucasien ».",
+        "en": "During follow-up, women with endometriosis were less likely to have a live birth than women without endometriosis. The review found this association overall and in the subgroup the authors described as “Caucasian”."
+      },
+      "limits": {
+        "fr": "Le sous-groupe fait partie du total. Les études n’ont pas toutes pris en compte les mêmes facteurs et une autre étude pourrait ne trouver aucun écart. Ces observations ne permettent pas d’attribuer l’écart à l’endométriose ni de prévoir les chances d’une femme en particulier.",
+        "en": "The subgroup is part of the overall group. Studies accounted for different factors, and another study could find no difference. These observations cannot establish that endometriosis caused the difference or predict an individual woman’s chances."
+      }
+    },
+    "low-fodmap-diet": {
+      "compilation": "7b0da13a69577ac3d6a4e78eec41f0d50721753a502cab4dc8a588d191934a57",
+      "version": "6ecdcd97e360b4fd426d69e0d692861c77a8aab6c8ff846c2bf0377216539c50",
+      "question": {
+        "fr": "Intestin irritable et ventre gonflé, que change un régime pauvre en FODMAP ?",
+        "en": "Does a low-FODMAP diet ease abdominal swelling in IBS?"
+      },
+      "answer": {
+        "fr": "Après 3 à 12 semaines, les participants qui limitaient ces glucides fermentescibles rapportaient en moyenne moins de gonflement abdominal et moins d’insatisfaction liée au transit qu’avec l’alimentation standard.",
+        "en": "After 3 to 12 weeks, participants who limited these fermentable carbohydrates reported less abdominal swelling and less dissatisfaction with their bowel habits on average than those on a standard diet."
+      },
+      "limits": {
+        "fr": "Les résultats sur le gonflement varient beaucoup entre essais. Ces deux scores ne disent pas si la fréquence des selles a changé.",
+        "en": "Results for swelling varied widely across trials. Neither score tells us whether stool frequency changed."
+      }
+    },
+    "maximal-strength": {
+      "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+      "version": "e088e254f283fd033041798b71f4e8638afb400ff3a8a9f08129a3889c0bb60a",
+      "question": {
+        "fr": "Que peut apporter le renforcement musculaire à une patiente atteinte de fibromyalgie ?",
+        "en": "What can a woman with fibromyalgia expect from strength training?"
+      },
+      "answer": {
+        "fr": "Le renforcement musculaire peut aider à gagner de la force dans les jambes. Ces deux tests ne disent pas si une patiente aura moins mal ou montera plus facilement les escaliers.\n\nAprès 16 à 21 semaines, les femmes qui avaient suivi le programme ont gagné davantage de force en poussant avec les deux jambes que celles qui recevaient les soins habituels ou ne faisaient pas d’exercice.\n\nDans un autre essai, après 12 semaines, le test sur un seul genou ne permettait pas de départager le renforcement et les étirements.",
+        "en": "Strength training may increase leg strength. These two tests cannot tell us whether a patient will have less pain or find it easier to climb stairs.\n\nAfter 16 to 21 weeks, women who followed the programme gained more strength when pushing with both legs than those receiving usual care or doing no exercise.\n\nIn another trial, after 12 weeks, a test of one knee could not establish whether strength training worked better than stretching."
+      },
+      "limits": {
+        "fr": "Les études n’ont utilisé ni le même test ni le même groupe de comparaison. Le résultat incertain face aux étirements ne contredit donc pas le gain observé face aux soins habituels.",
+        "en": "The studies used different tests and different comparison groups. The uncertain result against stretching does not contradict the gain seen against usual care."
+      }
+    },
+    "maximum-mouth-opening": {
+      "compilation": "358679a2188a09a5fe9a0b4f0a6c4cd5e9e9e9ca999ed473ad60b891dcbacaa0",
+      "version": "04cf4bb8e1dd7875555df513ed55c0dd49e6be540da5029f33f71b0a951a6f11",
+      "question": {
+        "fr": "Une gouttière permet-elle d’ouvrir davantage la bouche ?",
+        "en": "Can a splint help people open their mouth wider?"
+      },
+      "answer": {
+        "fr": "Selon la revue, le gain moyen d’ouverture dépasse de 5,4 mm celui des témoins, avec des suivis et des comparateurs variés. Si l’ouverture dépassait déjà 45 mm, l’avantage sur les conseils et autosoins reste incertain jusqu’à trois mois.",
+        "en": "The review found an average gain in opening of 5.4 mm more than in control groups across different treatments and follow-up periods. For people already opening beyond 45 mm, the advantage over advice and self-care was uncertain up to three months."
+      },
+      "limits": {
+        "fr": "Ce dernier résultat vient d’une seule comparaison incluse dans l’analyse globale. Il ne définit pas de seuil de traitement et ne renseigne pas sur la douleur.",
+        "en": "The latter finding comes from one comparison in the overall analysis. It cannot establish a treatment threshold or show whether pain improved."
+      }
+    },
+    "mbr-behavioral": {
+      "compilation": "e82bb137f98e6ac8e5ab1663e8605a7c06a891db73cd8a1f97a91a8e363780b0",
+      "version": "425f819fe9a2a601f66a45bf922658e01b025097f700dce6ce4abcaf261405ed",
+      "question": {
+        "fr": "Pour une personne qui a mal au dos depuis plusieurs mois, une rééducation axée sur la façon de réagir à la douleur apporte-t-elle plus de soulagement ?",
+        "en": "For someone with persistent low back pain, does rehabilitation focused on responses to pain offer more relief?"
+      },
+      "answer": {
+        "fr": "À la fin des programmes de 1 à 24 semaines, la revue rapporte en moyenne environ 12 points de soulagement de plus sur 100 qu’avec les soins habituels. Par rapport aux exercices thérapeutiques, la différence de douleur reste incertaine.",
+        "en": "At the end of programmes lasting 1 to 24 weeks, the review reported about 12 points more pain relief on a 100-point scale on average than with usual care. The difference in pain compared with exercise therapy was uncertain."
+      },
+      "limits": {
+        "fr": "Plusieurs professionnels intervenaient et on ne peut pas isoler l’effet du travail sur les comportements. La revue inclut l’essai Monticone de 2013, rétracté en 2024. Son poids dans ces chiffres reste inconnu. Aucun recalcul sans cet essai n’est présenté ici.",
+        "en": "The programmes involved several professionals, so the effect of the behavioural component alone is unclear. The review includes the 2013 Monticone trial, retracted in 2024. Its contribution to these figures is unclear. The results have not been recalculated here without that trial."
+      }
+    },
+    "mbr-education": {
+      "compilation": "e82bb137f98e6ac8e5ab1663e8605a7c06a891db73cd8a1f97a91a8e363780b0",
+      "version": "988391d4cb90b7d8c4495eb097e25b260a6cdca000b65f7d338ebf62690a1b16",
+      "question": {
+        "fr": "Quand le mal de dos persiste, une rééducation qui met l’accent sur l’éducation du patient apporte-t-elle plus de soulagement ?",
+        "en": "For someone with persistent low back pain, does rehabilitation that emphasises patient education offer more relief?"
+      },
+      "answer": {
+        "fr": "À la fin des programmes de 1 à 24 semaines, la revue rapporte davantage de soulagement avec cette rééducation. Sur une échelle de 100 points, l’écart moyen était d’environ 13 points par rapport aux soins habituels et de 6 points par rapport aux exercices thérapeutiques.",
+        "en": "At the end of programmes lasting 1 to 24 weeks, the review reported more pain relief with this rehabilitation. On a 100-point scale, the average difference was about 13 points compared with usual care and 6 points compared with exercise therapy."
+      },
+      "limits": {
+        "fr": "Les programmes associaient plusieurs approches. On ne peut pas isoler l’effet de l’éducation. La revue inclut l’essai Monticone de 2013, rétracté en 2024. Son poids dans ces chiffres reste inconnu. Aucun recalcul sans cet essai n’est présenté ici.",
+        "en": "The programmes combined several approaches, so the effect of education alone is unclear. The review includes the 2013 Monticone trial, retracted in 2024. Its contribution to these figures is unclear. The results have not been recalculated here without that trial."
+      }
+    },
+    "mbr-work-conditioning": {
+      "compilation": "e82bb137f98e6ac8e5ab1663e8605a7c06a891db73cd8a1f97a91a8e363780b0",
+      "version": "8dddb4cb6e432869f292f6dc767539290c503859223dbc75dbfb383c7e7e8744",
+      "question": {
+        "fr": "Chez une personne qui a mal au dos depuis plusieurs mois, une rééducation axée sur la préparation au travail soulage-t-elle la douleur ?",
+        "en": "For someone with persistent low back pain, does rehabilitation focused on preparing for work relieve pain?"
+      },
+      "answer": {
+        "fr": "À la fin des programmes de 1 à 24 semaines, la revue ne trouve pas de différence nette de douleur entre cette rééducation menée par plusieurs professionnels et les soins habituels. Le résultat est aussi incertain face aux exercices thérapeutiques.",
+        "en": "At the end of programmes involving several health professionals, the review found no clear difference in pain compared with either usual care or exercise therapy. Programmes in the review lasted 1 to 24 weeks."
+      },
+      "limits": {
+        "fr": "Ces résultats ne renseignent pas sur le retour au travail. La revue inclut l’essai Monticone de 2013, rétracté en 2024. Son poids dans ces chiffres reste inconnu. Aucun recalcul sans cet essai n’est présenté ici.",
+        "en": "These results do not tell us whether people returned to work. The review includes the 2013 Monticone trial, retracted in 2024. Its contribution to these figures is unclear. The results have not been recalculated here without that trial."
+      }
+    },
+    "melatonin": {
+      "compilation": "82d39b09fded3f7894249120f6eb7f3a02908ccd01b3c245cff8c066b1ff80b9",
+      "version": "b057c0f5c1026b31f33196b0cda644b339601b7dc95091dc059886ea7d4cde1e",
+      "question": {
+        "fr": "Chez une personne atteinte d’endométriose, que change la mélatonine pour les règles douloureuses et pour les douleurs pelviennes persistantes ?",
+        "en": "For someone with endometriosis, what difference does melatonin make to period pain and persistent pelvic pain?"
+      },
+      "answer": {
+        "fr": "Après 8 semaines, les participantes sous mélatonine rapportaient en moyenne moins de douleurs pendant les règles que celles des groupes témoins. Pour les douleurs pelviennes persistantes, la différence avec les groupes témoins reste incertaine.",
+        "en": "At 8 weeks, participants taking melatonin reported less period pain on average than those in the control groups. For persistent pelvic pain, the difference from the control groups remained uncertain."
+      },
+      "limits": {
+        "fr": "La revue sur les antioxydants couvre des essais de 6 à 24 semaines. Les essais sur la mélatonine duraient environ deux mois. Les deux types de douleur peuvent se recouper et les résultats sur la douleur pelvienne varient beaucoup.",
+        "en": "The antioxidant review covered trials lasting 6 to 24 weeks. Melatonin trials lasted about two months. The two types of pain can overlap and the pelvic pain results varied widely."
+      }
+    },
+    "mental-health": {
+      "compilation": "4f7dfe0f066d494bc67eb5787ef08e547117d9b9db66bf9cdca36a420ca1dd06",
+      "version": "466660acdf79fe2f74530407a0c36cfb2dc15d7966481f99b8f3ca5829dec1e3",
+      "question": {
+        "fr": "L’exercice améliore-t-il le moral des personnes atteintes de fibromyalgie ?",
+        "en": "What do we know about mental well-being after exercise programmes for people with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Les auteurs jugent les résultats favorables à l’exercice par rapport à l’absence du programme étudié. Ils décrivent la même tendance pour les programmes qui suivent de près les recommandations d’exercice. Dans la revue, les programmes durent de cinq semaines à dix-huit mois.",
+        "en": "The authors interpreted the results as suggesting better mental well-being with the exercise programme than without it. They described the same pattern for programmes that closely followed exercise guidelines. Programmes across the review lasted from five weeks to 18 months."
+      },
+      "limits": {
+        "fr": "Une baisse du score peut avoir des sens opposés selon le questionnaire. La revue explique mal comment elle en tient compte. Les programmes conformes font partie du total. Cette analyse ne mesure pas l’assiduité de chaque personne.",
+        "en": "A lower score can mean opposite things on different questionnaires. The review does not clearly explain how it dealt with this. Programmes that followed the guidelines were included in the overall result. This analysis does not measure individual attendance."
+      }
+    },
+    "migraine": {
+      "compilation": "fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83",
+      "version": "2bde7ce081677ee364ae4b4f10368bd27d12b596f3edf4ba98401dad7f559a49",
+      "question": {
+        "fr": "L’atogépant en prévention de la migraine expose-t-il davantage aux nausées et à la constipation ?",
+        "en": "Do people taking atogepant to prevent migraine report more constipation or nausea?"
+      },
+      "answer": {
+        "fr": "Oui. Sur 12 semaines, avec 60 mg d’atogépant une fois par jour, le risque de constipation était 2,74 fois celui observé sous placebo. Pour les nausées, le risque était 2,63 fois celui observé sous placebo.",
+        "en": "Yes. Over 12 weeks, people taking atogepant 60 mg once daily were 2.74 times as likely to report constipation and 2.63 times as likely to report nausea as those taking placebo."
+      },
+      "limits": {
+        "fr": "Les deux résultats viennent des mêmes essais. Ils ne disent pas combien de personnes de plus sur 100 ont été touchées ni quel serait le risque à une autre dose.",
+        "en": "Both findings come from the same trials. They do not tell us how many extra people out of 100 were affected or what the risks would be at another dose."
+      }
+    },
+    "migraine-disability-assessment": {
+      "compilation": "c3985512c403973060f6d3370b21726b68b2728ff76a82ee5fd27962a4f007b8",
+      "version": "571afa49fbeec6bbaef989fb597278d2108dba9382018e9d67070d644ae5b588",
+      "question": {
+        "fr": "La migraine chronique gêne-t-elle moins les activités quotidiennes sous galcanézumab ?",
+        "en": "Does chronic migraine interfere less with daily activities for people taking galcanezumab?"
+      },
+      "answer": {
+        "fr": "À 12 semaines, les auteurs rapportent un score de gêne quotidienne plus bas avec le galcanézumab 120 mg qu’avec le placebo. Ils observent aussi un score plus bas face à la toxine botulique A, en comparant des essais différents.",
+        "en": "At 12 weeks, the authors report a lower score for disruption to daily life with galcanezumab 120 mg than with placebo. They also report a lower score than with botulinum toxin A, based on a comparison across different trials."
+      },
+      "limits": {
+        "fr": "La comparaison avec la toxine est indirecte. Le texte et la légende divergent sur le sens des écarts et l’unité est ambiguë. On ne peut pas en déduire combien de jours d’activité ont été retrouvés ni conclure à une supériorité.",
+        "en": "The comparison with botulinum toxin A is indirect. The text and figure caption disagree on how to interpret the direction of the differences, and the units are unclear. These results cannot establish superiority or tell us how many days of activity people regained."
+      }
+    },
+    "migraine-specific-quality-of-life-emotional-function": {
+      "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+      "version": "3c8b7276789f90ccec95e21635b5143ffe854868f3787f22dc252f22bc70a605",
+      "question": {
+        "fr": "La migraine chronique pèse-t-elle moins sur le moral des personnes traitées ?",
+        "en": "Do people with chronic migraine report less emotional distress during treatment?"
+      },
+      "answer": {
+        "fr": "Après 12 ou 16 semaines, les personnes traitées signalaient un retentissement émotionnel moindre de la migraine. Par rapport au placebo, le score du questionnaire sur le vécu émotionnel était supérieur de 8,89 points sous érénumab 140 mg et de 3,31 points sous frémanézumab mensuel.",
+        "en": "After 12 or 16 weeks, people reported less emotional strain from migraine. Compared with placebo, scores on the emotional function questionnaire were 8.89 points higher with erenumab 140 mg and 3.31 points higher with monthly fremanezumab."
+      },
+      "limits": {
+        "fr": "Ces points décrivent le vécu de la migraine dans un questionnaire. Ils ne mesurent pas la fréquence des crises. Les deux traitements n’ont pas été comparés directement ici.",
+        "en": "These scores describe how people felt about living with migraine. They do not measure attack frequency. These two treatments were not compared directly here."
+      }
+    },
+    "migraine-specific-quality-of-life-preventive-role": {
+      "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+      "version": "f3c1a63fd69be00c7825ce282ff71fed3f7b1da754a60082860478a7fd7b28b9",
+      "question": {
+        "fr": "La migraine chronique empêche-t-elle moins souvent les activités quotidiennes sous traitement ?",
+        "en": "Do people with chronic migraine report missing fewer activities during treatment?"
+      },
+      "answer": {
+        "fr": "Après 12 ou 16 semaines, les personnes sous galcanézumab 120 mg disaient renoncer moins souvent à leurs activités que celles sous placebo. Leur score au questionnaire était supérieur de 6,97 points. Sous topiramate 100 mg, l’écart de 3,78 points avec le placebo reste incertain.",
+        "en": "After 12 or 16 weeks, people taking galcanezumab 120 mg reported that migraine kept them from fewer activities than people on placebo. Their questionnaire score was 6.97 points higher. With topiramate 100 mg, the 3.78-point difference from placebo remains uncertain."
+      },
+      "limits": {
+        "fr": "Les points du questionnaire ne comptent pas les activités reprises. Chaque traitement est comparé au placebo. Ces résultats ne permettent pas de choisir entre les deux.",
+        "en": "Questionnaire points do not count how many activities people resumed. Each treatment was compared with placebo. These results do not establish which treatment worked better."
+      }
+    },
+    "migraine-treatment-response": {
+      "compilation": "c848a96a79dbc0db7b91fa85f18d2b014c19b2d93e6dcf11d9ad597713a311db",
+      "version": "c21c840e681f667a4d81722beb09d02d632f1b84ac00da09a4b9d41d37524fa5",
+      "question": {
+        "fr": "Sous érénumab, davantage de personnes voient-elles leurs jours de migraine diminuer de moitié ?",
+        "en": "Are people taking erenumab more likely to halve their monthly migraine days?"
+      },
+      "answer": {
+        "fr": "À trois mois, davantage de personnes avaient réduit au moins de moitié leur nombre mensuel de jours de migraine. Par rapport au placebo, la probabilité d’y parvenir était multipliée par 1,47 avec 70 mg d’érénumab et par 1,57 avec 140 mg.",
+        "en": "At three months, more people on erenumab than on placebo had at least halved their monthly migraine days. This was 1.47 times as likely with 70 mg and 1.57 times as likely with 140 mg."
+      },
+      "limits": {
+        "fr": "Ces comparaisons au placebo peuvent partager des participants. Elles ne disent ni combien de personnes sur 100 atteignent cet objectif ni si une dose fait mieux que l’autre.",
+        "en": "The placebo comparisons may share participants. They do not tell us how many people out of 100 reached this goal or whether one dose worked better than the other."
+      }
+    },
+    "motor-control-exercise": {
+      "compilation": "4fd0190fb6538748e43dd1b03c4d05469aa3ad1185ef04364cfc249cd77d8405",
+      "version": "5ec852f541c4011108a766a6b2e753b0b52bbe549a0d8448e532ece398f7f9e7",
+      "question": {
+        "fr": "Chez une personne qui a mal au bas du dos depuis plusieurs mois, les exercices pour mieux contrôler les mouvements du tronc réduisent-ils la douleur ?",
+        "en": "For someone with persistent low back pain, do exercises to improve control of trunk movements reduce pain?"
+      },
+      "answer": {
+        "fr": "À la dernière évaluation de chaque essai, la douleur était en moyenne plus faible avec ces exercices qu’avec la rééducation habituelle ou sans intervention. Les programmes de la revue duraient de 7 jours à 24 semaines.",
+        "en": "At the last assessment in each trial, average pain was lower with these exercises than with usual rehabilitation or no intervention. Programmes in the review lasted from 7 days to 24 weeks."
+      },
+      "limits": {
+        "fr": "Certaines comparaisons sont indirectes. Le texte et la figure 4 décrivent différemment les unités et les marges d’incertitude. On ne peut pas traduire les écarts en points sur une échelle de douleur.",
+        "en": "Some comparisons are indirect. The text and Figure 4 describe the units and uncertainty differently, so the differences cannot be translated into points on a pain scale."
+      }
+    },
+    "multidisciplinary-biopsychosocial-rehabilitation": {
+      "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+      "version": "3263e69950010b2c0595e6e6f0c6eb4c70e814e99637f190cb105ddda0c9f1d5",
+      "question": {
+        "fr": "Un programme associant rééducation physique et soutien psychologique et social soulage-t-il mieux un mal de dos persistant que les soins habituels ?",
+        "en": "For someone with persistent low back pain, does rehabilitation combining physical, psychological and social support offer more relief than usual care?"
+      },
+      "answer": {
+        "fr": "Les personnes ayant suivi ce programme rapportaient en moyenne moins de douleur avant 3 mois et entre 3 et 12 mois. Aux deux périodes, l’écart moyen avec les soins habituels restait inférieur au seuil retenu par la revue pour un changement important pour les patients.",
+        "en": "People in these programmes reported less pain on average before 3 months and between 3 and 12 months. At both times, the average difference from usual care fell below the review’s threshold for a change that would matter to patients."
+      },
+      "limits": {
+        "fr": "Les résultats varient beaucoup entre essais et restent compatibles avec un bénéfice plus grand. Pour la seconde période, le texte inverse les bornes de l’intervalle présenté dans le tableau.",
+        "en": "Results varied widely between trials and still allow for a larger benefit. For the second period, the text reverses the order of the interval limits shown in the table."
+      }
+    },
+    "multidisciplinary-treatment": {
+      "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+      "version": "60e4dd8de9a28d973ec4fa1bd05524f41e321cf63e32db5bbb0fe439abdee248",
+      "question": {
+        "fr": "Quand le mal de dos persiste, une prise en charge par plusieurs professionnels réduit-elle la douleur et facilite-t-elle les gestes quotidiens ?",
+        "en": "For someone with persistent low back pain, does care from a team of professionals ease pain and help with daily activities?"
+      },
+      "answer": {
+        "fr": "Au dernier suivi, après 4,3 mois en moyenne dans la revue, les écarts avec le groupe témoin restent incertains pour la douleur comme pour les gestes du quotidien. Les résultats sont trop imprécis pour conclure que les deux prises en charge se valent.",
+        "en": "At the last follow-up, after an average of 4.3 months in the review, differences from the control group remained uncertain for both pain and everyday activities. The findings are too imprecise to conclude that the two approaches work equally well."
+      },
+      "limits": {
+        "fr": "La revue inclut l’essai Monticone de 2013, rétracté en 2024. Son poids dans ces chiffres reste inconnu. Aucun recalcul sans cet essai n’est présenté ici.",
+        "en": "The review includes the 2013 Monticone trial, retracted in 2024. Its contribution to these figures is unclear. The results have not been recalculated here without that trial."
+      }
+    },
+    "nih-cpsi-quality-of-life-subscore": {
+      "compilation": "7f9214614c263057ab511747af39155b3f668f441bb3814045751166c0bac029",
+      "version": "00cc80bf5c907e0849db6a917d33a0f3b7d3562222fa713b9189cd17beeeaa1a",
+      "question": {
+        "fr": "Chez les hommes souffrant de douleurs pelviennes chroniques, que sait-on de la qualité de vie après acupuncture ?",
+        "en": "What is known about quality of life after acupuncture in men with chronic pelvic pain?"
+      },
+      "answer": {
+        "fr": "Par rapport à une acupuncture simulée, le tableau donne un score de qualité de vie inférieur de 2,08 points entre 8 et 12 semaines et de 3,99 points au-delà de 24 semaines.",
+        "en": "Compared with sham acupuncture, the table shows a quality-of-life score 2.08 points lower at 8 to 12 weeks and 3.99 points lower beyond 24 weeks."
+      },
+      "limits": {
+        "fr": "Le texte de l’article décrit au contraire un score plus élevé. Cette contradiction empêche de conclure à un bénéfice. Les mêmes patients ne sont pas forcément suivis aux deux échéances.",
+        "en": "The article’s narrative instead describes a higher score. This conflict prevents a conclusion about benefit. The two time periods may involve different patients."
+      }
+    },
+    "nih-cpsi-urinary-subscore": {
+      "compilation": "7f9214614c263057ab511747af39155b3f668f441bb3814045751166c0bac029",
+      "version": "9441735560545df4aea501acb885609c93addc8549c87465d8a0d6cbabcf6938",
+      "question": {
+        "fr": "Chez les hommes souffrant de douleurs pelviennes chroniques, les troubles urinaires changent-ils après acupuncture ?",
+        "en": "Do urinary symptoms change after acupuncture in men with chronic pelvic pain?"
+      },
+      "answer": {
+        "fr": "Entre 8 et 12 semaines, la différence avec une acupuncture simulée reste incertaine. Au-delà de 24 semaines, le tableau indique un score de symptômes urinaires inférieur de 4,32 points en moyenne avec l’acupuncture.",
+        "en": "At 8 to 12 weeks, the difference from sham acupuncture remains uncertain. Beyond 24 weeks, the table reports an average urinary symptom score 4.32 points lower with acupuncture."
+      },
+      "limits": {
+        "fr": "Les deux périodes peuvent concerner des patients différents. On ne peut pas en déduire que l’effet apparaît tardivement.",
+        "en": "The two periods may involve different patients. These findings do not establish that the effect starts late."
+      }
+    },
+    "occlusal-splints": {
+      "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+      "version": "509486daa35b1782f3c92cc4501224e610d14ae99c58679faa54b652d3ca97dd",
+      "question": {
+        "fr": "Une gouttière peut-elle soulager une mâchoire douloureuse et faire disparaître les claquements ?",
+        "en": "Can a splint relieve jaw pain and stop clicking?"
+      },
+      "answer": {
+        "fr": "Aux différentes dates de suivi, la revue rapporte une baisse moyenne de la douleur plus importante avec une gouttière qu’avec un dispositif témoin ou des autosoins, entre autres. Elle ne montre pas clairement que les claquements disparaissent plus souvent.",
+        "en": "Across varying follow-up periods, the review found a greater average reduction in pain with splints than with comparators such as control devices or self-care. It was unclear whether clicking was more likely to stop."
+      },
+      "limits": {
+        "fr": "Les essais n’ont pas tous la même durée. La description incomplète de l’échelle de douleur et des données estimées dans plusieurs essais limitent la confiance dans l’ampleur du soulagement.",
+        "en": "Follow-up times differed. Incomplete reporting of the pain scale and estimated variability in several trials make the size of pain relief uncertain."
+      }
+    },
+    "pain": {
+      "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+      "version": "17d305bb62b40b2688d3d69b31b24a5aa0ba9eeb756deecd9049b06cf70ee37a",
+      "question": {
+        "fr": "La douleur de la fibromyalgie diminue-t-elle après stimulation magnétique du cerveau ?",
+        "en": "Do people with fibromyalgia report less pain after repeated magnetic brain stimulation?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, une revue portant sur plusieurs zones du cerveau rapporte en moyenne moins de douleur avec la stimulation magnétique répétée qu’avec une stimulation simulée ou aucune stimulation. Pour le cortex moteur primaire, une zone qui commande les mouvements, une seconde revue ne trouve pas de différence nette avec la stimulation simulée.",
+        "en": "At the end of treatment, a review covering several brain areas found less pain on average with repeated magnetic stimulation than with sham stimulation or no stimulation. A second review focused on the primary motor cortex, which controls movement, and found no clear difference compared with sham stimulation."
+      },
+      "limits": {
+        "fr": "Les revues mesurent différemment les écarts de douleur et ne comparent pas directement les zones stimulées. Les quatre essais de la seconde revue donnent des résultats très variables.",
+        "en": "The reviews measured differences in pain in different ways and did not compare the brain areas directly. Results varied widely across the four trials in the second review."
+      }
+    },
+    "pain-freedom-at-2-hours": {
+      "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+      "version": "ae68e17a91e9b514fe671d33843cae9c0203e83a4d7dae70140ee66b1ca7a702",
+      "question": {
+        "fr": "Avant 18 ans, la dihydroergotamine ou l’élétriptan soulagent-ils complètement la douleur de la migraine à deux heures ?",
+        "en": "In people under 18, do dihydroergotamine or eletriptan relieve migraine pain completely at two hours?"
+      },
+      "answer": {
+        "fr": "Deux heures après la prise, avant tout traitement de secours, les études ne montrent pas clairement si davantage de jeunes n’avaient plus mal avec la dihydroergotamine qu’avec le placebo. La même incertitude persiste pour l’élétriptan face au placebo.",
+        "en": "At two hours, before any rescue treatment, it was unclear whether more young people were pain-free with dihydroergotamine than with placebo. The comparison of eletriptan with placebo was also inconclusive."
+      },
+      "limits": {
+        "fr": "Les estimations sont imprécises, surtout pour la dihydroergotamine. Ces comparaisons ne départagent pas les deux médicaments. Le repère institutionnel associé à la fiche concerne les adultes.",
+        "en": "The estimates are imprecise, especially for dihydroergotamine. These comparisons cannot establish which medicine worked better. The accompanying guidance applies to adults."
+      }
+    },
+    "pain-interference": {
+      "compilation": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+      "version": "e9e646d44f60149dd598ae514fb2f8b23abd8d72bf90dd65a7fcd0d7bdaffd0f",
+      "question": {
+        "fr": "Après stimulation magnétique du cerveau, la douleur gêne-t-elle moins les activités ?",
+        "en": "After magnetic brain stimulation, does pain interfere less with everyday activities?"
+      },
+      "answer": {
+        "fr": "Les personnes ayant reçu des séances répétées de stimulation magnétique signalent en moyenne moins de gêne liée à la douleur que celles ayant reçu une stimulation simulée ou aucune stimulation. On retrouve cet écart à la dernière séance et entre deux semaines et un mois plus tard.",
+        "en": "People who received repeated magnetic stimulation reported less interference from pain on average than those who received sham stimulation or no stimulation. The difference was seen at the last session and again two weeks to one month later."
+      },
+      "limits": {
+        "fr": "Le questionnaire mesure la gêne dans les activités. Les protocoles varient et ces deux mesures ne disent pas si la différence dure au-delà d’un mois.",
+        "en": "The questionnaire measures how pain affects activities. Treatment protocols varied, and these two assessments cannot show whether the difference lasts beyond a month."
+      }
+    },
+    "pain-on-movement": {
+      "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+      "version": "fd64a5b7e6a04eccc9aa389a505cda5ebbe759c9574247f26a48dda5ed070b26",
+      "question": {
+        "fr": "Une douleur en bougeant la mâchoire est-elle liée à des difficultés persistantes pour l’utiliser ?",
+        "en": "Is pain on moving the jaw linked to lasting difficulty using it?"
+      },
+      "answer": {
+        "fr": "Dans les études suivies de six mois à onze ans, la revue associe la douleur musculaire au mouvement à une évolution moins favorable de la fonction de la mâchoire. Pour la douleur articulaire au mouvement, le lien reste incertain.",
+        "en": "Across studies with follow-up ranging from six months to eleven years, the review linked muscle pain on movement to poorer jaw function later. The link with joint pain on movement was uncertain."
+      },
+      "limits": {
+        "fr": "Les auteurs comparent les groupes après prise en compte d’autres facteurs. Chaque résultat vient d’une seule étude et ne permet pas de prédire une évolution individuelle.",
+        "en": "The comparisons account for other factors. Each finding comes from a single study and cannot predict an individual’s outcome."
+      }
+    },
+    "paracetamol": {
+      "compilation": "f45d06918fa301ba6a7a60dae6a1872cebe2b90579abcaeca64fa3a9997b2d90",
+      "version": "8a8873427e6e6f3a6cf269df9715b48e3266977c9914b7f8f7f6bf060e12e5d5",
+      "question": {
+        "fr": "Chez les moins de 18 ans, le paracétamol fait-il disparaître la douleur de la migraine à deux heures ?",
+        "en": "Are more under-18s free of migraine pain two hours after taking paracetamol?"
+      },
+      "answer": {
+        "fr": "À deux heures, les études ne montrent pas clairement si davantage de jeunes n’avaient plus mal sous paracétamol que sous placebo. La différence reste aussi incertaine pour les événements indésirables signalés dans les 48 heures.",
+        "en": "At two hours, it was unclear whether more young people were pain-free after paracetamol than after placebo. The difference in adverse events reported within 48 hours was also uncertain."
+      },
+      "limits": {
+        "fr": "Les essais portent sur des âges différents et les estimations manquent de précision. On ne peut pas conclure que le paracétamol et le placebo ont le même effet ou la même tolérance.",
+        "en": "The trials included different age groups and the estimates are imprecise. This does not establish that paracetamol and placebo have the same effect or are equally well tolerated."
+      }
+    },
+    "peak-oxygen-uptake": {
+      "compilation": "00a05d949c2b6f4198aa6ac82499c6b50a45847e74d0904e304b5a4cdad4e432",
+      "version": "06ac9fd314031e1fee3863b8357cc0701b5d1f5d746bf87a6a72339b59ff41bc",
+      "question": {
+        "fr": "Dans le syndrome de fatigue chronique, la consommation d’oxygène au pic de l’effort diffère-t-elle sur deux jours de test ?",
+        "en": "In chronic fatigue syndrome, how does peak oxygen uptake compare with controls on two days of exercise testing?"
+      },
+      "answer": {
+        "fr": "Selon la revue, les participants atteints consommaient en moyenne moins d’oxygène au pic de l’effort que les témoins sédentaires ou en bonne santé. L’écart était de 4,8 mL/kg/min au premier test et de 6,3 mL/kg/min 24 heures plus tard.",
+        "en": "The review found lower average peak oxygen uptake in participants with the condition than in sedentary or healthy controls. The gap was 4.8 mL/kg/min at the first test and 6.3 mL/kg/min 24 hours later."
+      },
+      "limits": {
+        "fr": "Les effectifs sont faibles. Ces écarts entre groupes ne mesurent pas la baisse chez chaque personne et ne définissent pas de seuil diagnostique.",
+        "en": "Samples were small. These group differences do not measure each person’s decline or establish a diagnostic threshold."
+      }
+    },
+    "physical-fatigue": {
+      "compilation": "00a05d949c2b6f4198aa6ac82499c6b50a45847e74d0904e304b5a4cdad4e432",
+      "version": "7da51c8f41f2f839052bc0172d456af0f5f4a09c134d788394452f70201d7185",
+      "question": {
+        "fr": "Syndrome de fatigue chronique, la fatigue physique est-elle moindre avec l’acupuncture ou la moxibustion qu’avec les soins habituels ?",
+        "en": "In chronic fatigue syndrome, is physical fatigue lower with acupuncture or moxibustion than with usual care?"
+      },
+      "answer": {
+        "fr": "Selon la revue, les scores moyens de fatigue physique sont plus faibles avec chacune de ces techniques que dans les groupes témoins, qui recevaient des soins habituels, des conseils ou restaient en attente. Les études de la revue duraient généralement de 2 à 17 semaines.",
+        "en": "The review found lower average physical fatigue scores for each technique compared with controls receiving usual care, advice or waiting for treatment. Studies in the review generally lasted 2 to 17 weeks."
+      },
+      "limits": {
+        "fr": "Les comparaisons incluent des données indirectes et les témoins varient. Les études utilisent les critères diagnostiques de 1994. Ces scores ne mesurent pas la capacité à reprendre des activités.",
+        "en": "Comparisons included indirect evidence and control conditions varied. Studies used the 1994 diagnostic criteria. These scores do not measure the ability to resume activities."
+      }
+    },
+    "physical-fitness": {
+      "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+      "version": "f489e5cc205a1c943cfc9558de459ff0631169b71348e71f2a928baa1a29d352",
+      "question": {
+        "fr": "Chez une personne atteinte de fibromyalgie, l’endurance améliore-t-elle la condition physique ? Faut-il augmenter l’intensité ?",
+        "en": "For someone with fibromyalgia, does aerobic exercise improve fitness, and does intensity matter?"
+      },
+      "answer": {
+        "fr": "Au dernier suivi, dont la date variait selon les essais, les personnes ayant pratiqué une activité d’endurance avaient en moyenne une meilleure condition physique que les témoins. En fin de programme, les deux essais comparant les intensités modérée et faible ne montrent pas clairement d’avantage à l’intensité modérée.",
+        "en": "At the last follow-up, which varied across trials, people who did aerobic exercise were fitter on average than those in the control groups. At the end of training, the two trials comparing moderate with low intensity found no clear advantage for moderate intensity."
+      },
+      "limits": {
+        "fr": "La comparaison des intensités porte sur 68 personnes. Un avantage reste possible, mais les données ne permettent pas de choisir une intensité pour une personne donnée. Ces tests ne mesurent pas la douleur.",
+        "en": "The intensity comparison involved 68 people. A benefit remains possible, but the data cannot identify the right intensity for an individual. These fitness tests do not measure pain."
+      }
+    },
+    "pregnancy-rate": {
+      "compilation": "82d39b09fded3f7894249120f6eb7f3a02908ccd01b3c245cff8c066b1ff80b9",
+      "version": "917ff78da9aeb352837e2b25ea1e528e162091f309abde3b8c7179c09e78b378",
+      "question": {
+        "fr": "Après une opération de l’endométriose qui préserve la fertilité, les chances de grossesse sont-elles plus élevées avec la leuproréline ?",
+        "en": "After fertility-preserving surgery for endometriosis, are women trying to conceive more likely to become pregnant with leuprorelin?"
+      },
+      "answer": {
+        "fr": "Chez les femmes de 20 à 40 ans qui souhaitaient une grossesse, la revue rapporte davantage de grossesses avec la leuproréline qu’avec le danazol ou la gestrinone. Le suivi variait selon les études.",
+        "en": "Among women aged 20 to 40 trying to conceive, the review reported more pregnancies with leuprorelin than with danazol or gestrinone. Follow-up varied across studies."
+      },
+      "limits": {
+        "fr": "Ces résultats portent sur les grossesses et ne renseignent pas sur les naissances vivantes. Certaines comparaisons sont indirectes. Les noms des traitements divergent dans le texte de la revue, d’où le recours au tableau 2.",
+        "en": "These results concern pregnancies and do not establish how many led to live births. Some comparisons are indirect. The review’s text is inconsistent about the treatments compared, so the comparisons here follow Table 2."
+      }
+    },
+    "presenteeism": {
+      "compilation": "76f9c357f1a0c56ff7a256940bbbf33853aa917860f62dd49d87010981808292",
+      "version": "56f2fa169302dd0b3e0d51dae1cecc93a11de234c73b0ec761917604607b64f6",
+      "question": {
+        "fr": "Dans la spondyloarthrite axiale, la maladie gêne-t-elle moins le travail quand on est à son poste ?",
+        "en": "In axial spondyloarthritis, does the disease interfere less with work while on the job?"
+      },
+      "answer": {
+        "fr": "Après 12 à 16 semaines, la perte de productivité déclarée au travail avait diminué en moyenne de 21,5 points de pourcentage sous traitement de fond biologique ou synthétique ciblé et de 12,7 points sous placebo.",
+        "en": "After 12 to 16 weeks, reported productivity loss while at work fell by an average of 21.5 percentage points with a biologic or targeted synthetic disease-modifying drug and 12.7 points with placebo."
+      },
+      "limits": {
+        "fr": "Chaque baisse est mesurée depuis le début dans son groupe. Ces chiffres ne donnent pas directement l’effet du traitement par rapport au placebo et ne mesurent pas les absences.",
+        "en": "Each decrease is measured from that group’s baseline. The figures do not directly estimate the treatment effect versus placebo or measure time off work."
+      }
+    },
+    "rating-of-perceived-exertion": {
+      "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+      "version": "b1bd6f50bdba38d6c75bbeb1ba81c79da307747a5ee3034c2a725064a36091d2",
+      "question": {
+        "fr": "En cas de syndrome de fatigue chronique ou de fibromyalgie, l’effort paraît-il plus difficile même avant d’atteindre son maximum ?",
+        "en": "Does exertion feel harder even below maximum effort in chronic fatigue syndrome or fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Pendant l’exercice, les participants concernés jugeaient l’effort plus difficile en moyenne que les témoins en bonne santé. La revue retrouve cet écart toutes intensités confondues et lors des efforts inférieurs au maximum.",
+        "en": "During exercise, participants with these conditions rated exertion as harder on average than healthy controls. The review found this both across all intensities and during exercise below maximum effort."
+      },
+      "limits": {
+        "fr": "Les deux analyses se recoupent et regroupent les deux diagnostics. Elles décrivent le ressenti pendant l’effort et ne renseignent pas sur les symptômes qui suivent.",
+        "en": "The analyses overlap and pool both diagnoses. They describe how exercise felt at the time and do not establish what symptoms followed."
+      }
+    },
+    "resistance-exercise": {
+      "compilation": "0a4f374d4fbbea5506c172396390687bc067f04c1402bc58ad4a57465dc578cd",
+      "version": "892dd2878969103c2c2d08522c289a78d5ffcf5c3d42f435fb47f4100afc624e",
+      "question": {
+        "fr": "Avec une fibromyalgie, le renforcement musculaire aide-t-il à marcher plus loin et à être moins gêné au quotidien ?",
+        "en": "For people with fibromyalgia, does strength training help with walking distance and the daily impact of symptoms?"
+      },
+      "answer": {
+        "fr": "À la fin de programmes de renforcement d’intensité modérée de moins de 24 semaines, la revue estime qu’en moyenne, par rapport à l’absence d’exercice, les participants parcouraient 32 mètres de plus en six minutes. Leur score de retentissement de la fibromyalgie était inférieur de 6,4 points, ce qui indique une moindre gêne globale.",
+        "en": "At the end of moderate-intensity strength programmes lasting under 24 weeks, participants walked an estimated 32 metres farther in six minutes on average than those who did not exercise. Their Fibromyalgia Impact Questionnaire score was 6.4 points lower, indicating less overall impact."
+      },
+      "limits": {
+        "fr": "La revue combine comparaisons directes et indirectes. Les chiffres suivent le texte des résultats. Les légendes et le classement des programmes pour la marche sont discordants. Ces moyennes ne prédisent pas le gain individuel.",
+        "en": "The review combines direct and indirect comparisons. The figures follow the results text. Table captions and rankings for walking are inconsistent. These averages cannot predict an individual’s improvement."
+      }
+    },
+    "rizatriptan": {
+      "compilation": "f45d06918fa301ba6a7a60dae6a1872cebe2b90579abcaeca64fa3a9997b2d90",
+      "version": "75bb4bbfdc88356115ad8f64fa5c3a80b69a7a96cb8bbe3bd17a444fd7bf2612",
+      "question": {
+        "fr": "À deux heures, le rizatriptan soulage-t-il complètement la douleur de la migraine chez les 12 à 17 ans ?",
+        "en": "Are more 12- to 17-year-olds free of migraine pain two hours after taking rizatriptan?"
+      },
+      "answer": {
+        "fr": "Deux heures après la prise, la douleur avait complètement disparu chez une plus grande proportion d’adolescents sous rizatriptan que sous placebo. Pour les événements indésirables dans les 48 heures, l’écart avec le placebo reste incertain chez l’ensemble des moins de 18 ans étudiés.",
+        "en": "At two hours, a larger proportion of adolescents were pain-free with rizatriptan than with placebo. For adverse events within 48 hours, the difference from placebo was uncertain across the wider group of under-18s studied."
+      },
+      "limits": {
+        "fr": "Le premier résultat concerne uniquement les 12 à 17 ans. Le second inclut aussi des enfants plus jeunes et ne permet pas de préciser la tolérance chez les seuls adolescents.",
+        "en": "The first result applies only to 12- to 17-year-olds. The second includes younger children and cannot establish how well adolescents alone tolerated treatment."
+      }
+    },
+    "sensorimotor-exercise": {
+      "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+      "version": "b4f95e175e0df039ee6a58a33f96604b71d72bff1049726ecb0f000d5e58133f",
+      "question": {
+        "fr": "Chez les personnes atteintes de fibromyalgie, les exercices de coordination et de contrôle du mouvement réduisent-ils les symptômes anxieux ou dépressifs ?",
+        "en": "For people with fibromyalgia, does sensorimotor training reduce symptoms of anxiety or depression?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, la revue estime que les scores d’anxiété sont en moyenne plus bas après entraînement sensorimoteur que sans intervention. Elle rapporte aussi un score plus bas dans la rubrique consacrée à la dépression, mais l’interprétation de ce second résultat est incertaine.",
+        "en": "At the end of treatment, the review estimates lower average anxiety scores with sensorimotor training than with no intervention. It also reports a lower score in the depression section, but the interpretation of this second result is uncertain."
+      },
+      "limits": {
+        "fr": "La rubrique « Dépression » commence par mentionner l’anxiété. Les écarts standardisés sont inhabituellement grands et les échelles varient. Ces comparaisons en réseau ne permettent pas de chiffrer l’amélioration ressentie ni d’en établir la durée.",
+        "en": "The depression section opens by referring to anxiety. The standardised differences are unusually large and the scales vary. These network estimates cannot tell us how much better people felt or whether any improvement lasted."
+      }
+    },
+    "spinal-mobility": {
+      "compilation": "cb0cf17c54f3e974256d823294bc6d43808df203dca2722930c7354ebadaac24",
+      "version": "5d26260aae42c5cb9e25c2319599a28e9fcde463cc94c27301f934ba1d24e048",
+      "question": {
+        "fr": "Dans la spondylarthrite ankylosante, le qi gong ou l’exercice d’endurance améliorent-ils la mobilité du dos ?",
+        "en": "In ankylosing spondylitis, can qigong or aerobic exercise improve spinal mobility?"
+      },
+      "answer": {
+        "fr": "À la fin des programmes, la mobilité du dos était en moyenne meilleure avec le qi gong qu’avec les soins classiques. La comparaison de l’exercice d’endurance aux mêmes soins allait aussi dans ce sens.",
+        "en": "At the end of the programmes, average spinal mobility was better with qigong than with conventional care. The comparison of aerobic exercise with conventional care also favoured exercise."
+      },
+      "limits": {
+        "fr": "Les durées variaient et certaines comparaisons sont indirectes. Ces résultats ne départagent pas les deux activités et ne mesurent pas la douleur.",
+        "en": "Duration varied and some comparisons are indirect. The findings do not establish which activity is better or measure pain relief."
+      }
+    },
+    "stabilisation-splint": {
+      "compilation": "b7495c6f6a3f8e8c2413910521ae99984d5c7c7e7be732636f7c9515cb1b1b50",
+      "version": "c394663c55de3b408f06ed258e52bdb88eb60cbfe7e810d7ebd2fb3db4ad7db6",
+      "question": {
+        "fr": "Une gouttière de stabilisation réduit-elle la sensibilité de l’articulation ou améliore-t-elle l’ouverture de la bouche ?",
+        "en": "Does a stabilisation splint reduce jaw joint tenderness or improve mouth opening?"
+      },
+      "answer": {
+        "fr": "Par rapport aux autres prises en charge étudiées, dont d’autres gouttières, la revue ne trouve pas d’avantage net sur la sensibilité articulaire jusqu’à trois mois ni sur l’ouverture maximale au-delà de trois mois.",
+        "en": "Compared with alternatives including other splints, the review found no clear advantage for joint tenderness up to three months or for maximum opening beyond three months."
+      },
+      "limits": {
+        "fr": "Les groupes témoins varient. Comme les deux mesures portent sur des problèmes différents, elles ne montrent pas comment un même symptôme évolue dans le temps.",
+        "en": "Control groups varied. The two measurements address different problems, so they cannot show how a single symptom changes over time."
+      }
+    },
+    "stool-consistency": {
+      "compilation": "d143c645dac268f63a265956f2f4f581fa7d1067f5ff6326924af3bf5c743650",
+      "version": "ba7a94cc51639394e2f38e933fff40370330b64d337b7302b9520a01df516a8f",
+      "question": {
+        "fr": "Intestin irritable, un changement d’alimentation modifie-t-il la consistance des selles ?",
+        "en": "Does changing diet affect stool consistency in IBS?"
+      },
+      "answer": {
+        "fr": "Sur 3 à 12 semaines, les essais directs ne montrent pas de différence nette entre le régime pauvre en FODMAP et l’alimentation standard. Pour le régime méditerranéen comparé à l’alimentation standard, le résultat reste incertain.",
+        "en": "Over 3 to 12 weeks, direct trials found no clear difference between low-FODMAP and standard diets. The result for a Mediterranean diet compared with a standard diet remains uncertain."
+      },
+      "limits": {
+        "fr": "La seconde analyse inclut des comparaisons indirectes et son intervalle arrondi atteint zéro. Les études regroupent des personnes ayant une diarrhée ou une constipation.",
+        "en": "The second analysis includes indirect comparisons and its rounded interval reaches zero. Studies included people with diarrhoea or constipation."
+      }
+    },
+    "stool-frequency": {
+      "compilation": "d143c645dac268f63a265956f2f4f581fa7d1067f5ff6326924af3bf5c743650",
+      "version": "0ee89d59b18d4f84b58254a8d431e9e51bf74949d3747f115976bb3901cafe5e",
+      "question": {
+        "fr": "En cas d’intestin irritable, va-t-on moins souvent à la selle avec un régime pauvre en FODMAP ?",
+        "en": "Does a low-FODMAP diet reduce bowel movement frequency in IBS?"
+      },
+      "answer": {
+        "fr": "Sur 3 à 12 semaines, les essais comparant directement ce régime à l’alimentation standard rapportent des selles un peu moins fréquentes. L’analyse qui combine aussi des comparaisons indirectes est moins concluante.",
+        "en": "Over 3 to 12 weeks, trials directly comparing this diet with a standard diet reported slightly fewer bowel movements. The analysis that also included indirect comparisons was less conclusive."
+      },
+      "limits": {
+        "fr": "Les analyses présentent les écarts en sens inverse et la seconde estimation arrondie reste compatible avec un écart nul. Une baisse n’a pas le même sens en cas de diarrhée ou de constipation.",
+        "en": "The analyses report opposite signs and the rounded interval in the second reaches zero. Fewer bowel movements have different implications in diarrhoea and constipation."
+      }
+    },
+    "sumatriptan": {
+      "compilation": "f45d06918fa301ba6a7a60dae6a1872cebe2b90579abcaeca64fa3a9997b2d90",
+      "version": "1238fa8e11be1161fcea8ba9d821f8edaa1916278455e1ae5e72aa2d976d89bb",
+      "question": {
+        "fr": "Chez les moins de 18 ans, le sumatriptan seul fait-il disparaître la douleur de la migraine à deux heures ?",
+        "en": "Are more under-18s free of migraine pain two hours after taking sumatriptan alone?"
+      },
+      "answer": {
+        "fr": "À deux heures, la proportion de jeunes qui n’avaient plus mal ne différait pas clairement entre le sumatriptan et le placebo. Dans les 48 heures, les jeunes sous sumatriptan ont signalé plus souvent des événements indésirables.",
+        "en": "At two hours, it was unclear whether more young people were pain-free with sumatriptan than with placebo. Those taking sumatriptan reported adverse events more often within 48 hours."
+      },
+      "limits": {
+        "fr": "La revue analyse séparément le spray nasal et l’association avec le naproxène. Ces résultats ne les concernent pas. Les études regroupent des âges différents et la confiance dans les estimations reste limitée.",
+        "en": "The review assessed nasal spray and the combination with naproxen separately. These findings do not apply to either. The studies covered different ages and confidence in the estimates is limited."
+      }
+    },
+    "temporomandibular-disorder": {
+      "compilation": "fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83",
+      "version": "89280ea86af9edad081096c776e223f7a60d2548fe4cfd143b146017130ba987",
+      "question": {
+        "fr": "Une gouttière de stabilisation soulage-t-elle durablement la douleur de la mâchoire ?",
+        "en": "Does a stabilisation splint provide lasting relief from jaw pain?"
+      },
+      "answer": {
+        "fr": "Jusqu’à trois mois, la revue rapporte une douleur un peu moins intense en moyenne avec la gouttière qu’avec les prises en charge comparées, dont la kinésithérapie, ou sans traitement. Au-delà, l’avantage reste incertain.",
+        "en": "Up to three months, the review found slightly less pain on average with a splint than with the alternatives studied, including physiotherapy or no treatment. Beyond three months, any advantage remains uncertain."
+      },
+      "limits": {
+        "fr": "Les groupes témoins et les échelles de douleur varient. Les auteurs jugent les preuves de faible qualité aux deux échéances.",
+        "en": "Control groups and pain scales varied. The authors rated the evidence as low quality at both time points."
+      }
+    },
+    "workload-at-ventilatory-threshold": {
+      "compilation": "00a05d949c2b6f4198aa6ac82499c6b50a45847e74d0904e304b5a4cdad4e432",
+      "version": "750c02ed795d58cd39edfd8e96ffbabf4b07f94baf10f7e77d1d2a51abd374fc",
+      "question": {
+        "fr": "Dans le syndrome de fatigue chronique, à quelle puissance la respiration commence-t-elle à s’accélérer davantage pendant l’effort ?",
+        "en": "In chronic fatigue syndrome, how much power do people produce when breathing starts to increase more sharply during exercise?"
+      },
+      "answer": {
+        "fr": "Selon la revue, les personnes malades atteignaient ce seuil ventilatoire à une puissance plus faible que les témoins sédentaires ou en bonne santé. L’écart moyen était de 10,8 watts au premier test et de 33 watts au second, 24 heures après.",
+        "en": "The review found that participants with the condition reached this ventilatory threshold at lower power than sedentary or healthy controls. The average gap was 10.8 watts at the first test and 33 watts at the second, 24 hours later."
+      },
+      "limits": {
+        "fr": "Ces petits groupes ne permettent pas de définir un seuil diagnostique. L’écart entre groupes ne dit pas quel effort une personne peut tolérer au quotidien.",
+        "en": "These small samples cannot establish a diagnostic threshold. The difference between groups does not show how much activity an individual can tolerate in daily life."
+      }
+    },
+    "yoga": {
+      "compilation": "e82bb137f98e6ac8e5ab1663e8605a7c06a891db73cd8a1f97a91a8e363780b0",
+      "version": "a70032171caa5bcfe00adfacab61f90641eb50cf68022b84e2ebba12caee5780",
+      "question": {
+        "fr": "Quand une douleur persistante du bas du dos gêne les gestes du quotidien, que change le yoga ?",
+        "en": "For someone whose persistent low back pain gets in the way of daily activities, what difference does yoga make?"
+      },
+      "answer": {
+        "fr": "À la fin des programmes, qui duraient de 1 à 24 semaines, les personnes ayant pratiqué le yoga rapportaient en moyenne moins de douleur et moins de difficultés au quotidien. Selon l’essai, les autres participants faisaient des exercices, suivaient une kinésithérapie ou attendaient une prise en charge.",
+        "en": "At the end of programmes lasting 1 to 24 weeks, people who practised yoga reported less pain and less difficulty with daily activities on average. Depending on the trial, other participants exercised, had physiotherapy or were on a waiting list."
+      },
+      "limits": {
+        "fr": "Les auteurs ont écarté certaines comparaisons après avoir examiné les graphiques des résultats. On ignore dans quelle mesure ce choix a influencé les écarts observés et si ceux-ci persistent.",
+        "en": "The authors excluded some comparisons after examining plots of the results. It is unclear how much this affected the findings or whether the differences last."
+      }
+    },
+    "chronic-noncancer-pain": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "d202c95258e63529023d2f677f9eb46dde414e82fbc8c3759490e5c3418e3ae8",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Dans eDOL, un profil stable signifie-t-il que la douleur de mon patient n’a pas changé ?",
+        "en": "Does a stable eDOL trajectory mean my patient’s pain stayed the same?"
+      },
+      "answer": {
+        "fr": "Non. Le profil décrit ensemble le confort physique, le sommeil et l’humeur sur six mois. Parmi 1 477 adultes suivis en centre douleur hors cancer, 85,7 % ont été classés dans ce groupe. Au sixième mois, 602 des 1 477 participants (40,8 %) ont fourni des mesures.",
+        "en": "No. The profile combines bodily comfort, sleep and mood over six months. Of 1,477 adults attending pain clinics for chronic noncancer pain, 85.7% were assigned to this group. At month six, 602 of 1,477 participants (40.8%) provided assessments."
+      },
+      "limits": {
+        "fr": "Un journal incomplet peut masquer des variations individuelles. L’étude ne permet pas de mesurer l’effet d’eDOL sur la douleur.",
+        "en": "An incomplete diary may miss individual changes. The study cannot establish the effect of eDOL on pain."
+      }
+    },
+    "opioid-misuse": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "73f240c32b009082460098ce0cb72d7eff549441616303dacafabee4bb171f06",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez une personne sous opioïdes pour une douleur liée au cancer, puis-je me fier au seul score POMI ?",
+        "en": "For someone taking opioids for cancer pain, can I rely on the POMI score alone?"
+      },
+      "answer": {
+        "fr": "Le score seul ne permet pas de conclure à un mésusage. Chez 138 adultes en traitement anticancéreux, les réponses concordaient peu entre les questions, avec des coefficients de 0,22 pour la version originale et de 0,31 pour POMI-Oncol.",
+        "en": "The score alone cannot establish misuse. Among 138 adults receiving cancer treatment, the questions showed low internal consistency, with coefficients of 0.22 for the original version and 0.31 for POMI-Oncol."
+      },
+      "limits": {
+        "fr": "Les deux versions ont été étudiées chez les mêmes personnes. La version courte reste exploratoire. Ces coefficients ne donnent pas la probabilité d’un trouble de l’usage.",
+        "en": "Both versions were assessed in the same people. The shorter version remains exploratory. These coefficients do not give the probability of opioid use disorder."
+      }
+    },
+    "prescription-opioid-misuse-index": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "56824b7069a76fa38937a591192abdb0a7d748992faf729a5909b277482541f0",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En ville, que vaut le POMI à six questions pour repérer un mésusage d’opioïdes ?",
+        "en": "How reliable is the six-item POMI for identifying opioid misuse in primary care?"
+      },
+      "answer": {
+        "fr": "Dans cette étude, les six questions étaient peu cohérentes entre elles (0,44). Le score concordait aussi imparfaitement avec celui obtenu deux à quatre semaines plus tard (0,57). Ces mesures ne disent pas si une personne présente un mésusage.",
+        "en": "In this study, the six questions showed low internal consistency (0.44). Scores agreed imperfectly with those obtained two to four weeks later (0.57). Neither measure establishes whether an individual is misusing opioids."
+      },
+      "limits": {
+        "fr": "Le résumé compte 145 personnes au second test, les résultats 140. Le graphe classe ce suivi comme transversal malgré les deux passations. La version POMI-5F étudiée en centres de la douleur est différente.",
+        "en": "The abstract counts 145 people at retest, the results 140. Despite the two assessments, the graph labels the follow-up as cross-sectional. The POMI-5F studied in pain clinics is a different version."
+      }
+    },
+    "opioid-discontinuation": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "7da2eb5d12f3599d9c4aba8768f003dc6ac81aa1189e31cfbf6b94342b5691ae",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Après un échec de réduction des opioïdes, que sait-on des chances d’arrêt avec un relais par buprénorphine ?",
+        "en": "After an unsuccessful opioid taper, what do we know about stopping after a switch to buprenorphine?"
+      },
+      "answer": {
+        "fr": "Dans cette étude pilote sur la douleur chronique hors cancer, 6 personnes sur 20 ont arrêté avec la réduction initiale. Parmi les 14 autres, 11 sont passées à la buprénorphine et 7 de ces 11 ont ensuite arrêté tous les opioïdes.",
+        "en": "In this pilot study of chronic noncancer pain, 6 of 20 people stopped during the initial taper. Of the remaining 14, 11 switched to buprenorphine and 7 of those 11 later stopped all opioids."
+      },
+      "limits": {
+        "fr": "Le protocole excluait le trouble de l’usage d’opioïdes. Ces deux étapes ne démontrent pas la supériorité du relais. L’intervalle de confiance du rapport des cotes inclut 1 dans le texte et l’exclut au tableau 2.",
+        "en": "The protocol excluded opioid use disorder. These two steps do not establish that switching was superior. The confidence interval for the odds ratio includes 1 in the text but excludes it in Table 2."
+      }
+    },
+    "opioid-agonist-treatment": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "ad81c9d9d4dc88b809bdf4e008a9b5fdb1cec38af5c4b6cc86d3466e2d7d8358",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez les personnes sous traitement de substitution aux opioïdes, la douleur chronique est-elle fréquente ?",
+        "en": "Is chronic pain common in people receiving opioid substitution treatment?"
+      },
+      "answer": {
+        "fr": "Oui. Dans 19 centres français, environ un adulte sur trois sous méthadone ou buprénorphine signalait une douleur depuis au moins trois mois (33,2 %). Une synthèse de 23 études l’estime à 45,3 % dans des contextes variés.",
+        "en": "Yes. In 19 French centres, about one in three adults on methadone or buprenorphine reported pain lasting at least three months (33.2%). A review of 23 studies estimated 45.3% across different settings."
+      },
+      "limits": {
+        "fr": "Ces chiffres concernent le traitement d’un trouble de l’usage d’opioïdes. Ils ne permettent ni d’attribuer la douleur au traitement ni de choisir entre les deux médicaments.",
+        "en": "These figures concern treatment for opioid use disorder. They cannot establish whether the treatment caused pain or help choose between the two medicines."
+      }
+    },
+    "pomi-5f": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "f74baa8c5d8a45e00f7ae8c2023d3ea6a7861b8ca58485e0ea1a2714a49352c4",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez un patient suivi en centre douleur, que permet de conclure le POMI-5F sur un éventuel mésusage d’opioïdes ?",
+        "en": "What can the POMI-5F tell me about possible opioid misuse in a patient attending a pain clinic?"
+      },
+      "answer": {
+        "fr": "Il s’agit d’un outil de repérage. Chez des adultes prenant des opioïdes depuis au moins trois mois pour une douleur hors cancer, la cohérence des cinq questions atteignait 0,71 et la reproductibilité du score après deux à quatre semaines 0,65.",
+        "en": "It is a screening tool. In adults taking opioids for at least three months for noncancer pain, consistency across the five questions was 0.71 and score reproducibility after two to four weeks was 0.65."
+      },
+      "limits": {
+        "fr": "Un score élevé ne suffit pas à diagnostiquer un trouble de l’usage. Le résumé décrit deux temps de mesure, malgré le classement transversal des deux résultats dans le graphe.",
+        "en": "A high score alone does not diagnose opioid use disorder. The abstract describes two assessments, despite the cross-sectional label on both graph results."
+      }
+    },
+    "off-label-transmucosal-fentanyl-prescribing": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "fd1e5163ffe7f84a9e94cfbf99dd3e04ce6a5bbcff0102d2d2050a318e1c20bb",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "L’enquête sur le fentanyl transmuqueux justifie-t-elle son usage pour une douleur liée à un soin ou des difficultés à avaler ?",
+        "en": "Does the survey support using transmucosal fentanyl for procedural pain or swallowing difficulties?"
+      },
+      "answer": {
+        "fr": "Non. L’enquête décrit des pratiques hors autorisation pour la forme à libération immédiate. Parmi les 682 réponses analysées, 36 % mentionnent la douleur liée à un soin et 32 % des difficultés à avaler.",
+        "en": "No. The survey describes off-label use of the immediate-release formulation. Among 682 GPs in the analysis, 36% reported prescribing it for procedural pain and 32% for swallowing difficulties."
+      },
+      "limits": {
+        "fr": "Ces chiffres portent sur les généralistes ayant répondu. Ils ne donnent ni la proportion de patients concernés ni une indication de prescription.",
+        "en": "The percentages describe the responding GPs. They do not show what proportion of patients were treated or establish an indication for prescribing."
+      }
+    },
+    "patient-treated-with-medical-cannabis": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "fcce78c7ff52fc1418b4b257c0d630dd08ee0629774177ae4f2201018080914f",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Ces signalements permettent-ils de chiffrer le risque pour une personne qui reçoit du cannabis médical ?",
+        "en": "Can these reports quantify an individual’s risk when taking medical cannabis?"
+      },
+      "answer": {
+        "fr": "Non. Pendant l’expérimentation française, les auteurs décrivent six cas de syndrome coronarien aigu et huit cas d’idées suicidaires, dont une tentative. Il s’agit de signaux de sécurité à l’échelle du programme.",
+        "en": "No. During the French programme, the authors reported six cases of acute coronary syndrome and eight cases of suicidal thoughts, including one suicide attempt. These are safety signals from the programme."
+      },
+      "limits": {
+        "fr": "Les signalements ne prouvent pas que le cannabis est en cause. Ces résultats ne sont pas spécifiques aux personnes traitées pour une douleur et ne renseignent pas sur son soulagement.",
+        "en": "The reports do not establish that cannabis caused the events. These findings are not specific to people treated for pain and do not measure pain relief."
+      }
+    },
+    "sickle-cell-disease": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "5ad9eecbbd0ab79a2edbeebb0efed5fe802284f08af524d7e219ee55434b9a0b",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez une personne atteinte de drépanocytose, un seul signe suffit-il pour conclure à un trouble de l’usage du MEOPA ?",
+        "en": "In a person with sickle cell disease, is one sign enough to identify a disorder involving medical nitrous oxide?"
+      },
+      "answer": {
+        "fr": "Non. Dans PHEDRE, le seuil retenu était d’au moins deux critères, réunis chez 38 personnes sur 335 évaluables. Les 125 sur 336 qui présentaient au moins un critère correspondent à une question plus large. Une demande répétée de MEOPA peut aussi refléter une douleur mal soulagée.",
+        "en": "No. PHEDRE used a threshold of at least two criteria, met by 38 of 335 people assessed. The 125 of 336 who met at least one criterion answer a broader question. Asking again for the oxygen and nitrous oxide mixture can also reflect inadequate pain relief."
+      },
+      "limits": {
+        "fr": "Sur les 339 utilisateurs interrogés, certaines réponses manquaient. Les deux groupes se recouvrent et leurs effectifs diffèrent. Ces résultats collectifs ne permettent pas de trancher le cas d’une personne.",
+        "en": "Some responses were missing among the 339 users interviewed. The groups overlap and have different denominators. These group findings cannot determine whether an individual has a use disorder."
+      }
+    },
+    "doctor-shopping": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "77615fcdd708fc6bdde222eea27317909efe0158858771a01f1e355e28b0f60e",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Deux ordonnances de tramadol ou de codéine qui se chevauchent suffisent-elles à conclure à un mésusage ?",
+        "en": "Do overlapping tramadol or codeine prescriptions establish misuse?"
+      },
+      "answer": {
+        "fr": "Non. Les deux études françaises exigeaient aussi au moins deux prescripteurs et trois pharmacies pour retenir un chevauchement d’au moins un jour. Ce signal est apparu en un an chez 1,0 % des patients de la cohorte tramadol et, dans une étude distincte, chez 4,03 % de ceux de la cohorte codéine.",
+        "en": "No. Both French studies also required at least two prescribers and three pharmacies for prescriptions overlapping by at least one day. The signal appeared over one year in 1.0% of the tramadol cohort and, in a separate study, in 4.03% of the codeine cohort."
+      },
+      "limits": {
+        "fr": "Ces données de remboursement en douleur chronique hors cancer ne disent pas pourquoi les prescriptions se chevauchaient. Les cohortes ne permettent ni de classer les médicaments par risque ni de diagnostiquer une addiction.",
+        "en": "These claims for chronic noncancer pain do not explain why prescriptions overlapped. The cohorts cannot rank the drugs by risk or diagnose addiction."
+      }
+    },
+    "high-dosage-buprenorphine": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "09f67ce909d21477054047a1326175aad72c9cfaa1f9cffaa7e750a45f7e4ade",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En substitution par buprénorphine, le nomadisme médical prouve-t-il un détournement ?",
+        "en": "Does doctor shopping during buprenorphine treatment prove diversion?"
+      },
+      "answer": {
+        "fr": "Non. Les chercheurs ont repéré des ordonnances qui se chevauchaient au moins un jour, avec au moins deux prescripteurs et trois pharmacies. Dans la cohorte, 8,4 % des personnes ont présenté ce signal en un an. Une autre étude le retrouvait chez 12,6 % des personnes en 2004 et 3,9 % en 2014.",
+        "en": "No. Researchers identified prescriptions overlapping by at least one day, involving at least two prescribers and three pharmacies. In the cohort, 8.4% developed this pattern in one year. A separate study found it in 12.6% of people in 2004 and 3.9% in 2014."
+      },
+      "limits": {
+        "fr": "La première étude recense les nouveaux cas et la seconde tous les cas de chaque année observée. Ces remboursements anciens ne révèlent pas l’usage réel du médicament et ne donnent pas la fréquence actuelle du phénomène.",
+        "en": "The first study counted new cases and the second counted all cases in each year studied. These historical claims cannot establish how the medication was used or how common the pattern is today."
+      }
+    },
+    "chronic-cancer-pain": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "d879b65513ad880671b2b01362ae90d9fbb2e863cd4ffb9a6aa0e0ba8afa5e59",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En cas de douleur liée au cancer, un dépistage positif suffit-il pour conclure à un trouble de l’usage des opioïdes ?",
+        "en": "For someone with cancer pain, does a positive risk screen establish opioid use disorder?"
+      },
+      "answer": {
+        "fr": "Non. Un questionnaire peut signaler un risque sans établir de diagnostic. La revue estime que 23,5 % des personnes évaluées par ces outils étaient classées à risque. Dans une analyse distincte, elle estime à 8 % la fréquence du trouble selon les définitions retenues dans les études.",
+        "en": "No. A screening questionnaire can flag a risk without establishing a diagnosis. The review estimated that 23.5% of people assessed with these tools screened at risk. A separate analysis estimated the prevalence of the disorder at 8% using the definitions in the studies."
+      },
+      "limits": {
+        "fr": "Les études sur la douleur chronique du cancer utilisaient des questionnaires et des définitions différents, avec des résultats très variables. Ces chiffres ne disent pas quelle proportion des personnes repérées présente un trouble ni ce qui se passera pour un patient donné.",
+        "en": "Studies of chronic cancer pain used different tools and definitions, with widely varying results. The figures do not show what proportion of those who screened at risk had the disorder or what will happen to an individual patient."
+      }
+    },
+    "mhealth-app-adherence": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "db78c474fb4f5f66c1b3f2a719af27be8146929e8f115ed21cc25cf020735b90",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Quand la douleur gêne beaucoup la vie quotidienne, un suivi par eDOL reste-t-il envisageable ?",
+        "en": "Can patients whose pain greatly disrupts daily life keep up with eDOL monitoring?"
+      },
+      "answer": {
+        "fr": "Dans cette étude, 24 personnes sur 30 du groupe le plus touché ont rempli les critères de suivi à trois mois. Sur l’ensemble des personnes analysées, 65 sur 105 les ont remplis. Il fallait avoir complété tous les questionnaires de départ et 75 % des évaluations à trois mois.",
+        "en": "In this study, 24 of 30 people in the most affected group met the monitoring criteria at three months. Overall, 65 of 105 did so. The criteria required completion of all baseline questionnaires and 75% of assessments at three months."
+      },
+      "limits": {
+        "fr": "Les 28 personnes qui n’ont pas installé l’application sont exclues de ce bilan. Le groupe de 30 fait partie de l’étude. Ces chiffres ne prédisent ni l’usage individuel ni le soulagement de la douleur.",
+        "en": "The analysis excludes 28 people who did not install the app. The group of 30 is part of the study. These figures cannot predict individual use or pain relief."
+      }
+    },
+    "french-adult": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "e744adca5021ce83ff4909970ae00a544079a8fec3e29a1b8101e54440ba5536",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En France, quelle part des adultes vivait avec une douleur chronique, notamment neuropathique ?",
+        "en": "How common was chronic pain, including neuropathic pain, among adults in France?"
+      },
+      "answer": {
+        "fr": "Les estimations pour 2013 à 2015 situent la douleur chronique entre 27,2 et 32,7 % des adultes. La fréquence des douleurs chroniques avec des caractéristiques neuropathiques était estimée entre 5,55 et 7,30 % de l’ensemble des adultes.",
+        "en": "For 2013 to 2015, an estimated 27.2% to 32.7% of adults had chronic pain. Chronic pain with neuropathic features was estimated to affect 5.55% to 7.30% of all adults."
+      },
+      "limits": {
+        "fr": "La seconde proportion porte sur tous les adultes. Elle ne donne pas la part des douleurs chroniques qui seraient neuropathiques. Ces estimations historiques reposent sur les soins enregistrés.",
+        "en": "The second estimate refers to all adults. It does not show what share of chronic pain was neuropathic. These historical estimates rely on recorded healthcare use."
+      }
+    },
+    "strong-opioids": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "5114d0cd2fbba77c147e1b4b29cc43e2fe988d8c55fd8aa4923ef7befb9f82e6",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Pour la douleur chronique hors cancer, que signifie la hausse de 88 % du recours aux opioïdes forts ?",
+        "en": "What does the 88% rise in strong opioid use for chronic non-cancer pain mean?"
+      },
+      "answer": {
+        "fr": "Il s’agit d’une variation relative observée en France entre 2004 et 2017. Le résumé ne dit pas combien de patients sur cent recevaient ces médicaments pour cette indication. Tous usages confondus, la proportion annuelle est passée de 0,54 % à 1,1 %.",
+        "en": "It is a relative change observed in France between 2004 and 2017. The abstract does not say how many patients in every hundred received these medicines for this indication. Across all uses, the annual proportion rose from 0.54% to 1.1%."
+      },
+      "limits": {
+        "fr": "Ces chiffres décrivent des délivrances anciennes. Ils ne mesurent ni la quantité réellement prise ni le soulagement obtenu. Ils ne permettent pas de décider du traitement d’une personne.",
+        "en": "These figures describe historical dispensing. They do not measure actual intake or pain relief and cannot determine treatment for an individual."
+      }
+    },
+    "children": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "5b4f0388ca588a71b3aac42b7474c25034c0fb09824563550d8f82e32031e2f4",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "La baisse de la codéine chez l’enfant signifie-t-elle que les mêmes enfants sont passés au tramadol ?",
+        "en": "Does the decline in codeine dispensing mean the same children switched to tramadol?"
+      },
+      "answer": {
+        "fr": "Non, ces chiffres ne permettent pas de l’affirmer. En France, pour 10 000 enfants de 15 ans ou moins, 308,5 ont eu au moins une délivrance remboursée de codéine en 2012 contre 36,3 en 2018. Pour le tramadol, les taux étaient de 34,7 puis 94,6 pour 10 000.",
+        "en": "These figures cannot establish that. In France, 308.5 per 10,000 children aged 15 or younger had at least one reimbursed dispensing of codeine in 2012, compared with 36.3 in 2018. The corresponding tramadol rates were 34.7 and 94.6 per 10,000."
+      },
+      "limits": {
+        "fr": "Ces données annuelles ne disent pas quel médicament un enfant a réellement pris, pourquoi il l’a reçu ou lequel lui conviendrait aujourd’hui.",
+        "en": "These annual records do not show what a child actually took, why it was dispensed or which treatment would be appropriate today."
+      }
+    },
+    "alzheimers-disease-and-related-dementias": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "6a3595d36cb24633f94de4da6c04651bc4bb804592a94fbe3f63aa9fa7fcadcd",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Une personne atteinte de démence qui exprime peu sa douleur est-elle moins susceptible d’avoir une douleur chronique ?",
+        "en": "If a person with dementia rarely reports pain, is chronic pain less likely?"
+      },
+      "answer": {
+        "fr": "L’étude ne permet pas de le conclure pour cette personne. En France, la fréquence estimée de la douleur chronique atteignait 57,7 à 57,9 % chez les personnes avec une maladie d’Alzheimer ou une démence apparentée, contre 49,9 à 50,4 % chez des personnes comparables sans démence.",
+        "en": "The study cannot answer that for an individual. In France, estimated chronic pain prevalence was 57.7% to 57.9% in people with Alzheimer’s disease or related dementias, compared with 49.9% to 50.4% in matched people without dementia."
+      },
+      "limits": {
+        "fr": "Les auteurs ont croisé les traces de soins, notamment les traitements antalgiques et les diagnostics. Ils n’ont pas mesuré la douleur de chaque personne selon sa capacité à l’exprimer.",
+        "en": "The authors linked healthcare records, including analgesic treatment and diagnoses. They did not measure each person’s pain according to their ability to express it."
+      }
+    },
+    "rheumatic-diseases": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "2faf5b91edf2c6dc7d7836b0ff27f8fb2ed69e410dac94f9f4a02858f57f3088",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Si un patient de rhumatologie dit avoir déjà consommé du cannabis, peut-on en conclure qu’il en prend pour ses douleurs ?",
+        "en": "If someone with a rheumatic disease reports past cannabis use, does that mean they take it for pain?"
+      },
+      "answer": {
+        "fr": "Non. Dans cette revue, l’estimation combinée était de 40,4 % pour un usage au moins une fois et de 15,3 % pour un usage actuel. Les études précisaient rarement le motif de la consommation.",
+        "en": "No. This review reported pooled estimates of 40.4% for ever use and 15.3% for current use. The studies rarely specified why people used cannabis."
+      },
+      "limits": {
+        "fr": "Les deux estimations portent sur des ensembles d’études différents. Un usage déclaré ne permet pas de conclure à un traitement médical, à un bénéfice individuel ou à un arrêt.",
+        "en": "The two estimates come from different sets of studies. Reported use alone cannot establish medical treatment, individual benefit or discontinuation."
+      }
+    },
+    "transmucosal-fentanyl": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "74d6e3c8b8ed122148adf9fc90bf973032c4336bf25f3bb86af98c752f49a140",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Peut-on déduire de ces chiffres la part des prescriptions de fentanyl transmuqueux hors autorisation chez un généraliste ?",
+        "en": "Do these figures tell us what share of a GP’s transmucosal fentanyl prescriptions were off-label?"
+      },
+      "answer": {
+        "fr": "Non. Le résumé attribue 64,8 % des prescriptions de cette forme à libération immédiate aux généralistes libéraux. Le texte détaillé attribue cette part aux praticiens libéraux, dont 88,7 % de généralistes. Ces proportions portent sur toutes les indications et ne mesurent pas la part hors autorisation chez un généraliste.",
+        "en": "No. The abstract attributes 64.8% of prescriptions for this immediate-release formulation to GPs in private practice. The detailed results attribute that share to all private practitioners, 88.7% of whom were GPs. Both proportions cover all indications and do not measure off-label prescribing within a GP’s practice."
+      },
+      "limits": {
+        "fr": "En France en 2019, le résumé compte 12 031 patients hors autorisation et les résultats détaillés 12 036. Tous deux indiquent 51,8 % des 23 209 patients. Cette analyse de remboursements ne permet pas de juger une prescription individuelle.",
+        "en": "In France in 2019, the abstract counts 12,031 patients with off-label use and the detailed results count 12,036. Both report 51.8% of 23,209 patients. Claims cannot establish whether an individual prescription was appropriate."
+      }
+    },
+    "opioid-analgesic-prescription": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "d660b46b0cd4aae99287dd6dbc7a2d7789f6d3bff60218663cb35f66a6542b2b",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Une prescription d’opioïde contre la douleur était-elle plus fréquente sous méthadone que sous buprénorphine ?",
+        "en": "Was an opioid for pain more often prescribed with methadone than with buprenorphine?"
+      },
+      "answer": {
+        "fr": "Oui, dans cette étude française de 2015 portant sur 8 499 personnes sous substitution avec douleur chronique hors cancer. Les chances relatives de prescription, mesurées par le rapport de cotes ajusté, étaient plus élevées sous méthadone (1,36). Un trouble psychique enregistré était aussi associé à la prescription (1,49).",
+        "en": "Yes, in this 2015 French study of 8,499 people on opioid agonist treatment with chronic non-cancer pain. The adjusted odds of a prescription were higher with methadone (odds ratio 1.36). A recorded mental health disorder was also associated with prescribing (1.49)."
+      },
+      "limits": {
+        "fr": "Ces associations ne permettent ni de choisir un traitement de substitution ni d’estimer la probabilité d’une prescription chez une personne donnée.",
+        "en": "These associations cannot determine the choice of opioid agonist treatment or predict an individual’s probability of receiving a prescription."
+      }
+    },
+    "transdermal-fentanyl": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "0fd8f360258dcd4c09ba9fb9170f9b87b1ed71673266b6de97e2659048cbe137",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Peut-on estimer le risque d’intoxication accidentelle d’un patient portant un patch de fentanyl à partir des cas signalés ?",
+        "en": "Can these reports estimate the risk of accidental poisoning for a patient using a fentanyl patch?"
+      },
+      "answer": {
+        "fr": "Non. Parmi les 147 signalements français de 2010 à 2015, 27 concernaient une intoxication involontaire, grave dans 25 cas. L’usage visait surtout à soulager la douleur dans 74 % des signalements. Dans ce seul groupe, 93 % des personnes étaient traitées pour une douleur chronique hors cancer.",
+        "en": "No. Of 147 French reports from 2010 to 2015, 27 involved unintentional poisoning, serious in 25 cases. Pain relief was the main purpose in 74% of reports. Within that subgroup, 93% of people were treated for chronic non-cancer pain."
+      },
+      "limits": {
+        "fr": "On ignore le nombre total de personnes exposées. Ces signalements ne mesurent ni la fréquence d’intoxication chez les utilisateurs ni le risque propre à un transfert accidentel du patch.",
+        "en": "The total number of people exposed is unknown. These reports cannot measure the frequency of poisoning among users or the specific risk from accidental patch transfer."
+      }
+    },
+    "bone-metastatic-cancer": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "320ce3b44acf138f222d1b956dfb52cafbf24c14d40f41c03188681a261f3f44",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Devant des métastases osseuses, l’absence de prescription d’opioïde fort autour du codage palliatif suffit-elle à conclure que la douleur est insuffisamment traitée ?",
+        "en": "In a patient with bone metastases, does the absence of a strong opioid prescription around palliative care coding establish that pain was undertreated?"
+      },
+      "answer": {
+        "fr": "Non. En France, sur 38 399 patients entre 2012 et 2016, les auteurs ne retrouvaient aucune prescription d’opioïde fort dans les trois mois précédant ou suivant le codage chez 32,0 %. Une prescription figurait seulement après chez 17 %, seulement avant chez 19,8 % et dans les deux périodes chez 31,1 %.",
+        "en": "No. Among 38,399 patients in France from 2012 to 2016, 32.0% had no recorded strong opioid prescription in either three-month period around coding. Prescriptions appeared only after coding in 17%, only before in 19.8% and in both periods in 31.1%."
+      },
+      "limits": {
+        "fr": "Les prescriptions enregistrées ne mesurent ni la douleur ressentie ni son soulagement. Une absence dans ces données ne permet pas de conclure à l’absence de toute prise en charge.",
+        "en": "Recorded prescriptions measure neither pain intensity nor pain relief. A missing prescription in these data does not establish that the patient received no care."
+      }
+    },
+    "pain-management-training": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "5c2f1ca7a329a7c0c6f11670268ecff13c36da815ffcba342a5b8712dcd09cff",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "La formation des rhumatologues permet-elle d’estimer combien de patients éviteront un mésusage d’opioïdes ?",
+        "en": "Can rheumatologists’ training tell us how many patients will avoid opioid misuse?"
+      },
+      "answer": {
+        "fr": "Non. Les rhumatologues formés à la douleur déclaraient plus souvent évaluer la douleur avant de prescrire un opioïde fort et repérer le risque de mésusage au début du traitement. L’enquête ne mesure pas les cas de mésusage évités.",
+        "en": "No. Rheumatologists with pain management training more often reported assessing pain before prescribing a strong opioid and screening for misuse risk at initiation. The survey did not measure cases of misuse prevented."
+      },
+      "limits": {
+        "fr": "Un tiers environ des rhumatologues interrogés en France en 2015 ont répondu. Les pratiques déclarées ne suffisent pas à établir un effet de la formation.",
+        "en": "About a third of rheumatologists surveyed in France in 2015 responded. Self-reported practice cannot establish the effect of training."
+      }
+    },
+    "pharmacy-students": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "8f32809b9f79b1a6296dbc5ef18d8186d7eaac033d698cc05b11963e841a90f8",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Les 46,9 % rapportés par les étudiants en pharmacie mesurent-ils une réponse au traitement de substitution ?",
+        "en": "Does the 46.9% reported by pharmacy students measure response to opioid agonist treatment?"
+      },
+      "answer": {
+        "fr": "Non. C’est la part des étudiants interrogés en France en 2019 qui percevaient le traitement comme efficace. Une autre question portait sur le rôle du pharmacien. Pour 78,9 %, il était normal qu’il délivre ce traitement.",
+        "en": "No. This was the share of students surveyed in France in 2019 who perceived the treatment as effective. Another question concerned the pharmacist’s role. For 78.9%, it was normal for pharmacists to dispense this treatment."
+      },
+      "limits": {
+        "fr": "Les réponses des 1 994 étudiants ne mesurent ni un bénéfice clinique chez des patients ni la fréquence de délivrance dans les officines.",
+        "en": "The 1,994 students’ answers measure neither clinical benefit in patients nor dispensing frequency in pharmacies."
+      }
+    },
+    "morphine-sulfate": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "fb7ebd21ccb28a130c65a95f470cf3fbdb792895efde124ffc6a5a32962997d7",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Peut-on appliquer les estimations de surdose sous sulfate de morphine en substitution à une prescription pour douleur chronique ?",
+        "en": "Do overdose estimates for morphine sulfate as opioid maintenance treatment apply to prescribing for chronic pain?"
+      },
+      "answer": {
+        "fr": "Non. L’étude française excluait la douleur chronique. Chez des personnes traitées pour un trouble de l’usage d’opioïdes, elle a observé davantage de surdoses involontaires et de décès toutes causes dans l’année sous sulfate de morphine hors autorisation que sous buprénorphine haut dosage.",
+        "en": "No. The French study excluded chronic pain. Among people treated for opioid use disorder, it observed more unintentional overdoses and all-cause deaths over one year with off-label morphine sulfate than with high-dose buprenorphine."
+      },
+      "limits": {
+        "fr": "Le traitement n’était pas attribué au hasard. Les estimations ajustées ne permettent ni de prédire le risque individuel ni d’attribuer l’écart au médicament seul.",
+        "en": "Treatment was not randomly assigned. Adjusted estimates cannot predict individual risk or attribute the difference solely to the drug."
+      }
+    },
+    "opioid-overdose": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "d9b07164fe0969c2167be4cce0a946867405ca4bce87fc51a7fa54fe616f9fba",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Ces données permettent-elles de choisir entre prégabaline et benzodiazépine chez une personne traitée pour un trouble de l’usage d’opioïdes ?",
+        "en": "Can these data guide a choice between pregabalin and a benzodiazepine for someone treated for opioid use disorder?"
+      },
+      "answer": {
+        "fr": "Non. Dans cette étude française de 2015, chaque coprescription était associée à davantage de surdoses involontaires repérées à la sortie d’hospitalisation. Les deux estimations concernent respectivement les benzodiazépines à visée anxiolytique et la prégabaline.",
+        "en": "No. In this 2015 French study, each coprescription was associated with more unintentional overdoses recorded at hospital discharge. The two estimates concern anxiolytic benzodiazepines and pregabalin, respectively."
+      },
+      "limits": {
+        "fr": "Les délivrances à la même date ne confirment pas la prise conjointe. L’étude excluait la douleur chronique. Elle ne permet pas de classer ces médicaments par dangerosité ni de prévoir le risque individuel.",
+        "en": "Dispensing on the same day does not confirm concurrent use. The study excluded chronic pain. It cannot rank these drugs by safety or predict individual risk."
+      }
+    }
+  }
+}

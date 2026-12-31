@@ -10,9 +10,10 @@
  */
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { studyCataloguePlugin } from './studyCataloguePlugin';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), studyCataloguePlugin()],
   resolve: {
     alias: {
       'react-router-dom': 'react-router'
@@ -32,7 +33,7 @@ export default defineConfig({
     // Coverage configuration
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html'],
+      reporter: ['text', 'json', 'json-summary', 'html'],
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.test.{ts,tsx}',

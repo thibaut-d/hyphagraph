@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within, waitFor } from '@testing-li
 import { MemoryRouter } from 'react-router-dom';
 import { AppThemeProvider } from '../../theme';
 import { WorkbenchHomeView } from '../WorkbenchView';
+import { journeyButton, journeyOptions } from './workbenchJourney';
 
 vi.unmock('react-i18next');
 afterEach(cleanup);
@@ -20,10 +21,10 @@ async function start() {
 }
 
 async function click(name: string | RegExp) {
-  fireEvent.click(await screen.findByRole('button', { name }));
+  fireEvent.click(await waitFor(() => journeyButton(name)));
 }
 
-describe('Workbench home journeys', () => {
+describe('Workbench home journeys', journeyOptions, () => {
   it('keeps a paired transcription private until submission and routes a correction from Home', async () => {
     const field = await start();
     fireEvent.change(field, { target: { value: 'ImageNet' } });

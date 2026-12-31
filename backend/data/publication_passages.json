@@ -1,0 +1,1278 @@
+[
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41919066/",
+    "title": "Efficacy of Acupuncture in Patients with Fibromyalgia Syndrome: A Meta-Analysis.",
+    "year": 2026,
+    "finding_sha256": "1df69551dd072a59e09ca61d2c94187e724fe8b55c7512abdce7a46615cb4d8b",
+    "passage": {
+      "doi": "10.2147/JPR.S568235",
+      "document_sha256": "c445d3d8a92be156acdbe136d0dbe34d8bf89f7b913901065303bc65303ef1d3",
+      "block": "s0003-s2004-s3001",
+      "position": 1,
+      "column": null,
+      "locator": "Fig. 3A · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#s0003-s2004-s3001",
+      "excerpt": "significantly greater pain reduction compared to control interventions in the short term (≤8 weeks) (SMD = −0.72, 95% CI: −1.02 to −0.41",
+      "start": 102,
+      "assessment": "scope",
+      "note": {
+        "fr": "Selon Jin et coll., l’acupuncture réduit davantage la douleur que les interventions témoins à 8 semaines ou moins (16 essais, 718 participants sur les 773 de la revue).",
+        "en": "Jin et al. report greater pain relief with acupuncture than with controls at up to 8 weeks (16 trials, 718 of the review’s 773 participants)."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42620831/",
+    "title": "Comparison of clinical efficacy of different acupuncture methods in the treatment of fibromyalgia: a network meta-analysis based on randomized controlled trials.",
+    "year": 2026,
+    "finding_sha256": "749807e9b87420a833408298f29f73bfd73de7719eac827b8a97893dfb5b0c1f",
+    "passage": {
+      "doi": "10.3389/fneur.2026.1869198",
+      "document_sha256": "2e1e4d7b3a131df21df03d916142e837c084663d78fbb8a1ef48436b7c0d6364",
+      "block": "tab2",
+      "position": 1,
+      "column": 4,
+      "locator": "Table 2 · A · VAS",
+      "url": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1869198/full#tab2",
+      "excerpt": "−1.79 (−4.10, 0.52)",
+      "start": 0,
+      "assessment": "located",
+      "note": {
+        "fr": "Chez Wang et coll., la différence de douleur entre acupuncture et médicaments seuls reste incertaine. L’intervalle de confiance à 95 % inclut zéro (échelle visuelle analogique, ligne A).",
+        "en": "Wang et al. report an uncertain difference in pain between acupuncture and medication alone. The 95% confidence interval includes zero (visual analogue scale, row A)."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36011540/",
+    "title": "Efficacy of Dry Needling and Acupuncture in Patients with Fibromyalgia: A Systematic Review and Meta-Analysis.",
+    "year": 2022,
+    "finding_sha256": "7d105ff682f33cbf11eab62d0c98f573177fe0c4c3b4949492d6a2efd481fa7e",
+    "passage": {
+      "doi": "10.3390/ijerph19169904",
+      "document_sha256": "65511746ee3a3c1ff59e1417db83ef0b3431080d2b1b4dbacff5be71985a2803",
+      "block": "sec3dot5dot3-ijerph-19-09904",
+      "position": 1,
+      "column": null,
+      "locator": "§ 3.5.3 · ¶ 1 · Fig. 8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#sec3dot5dot3-ijerph-19-09904",
+      "excerpt": "but not for acupuncture (SMD −0.31, 95% CI −0.93 to 0.30, p = 0.32",
+      "start": 414,
+      "assessment": "conflict",
+      "note": {
+        "fr": "Selon Valera-Calero et coll., jusqu’à trois mois, l’amélioration du sommeil n’est pas statistiquement significative pour l’acupuncture seule (4 essais, 350 participants). Le résultat significatif concerne le dry needling.",
+        "en": "Valera-Calero et al. found no statistically significant improvement in sleep with acupuncture alone up to three months (4 trials, 350 participants). The significant result concerns dry needling."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/23728665/",
+    "title": "Acupuncture for treating fibromyalgia.",
+    "year": 2013,
+    "finding_sha256": "d6fd22ec4eea2b674780a568b4112c079108113cc1cb88d027b7852dc4cca87d",
+    "passage": {
+      "doi": "10.1002/14651858.CD007070.pub2",
+      "document_sha256": "3fdbe8945fd45f256288d3e40815c8ffdf4c43e568b18b7f8e5485a6751a71a5",
+      "block": "S72",
+      "position": 1,
+      "column": null,
+      "locator": "Analysis 2.1 · Pain · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4105202/#S72",
+      "excerpt": "Pooled analysis of the six studies showed no statistically significant difference between the groups in reducing pain",
+      "start": 318,
+      "assessment": "scope",
+      "note": {
+        "fr": "Selon Deare et coll. (2013), les six essais réunis ne montrent pas de différence statistiquement significative de douleur face à l’acupuncture simulée (différence standardisée −0,14, IC à 95 % de −0,53 à 0,25).",
+        "en": "Deare et al. (2013) found no statistically significant pain difference versus sham across six trials (standardized difference −0.14, 95% CI −0.53 to 0.25)."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30787631/",
+    "title": "Acupuncture therapy for fibromyalgia: a systematic review and meta-analysis of randomized controlled trials.",
+    "year": 2019,
+    "finding_sha256": "33eb5ac4b7d532556858826c41c3c25ab6b2ea2c3d1a69e4081f3deb21527499",
+    "passage": {
+      "doi": "10.2147/JPR.S186227",
+      "document_sha256": "9d914eb4803ab45a1bd1cf255f0625982d3f29f35cf6ce54e6ba6a243453b294",
+      "block": "t2-jpr-12-527",
+      "position": 2,
+      "column": 10,
+      "locator": "Table 2 · Pain · VAS",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6365227/#t2-jpr-12-527",
+      "excerpt": "MD 1.04 lower (1.70 lower to 0.38 lower)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Selon Zhang et coll. (2019), la douleur après traitement est en moyenne inférieure de 1,04 point sur 10 par rapport à l’acupuncture simulée (IC à 95 % de 0,38 à 1,70). Les résultats des neuf essais sont hétérogènes.",
+        "en": "Zhang et al. (2019) report pain after treatment averaging 1.04 points lower on a 0–10 scale versus sham (95% CI 0.38 to 1.70 lower). Results varied across the nine trials."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42550506/",
+    "title": "Digital Monitoring and Chronic Pain Trajectories in Patients Receiving Tertiary Pain Care.",
+    "year": 2026,
+    "finding_sha256": "6f8ab4743b89fc1d2c4d64af5d9d09641082d7d0a23723d31c5202c7ead66bad",
+    "passage": {
+      "doi": "10.1001/jamanetworkopen.2026.27217",
+      "document_sha256": "5b199af64d88f2c8384491d7e6fe5f7e90ca61729e1fe1b356225e0b0fab75be",
+      "block": "H2-9-ZOI260752",
+      "position": 2,
+      "column": null,
+      "locator": "Longitudinal Clustering of Trajectories · ¶ 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439428/#H2-9-ZOI260752",
+      "excerpt": "stable trajectory (class 1, 1266 patients; 85.7%; 95% CI, 83.9%-87.5%)",
+      "start": 376,
+      "assessment": "scope",
+      "note": {
+        "fr": "Classe estimée sur six mois pour le confort physique, le sommeil et le moral. La stabilité du groupe ne vaut pas pronostic individuel.",
+        "en": "The six-month model used bodily comfort, sleep and mood. Group stability does not predict an individual’s course."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42550506/",
+    "title": "Digital Monitoring and Chronic Pain Trajectories in Patients Receiving Tertiary Pain Care.",
+    "year": 2026,
+    "finding_sha256": "8bee9fa8de478885b9a1b9f8add6267d7976617f4d4b8a0c233105cfc8373111",
+    "passage": {
+      "doi": "10.1001/jamanetworkopen.2026.27217",
+      "document_sha256": "5b199af64d88f2c8384491d7e6fe5f7e90ca61729e1fe1b356225e0b0fab75be",
+      "block": "H2-6-ZOI260752",
+      "position": 1,
+      "column": null,
+      "locator": "Attrition and Missing Data Bias · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439428/#H2-6-ZOI260752",
+      "excerpt": "At month 6, 602 of 1477 patients (40.8%; 95% CI, 38.3%-43.3%) had completed PROMs",
+      "start": 112,
+      "assessment": "scope",
+      "note": {
+        "fr": "Mesures renseignées au sixième mois dans la même cohorte. On ignore combien de ces répondants appartenaient à la classe stable.",
+        "en": "Patient-reported measures at month six in the same cohort. These figures do not show how many respondents belonged to the stable group."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41044384/",
+    "title": "Identifying opioid misuse in cancer pain: validation of the prescription opioid misuse index in a multicenter study.",
+    "year": 2025,
+    "finding_sha256": "29fd70fcadb75068d2b0db3bc49a47ea0b08edcb8d53a1fe06c40c9473338c96",
+    "passage": {
+      "doi": "10.1007/s00520-025-09942-4",
+      "document_sha256": "248e68c809f04e01736fa3a0e418fa1b6159432f5ed3ec64c858c794c759e48d",
+      "block": "Sec16",
+      "position": 1,
+      "column": null,
+      "locator": "Internal consistency · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12494673/#Sec16",
+      "excerpt": "For POMI (original-8 item version), the Kuder–Richardson (KR-20) was 0.22",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Cohérence interne du questionnaire à huit questions dans le groupe de cancérologie. Cette mesure ne permet pas de poser un diagnostic.",
+        "en": "Internal consistency of the eight-item questionnaire in the cancer sample. This measure cannot establish a diagnosis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41044384/",
+    "title": "Identifying opioid misuse in cancer pain: validation of the prescription opioid misuse index in a multicenter study.",
+    "year": 2025,
+    "finding_sha256": "723860b3b0746cd53a172aaa4de1aacdcaf553080212e684e06a840907956ef4",
+    "passage": {
+      "doi": "10.1007/s00520-025-09942-4",
+      "document_sha256": "248e68c809f04e01736fa3a0e418fa1b6159432f5ed3ec64c858c794c759e48d",
+      "block": "Sec16",
+      "position": 2,
+      "column": null,
+      "locator": "Internal consistency · ¶ 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12494673/#Sec16",
+      "excerpt": "POMI-Oncol (items 2, 6, 7 and “information”) had the highest KR-20 (0.31)",
+      "start": 190,
+      "assessment": "scope",
+      "note": {
+        "fr": "Variante exploratoire construite dans ce même groupe. La cohérence interne reste faible. À distinguer du score de reproductibilité mesuré au second test.",
+        "en": "An exploratory version developed in this same group. Internal consistency remained low. This differs from reliability measured at retest."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36429565/",
+    "title": "Real-Life Testing of the Prescription Opioid Misuse Index in French Primary Care.",
+    "year": 2022,
+    "finding_sha256": "26e281bafe5e2ab6ad11bd92c89ecfe6d5229692f50899d6212d53bf3d14b574",
+    "passage": {
+      "doi": "10.3390/ijerph192214845",
+      "document_sha256": "d8ec5afbb2b49ea7dc79745f6b77e8a2716dcf863ef98a5d165301015f3e153d",
+      "block": "sec4dot2-ijerph-19-14845",
+      "position": 1,
+      "column": null,
+      "locator": "Internal Consistency · ¶ 1 · Kuder–Richardson",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9690529/#sec4dot2-ijerph-19-14845",
+      "excerpt": "Kuder–Richardson coefficient of reliability for the POMI, calculated as reported by Knisely et al., was 0.44",
+      "start": 74,
+      "assessment": "scope",
+      "note": {
+        "fr": "Cohérence interne du POMI à six questions dans les cabinets de médecine générale français. Cette mesure ne permet pas de diagnostiquer un trouble de l’usage.",
+        "en": "Internal consistency of the six-item POMI in French general practice. This measure cannot diagnose opioid use disorder."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36429565/",
+    "title": "Real-Life Testing of the Prescription Opioid Misuse Index in French Primary Care.",
+    "year": 2022,
+    "finding_sha256": "6d66128694f66ac314056156dafda883ebac25fcfdcae70fe1b2655eea1230d8",
+    "passage": {
+      "doi": "10.3390/ijerph192214845",
+      "document_sha256": "d8ec5afbb2b49ea7dc79745f6b77e8a2716dcf863ef98a5d165301015f3e153d",
+      "block": "sec4dot3-ijerph-19-14845",
+      "position": 1,
+      "column": null,
+      "locator": "Test–Retest · ¶ 1 · Lin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9690529/#sec4dot3-ijerph-19-14845",
+      "excerpt": "Lin’s concordance coefficient was 0.57 [0.46, 0.68]",
+      "start": 82,
+      "assessment": "scope",
+      "note": {
+        "fr": "Concordance au second test. Le corps du texte indique 140 patients, contre 145 dans le résumé. La cohérence interne est une autre mesure.",
+        "en": "Agreement on retesting. The results section reports 140 patients, while the abstract reports 145. Internal consistency is a different measure."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41042438/",
+    "title": "Buprenorphine Substitution as a Tapering Strategy for Opioid Discontinuation in Patients with Chronic Pain: A Nonrandomized and Proof of Concept Study.",
+    "year": 2025,
+    "finding_sha256": "fd92be6c28d38626702f880d1cf019d05c0bb518eed5c12a1dd7155a667ae1c8",
+    "passage": {
+      "doi": "10.1007/s40122-025-00781-z",
+      "document_sha256": "a4b2a073de80d5f984d5f555f4146a3a239e17bdd8fc343a879202163b06b623",
+      "block": "Tab2",
+      "position": 1,
+      "column": 3,
+      "locator": "Table 2 · Total · Standard care",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634938/#Tab2",
+      "excerpt": "6/20 (30.0)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Premier temps de réduction progressive chez les 20 participants. Les 11 du second temps sont issus des 14 échecs initiaux.",
+        "en": "The first tapering step involved all 20 participants. The 11 in the second step came from the 14 who did not stop initially."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41042438/",
+    "title": "Buprenorphine Substitution as a Tapering Strategy for Opioid Discontinuation in Patients with Chronic Pain: A Nonrandomized and Proof of Concept Study.",
+    "year": 2025,
+    "finding_sha256": "ead333f994312c935ef3c366dcf9bea62a2830a55f3f9f00450a2ff1a157dc83",
+    "passage": {
+      "doi": "10.1007/s40122-025-00781-z",
+      "document_sha256": "a4b2a073de80d5f984d5f555f4146a3a239e17bdd8fc343a879202163b06b623",
+      "block": "Tab2",
+      "position": 1,
+      "column": 4,
+      "locator": "Table 2 · Total · Buprenorphine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634938/#Tab2",
+      "excerpt": "7/11 (63.6)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Onze participants après échec initial. Le texte et le tableau donnent des intervalles différents pour le rapport des cotes. La comparaison exploratoire ne prouve pas une supériorité.",
+        "en": "Eleven participants after the first step failed. The text and table report different intervals for the odds ratio. The exploratory comparison does not establish superiority."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33981257/",
+    "title": "Prevalence and Characteristics of Chronic Pain in Buprenorphine and Methadone-Maintained Patients.",
+    "year": 2021,
+    "finding_sha256": "4c4bcd06400511f08891fa4f779c246cac37054bc4e44b6457de366ebb1de573",
+    "passage": {
+      "doi": "10.3389/fpsyt.2021.641430",
+      "document_sha256": "38fc5aabb0e17bb13695826b784dfb63c36e729e4da8332ec89cf0afef4ee1c1",
+      "block": "T2",
+      "position": 1,
+      "column": 2,
+      "locator": "Table 2 · Chronic pain · Patients receiving OAT (n = 509)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107279/#T2",
+      "excerpt": "33.2 [29.1–37.3]",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Proportion signalant une douleur chronique dans l’ensemble des 509 participants sous méthadone ou buprénorphine, en pourcentage avec intervalle de confiance à 95 %.",
+        "en": "Percentage reporting chronic pain among all 509 participants receiving methadone or buprenorphine, with a 95% confidence interval."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36220483/",
+    "title": "Systematic Review and Meta-Analysis of the Prevalence of Chronic Pain Among Patients With Opioid Use Disorder and Receiving Opioid Substitution Therapy.",
+    "year": 2023,
+    "finding_sha256": "85a27c79ce416584dbe65a2fae1105f548573a14bf3cee4360dd85c36ae91615",
+    "passage": {
+      "doi": "10.1016/j.jpain.2022.08.008",
+      "document_sha256": "69c735a14003855b874f4a377ca529ac7719f526bcc93bb657e61b992df62b77",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36220483/#abstract",
+      "excerpt": "The prevalence obtained was 45.3% (CI95% [38.7; 52.1]).",
+      "start": 757,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les adultes sous traitement de substitution aux opioïdes, 23 études estiment ensemble la fréquence de la douleur chronique. Cette estimation ne compare pas les médicaments.",
+        "en": "The pooled estimate covers chronic pain in adults receiving opioid substitution treatment across 23 studies. It does not compare the medicines."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35229249/",
+    "title": "Transcultural validation of a French-European version of the Prescription Opioid Misuse Index Scale (POMI-5F).",
+    "year": 2022,
+    "finding_sha256": "407acbcfa616b4a9399e53403982e13208e7458d2ce9777504c6449f028c9316",
+    "passage": {
+      "doi": "10.1007/s12630-022-02210-7",
+      "document_sha256": "04f315c681b24e66471db24e3c4d602b4e4afe781f60eaf957d4af2977de8903",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35229249/#abstract",
+      "excerpt": "The internal consistency of POMI-5F was good (Cronbach's α = 0.71)",
+      "start": 180,
+      "assessment": "scope",
+      "note": {
+        "fr": "L’alpha mesure la cohérence des cinq questions chez les patients des centres douleur. Il ne suffit pas pour diagnostiquer un trouble de l’usage des opioïdes.",
+        "en": "Alpha measures consistency across five questions in pain clinic patients. It cannot establish a diagnosis of opioid use disorder."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35229249/",
+    "title": "Transcultural validation of a French-European version of the Prescription Opioid Misuse Index Scale (POMI-5F).",
+    "year": 2022,
+    "finding_sha256": "2495c61ed695971f97182729aa87a1a1639b617a47b461a5ab43c1d9f9705bfc",
+    "passage": {
+      "doi": "10.1007/s12630-022-02210-7",
+      "document_sha256": "04f315c681b24e66471db24e3c4d602b4e4afe781f60eaf957d4af2977de8903",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35229249/#abstract",
+      "excerpt": "test-retest reliability (r = 0.65 [0.55-0.67]).",
+      "start": 255,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le résumé décrit une étude longitudinale avec une seconde passation à domicile après 2 à 4 semaines. Le graphe la classe comme transversale. Le résumé ne donne pas l’effectif du second test.",
+        "en": "The abstract describes a longitudinal study with a home retest after 2 to 4 weeks. The graph classifies it as cross-sectional. The abstract does not report the retest sample size."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
+    "title": "Medical Cannabis Use in France: An Observational Safety Study Based on the RECANN Registry and the Pharmacovigilance/Addictovigilance System From 2021 to 2024.",
+    "year": 2026,
+    "finding_sha256": "9eb9c0d5746f1fe15d3f80349bb46650504ac096790812f5b135c9d881ab38c8",
+    "passage": {
+      "doi": "10.1111/fcp.70074",
+      "document_sha256": "93a6e427b4de54f2446a09c1317fee1237afd5a9b258f78c682899f3018c9b5a",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULT · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/#abstract",
+      "excerpt": "Among SADRs, six cases of acute coronary syndromes were reported",
+      "start": 235,
+      "assessment": "scope",
+      "note": {
+        "fr": "Ces signalements graves concernent l’expérimentation française, toutes indications confondues. Ils ne permettent ni de mesurer une incidence ni d’établir un lien causal avec le cannabis.",
+        "en": "These serious reports cover the French pilot across indications. They cannot establish incidence or a causal link to cannabis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
+    "title": "Medical Cannabis Use in France: An Observational Safety Study Based on the RECANN Registry and the Pharmacovigilance/Addictovigilance System From 2021 to 2024.",
+    "year": 2026,
+    "finding_sha256": "77f961e510846e1bd3f3fe2cce9f61aaddc4377bcb923dcba0faaaa218462d6f",
+    "passage": {
+      "doi": "10.1111/fcp.70074",
+      "document_sha256": "93a6e427b4de54f2446a09c1317fee1237afd5a9b258f78c682899f3018c9b5a",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULT · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/#abstract",
+      "excerpt": "eight cases of suicidal thoughts including one suicide attempt.",
+      "start": 312,
+      "assessment": "scope",
+      "note": {
+        "fr": "La tentative fait partie des huit cas signalés. Ces événements graves n’établissent pas de lien causal avec le cannabis et ne mesurent pas son efficacité sur la douleur.",
+        "en": "The attempt is included in the eight reported cases. These serious events do not establish causality or measure the effect of cannabis on pain."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41379283/",
+    "title": "Prevalence and Patterns of Off-Label Transmucosal Immediate-Release Fentanyl Use in French General Practice: A Mixed-Methods Study Based on a Voluntary Online Survey.",
+    "year": 2026,
+    "finding_sha256": "3b2f7c8858e5b9e6d8bbc7eb6b584b8936fa33855eaec20b1516ad46781c8a09",
+    "passage": {
+      "doi": "10.1007/s40122-025-00801-y",
+      "document_sha256": "843328f3257ed777488e761f449b4250c0c41743156f9697f5d621ccea62b8b5",
+      "block": "Sec13",
+      "position": 1,
+      "column": null,
+      "locator": "TIRF Prescribing · ¶ 1 · Procedural pain",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804524/#Sec13",
+      "excerpt": "244 GPs (36%, 95% CI 32–40) reported prescribing TIRFs for procedural pain",
+      "start": 102,
+      "assessment": "scope",
+      "note": {
+        "fr": "Enquête volontaire auprès de généralistes en France. Sur 685 réponses (taux annoncé de 10,2 %), 682 questionnaires ont été analysés. La prescription hors autorisation pour une douleur liée à un soin était le critère principal.",
+        "en": "Voluntary survey of GPs in France. Of 685 responses (reported response rate 10.2%), 682 questionnaires were analysed. The primary outcome was self-reported off-label prescribing for procedural pain."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41379283/",
+    "title": "Prevalence and Patterns of Off-Label Transmucosal Immediate-Release Fentanyl Use in French General Practice: A Mixed-Methods Study Based on a Voluntary Online Survey.",
+    "year": 2026,
+    "finding_sha256": "b33a60c38562d097b2b4ba97404084cb13e798ce5cda07659ccb5df68e0d191b",
+    "passage": {
+      "doi": "10.1007/s40122-025-00801-y",
+      "document_sha256": "843328f3257ed777488e761f449b4250c0c41743156f9697f5d621ccea62b8b5",
+      "block": "Sec13",
+      "position": 1,
+      "column": null,
+      "locator": "TIRF Prescribing · ¶ 1 · Swallowing disorders",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804524/#Sec13",
+      "excerpt": "for swallowing disorders by 32% (95% CI 28–35)",
+      "start": 256,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les troubles de la déglutition relevaient d’un critère secondaire. Les réponses peuvent se recouper. Ces déclarations n’établissent ni bénéfice ni sécurité chez les patients et ne justifient pas une prescription.",
+        "en": "Prescribing for swallowing disorders was a secondary outcome. Responses could overlap. Self-reports cannot establish patient benefit or safety or justify prescribing."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/38500184/",
+    "title": "Substance use disorder of equimolar oxygen-nitrous oxide mixture in French sickle-cell patients: results of the PHEDRE study.",
+    "year": 2024,
+    "finding_sha256": "5e96fdaad377f14eae954b9019735ef3a53a34a859b765ce6e13ddd40de0eb93",
+    "passage": {
+      "doi": "10.1186/s13023-024-03133-w",
+      "document_sha256": "3f1c465fa64d89d86cf824964e8fe3907e77df0286204e0c316cf61e74e7cda3",
+      "block": "Sec14",
+      "position": 1,
+      "column": null,
+      "locator": "Primary outcome · ¶ 1 · ≥ 2 criteria",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949610/#Sec14",
+      "excerpt": "38 patients out of 335 (11.3% CI95% [8.0% to 14.7%])",
+      "start": 11,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans PHEDRE, 38 des 335 personnes drépanocytaires évaluables après usage du MEOPA remplissaient au moins deux critères lors de l’entretien téléphonique. Ce seuil de l’étude ne suffit pas à poser un diagnostic individuel.",
+        "en": "In PHEDRE, 38 of 335 evaluable participants with sickle cell disease who had used the gas mixture met at least two criteria in a phone interview. This study threshold alone cannot establish an individual diagnosis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/38500184/",
+    "title": "Substance use disorder of equimolar oxygen-nitrous oxide mixture in French sickle-cell patients: results of the PHEDRE study.",
+    "year": 2024,
+    "finding_sha256": "f0130ccfa378167dd3e5e680278d4f5fec988f419c87426374835d8938083a50",
+    "passage": {
+      "doi": "10.1186/s13023-024-03133-w",
+      "document_sha256": "3f1c465fa64d89d86cf824964e8fe3907e77df0286204e0c316cf61e74e7cda3",
+      "block": "Sec17",
+      "position": 1,
+      "column": null,
+      "locator": "At least one criterion · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949610/#Sec17",
+      "excerpt": "patients with at least one SUD criterion (125; 37.2%)",
+      "start": 45,
+      "assessment": "scope",
+      "note": {
+        "fr": "Au moins un critère était relevé chez 125 des 336 personnes évaluables. Un seul critère ne suffit pas au seuil retenu dans PHEDRE. Des données manquantes expliquent les effectifs différents pour les deux seuils.",
+        "en": "At least one criterion was recorded for 125 of 336 evaluable participants. A single criterion falls short of the PHEDRE study threshold. Missing data explain why the denominators differ."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/40841272/",
+    "title": "Impact of urine drug screening on opioid agonist treatment maintenance with buprenorphine in primary care in France: A cluster-randomized trial.",
+    "year": 2026,
+    "finding_sha256": "18c2f02902c7c162dcf0990775af6a493be1ed55ac959c7217e7918b26e0d4f7",
+    "passage": {
+      "doi": "10.1016/j.therap.2025.07.003",
+      "document_sha256": "dca8c8a7a39a3e45193860f7967297c4a4b22773553d98498147b73bb050034d",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40841272/#abstract",
+      "excerpt": "8 patients (34.7%) in the intervention group and 7 (43.8%) in the control group (OR=0.69 [95% CI: 0.18-2.56], P value=0.57).",
+      "start": 224,
+      "assessment": "scope",
+      "note": {
+        "fr": "Maintien à six mois après initiation de buprénorphine, avec formation et tests urinaires sur place ou soins usuels. Seuls 17 des 97 généralistes ont recruté 39 patients. L’essai ne démontre ni bénéfice ni équivalence.",
+        "en": "Six-month retention after starting buprenorphine, with training and onsite urine testing versus usual care. Only 17 of 97 GPs enrolled patients, 39 in total. The trial establishes neither benefit nor equivalence."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27363310/",
+    "title": "Incidence of tramadol shopping behavior in a retrospective cohort of chronic non-cancer pain patients in France.",
+    "year": 2016,
+    "finding_sha256": "67d40a4f030f68a3b8936048f3983bc6512590cd2793c16eb1433a6e3df92e7c",
+    "passage": {
+      "doi": "10.1002/pds.4056",
+      "document_sha256": "1d08a069b9fb2a644fce6f04007a2bc09dbe025a42187671b4dfab0d57f5a48f",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27363310/#abstract",
+      "excerpt": "The 1-year incidence rate of tramadol shopping behavior was 1.0% [95%CI: 0.7-1.5].",
+      "start": 198,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France, 3 505 adultes traités par tramadol pendant au moins six mois consécutifs pour une douleur chronique hors cancer. Les chevauchements d’ordonnances repérés dans les remboursements ne suffisent pas à établir un mésusage individuel.",
+        "en": "In France, 3,505 adults received tramadol for at least six consecutive months for chronic non-cancer pain. Overlapping prescriptions in claims data alone cannot establish misuse by an individual."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27592608/",
+    "title": "Codeine Shopping Behavior in a Retrospective Cohort of Chronic Noncancer Pain Patients: Incidence and Risk Factors.",
+    "year": 2016,
+    "finding_sha256": "90a3319f269293fdbd9de5bcc1ecf981b67fbb2669eb14af1eebad7fe459297a",
+    "passage": {
+      "doi": "10.1016/j.jpain.2016.08.010",
+      "document_sha256": "a8c67a6be9d3625d4ceb07203c3ed3847aef250bb9b28aa4436bf7b8ca9a6181",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 1 · Codeine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27592608/#abstract",
+      "excerpt": "The 1-year incidence rate of codeine shopping behavior was 4.03% (95% confidence interval [CI], 3.07-5.28).",
+      "start": 695,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez 1 958 personnes sous codéine pour une douleur chronique hors cancer, l’indicateur repose sur des remboursements en France. Les deux cohortes ne permettent pas de comparer directement le risque lié à la codéine et au tramadol.",
+        "en": "Among 1,958 people taking codeine for chronic non-cancer pain, the indicator was based on French claims data. The two cohorts do not support a direct comparison of risk between codeine and tramadol."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35329919/",
+    "title": "Prevalence of Opioid Use Disorder among Patients with Cancer-Related Pain: A Systematic Review.",
+    "year": 2022,
+    "finding_sha256": "f138bd86d872aee9e4ac18fb01733d080674605141e9b38dccb5be46bcec67ba",
+    "passage": {
+      "doi": "10.3390/jcm11061594",
+      "document_sha256": "a5b72e1cd9e4011c97546f97dd4411a06adfa58a1412288e6bf6776e35681557",
+      "block": "sec3-jcm-11-01594",
+      "position": 3,
+      "column": null,
+      "locator": "Results · ¶ 3 · Fig. 2 · Opioid use disorder",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8954099/#sec3-jcm-11-01594",
+      "excerpt": "The prevalence of opioid analgesics use disorder was 8% (1–20%)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Prévalence estimée du trouble de l’usage d’opioïdes en cas de douleur chronique liée au cancer. Les résultats des études sont très hétérogènes (I² de 97,8 %). Cette estimation ne permet pas de poser un diagnostic individuel.",
+        "en": "Estimated prevalence of opioid use disorder in people with chronic cancer-related pain. Results varied substantially across studies (I² of 97.8%). The estimate cannot establish an individual diagnosis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35329919/",
+    "title": "Prevalence of Opioid Use Disorder among Patients with Cancer-Related Pain: A Systematic Review.",
+    "year": 2022,
+    "finding_sha256": "d4fab9c07954ab0a91ea22768041bc5017575893593446f6ff1947995ecf8c60",
+    "passage": {
+      "doi": "10.3390/jcm11061594",
+      "document_sha256": "a5b72e1cd9e4011c97546f97dd4411a06adfa58a1412288e6bf6776e35681557",
+      "block": "sec3-jcm-11-01594",
+      "position": 3,
+      "column": null,
+      "locator": "Results · ¶ 3 · Fig. 3 · Risk screening",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8954099/#sec3-jcm-11-01594",
+      "excerpt": "that of risk of use disorder was 23.5% (19.5–27.8%)",
+      "start": 79,
+      "assessment": "scope",
+      "note": {
+        "fr": "Pour les douleurs chroniques liées au cancer, cette proportion décrit un risque de trouble de l’usage d’opioïdes repéré par questionnaire. Les résultats sont très hétérogènes (I² de 88,7 %). Un risque repéré ne confirme pas un trouble.",
+        "en": "For chronic cancer-related pain, this proportion reflects the risk of opioid use disorder identified by screening tools. Results varied substantially across studies (I² of 88.7%). A positive screen does not confirm a disorder."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27006272/",
+    "title": "Incidence of high dosage buprenorphine and methadone shopping behavior in a retrospective cohort of opioid-maintained patients in France.",
+    "year": 2016,
+    "finding_sha256": "6ec601e9662f1e9890d3988a556ae2e715d5e7f8efa4db436cdab70e5cf293d0",
+    "passage": {
+      "doi": "10.1016/j.drugalcdep.2016.02.035",
+      "document_sha256": "7e85329a20cd45bf1328b23761d93eb8f7f2a4a7ff5082347c3bcdfd9d442603",
+      "block": "abstract",
+      "position": 4,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 4 · Incidence",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27006272/#abstract",
+      "excerpt": "The one-year incidence of shopping behavior was 8.4% (95% CI: 7.0-10.1) in HDB group",
+      "start": 61,
+      "assessment": "scope",
+      "note": {
+        "fr": "Incidence sur un an dans le groupe de 1 450 personnes sous buprénorphine haut dosage en traitement de substitution, en France. Le critère de chevauchement d’ordonnances dans les remboursements ne prouve pas une intention de détournement.",
+        "en": "One-year incidence among 1,450 people on high-dose buprenorphine for opioid substitution in France. Overlapping prescriptions identified in claims data do not establish an intent to divert the medication."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27823911/",
+    "title": "[Trend in buprenorphine and methadone shopping behavior in France from 2004 to 2014].",
+    "year": 2016,
+    "finding_sha256": "cca43451e01340b2649371c529bb102fa21abaed0cc9e466e17a6f5ccdd38477",
+    "passage": {
+      "doi": "10.1016/j.lpm.2016.10.011",
+      "document_sha256": "e84a38eaefcb15d6c34b4ca3bbf268767f5e9d01465cbc88c9e0d5350da5509b",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3 · Prevalence",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27823911/#abstract",
+      "excerpt": "The prevalence of doctor shopping for HDB decreased from 2004 to 2014 (12.6 % versus 3.9 %, P<0.001).",
+      "start": 419,
+      "assessment": "scope",
+      "note": {
+        "fr": "Prévalence des chevauchements définis par les auteurs sous buprénorphine haut dosage en 2004 et 2014 en France. Cette comparaison transversale ne mesure ni les nouveaux cas sur un an ni l’évolution d’une même personne.",
+        "en": "Prevalence of the authors’ prescription overlap indicator for high-dose buprenorphine in France in 2004 and 2014. This cross-sectional comparison measures neither new cases over a year nor changes in the same individual."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35234654/",
+    "title": "eDOL mHealth App and Web Platform for Self-monitoring and Medical Follow-up of Patients With Chronic Pain: Observational Feasibility Study.",
+    "year": 2022,
+    "finding_sha256": "790bd0f9bfa65c643cd44a81e5c3161f035fa46b76df81dc7ad4f712a8690947",
+    "passage": {
+      "doi": "10.2196/30052",
+      "document_sha256": "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283",
+      "block": "sec19",
+      "position": 1,
+      "column": null,
+      "locator": "Results · Primary objective · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec19",
+      "excerpt": "Among 105 patients, 65 (61.9%) adhered to the use of the eDOL tool",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "En 2019, 133 adultes ont été inclus en France. Sur les 105 analysés, 65 remplissaient le critère à trois mois, soit 100 % des questionnaires initiaux et 75 % des évaluations. Cela ne mesure pas un soulagement.",
+        "en": "In 2019, 133 adults were enrolled in France. Of 105 analysed, 65 met the three-month adherence criterion of completing 100% of baseline questionnaires and 75% of assessments. This does not measure pain relief."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35234654/",
+    "title": "eDOL mHealth App and Web Platform for Self-monitoring and Medical Follow-up of Patients With Chronic Pain: Observational Feasibility Study.",
+    "year": 2022,
+    "finding_sha256": "78176f793b1d69f7ed90a6512426f4f400ee4c449c70a2560271d69bdb40878b",
+    "passage": {
+      "doi": "10.2196/30052",
+      "document_sha256": "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283",
+      "block": "sec20",
+      "position": 2,
+      "column": null,
+      "locator": "Results · Secondary objectives · ¶ 2 · Cluster 4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec20",
+      "excerpt": "In Cluster 4, 80.0% (24/30) of patients adhered to the use",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans le groupe exploratoire 4, plus atteint sur plusieurs échelles, 24 des 30 participants remplissaient le critère d’adhésion à trois mois. Ce groupe fait partie de l’étude. Il ne faut pas l’ajouter au total.",
+        "en": "In exploratory cluster 4, which had more severe scores on several scales, 24 of 30 participants met the three-month adherence criterion. This group is part of the study and should not be added to the total."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30028790/",
+    "title": "Prevalence of chronic pain with or without neuropathic characteristics in France using the capture-recapture method: a population-based study.",
+    "year": 2018,
+    "finding_sha256": "47b07aa88acdd389f21dc05edc879be14bceb2f66963a432d6ef700e112cb6b1",
+    "passage": {
+      "doi": "10.1097/j.pain.0000000000001347",
+      "document_sha256": "f81ff1f38ecc56e226da4c53f61b492ce3ff2fd32836dfa546eead7fe113f50c",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · ¶ 1 · Chronic pain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30028790/#abstract",
+      "excerpt": "27.2% (95% confidence interval: 26.1-28.4) to 32.7% (26.0-43.3)",
+      "start": 1006,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les adultes en France en 2013–2015, les modèles croisant trois sources donnent plusieurs estimations de la fréquence des douleurs chroniques. Les valeurs entre parenthèses précisent l’incertitude de chaque estimation.",
+        "en": "For adults in France in 2013–2015, models linking three sources gave different estimates of chronic pain prevalence. The values in parentheses describe uncertainty around each estimate."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30028790/",
+    "title": "Prevalence of chronic pain with or without neuropathic characteristics in France using the capture-recapture method: a population-based study.",
+    "year": 2018,
+    "finding_sha256": "47d4337a9789a3461d8c20e0ee93f1ef0c4d486237f215ff66832401db45ceb4",
+    "passage": {
+      "doi": "10.1097/j.pain.0000000000001347",
+      "document_sha256": "f81ff1f38ecc56e226da4c53f61b492ce3ff2fd32836dfa546eead7fe113f50c",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · ¶ 1 · Neuropathic characteristics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30028790/#abstract",
+      "excerpt": "5.55% (2.89-19.0) to 7.30% (6.40-8.41)",
+      "start": 1079,
+      "assessment": "scope",
+      "note": {
+        "fr": "Ces estimations concernent la douleur chronique à caractéristiques neuropathiques chez les adultes en France en 2013–2015. Le dénominateur inclut les adultes sans douleur chronique.",
+        "en": "These estimates cover chronic pain with neuropathic features among adults in France in 2013–2015. The denominator is the adult population, including adults without chronic pain."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30051548/",
+    "title": "Prescription opioid analgesic use in France: Trends and impact on morbidity-mortality.",
+    "year": 2019,
+    "finding_sha256": "cc14aaee5c9ae07b09785162d3e6ecde1586332ead56ce7bd206234ac1c1512d",
+    "passage": {
+      "doi": "10.1002/ejp.1291",
+      "document_sha256": "499fbb2870072f44ff7ca43a8654f84a1b73744413ce32c5b6db969b0113afb4",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Strong opioids",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30051548/#abstract",
+      "excerpt": "Strong opioid use increased from 0.54% to 1.1% (+104%, p < 0.05)",
+      "start": 138,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France de 2004 à 2017, la fréquence annuelle du recours aux opioïdes forts sur ordonnance a augmenté de 104 % en valeur relative, toutes indications confondues. Une délivrance ne prouve pas une prise.",
+        "en": "From 2004 to 2017 in France, annual use of prescription strong opioids across indications increased by 104% in relative terms. A dispensing record cannot establish that the medicine was taken."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30051548/",
+    "title": "Prescription opioid analgesic use in France: Trends and impact on morbidity-mortality.",
+    "year": 2019,
+    "finding_sha256": "6ac10dcd7995726cbbcaccde1ebfa7cd86a3858d3145110224757025c9e69289",
+    "passage": {
+      "doi": "10.1002/ejp.1291",
+      "document_sha256": "499fbb2870072f44ff7ca43a8654f84a1b73744413ce32c5b6db969b0113afb4",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Chronic noncancer pain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30051548/#abstract",
+      "excerpt": "Strong opioid use in chronic noncancer pain rose by 88% (p < 0.05)",
+      "start": 242,
+      "assessment": "scope",
+      "note": {
+        "fr": "La hausse relative de 88 % concerne le recours aux opioïdes forts en douleur chronique hors cancer en France entre 2004 et 2017. Ce chiffre ne donne ni la proportion de personnes traitées ni l’efficacité.",
+        "en": "The 88% relative increase concerns strong opioid use in chronic noncancer pain in France from 2004 to 2017. It gives neither the proportion of people treated nor the effectiveness of treatment."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34948923/",
+    "title": "Opioid Analgesic Prescription in French Children: A National Population-Based Study.",
+    "year": 2021,
+    "finding_sha256": "b9548cd71ef3f174c50a76dc5661ccf357596756376d05b3909860f3c3ff6eba",
+    "passage": {
+      "doi": "10.3390/ijerph182413316",
+      "document_sha256": "1dc54d718ab3c055f190e173d969ebf389330eafb47558da91b3dd97667a75bd",
+      "block": "ijerph-18-13316-t001",
+      "position": 12,
+      "column": 7,
+      "locator": "Table 1 · Codeine · Variation 2012–2018 (%)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702064/#ijerph-18-13316-t001",
+      "excerpt": "−88.2",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France, chez les enfants de 15 ans ou moins, le nombre d’enfants avec au moins une délivrance de codéine a baissé de 88,2 % entre 2012 et 2018. Le taux passe de 308,5 à 36,3 pour 10 000. Ce tableau ne suit pas les mêmes enfants.",
+        "en": "In France, the number of children aged 15 or younger with at least one codeine dispensing fell by 88.2% from 2012 to 2018. Rates were 308.5 and 36.3 per 10,000. The table does not track the same children."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34948923/",
+    "title": "Opioid Analgesic Prescription in French Children: A National Population-Based Study.",
+    "year": 2021,
+    "finding_sha256": "32f77423e4c7b9ffd3cca2ef72ba6266a420890a51992121ae3034104031b412",
+    "passage": {
+      "doi": "10.3390/ijerph182413316",
+      "document_sha256": "1dc54d718ab3c055f190e173d969ebf389330eafb47558da91b3dd97667a75bd",
+      "block": "ijerph-18-13316-t001",
+      "position": 15,
+      "column": 7,
+      "locator": "Table 1 · Tramadol · Variation 2012–2018 (%)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702064/#ijerph-18-13316-t001",
+      "excerpt": "+171.5",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France, chez les enfants de 15 ans ou moins, le nombre d’enfants avec au moins une délivrance de tramadol a augmenté de 171,5 % entre 2012 et 2018. Le taux passe de 34,7 à 94,6 pour 10 000. Aucun remplacement individuel n’est démontré.",
+        "en": "In France, the number of children aged 15 or younger with at least one tramadol dispensing rose by 171.5% from 2012 to 2018. Rates were 34.7 and 94.6 per 10,000. The table cannot show individual switching."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/37468390/",
+    "title": "Prevalence of Chronic Pain Among People with Dementia: A Nationwide Study Using French Administrative Data.",
+    "year": 2023,
+    "finding_sha256": "ac2661cb5a4a2fa0db8f42373986749c46fd16f6731c62e461a7e197d93e1004",
+    "passage": {
+      "doi": "10.1016/j.jagp.2023.06.015",
+      "document_sha256": "9638b14048cdeb6e7944adf0c8ae8ff37dd793c692bf5a8af96f2bf6979ef6df",
+      "block": "abstract",
+      "position": 8,
+      "column": null,
+      "locator": "Abstract · Results · With ADRD",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37468390/#abstract",
+      "excerpt": "57.7% [52.9;63.3] to 57.9%[53.0;63.9]",
+      "start": 155,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les 16 096 personnes de plus de 40 ans avec maladie d’Alzheimer ou démence apparentée, les modèles estiment la fréquence des douleurs chroniques entre 57,7 et 57,9 %. Les crochets indiquent l’incertitude.",
+        "en": "In 16,096 people over 40 with Alzheimer’s disease or related dementia, models estimated chronic pain prevalence at 57.7% to 57.9%. Brackets show the uncertainty around each estimate."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/37468390/",
+    "title": "Prevalence of Chronic Pain Among People with Dementia: A Nationwide Study Using French Administrative Data.",
+    "year": 2023,
+    "finding_sha256": "4b60a03012851e22f4182bc1f9f74a199cdb7486666545aa3d6cd324d197de28",
+    "passage": {
+      "doi": "10.1016/j.jagp.2023.06.015",
+      "document_sha256": "9638b14048cdeb6e7944adf0c8ae8ff37dd793c692bf5a8af96f2bf6979ef6df",
+      "block": "abstract",
+      "position": 8,
+      "column": null,
+      "locator": "Abstract · Results · Matched comparison",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37468390/#abstract",
+      "excerpt": "slightly higher than the non-ADRD sample (from 49.9%[47.0;53.2] to 50.4%[47.3;53.9], p <0.001)",
+      "start": 198,
+      "assessment": "scope",
+      "note": {
+        "fr": "La comparaison avec 32 192 personnes appariées sans ces démences porte sur la fréquence estimée de la douleur chronique. La valeur de p décrit cette comparaison entre groupes. Cette étude transversale n’établit pas de causalité.",
+        "en": "The comparison with 32,192 matched people without these dementias concerns estimated chronic pain prevalence. The p-value refers to the group comparison. This cross-sectional study cannot establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33159797/",
+    "title": "Cannabis use assessment and its impact on pain in rheumatologic diseases: a systematic review and meta-analysis.",
+    "year": 2021,
+    "finding_sha256": "36eebf781b37edc9825c7c3cc95e3105b747f8006714549e3ee32a09a8e20f23",
+    "passage": {
+      "doi": "10.1093/rheumatology/keaa534",
+      "document_sha256": "2e3a827c00406bd736a32f9faf967e02c04a673703903bf595cc5b01bf47e60c",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Reported use",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33159797/#abstract",
+      "excerpt": "40.4% (95% confidence interval (CI): 0.28, 0.54)",
+      "start": 97,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans 15 études de maladies rhumatismales, la proportion regroupée de personnes déclarant avoir déjà consommé du cannabis est de 40,4 %. Elle diffère du rapport brut de 2 900 sur 10 873. Les usages sont divers.",
+        "en": "Across 15 studies of rheumatic diseases, the pooled proportion reporting previous or current cannabis use was 40.4%. This differs from the crude ratio of 2,900 to 10,873. Reasons for use varied."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33159797/",
+    "title": "Cannabis use assessment and its impact on pain in rheumatologic diseases: a systematic review and meta-analysis.",
+    "year": 2021,
+    "finding_sha256": "f853887d5ddda6b469e1225df3f698df75b580f65bdebaa930545140f701450d",
+    "passage": {
+      "doi": "10.1093/rheumatology/keaa534",
+      "document_sha256": "2e3a827c00406bd736a32f9faf967e02c04a673703903bf595cc5b01bf47e60c",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Current use",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33159797/#abstract",
+      "excerpt": "15.3% (95% CI: 0.07, 0.27) specified that they were currently taking cannabis",
+      "start": 152,
+      "assessment": "scope",
+      "note": {
+        "fr": "La consommation en cours a été étudiée dans cinq études, avec 485 personnes concernées sur 4 122. La proportion regroupée de 15,3 % ne se calcule pas en divisant ces effectifs. Elle ne mesure pas une efficacité antalgique.",
+        "en": "Five studies assessed current use, with 485 people reporting use among 4,122. The pooled proportion of 15.3% does not come from dividing these counts. It does not measure pain relief."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35192879/",
+    "title": "The Prevalence of Off-label Prescribing of Transmucosal Immediate-Release Fentanyl in France.",
+    "year": 2022,
+    "finding_sha256": "32842f5b402de7c0f77f8dc5086eccf76d5d6bf9f354a6442c939d944a120b3a",
+    "passage": {
+      "doi": "10.1016/j.jpainsymman.2022.02.016",
+      "document_sha256": "806b9c7148fee560ea95545bdbec3d09f620145f363cf2eeb82b147f316e828f",
+      "block": "abstract",
+      "position": 4,
+      "column": null,
+      "locator": "Abstract · Results · Off-label use",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35192879/#abstract",
+      "excerpt": "prevalence of off-label prescribing of TIRF was 51.8% (n = 12,031)",
+      "start": 189,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France en 2019, 23 209 patients ont reçu du fentanyl transmuqueux à action immédiate. Pour les prescriptions hors AMM, le résumé indique 12 031 et le corps de l’article 12 036. Les deux affichent 51,8 %. L’écart reste inexpliqué.",
+        "en": "In France in 2019, 23,209 patients received transmucosal immediate-release fentanyl. For off-label use, the abstract reports 12,031 and the body of the article 12,036. Both report 51.8%. The discrepancy is unresolved."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35192879/",
+    "title": "The Prevalence of Off-label Prescribing of Transmucosal Immediate-Release Fentanyl in France.",
+    "year": 2022,
+    "finding_sha256": "41ad5409eab262ceaa002aa9107270deb871f1899b17140a9b21d795decf5961",
+    "passage": {
+      "doi": "10.1016/j.jpainsymman.2022.02.016",
+      "document_sha256": "806b9c7148fee560ea95545bdbec3d09f620145f363cf2eeb82b147f316e828f",
+      "block": "abstract",
+      "position": 4,
+      "column": null,
+      "locator": "Abstract · Results · Prescribers",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35192879/#abstract",
+      "excerpt": "Overall, TIRF was mainly prescribed by private general practitioners (64.8%).",
+      "start": 424,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le résumé attribue 64,8 % aux généralistes libéraux. Le texte intégral attribue 64,8 % aux praticiens libéraux, dont 88,7 % de généralistes. Ces chiffres ne donnent pas la part des prescriptions hors AMM d’un généraliste.",
+        "en": "The abstract attributes 64.8% to private general practitioners. The full text attributes 64.8% to private practitioners, 88.7% of whom were GPs. These figures do not show what share of an individual GP’s prescriptions was off-label."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30083113/",
+    "title": "Chronic Pain Opioid-Maintained Patients Receive Less Analgesic Opioid Prescriptions.",
+    "year": 2018,
+    "finding_sha256": "ce7e3c4d783abf0a18ec0cac6cf7c0b03ba818f49ecb2cd4ba7fb03c70946846",
+    "passage": {
+      "doi": "10.3389/fpsyt.2018.00335",
+      "document_sha256": "bda1b315f81ba585a9f6eb12cba3515fc95e121d31122e2cbc26fd6636d4240b",
+      "block": "sec12",
+      "position": 1,
+      "column": null,
+      "locator": "Results · Factors associated with opioid analgesic prescription · ¶ 1 · Figure 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065119/#sec12",
+      "excerpt": "methadone treatment (OR: 1.36 [1.23–1.50])",
+      "start": 145,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez 8 499 personnes sous traitement de substitution avec douleur chronique hors cancer en 2015, le modèle compare la méthadone à la buprénorphine. Le rapport de cotes ajusté concerne la prescription d’un antalgique opioïde, pas son efficacité.",
+        "en": "Among 8,499 people on opioid substitution treatment with chronic non-cancer pain in 2015, the model compares methadone with buprenorphine. The adjusted odds ratio concerns opioid analgesic prescribing, not pain relief."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30083113/",
+    "title": "Chronic Pain Opioid-Maintained Patients Receive Less Analgesic Opioid Prescriptions.",
+    "year": 2018,
+    "finding_sha256": "b811199e6feeaf338371310d5236e4b056bc15c8d40c8e61f3231e41237e6187",
+    "passage": {
+      "doi": "10.3389/fpsyt.2018.00335",
+      "document_sha256": "bda1b315f81ba585a9f6eb12cba3515fc95e121d31122e2cbc26fd6636d4240b",
+      "block": "sec12",
+      "position": 1,
+      "column": null,
+      "locator": "Results · Factors associated with opioid analgesic prescription · ¶ 1 · Figure 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065119/#sec12",
+      "excerpt": "mental health disorder (OR: 1.49 [1.33–1.67])",
+      "start": 189,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans le même groupe de 8 499 personnes sous traitement de substitution, la présence d’un trouble psychique est associée à la prescription d’un antalgique opioïde. Le modèle ajusté n’établit pas de lien causal.",
+        "en": "In the same group of 8,499 people receiving opioid substitution treatment, a recorded mental health disorder was associated with opioid analgesic prescribing. The adjusted model does not establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31826806/",
+    "title": "[French trends in the misuse of Fentanyl: From 2010 to 2015].",
+    "year": 2020,
+    "finding_sha256": "400b655409b8b34d9ab28b30abd215bcbfaf43411d592d62cb9da70f53fa99a4",
+    "passage": {
+      "doi": "10.1016/j.therap.2019.11.002",
+      "document_sha256": "f1654ae1d67b151d73ff95cbe7735aa101676c3d5e645e7d3d0d0e56600756d7",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Transdermal formulation · Analgesic profile",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31826806/#abstract",
+      "excerpt": "treated for chronic non-cancer related pain (93 %)",
+      "start": 393,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les 93 % concernent les personnes traitées pour une douleur chronique hors cancer au sein du profil recherchant surtout un effet antalgique. Ce profil représente 74 % des 147 cas signalés pour les patchs de fentanyl.",
+        "en": "The 93% refers to treatment for chronic non-cancer pain within the group primarily seeking pain relief. This group accounted for 74% of the 147 reported fentanyl patch cases."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31826806/",
+    "title": "[French trends in the misuse of Fentanyl: From 2010 to 2015].",
+    "year": 2020,
+    "finding_sha256": "91ae926f21fd4f89f32f4d615d27e57b594467480bdea66954c7fcd7d4006edd",
+    "passage": {
+      "doi": "10.1016/j.therap.2019.11.002",
+      "document_sha256": "f1654ae1d67b151d73ff95cbe7735aa101676c3d5e645e7d3d0d0e56600756d7",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Transdermal formulation · Involuntary intoxication",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31826806/#abstract",
+      "excerpt": "27 cases (18 %) of involuntary intoxication were observed, of which 25 were serious.",
+      "start": 1273,
+      "assessment": "scope",
+      "note": {
+        "fr": "De 2010 à 2015, 27 intoxications involontaires ont été recensées parmi les 147 cas signalés pour les patchs de fentanyl en France. Cette part ne mesure pas le risque chez tous les utilisateurs.",
+        "en": "From 2010 to 2015, 27 unintentional poisonings were identified among 147 reported fentanyl patch cases in France. This share does not measure risk among all users."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34688483/",
+    "title": "[Opioid prescriptions in bone metastatic cancer patients: A cross sectional nationwide pharmacoepidemiological study].",
+    "year": 2021,
+    "finding_sha256": "87250b7cd12b24edc55f951f15b8f5980be1acd93ceec0334c380699795afb9b",
+    "passage": {
+      "doi": "10.1016/j.bulcan.2021.08.006",
+      "document_sha256": "cc618630cb0318a57772ead3964b6a301e3dece232144d9317607c155ac9c086",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · Prescriptions after palliative care labeling",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34688483/#abstract",
+      "excerpt": "Seventeen percent (n=6544) of patients had a prescription of opioid analgesics after palliative care labeling",
+      "start": 771,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez 38 399 patients avec métastases osseuses, les auteurs distinguent les trois mois après la mention de soins palliatifs seulement (17 %), les trois mois avant seulement (19,8 %) et les deux périodes (31,1 %).",
+        "en": "Among 38,399 patients with bone metastases, the authors distinguish prescriptions only in the three months after palliative care labeling (17%), only in the three months before (19.8%), and in both periods (31.1%)."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34688483/",
+    "title": "[Opioid prescriptions in bone metastatic cancer patients: A cross sectional nationwide pharmacoepidemiological study].",
+    "year": 2021,
+    "finding_sha256": "fa9d1030c26cdd4f411b88cf6f361e2cbd5943be8539e8837aed341211ce4914",
+    "passage": {
+      "doi": "10.1016/j.bulcan.2021.08.006",
+      "document_sha256": "cc618630cb0318a57772ead3964b6a301e3dece232144d9317607c155ac9c086",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · No opioid analgesic prescription in either period",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34688483/#abstract",
+      "excerpt": "32.0 % had no prescription of opioid analgesics.",
+      "start": 983,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans cette étude, aucune prescription d’antalgique opioïde n’a été relevée pour 32 % des patients dans les deux fenêtres réunies. Cela n’établit ni l’absence de douleur ni l’absence d’autres traitements.",
+        "en": "No opioid analgesic prescription was recorded in either three-month window for 32% of patients. This cannot establish whether they had pain or received other treatments."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/32653655/",
+    "title": "Opioid epidemic: Does rheumatological practice favors risk for patients? National survey on rheumatologists' opioid prescriptions and compliance to guidelines for strong opioid prescription.",
+    "year": 2021,
+    "finding_sha256": "2b69352e120ae01146c33fa3ff3806cabf94f7c70c4beca253d663a48af41a57",
+    "passage": {
+      "doi": "10.1016/j.jbspin.2020.06.019",
+      "document_sha256": "66c83ed95e708d29b8054bde5171b69fd24ce7210c385ebf2923242ac4ba02ac",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Questionnaire · Pain assessment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32653655/#abstract",
+      "excerpt": "more likely to evaluate pain before prescribing strong opioids (P=0.001)",
+      "start": 724,
+      "assessment": "scope",
+      "note": {
+        "fr": "En juin 2015, les rhumatologues français formés à la prise en charge de la douleur déclaraient plus souvent l’évaluer avant de prescrire un opioïde fort. Le taux de réponse était de 33,7 %. La valeur p ne donne pas l’ampleur de l’écart.",
+        "en": "In the June 2015 French survey, rheumatologists with pain management training more often reported assessing pain before prescribing strong opioids. The response rate was 33.7%. The P value does not measure the size of the difference."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/32653655/",
+    "title": "Opioid epidemic: Does rheumatological practice favors risk for patients? National survey on rheumatologists' opioid prescriptions and compliance to guidelines for strong opioid prescription.",
+    "year": 2021,
+    "finding_sha256": "9513516093e4cfdb0c2ae08d19222af1098c207f73015fc0742ead2aed67be5c",
+    "passage": {
+      "doi": "10.1016/j.jbspin.2020.06.019",
+      "document_sha256": "66c83ed95e708d29b8054bde5171b69fd24ce7210c385ebf2923242ac4ba02ac",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Questionnaire · Screening at initiation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32653655/#abstract",
+      "excerpt": "screen for risk factors for misuse at initiation (P<0.0001).",
+      "start": 849,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les rhumatologues formés déclaraient plus souvent rechercher des facteurs de risque de mésusage à l’instauration du traitement que les autres répondants. Cette association ne prouve ni un effet de la formation ni une diminution du mésusage.",
+        "en": "Rheumatologists with training reported screening for risk factors for misuse at treatment initiation more often than other respondents. This association does not establish an effect of training or a reduction in misuse."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31389036/",
+    "title": "Risk assessment of using off-label morphine sulfate in a population-based retrospective cohort of opioid-dependent patients.",
+    "year": 2020,
+    "finding_sha256": "c1d0f6104dd735258f7d141920841d3e8ec4d175e66396019e1f499edb6d9321",
+    "passage": {
+      "doi": "10.1111/bcp.14082",
+      "document_sha256": "5e55693f9763ac93c96de3725fffaa14236285ce1ca3bd3999b0ea39d4127e19",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Overdose · First comparison with buprenorphine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31389036/#abstract",
+      "excerpt": "Overdose incidence was 3.8 (P < .01 [95% confidence interval (CI): 2.1-6.8])",
+      "start": 142,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les patients sans douleur chronique traités pour un trouble de l’usage des opioïdes, le rapport de 3,8 compare les surdoses à un an sous sulfate de morphine hors AMM et sous buprénorphine. Le modèle de Cox ajusté ne prouve pas une cause.",
+        "en": "In patients treated for opioid use disorder without chronic pain, the ratio of 3.8 compares overdose over one year for off-label morphine sulfate versus buprenorphine. The adjusted Cox model does not establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31389036/",
+    "title": "Risk assessment of using off-label morphine sulfate in a population-based retrospective cohort of opioid-dependent patients.",
+    "year": 2020,
+    "finding_sha256": "c4aad19a37067d8b6dee566e8bf4c3a8fb04aaa5940244b2bb58c1f571b26531",
+    "passage": {
+      "doi": "10.1111/bcp.14082",
+      "document_sha256": "5e55693f9763ac93c96de3725fffaa14236285ce1ca3bd3999b0ea39d4127e19",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Death · First comparison with buprenorphine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31389036/#abstract",
+      "excerpt": "Death incidence was 9.1 (P < .01 [95%CI: 3.2-25.9])",
+      "start": 324,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez ces patients sans douleur chronique, le rapport ajusté de 9,1 concerne les décès toutes causes à un an sous sulfate de morphine hors AMM par rapport à la buprénorphine. L’intervalle de confiance est large.",
+        "en": "In these patients without chronic pain, the adjusted ratio of 9.1 concerns all-cause mortality over one year for off-label morphine sulfate versus buprenorphine. The confidence interval is wide."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35845444/",
+    "title": "Oral Morphine as an Alternative Substitution Treatment for Opioid Use Disorder, a Rare but Non-risk-free Use.",
+    "year": 2022,
+    "finding_sha256": "b4c0bf0731fb8da437980670e0de850691186a820dc94a339a5d696aa8047c69",
+    "passage": {
+      "doi": "10.3389/fpsyt.2022.893590",
+      "document_sha256": "b4588f3022727b4058e7d11824e7175382a2329cefe6d6b4e7c68a664bac31df",
+      "block": "sec17",
+      "position": 4,
+      "column": null,
+      "locator": "Results · Factors Associated With Opioid Overdose · ¶ 4 · Anxiolytics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282723/#sec17",
+      "excerpt": "benzodiazepines, anxiolytic [aOR = 1.8 (1.6–2.0), p < 0.01]",
+      "start": 626,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les patients traités pour un trouble de l’usage des opioïdes, le modèle relie la coprescription d’une benzodiazépine anxiolytique à une surdose involontaire repérée dans les données hospitalières. L’association ne prouve pas une cause.",
+        "en": "In patients treated for opioid use disorder, the model links co-prescription of an anxiolytic benzodiazepine with unintentional opioid overdose identified from hospital discharge data. The association does not establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35845444/",
+    "title": "Oral Morphine as an Alternative Substitution Treatment for Opioid Use Disorder, a Rare but Non-risk-free Use.",
+    "year": 2022,
+    "finding_sha256": "1326f8dab4d7bb43539755fa6cd8d71c4760c239e4fbdac7b5a5c8cb47bb1494",
+    "passage": {
+      "doi": "10.3389/fpsyt.2022.893590",
+      "document_sha256": "b4588f3022727b4058e7d11824e7175382a2329cefe6d6b4e7c68a664bac31df",
+      "block": "sec17",
+      "position": 4,
+      "column": null,
+      "locator": "Results · Factors Associated With Opioid Overdose · ¶ 4 · Pregabalin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282723/#sec17",
+      "excerpt": "pregabalin [aOR = 2.1 (1.5–2.9), p < 0.01]",
+      "start": 734,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le rapport de cotes ajusté concerne la coprescription de prégabaline et la surdose involontaire d’opioïde repérée dans les données hospitalières. Le modèle ne compare pas directement la prégabaline aux benzodiazépines.",
+        "en": "The adjusted odds ratio concerns co-prescribed pregabalin and unintentional opioid overdose identified from hospital discharge data. This model does not directly compare pregabalin with benzodiazepines."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33320801/",
+    "title": "Perception of pharmacy students toward opioid-related disorders and roles of community pharmacists: A French nationwide cross-sectional study.",
+    "year": 2021,
+    "finding_sha256": "d9aa94b84505be003d825fc46f7725282f3dd05a62af936d828c3e153b175855",
+    "passage": {
+      "doi": "10.1080/08897077.2020.1850607",
+      "document_sha256": "c20a76e22300ceecd4009d7e3cbb43a1f38d14e021aa759f30711ea3677003b5",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · Results · Perceptions of pharmacy students · Dispensing",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33320801/#abstract",
+      "excerpt": "it was normal for pharmacists to deliver OAT (78.9%)",
+      "start": 1022,
+      "assessment": "scope",
+      "note": {
+        "fr": "En 2019, 78,9 % des 1 994 étudiants en pharmacie interrogés en France jugeaient normal que les pharmaciens délivrent un traitement par agonistes opioïdes. Cette opinion ne renseigne pas sur les délivrances effectives.",
+        "en": "In 2019, 78.9% of 1,994 pharmacy students surveyed in France considered it normal for pharmacists to dispense opioid agonist therapy. This opinion does not measure actual dispensing."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33320801/",
+    "title": "Perception of pharmacy students toward opioid-related disorders and roles of community pharmacists: A French nationwide cross-sectional study.",
+    "year": 2021,
+    "finding_sha256": "15c562bb73a4dd0b37d717b0d6682936e748d4a94551ac4421e8f47086c586b1",
+    "passage": {
+      "doi": "10.1080/08897077.2020.1850607",
+      "document_sha256": "c20a76e22300ceecd4009d7e3cbb43a1f38d14e021aa759f30711ea3677003b5",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · Results · Perceptions of pharmacy students · Effectiveness",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33320801/#abstract",
+      "excerpt": "only 46.9% perceived OAT as being effective.",
+      "start": 1117,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans la même enquête, 46,9 % des étudiants jugeaient le traitement par agonistes opioïdes efficace. Cette perception ne mesure pas l’efficacité du traitement. Le résumé ne donne pas le croisement des réponses aux deux questions.",
+        "en": "In the same survey, 46.9% of students considered opioid agonist therapy effective. This perception does not measure treatment effectiveness. The abstract does not cross-tabulate responses to the two questions."
+      }
+    }
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "pmid": "29220534",
+    "doi": "10.1093/pm/pnx263",
+    "parser": "pain-tables-1",
+    "input_kind": "pdf",
+    "input_sha256": "da40c3fef5d6fafb2df56ba97e7ddc2015b827dd22e84bcacc538747f464a5dd",
+    "table": 1,
+    "page": 620,
+    "row": "VAS",
+    "instrument": "vas",
+    "outcome": "pain",
+    "visits": {
+      "baseline": {
+        "anchor": "baseline",
+        "months_after": 0,
+        "observations": {
+          "acupuncture": {
+            "mean": 8.1,
+            "sd": 2.52
+          },
+          "sham": {
+            "mean": 7.73,
+            "sd": 1.98
+          },
+          "simulated": {
+            "mean": 8.73,
+            "sd": 1.25
+          }
+        }
+      },
+      "end": {
+        "anchor": "treatment_end",
+        "months_after": 0,
+        "observations": {
+          "acupuncture": {
+            "mean": 4.7,
+            "sd": 2.53
+          },
+          "sham": {
+            "mean": 6.74,
+            "sd": 2.08
+          },
+          "simulated": {
+            "mean": 7.75,
+            "sd": 1.4
+          }
+        }
+      },
+      "month": {
+        "anchor": "treatment_end",
+        "months_after": 1,
+        "observations": {
+          "acupuncture": {
+            "mean": 4.11,
+            "sd": 2.46
+          },
+          "sham": {
+            "mean": 6.86,
+            "sd": 2.68
+          },
+          "simulated": {
+            "mean": 8.19,
+            "sd": 1.45
+          }
+        }
+      },
+      "late": {
+        "anchor": "treatment_end",
+        "months_after": 3,
+        "observations": {
+          "acupuncture": {
+            "mean": 4.47,
+            "sd": 2.62
+          },
+          "sham": {
+            "mean": 7.01,
+            "sd": 2.7
+          },
+          "simulated": {
+            "mean": 8.2,
+            "sd": 1.86
+          }
+        }
+      }
+    }
+  },
+  {
+    "pmid": "16770975",
+    "doi": "10.4065/81.6.749",
+    "parser": "pain-tables-1",
+    "input_kind": "indexed_text",
+    "input_sha256": "a1c0819e46bd7d9891a827d22fdb67bd321187741dd102f5537bea3773055698",
+    "table": 3,
+    "page": 755,
+    "row": "FIQ / Pain",
+    "instrument": "fiq_pain",
+    "outcome": "pain",
+    "visits": {
+      "baseline": {
+        "anchor": "baseline",
+        "months_after": 0,
+        "observations": {
+          "electroacupuncture": {
+            "mean": 6.2,
+            "sd": 2.2
+          },
+          "simulation": {
+            "mean": 6.5,
+            "sd": 1.8
+          }
+        }
+      },
+      "end": {
+        "anchor": "treatment_end",
+        "months_after": 0,
+        "observations": {
+          "electroacupuncture": {
+            "mean": 4.9,
+            "sd": 2.6
+          },
+          "simulation": {
+            "mean": 5.6,
+            "sd": 2.3
+          }
+        }
+      },
+      "month": {
+        "anchor": "treatment_end",
+        "months_after": 1,
+        "observations": {
+          "electroacupuncture": {
+            "mean": 4.7,
+            "sd": 2.4
+          },
+          "simulation": {
+            "mean": 5.9,
+            "sd": 2.3
+          }
+        }
+      },
+      "late": {
+        "anchor": "treatment_end",
+        "months_after": 7,
+        "observations": {
+          "electroacupuncture": {
+            "mean": 5.5,
+            "sd": 2.3
+          },
+          "simulation": {
+            "mean": 6.4,
+            "sd": 2.1
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,1195 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+  "topics": [
+    {
+      "slug": "pain-freedom-at-2-hours",
+      "entity": "4e4ba4fb-9134-4687-b7db-d50b2d4b62a5",
+      "question": {
+        "fr": "Migraine · absence de douleur à deux heures chez les moins de 18 ans — que rapporte la revue ?",
+        "en": "Migraine · pain freedom at two hours in under-18s — what did the review find?"
+      },
+      "answer": {
+        "fr": "Dihydroergotamine — écart incertain. Élétriptan — écart incertain.",
+        "en": "Dihydroergotamine — uncertain difference. Eletriptan — uncertain difference."
+      },
+      "limits": {
+        "fr": "Le repère institutionnel concerne les adultes. Les données pédiatriques de réseau restent imprécises.",
+        "en": "Institutional context concerns adults. Paediatric network estimates are imprecise."
+      },
+      "alerts": [
+        {
+          "fr": "Le repère institutionnel concerne les adultes. Les données pédiatriques de réseau restent imprécises. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Institutional context concerns adults. Paediatric network estimates are imprecise. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0eabcaca1aec0e6e",
+          "relation": "bcdf3f90-bd52-4cb3-8f67-fcbbcd9975df",
+          "revision": "df6f5527-7165-475b-af36-f9902aa77eda",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 268,
+          "contextKind": "row",
+          "block": "T1",
+          "position": 14,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "979bc656274e1bb804d14f09f336d0e55a1c77f09e7145b24da1f109b5efbd0b",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 1 · ligne 14",
+            "en": "TABLE 1 · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 h avant tout traitement de secours",
+            "en": "2 h before rescue medication"
+          },
+          "finding": {
+            "fr": "Dihydroergotamine · odds ratio de 7,86 (IC à 95 % de 0,75 à 82,10) · I² non vérifié pour cette estimation",
+            "en": "Dihydroergotamine · odds ratio 7.86 (95% CI 0.75 to 82.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a82a9ad8f6132e68",
+          "relation": "64e575a2-63bf-4791-8b32-595e4f3083b9",
+          "revision": "0090caed-2fef-482a-b425-586a5a28c3c7",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 268,
+          "contextKind": "row",
+          "block": "T1",
+          "position": 14,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "979bc656274e1bb804d14f09f336d0e55a1c77f09e7145b24da1f109b5efbd0b",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 1 · ligne 14",
+            "en": "TABLE 1 · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 h avant tout traitement de secours",
+            "en": "2 h before rescue medication"
+          },
+          "finding": {
+            "fr": "Élétriptan · odds ratio de 1,59 (IC à 95 % de 0,86 à 2,96) · I² non vérifié pour cette estimation",
+            "en": "Eletriptan · odds ratio 1.59 (95% CI 0.86 to 2.96) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "migraine-attack-severity",
+      "entity": "e3d8ba0b-e413-4196-9161-c3223fd5abcf",
+      "question": {
+        "fr": "Migraine · sévérité des crises — que rapporte la revue ?",
+        "en": "Migraine · attack severity — what did the review find?"
+      },
+      "answer": {
+        "fr": "EPA et DHA à forte dose — estimation plus basse. Valproate — estimation plus basse.",
+        "en": "High-dose EPA and DHA — lower estimate. Valproate — lower estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "03ca5e4ef8b97bef",
+          "relation": "eae73c0f-0f08-4c65-9aa2-39dfe1d6ece2",
+          "revision": "3dc25f6d-b0aa-4304-b538-72b0d542b3ff",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 626,
+          "contextKind": "paragraph",
+          "block": "sec3.6",
+          "position": 1,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "0784b4eaeeaded228bb79890bf9b61a3ee66ee227fd0c4a5c8e40c2daa456d78",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "Secondary outcome: changes in severity of migraine attack · ¶ 1",
+            "en": "Secondary outcome: changes in severity of migraine attack · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "EPA et DHA à forte dose · différence moyenne standardisée de −2,23 (IC à 95 % de −3,17 à −1,30) · I² non vérifié pour cette estimation",
+            "en": "High-dose EPA and DHA · standardised mean difference −2.23 (95% CI −3.17 to −1.30) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d3172317eadf9086",
+          "relation": "81b8cfcd-9be9-403b-9e31-3ca1f7f6141f",
+          "revision": "84cac807-0b8c-431f-a085-bb3e543a6a29",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 626,
+          "contextKind": "paragraph",
+          "block": "sec3.6",
+          "position": 1,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "0784b4eaeeaded228bb79890bf9b61a3ee66ee227fd0c4a5c8e40c2daa456d78",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "Secondary outcome: changes in severity of migraine attack · ¶ 1",
+            "en": "Secondary outcome: changes in severity of migraine attack · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Valproate · différence moyenne standardisée de −1,00 (IC à 95 % de −1,67 à −0,34) · I² non vérifié pour cette estimation",
+            "en": "Valproate · standardised mean difference −1.00 (95% CI −1.67 to −0.34) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "migraine-specific-quality-of-life-preventive-role",
+      "entity": "cad0374a-2f15-447a-8fcd-dec1239cd3ee",
+      "question": {
+        "fr": "Migraine · activités empêchées, score MSQ-PR dans la forme chronique — que rapporte la revue ?",
+        "en": "Migraine · prevented activities, MSQ-PR in chronic migraine — what did the review find?"
+      },
+      "answer": {
+        "fr": "Galcanezumab 120 mg — estimation plus élevée. Topiramate 100 mg — écart incertain.",
+        "en": "Galcanezumab 120 mg — higher estimate. Topiramate 100 mg — uncertain difference."
+      },
+      "limits": {
+        "fr": "Un score plus haut est favorable. Deux comparaisons au placebo, sans face-à-face.",
+        "en": "Higher scores are favourable. Two placebo comparisons without a head-to-head trial."
+      },
+      "alerts": [
+        {
+          "fr": "Un score plus haut est favorable. Deux comparaisons au placebo, sans face-à-face. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Higher scores are favourable. Two placebo comparisons without a head-to-head trial. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d4a38a5f42dbc380",
+          "relation": "03edf79c-310f-4dde-9e41-363f8d98c1d6",
+          "revision": "85cb82c4-62ad-4659-b067-c6ed56fb0baa",
+          "source": "a207b93f-2400-4944-aca2-f8a326951c89",
+          "sourceRevision": "db6f32ce-b9aa-4675-8798-ebe51b394d34",
+          "pmid": "38057728",
+          "pmcid": "PMC10702068",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 996,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 2,
+          "column": null,
+          "document": "f5005e8a83b7202fddb563b5492d51d805ce37b17af5c42b3f8bec32d057e0f3",
+          "excerpt": "75f08f45dd0e3c4e2093433e85318f38c1bc3f2702a3e7300b20d2a72b999814",
+          "direction": "supports",
+          "author": "Naghdi",
+          "year": "2023",
+          "locator": {
+            "fr": "Headache-related quality of life (QoL) (Table  · ¶ 2",
+            "en": "Headache-related quality of life (QoL) (Table  · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 ou 16 semaines",
+            "en": "12 or 16 weeks"
+          },
+          "finding": {
+            "fr": "Galcanezumab 120 mg · différence moyenne de 6,97 (intervalle de crédibilité à 95 % de 3,79 à 10,24) · I² non vérifié pour cette estimation",
+            "en": "Galcanezumab 120 mg · mean difference 6.97 (95% CrI 3.79 to 10.24) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "12972f48ccaf9a68",
+          "relation": "77d1b3a9-0e3e-4613-aa74-15fbe082df48",
+          "revision": "ae44d83c-7cf4-4453-87f7-3df5e54f78ba",
+          "source": "a207b93f-2400-4944-aca2-f8a326951c89",
+          "sourceRevision": "db6f32ce-b9aa-4675-8798-ebe51b394d34",
+          "pmid": "38057728",
+          "pmcid": "PMC10702068",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 996,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 2,
+          "column": null,
+          "document": "f5005e8a83b7202fddb563b5492d51d805ce37b17af5c42b3f8bec32d057e0f3",
+          "excerpt": "75f08f45dd0e3c4e2093433e85318f38c1bc3f2702a3e7300b20d2a72b999814",
+          "direction": "neutral",
+          "author": "Naghdi",
+          "year": "2023",
+          "locator": {
+            "fr": "Headache-related quality of life (QoL) (Table  · ¶ 2",
+            "en": "Headache-related quality of life (QoL) (Table  · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 ou 16 semaines",
+            "en": "12 or 16 weeks"
+          },
+          "finding": {
+            "fr": "Topiramate 100 mg · différence moyenne de 3,78 (intervalle de crédibilité à 95 % de −2,37 à 9,80) · I² non vérifié pour cette estimation",
+            "en": "Topiramate 100 mg · mean difference 3.78 (95% CrI −2.37 to 9.80) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "migraine-specific-quality-of-life-emotional-function",
+      "entity": "f479de68-b598-4d4f-b5ea-6666169ccc25",
+      "question": {
+        "fr": "Migraine · fonction émotionnelle MSQ-EF dans la forme chronique — que rapporte la revue ?",
+        "en": "Migraine · MSQ-EF emotional function in chronic migraine — what did the review find?"
+      },
+      "answer": {
+        "fr": "Érénumab 140 mg — estimation plus élevée. Frémanézumab mensuel — estimation plus élevée.",
+        "en": "Erenumab 140 mg — higher estimate. Monthly fremanezumab — higher estimate."
+      },
+      "limits": {
+        "fr": "Un score plus haut est favorable. Comparaisons au placebo sans classement entre traitements.",
+        "en": "Higher scores are favourable. Placebo comparisons cannot rank these treatments."
+      },
+      "alerts": [
+        {
+          "fr": "Un score plus haut est favorable. Comparaisons au placebo sans classement entre traitements. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Higher scores are favourable. Placebo comparisons cannot rank these treatments. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "43fafe220ac37124",
+          "relation": "c1644e71-b226-4c03-bca3-5042cc6a24c8",
+          "revision": "beefbdf6-c23b-414a-bff5-3640da60f45b",
+          "source": "a207b93f-2400-4944-aca2-f8a326951c89",
+          "sourceRevision": "db6f32ce-b9aa-4675-8798-ebe51b394d34",
+          "pmid": "38057728",
+          "pmcid": "PMC10702068",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 996,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 2,
+          "column": null,
+          "document": "f5005e8a83b7202fddb563b5492d51d805ce37b17af5c42b3f8bec32d057e0f3",
+          "excerpt": "75f08f45dd0e3c4e2093433e85318f38c1bc3f2702a3e7300b20d2a72b999814",
+          "direction": "supports",
+          "author": "Naghdi",
+          "year": "2023",
+          "locator": {
+            "fr": "Headache-related quality of life (QoL) (Table  · ¶ 2",
+            "en": "Headache-related quality of life (QoL) (Table  · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 ou 16 semaines",
+            "en": "12 or 16 weeks"
+          },
+          "finding": {
+            "fr": "Érénumab 140 mg · différence moyenne de 8,89 (intervalle de crédibilité à 95 % de 3,20 à 14,55) · I² non vérifié pour cette estimation",
+            "en": "Erenumab 140 mg · mean difference 8.89 (95% CrI 3.20 to 14.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "99ef9ef78e80ced4",
+          "relation": "81c77f0f-55cd-4840-93e4-2741112a580f",
+          "revision": "900b17ba-3103-4543-819f-934c65efdda9",
+          "source": "a207b93f-2400-4944-aca2-f8a326951c89",
+          "sourceRevision": "db6f32ce-b9aa-4675-8798-ebe51b394d34",
+          "pmid": "38057728",
+          "pmcid": "PMC10702068",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 996,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 2,
+          "column": null,
+          "document": "f5005e8a83b7202fddb563b5492d51d805ce37b17af5c42b3f8bec32d057e0f3",
+          "excerpt": "75f08f45dd0e3c4e2093433e85318f38c1bc3f2702a3e7300b20d2a72b999814",
+          "direction": "supports",
+          "author": "Naghdi",
+          "year": "2023",
+          "locator": {
+            "fr": "Headache-related quality of life (QoL) (Table  · ¶ 2",
+            "en": "Headache-related quality of life (QoL) (Table  · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 ou 16 semaines",
+            "en": "12 or 16 weeks"
+          },
+          "finding": {
+            "fr": "Frémanézumab mensuel · différence moyenne de 3,31 (intervalle de crédibilité à 95 % de 0,69 à 5,95) · I² non vérifié pour cette estimation",
+            "en": "Monthly fremanezumab · mean difference 3.31 (95% CrI 0.69 to 5.95) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "anodal-tdcs-over-oz-with-cathode-over-cz",
+      "entity": "90556792-aab5-4aa2-b02f-31bb558bfc93",
+      "question": {
+        "fr": "Migraine · stimulation transcrânienne, anode Oz et cathode Cz — que rapporte la revue ?",
+        "en": "Migraine · transcranial direct current stimulation, anode Oz and cathode Cz — what did the review find?"
+      },
+      "answer": {
+        "fr": "Jours de migraine par mois — écart incertain. Taux de réponse — écart incertain.",
+        "en": "Monthly migraine days — uncertain difference. Response rate — uncertain difference."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3ee09ede2862f2ab",
+          "relation": "2c9ff5f6-07e1-432a-b449-f333dbea1f2e",
+          "revision": "547153e4-1247-41ff-9428-f0f4b7cf33c5",
+          "source": "f01e45c6-3166-4ce3-a55e-cc349b81dc24",
+          "sourceRevision": "1f67c595-8b59-4266-9f71-b616cfb27be7",
+          "pmid": "35184742",
+          "pmcid": "PMC8903676",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 344,
+          "contextKind": "row",
+          "block": "Tab1",
+          "position": 16,
+          "column": null,
+          "document": "f0d89eb4cea5111ba21cdf67fec9fb9e165235f17603565825078edea55aab87",
+          "excerpt": "70b72c3e344e6bfd8d84dcd5c9baf843faadf67ed2b0eb467ccf20312094f8b2",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 1 · ligne 16",
+            "en": "Table 1 · row 16"
+          },
+          "comparator": {
+            "fr": "Simulation ou attente",
+            "en": "Sham or waitlist"
+          },
+          "timeframe": {
+            "fr": "Suivi moyen de 11,4 semaines",
+            "en": "Mean follow-up 11.4 weeks"
+          },
+          "finding": {
+            "fr": "Jours de migraine par mois · différence moyenne de −1,90 (IC à 95 % de −7,40 à 3,60) · I² non vérifié pour cette estimation",
+            "en": "Monthly migraine days · mean difference −1.90 (95% CI −7.40 to 3.60) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e84f9bb0a8445253",
+          "relation": "ff54a47e-7aee-4b14-81c3-f59586394f82",
+          "revision": "009112d9-0668-4a0c-a9b3-dac332955d54",
+          "source": "f01e45c6-3166-4ce3-a55e-cc349b81dc24",
+          "sourceRevision": "1f67c595-8b59-4266-9f71-b616cfb27be7",
+          "pmid": "35184742",
+          "pmcid": "PMC8903676",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 233,
+          "contextKind": "row",
+          "block": "Tab2",
+          "position": 12,
+          "column": null,
+          "document": "f0d89eb4cea5111ba21cdf67fec9fb9e165235f17603565825078edea55aab87",
+          "excerpt": "ee2cfe7e0b7b9f0771c801d81de5376d897983dee1172864b65ed1b04509dd46",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Simulation ou attente",
+            "en": "Sham or waitlist"
+          },
+          "timeframe": {
+            "fr": "Suivi moyen de 11,4 semaines",
+            "en": "Mean follow-up 11.4 weeks"
+          },
+          "finding": {
+            "fr": "Taux de réponse · rapport de taux de 2,18 (IC à 95 % de 0,49 à 9,65) · I² non vérifié pour cette estimation",
+            "en": "Response rate · rate ratio 2.18 (95% CI 0.49 to 9.65) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alternating-frequency-transcutaneous-occipital-nerve-stimulation",
+      "entity": "05093720-71a9-4164-a9aa-c663b4c0c0f5",
+      "question": {
+        "fr": "Migraine · stimulation occipitale transcutanée à fréquence alternée — que rapporte la revue ?",
+        "en": "Migraine · alternating-frequency transcutaneous occipital stimulation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Jours de migraine par mois — écart incertain. Abandons — estimation plus basse.",
+        "en": "Monthly migraine days — uncertain difference. Dropout — lower estimate."
+      },
+      "limits": {
+        "fr": "Les abandons ne mesurent pas la prévention des crises.",
+        "en": "Dropout does not measure prevention of attacks."
+      },
+      "alerts": [
+        {
+          "fr": "Les abandons ne mesurent pas la prévention des crises. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Dropout does not measure prevention of attacks. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b91c745837fddb58",
+          "relation": "0a18f30f-060b-4b8b-978b-18e8b084fa0f",
+          "revision": "b903e92c-c851-4255-ba09-e1a7d2b8b681",
+          "source": "f01e45c6-3166-4ce3-a55e-cc349b81dc24",
+          "sourceRevision": "1f67c595-8b59-4266-9f71-b616cfb27be7",
+          "pmid": "35184742",
+          "pmcid": "PMC8903676",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 344,
+          "contextKind": "row",
+          "block": "Tab1",
+          "position": 16,
+          "column": null,
+          "document": "f0d89eb4cea5111ba21cdf67fec9fb9e165235f17603565825078edea55aab87",
+          "excerpt": "70b72c3e344e6bfd8d84dcd5c9baf843faadf67ed2b0eb467ccf20312094f8b2",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 1 · ligne 16",
+            "en": "Table 1 · row 16"
+          },
+          "comparator": {
+            "fr": "Simulation ou attente",
+            "en": "Sham or waitlist"
+          },
+          "timeframe": {
+            "fr": "Suivi moyen de 11,4 semaines",
+            "en": "Mean follow-up 11.4 weeks"
+          },
+          "finding": {
+            "fr": "Jours de migraine par mois · différence moyenne de −1,04 (IC à 95 % de −10,60 à 8,52) · I² non vérifié pour cette estimation",
+            "en": "Monthly migraine days · mean difference −1.04 (95% CI −10.60 to 8.52) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b1b986f321252a9d",
+          "relation": "bd68f8c0-d2b3-4ed4-9327-0694b276eb7b",
+          "revision": "704f3573-a656-494d-9f16-347ead1f5abb",
+          "source": "f01e45c6-3166-4ce3-a55e-cc349b81dc24",
+          "sourceRevision": "1f67c595-8b59-4266-9f71-b616cfb27be7",
+          "pmid": "35184742",
+          "pmcid": "PMC8903676",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 375,
+          "contextKind": "paragraph",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "f0d89eb4cea5111ba21cdf67fec9fb9e165235f17603565825078edea55aab87",
+          "excerpt": "f4f854cac0f3bdab217f7fe4a7a17190257565a26403ce3be73a429bf41ec3bc",
+          "direction": "supports",
+          "author": "Cheng",
+          "year": "2022",
+          "locator": {
+            "fr": "Acceptability with respect to drop-out rate · ¶ 1",
+            "en": "Acceptability with respect to drop-out rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Simulation ou attente",
+            "en": "Sham or waitlist"
+          },
+          "timeframe": {
+            "fr": "Suivi moyen de 11,4 semaines",
+            "en": "Mean follow-up 11.4 weeks"
+          },
+          "finding": {
+            "fr": "Abandons · risque relatif de 0,36 (IC à 95 % de 0,16 à 0,82) · I² non vérifié pour cette estimation",
+            "en": "Dropout · risk ratio 0.36 (95% CI 0.16 to 0.82) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "underweight",
+      "entity": "911521fb-f784-4206-89b3-10e2677501e5",
+      "question": {
+        "fr": "Migraine · insuffisance pondérale chez l’adulte — que rapporte la revue ?",
+        "en": "Migraine · underweight in adults — what did the review find?"
+      },
+      "answer": {
+        "fr": "Migraine, ensemble — estimation plus élevée. Migraine chez les femmes — écart incertain.",
+        "en": "Migraine overall — higher estimate. Migraine in women — uncertain difference."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le sous-groupe féminin recoupe l’ensemble.",
+        "en": "Observational studies. The female subgroup overlaps the full sample."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le sous-groupe féminin recoupe l’ensemble. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Observational studies. The female subgroup overlaps the full sample. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2a2f5a13ff566307",
+          "relation": "c33868e4-f677-4600-ad58-2e1443d3e3ba",
+          "revision": "065eba22-bc13-4889-964d-769d07a50c26",
+          "source": "f4be0515-a1c7-487a-b573-5abe013256e3",
+          "sourceRevision": "25f1c5f0-e917-40fd-bdb0-fddfceca593e",
+          "pmid": "25903159",
+          "pmcid": "PMC4385329",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1295,
+          "contextKind": "paragraph",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "5c1b479bf2cb3bb19beaf7db625b39152c8e31844fefd2447a26665bf22e0ea2",
+          "excerpt": "f7fa07addf65c0d5d09d1243f1c5e9da215b8def2ae6a27db8f9ef6abb1813a3",
+          "direction": "supports",
+          "author": "Ornello",
+          "year": "2015",
+          "locator": {
+            "fr": "Risk of having migraine in underweight subjects · ¶ 1",
+            "en": "Risk of having migraine in underweight subjects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "IMC de 18,5 à 24,99",
+            "en": "BMI 18.5–24.99"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Migraine, ensemble · effet ajusté combiné de 1,21 (IC à 95 % de 1,07 à 1,37) · I² = 0,0 %",
+            "en": "Migraine overall · pooled adjusted effect 1.21 (95% CI 1.07 to 1.37) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "2a2f5a13ff566307",
+          "relation": "a195dbaf-efd2-4fd9-920c-0a424c4cb6dd",
+          "revision": "81cca965-2b11-426e-9f11-11ec860ba487",
+          "source": "f4be0515-a1c7-487a-b573-5abe013256e3",
+          "sourceRevision": "25f1c5f0-e917-40fd-bdb0-fddfceca593e",
+          "pmid": "25903159",
+          "pmcid": "PMC4385329",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1295,
+          "contextKind": "paragraph",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "5c1b479bf2cb3bb19beaf7db625b39152c8e31844fefd2447a26665bf22e0ea2",
+          "excerpt": "f7fa07addf65c0d5d09d1243f1c5e9da215b8def2ae6a27db8f9ef6abb1813a3",
+          "direction": "neutral",
+          "author": "Ornello",
+          "year": "2015",
+          "locator": {
+            "fr": "Risk of having migraine in underweight subjects · ¶ 1",
+            "en": "Risk of having migraine in underweight subjects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "IMC de 18,5 à 24,99",
+            "en": "BMI 18.5–24.99"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Migraine chez les femmes · effet ajusté combiné de 1,15 (IC à 95 % de 0,97 à 1,36) · I² = 17,7 %",
+            "en": "Migraine in women · pooled adjusted effect 1.15 (95% CI 0.97 to 1.36) · I² = 17.7%"
+          },
+          "i2": 17.7
+        }
+      ]
+    },
+    {
+      "slug": "overweight",
+      "entity": "169a5cbf-6c64-489b-885a-6a502b2fedc1",
+      "question": {
+        "fr": "Migraine · surpoids chez l’adulte — que rapporte la revue ?",
+        "en": "Migraine · overweight in adults — what did the review find?"
+      },
+      "answer": {
+        "fr": "Migraine chronique — estimation plus élevée. Toute migraine — écart incertain.",
+        "en": "Chronic migraine — higher estimate. Any migraine — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "74f5f7715ebedb8e",
+          "relation": "d577e2f8-d8de-453f-950e-b07cb2bc3952",
+          "revision": "3dd59111-2297-42cb-8229-414917c7577e",
+          "source": "f4be0515-a1c7-487a-b573-5abe013256e3",
+          "sourceRevision": "25f1c5f0-e917-40fd-bdb0-fddfceca593e",
+          "pmid": "25903159",
+          "pmcid": "PMC4385329",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1158,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "5c1b479bf2cb3bb19beaf7db625b39152c8e31844fefd2447a26665bf22e0ea2",
+          "excerpt": "67460dc5e66f6a5acf8f3a101ce3df50e7405a2cba6808bed65400a42639e66f",
+          "direction": "supports",
+          "author": "Ornello",
+          "year": "2015",
+          "locator": {
+            "fr": "Risk of having chronic migraine according to BMI status · ¶ 1",
+            "en": "Risk of having chronic migraine according to BMI status · ¶ 1"
+          },
+          "comparator": {
+            "fr": "IMC de 18,5 à 24,99",
+            "en": "BMI 18.5–24.99"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Migraine chronique · effet ajusté combiné de 1,39 (IC à 95 % de 1,13 à 1,71) · I² = 0,0 %",
+            "en": "Chronic migraine · pooled adjusted effect 1.39 (95% CI 1.13 to 1.71) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "267f5a707a925ef3",
+          "relation": "db1e923a-f57b-4706-b2a1-768e5448951e",
+          "revision": "454bca85-dc16-4d26-bdc9-7a60f6b31f26",
+          "source": "f4be0515-a1c7-487a-b573-5abe013256e3",
+          "sourceRevision": "25f1c5f0-e917-40fd-bdb0-fddfceca593e",
+          "pmid": "25903159",
+          "pmcid": "PMC4385329",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1243,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 1,
+          "column": null,
+          "document": "5c1b479bf2cb3bb19beaf7db625b39152c8e31844fefd2447a26665bf22e0ea2",
+          "excerpt": "1ebba6cb0cd04b6576abe04fa33c829fad8882420a85c1b9ab4a7af75d4c7a71",
+          "direction": "neutral",
+          "author": "Ornello",
+          "year": "2015",
+          "locator": {
+            "fr": "Risk of having migraine in pre-obese subjects · ¶ 1",
+            "en": "Risk of having migraine in pre-obese subjects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "IMC de 18,5 à 24,99",
+            "en": "BMI 18.5–24.99"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Toute migraine · effet ajusté combiné de 0,98 (IC à 95 % de 0,87 à 1,11) · I² = 71,7 %",
+            "en": "Any migraine · pooled adjusted effect 0.98 (95% CI 0.87 to 1.11) · I² = 71.7%"
+          },
+          "i2": 71.7
+        }
+      ]
+    },
+    {
+      "slug": "obesity",
+      "entity": "375341af-eb77-49ec-be83-0f2116e91414",
+      "question": {
+        "fr": "Migraine · obésité chez l’adulte — que rapporte la revue ?",
+        "en": "Migraine · obesity in adults — what did the review find?"
+      },
+      "answer": {
+        "fr": "Migraine chronique — estimation plus élevée. Toute migraine — écart incertain.",
+        "en": "Chronic migraine — higher estimate. Any migraine — uncertain difference."
+      },
+      "limits": {
+        "fr": "Deux études pour la migraine chronique, avec critères variables. Aucun lien causal établi.",
+        "en": "Two studies of chronic migraine with varying criteria. Causality is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Deux études pour la migraine chronique, avec critères variables. Aucun lien causal établi. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Two studies of chronic migraine with varying criteria. Causality is unproven. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "11ffd16058ae08d1",
+          "relation": "541fd3a2-af3b-4d37-8b53-4c1cacc3fde7",
+          "revision": "7453d39b-4926-4313-b4ae-94af8ccc6375",
+          "source": "f4be0515-a1c7-487a-b573-5abe013256e3",
+          "sourceRevision": "25f1c5f0-e917-40fd-bdb0-fddfceca593e",
+          "pmid": "25903159",
+          "pmcid": "PMC4385329",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1158,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "5c1b479bf2cb3bb19beaf7db625b39152c8e31844fefd2447a26665bf22e0ea2",
+          "excerpt": "67460dc5e66f6a5acf8f3a101ce3df50e7405a2cba6808bed65400a42639e66f",
+          "direction": "supports",
+          "author": "Ornello",
+          "year": "2015",
+          "locator": {
+            "fr": "Risk of having chronic migraine according to BMI status · ¶ 1",
+            "en": "Risk of having chronic migraine according to BMI status · ¶ 1"
+          },
+          "comparator": {
+            "fr": "IMC de 18,5 à 24,99",
+            "en": "BMI 18.5–24.99"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Migraine chronique · effet ajusté combiné de 1,75 (IC à 95 % de 1,33 à 2,29) · I² = 0,0 %",
+            "en": "Chronic migraine · pooled adjusted effect 1.75 (95% CI 1.33 to 2.29) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "12a0fe9fadaabcc9",
+          "relation": "18811489-d092-4bf9-b971-c20916e2fcfd",
+          "revision": "3c4aeba1-63b1-4952-bd8b-8a4274fc26ac",
+          "source": "f4be0515-a1c7-487a-b573-5abe013256e3",
+          "sourceRevision": "25f1c5f0-e917-40fd-bdb0-fddfceca593e",
+          "pmid": "25903159",
+          "pmcid": "PMC4385329",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1551,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "5c1b479bf2cb3bb19beaf7db625b39152c8e31844fefd2447a26665bf22e0ea2",
+          "excerpt": "74d94cb7a2cb2fd83965e1fba680081091211955f25d04930be5761378f2bc80",
+          "direction": "neutral",
+          "author": "Ornello",
+          "year": "2015",
+          "locator": {
+            "fr": "Risk of having migraine in obese subjects · ¶ 1",
+            "en": "Risk of having migraine in obese subjects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "IMC de 18,5 à 24,99",
+            "en": "BMI 18.5–24.99"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Toute migraine · effet ajusté combiné de 1,18 (IC à 95 % de 0,99 à 1,41) · I² = 75,3 %",
+            "en": "Any migraine · pooled adjusted effect 1.18 (95% CI 0.99 to 1.41) · I² = 75.3%"
+          },
+          "i2": 75.3
+        }
+      ]
+    },
+    {
+      "slug": "episodic-migraine",
+      "entity": "c068702b-5b4f-4f5b-a83d-f219ccd0f053",
+      "question": {
+        "fr": "Migraine · érénumab dans la forme épisodique — que rapporte la revue ?",
+        "en": "Migraine · erenumab for episodic migraine — what did the review find?"
+      },
+      "answer": {
+        "fr": "Jours par mois — estimation plus basse. Réduction d’au moins 50 % — estimation plus élevée.",
+        "en": "Days per month — lower estimate. Reduction of at least 50% — higher estimate."
+      },
+      "limits": {
+        "fr": "Les doses de 70 et 140 mg sont regroupées. Le contexte institutionnel porte sur la forme chronique.",
+        "en": "The 70 and 140 mg doses are pooled. Institutional context concerns chronic migraine."
+      },
+      "alerts": [
+        {
+          "fr": "Les doses de 70 et 140 mg sont regroupées. Le contexte institutionnel porte sur la forme chronique.",
+          "en": "The 70 and 140 mg doses are pooled. Institutional context concerns chronic migraine."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e1fc43ca860b62f5",
+          "relation": "bd72b4b6-d503-4142-8ca0-e15af2535993",
+          "revision": "2df15a2e-ea8b-4dc3-a738-746029071f85",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "anchorOrigin": "snapshot",
+          "block": "Tab3",
+          "position": 7,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "be1f21ff16ed499f59f3dd3f12061aa2e34cbfea03bd17cfd63372d736861d5b",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Jours par mois · différence moyenne de −1,80 (IC à 95 % de −2,53 à −1,06) · I² non vérifié pour cette estimation",
+            "en": "Days per month · mean difference −1.80 (95% CI −2.53 to −1.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9651e31d8de0ed5b",
+          "relation": "52b0ff33-6111-41d2-89fe-d003d5b6dd3a",
+          "revision": "d53f977f-433a-4279-b5a9-ce982f887f71",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "anchorOrigin": "snapshot",
+          "block": "Tab3",
+          "position": 9,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "3ff39670622ffa65acd874c8e70b185de9076f8427a287f010e8902e4db9a866",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9",
+            "en": "Table 3 · row 9"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Réduction d’au moins 50 % · risque relatif de 1,57 (IC à 95 % de 1,27 à 1,93) · I² non vérifié pour cette estimation",
+            "en": "Reduction of at least 50% · risk ratio 1.57 (95% CI 1.27 to 1.93) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "onabotulinumtoxina",
+      "entity": "9b9e9578-4640-4227-82d8-c27e28b23a9d",
+      "question": {
+        "fr": "Migraine · onabotulinumtoxinA dans la forme chronique — que rapporte la revue ?",
+        "en": "Migraine · onabotulinumtoxinA in chronic migraine — what did the review find?"
+      },
+      "answer": {
+        "fr": "La prise de médicaments de crise baisse de 7,4 jours par mois. Environ 47 % ont au moins deux fois moins de jours de migraine.",
+        "en": "Acute medication use fell by 7.4 days per month. About 47% had at least a halving of migraine days."
+      },
+      "limits": {
+        "fr": "Études sans groupe témoin. Le changement observé ne peut être attribué au seul produit.",
+        "en": "Uncontrolled studies. Observed change cannot be attributed to the product alone."
+      },
+      "alerts": [
+        {
+          "fr": "Études sans groupe témoin. Le changement observé ne peut être attribué au seul produit.",
+          "en": "Uncontrolled studies. Observed change cannot be attributed to the product alone."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5865e408a627c61f",
+          "relation": "e181cd9e-1f04-4d18-9292-0922ed515b63",
+          "revision": "0034c6f2-6e42-4fd1-9f24-5b728b471bfc",
+          "source": "6d4fc021-b3e8-461c-ba5b-25b44ae52ae6",
+          "sourceRevision": "e5267bbc-4037-4033-b7ca-49b0b70c8ddb",
+          "pmid": "36081276",
+          "pmcid": "PMC9693763",
+          "anchorOrigin": "snapshot",
+          "block": "sec7-03331024221123058",
+          "position": 2,
+          "column": null,
+          "document": "e4ba75195708cf54cd48d8860c88a448bbf4d0c3f474822afe8777890248a798",
+          "excerpt": "41589b5815d4c1ee5fd001dae675741977d6da861d345339d9e818ef53684c50",
+          "direction": "neutral",
+          "author": "Lanteri-Minet",
+          "year": "2022",
+          "locator": {
+            "fr": "Primary analysis · ¶ 2",
+            "en": "Primary analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "Environ 24 semaines",
+            "en": "About 24 weeks"
+          },
+          "finding": {
+            "fr": "Variation des jours de traitement de crise par mois · variation moyenne de −7,40 (IC à 95 % de −13,04 à −1,77) · I² = 85,0 %",
+            "en": "Change in monthly acute medication days · mean change −7.40 (95% CI −13.04 to −1.77) · I² = 85.0%"
+          },
+          "i2": 85
+        },
+        {
+          "claim": "4629711474cc1a9a",
+          "relation": "d6cd71c8-3492-4b03-a8bb-ac431fefc119",
+          "revision": "1d64cd88-0e53-4009-b717-f3d8b35eae3a",
+          "source": "6d4fc021-b3e8-461c-ba5b-25b44ae52ae6",
+          "sourceRevision": "e5267bbc-4037-4033-b7ca-49b0b70c8ddb",
+          "pmid": "36081276",
+          "pmcid": "PMC9693763",
+          "anchorOrigin": "snapshot",
+          "block": "sec7-03331024221123058",
+          "position": 3,
+          "column": null,
+          "document": "e4ba75195708cf54cd48d8860c88a448bbf4d0c3f474822afe8777890248a798",
+          "excerpt": "36376a99bbfbdc0e3e8d1fc483a8fa467e5bd1b434cdda486830ddb68a07fff3",
+          "direction": "neutral",
+          "author": "Lanteri-Minet",
+          "year": "2022",
+          "locator": {
+            "fr": "Primary analysis · ¶ 3",
+            "en": "Primary analysis · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Environ 24 semaines",
+            "en": "About 24 weeks"
+          },
+          "finding": {
+            "fr": "Réduction d’au moins 50 % des jours de migraine · proportion (%) de 46,57 (IC à 95 % de 29,50 à 63,65) · I² = 95,0 %",
+            "en": "At least 50% fewer migraine days · proportion (%) 46.57 (95% CI 29.50 to 63.65) · I² = 95.0%"
+          },
+          "i2": 95
+        }
+      ]
+    },
+    {
+      "slug": "occipital-nerve-stimulation",
+      "entity": "51f32338-8d71-4740-bbc9-3340b2157603",
+      "question": {
+        "fr": "Migraine · stimulation occipitale dans la forme chronique réfractaire — que rapporte la revue ?",
+        "en": "Migraine · occipital stimulation in refractory chronic migraine — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réduction des jours de céphalées prolongées par mois — estimation plus élevée. Réponse à 50 % — écart incertain.",
+        "en": "Reduction in monthly prolonged headache days — higher estimate. 50% response — uncertain difference."
+      },
+      "limits": {
+        "fr": "Le seuil de réponse est défini différemment dans les deux essais.",
+        "en": "The two trials define response differently."
+      },
+      "alerts": [
+        {
+          "fr": "Le seuil de réponse est défini différemment dans les deux essais. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The two trials define response differently. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f9faa6dec4c1a3b9",
+          "relation": "d4b76ebf-7862-4171-89f7-0379fd7b763f",
+          "revision": "5bd7e60b-8713-47a4-90c8-4c93317fd3e9",
+          "source": "e026e85c-8bf1-42ca-9e46-d1e5cb0a1cc9",
+          "sourceRevision": "e501b00a-9c9c-425c-a3c4-474daed39dfb",
+          "pmid": "25793740",
+          "pmcid": "PMC4368787",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 501,
+          "contextKind": "paragraph",
+          "block": "sec015",
+          "position": 1,
+          "column": null,
+          "document": "2296b534c34bda0bd77696e9518fbfbecf0f86517e5787923db7c924cbb20aa0",
+          "excerpt": "203339fb3ab52372600837d6850a3fd7c0fc96113e07c1821c5ab2d629aeac08",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2015",
+          "locator": {
+            "fr": "Days with prolonged (≥4 hours) moderate or severe headache · ¶ 1",
+            "en": "Days with prolonged (≥4 hours) moderate or severe headache · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Réduction des jours de céphalées prolongées par mois · différence moyenne de 2,59 (IC à 95 % de 0,91 à 4,27) · I² non vérifié pour cette estimation",
+            "en": "Reduction in monthly prolonged headache days · mean difference 2.59 (95% CI 0.91 to 4.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "de3816c81122ef9b",
+          "relation": "ce2c1ab3-9028-4086-a4d0-9175d75c6462",
+          "revision": "7e3a0ea4-9031-41e8-9897-800a02168192",
+          "source": "e026e85c-8bf1-42ca-9e46-d1e5cb0a1cc9",
+          "sourceRevision": "e501b00a-9c9c-425c-a3c4-474daed39dfb",
+          "pmid": "25793740",
+          "pmcid": "PMC4368787",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 694,
+          "contextKind": "paragraph",
+          "block": "sec016",
+          "position": 1,
+          "column": null,
+          "document": "2296b534c34bda0bd77696e9518fbfbecf0f86517e5787923db7c924cbb20aa0",
+          "excerpt": "e16bc1e829b7b47bcf7f06ae01812d4e96ccf6a1f64068d5844350d1ef732a08",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2015",
+          "locator": {
+            "fr": "Responder rate · ¶ 1",
+            "en": "Responder rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Réponse à 50 % · risque relatif de 2,07 (IC à 95 % de 0,50 à 8,55) · I² non vérifié pour cette estimation",
+            "en": "50% response · risk ratio 2.07 (95% CI 0.50 to 8.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

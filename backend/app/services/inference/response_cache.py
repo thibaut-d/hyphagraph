@@ -22,12 +22,21 @@ bound is only a safety net (the stamp already tracks every write): 30 min made t
 """
 from __future__ import annotations
 
+import json
 import logging
 import time
 from collections import OrderedDict
+from typing import NamedTuple
+from uuid import UUID
 
+from pydantic import TypeAdapter
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.repositories.relation_repo import RelationSelection
+from app.schemas.common_types import ScopeFilter
+from app.schemas.inference import InferenceRead
+from app.services.inference.claims import COMPARATOR_ROLES
 
 logger = logging.getLogger(__name__)
 
@@ -55,32 +64,87 @@ async def graph_stamp(db: AsyncSession) -> int | None:
         return None
 
 
+def reading_key(kind: str, entity_id: UUID, scope: ScopeFilter | None) -> tuple:
+    return kind, str(entity_id), json.dumps(scope, sort_keys=True, default=str)
+
+
+_INDEX = TypeAdapter(tuple[dict[UUID, UUID], dict[str, list[UUID]], dict[UUID, str | None]])
+
+
+def _claim_index(reading: InferenceRead) -> bytes:
+    """Keep ordered IDs, revisions and the comparator slugs that affect grouping."""
+    revisions: dict[UUID, UUID] = {}
+    comparators: dict[UUID, str | None] = {}
+    for rows in reading.relations_by_kind.values():
+        for relation in rows:
+            ids = {role.relation_revision_id for role in relation.roles}
+            if len(ids) != 1 or relation.id in revisions:
+                return b""
+            revisions[relation.id] = ids.pop()
+            for role in relation.roles:
+                if role.role_type in COMPARATOR_ROLES:
+                    comparators[role.entity_id] = role.entity_slug
+    members = {claim.claim_id: claim.relation_ids for claim in reading.claim_inferences}
+    if not members or len(members) != len(reading.claim_inferences):
+        return b""
+    return _INDEX.dump_json((revisions, members, comparators))
+
+
+class _Entry(NamedTuple):
+    stamp: int
+    stored_at: float
+    body: bytes
+    claim_index: bytes
+
+
 class ReadingCache:
     def __init__(self, max_bytes: int = 150_000_000, max_age: float = 12 * 3600.0):
         self.max_bytes = max_bytes
         self.max_age = max_age
-        self._items: OrderedDict[tuple, tuple[int, float, bytes]] = OrderedDict()
+        self._items: OrderedDict[tuple, _Entry] = OrderedDict()
         self._bytes = 0
 
-    def get(self, key: tuple, stamp: int | None) -> bytes | None:
+    def _entry(self, key: tuple, stamp: int | None) -> _Entry | None:
         if stamp is None:
             return None
         item = self._items.get(key)
         if item is None:
             return None
-        item_stamp, stored_at, body = item
-        if item_stamp != stamp or time.monotonic() - stored_at > self.max_age:
+        if item.stamp != stamp or time.monotonic() - item.stored_at > self.max_age:
             self._drop(key)
             return None
         self._items.move_to_end(key)
-        return body
+        return item
 
-    def put(self, key: tuple, stamp: int | None, body: bytes) -> None:
+    def get(self, key: tuple, stamp: int | None) -> bytes | None:
+        entry = self._entry(key, stamp)
+        return entry.body if entry else None
+
+    def direct_claim(
+        self, entity_id: UUID, claim_id: str, stamp: int | None
+    ) -> RelationSelection | None:
+        entry = self._entry(reading_key("inference", entity_id, None), stamp)
+        if not entry or not entry.claim_index:
+            return None
+        revisions, members, comparators = _INDEX.validate_json(entry.claim_index)
+        ids = members.get(claim_id)
+        if not ids or len(set(ids)) != len(ids) or any(rid not in revisions for rid in ids):
+            return None
+        return RelationSelection(revisions, ids, comparators)
+
+    def put(
+        self, key: tuple, stamp: int | None, body: bytes, *, reading: InferenceRead | None = None
+    ) -> None:
         if stamp is None or len(body) > self.max_bytes:
             return
+        index = b""
+        if reading and key == reading_key("inference", reading.entity_id, None):
+            index = _claim_index(reading)
+            if len(body) + len(index) > self.max_bytes:
+                index = b""
         self._drop(key)
-        self._items[key] = (stamp, time.monotonic(), body)
-        self._bytes += len(body)
+        self._items[key] = _Entry(stamp, time.monotonic(), body, index)
+        self._bytes += len(body) + len(index)
         while self._bytes > self.max_bytes:
             self._drop(next(iter(self._items)))
 
@@ -91,7 +155,7 @@ class ReadingCache:
     def _drop(self, key: tuple) -> None:
         item = self._items.pop(key, None)
         if item is not None:
-            self._bytes -= len(item[2])
+            self._bytes -= len(item.body) + len(item.claim_index)
 
 
 READINGS = ReadingCache()

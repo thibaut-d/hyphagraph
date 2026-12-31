@@ -1,0 +1,898 @@
+[
+  {
+    "sha256": "6b2e1deeeed96d2e9518a64aea30d90ce93417efd0d3656a7ef6a31c46eea425",
+    "identifiers": {
+      "pmcid": "PMC9154191",
+      "pmcid-ver": "PMC9154191.1",
+      "pmcaid": "9154191",
+      "pmcaiid": "9154191",
+      "pmid": "35639723",
+      "doi": "10.1371/journal.pone.0269282",
+      "publisher-id": "PONE-D-22-02875"
+    },
+    "tables": [
+      {
+        "id": "pone.0269282.t001",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "pone.0269282.t002",
+        "cells": [
+          {
+            "row": 8,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS",
+            "header": "control Group(n = 15) / M (SD)or m(Q1, Q3)m (Q1, Q3)or n (%)",
+            "footnotes": [],
+            "value": "50.47",
+            "spread": "9.38",
+            "status": "held",
+            "flags": [
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "control group",
+                "location": "p16",
+                "quote": "control group, sham laser",
+                "label": "sham laser"
+              },
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "baseline",
+                "location": "pone.0269282.t002:caption",
+                "quote": "baseline demographic characteristics",
+                "label": "baseline"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS",
+            "header": "650 Group(n = 15) / M (SD)or m(Q1, Q3)",
+            "footnotes": [],
+            "value": "55.07",
+            "spread": "17.58",
+            "status": "held",
+            "flags": [
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "650 group",
+                "location": "p16",
+                "quote": "650 group, 650 nm-wavelength laser",
+                "label": "650 nm-wavelength laser"
+              },
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "baseline",
+                "location": "pone.0269282.t002:caption",
+                "quote": "baseline demographic characteristics",
+                "label": "baseline"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS",
+            "header": "830 Group(n = 15) / M (SD)or m(Q1, Q3)",
+            "footnotes": [],
+            "value": "49.60",
+            "spread": "12.96",
+            "status": "held",
+            "flags": [
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "830 group",
+                "location": "p16",
+                "quote": "830 group, 830 nm-wavelength laser",
+                "label": "830 nm-wavelength laser"
+              },
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "baseline",
+                "location": "pone.0269282.t002:caption",
+                "quote": "baseline demographic characteristics",
+                "label": "baseline"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "VAS",
+            "header": "F or \u03c72(p)",
+            "footnotes": [
+              "t002fn003"
+            ],
+            "value": "0.69",
+            "spread": "0.508",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "baseline",
+                "location": "pone.0269282.t002:caption",
+                "quote": "baseline demographic characteristics",
+                "label": "baseline"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "arm"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": []
+      },
+      {
+        "id": "pone.0269282.t003",
+        "cells": [
+          {
+            "row": 3,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Control group (n = 15) / VAS",
+            "header": "Week 0 / (M\u00b1SD) orm(Q1,Q3)",
+            "footnotes": [],
+            "value": "50.47",
+            "spread": "9.38",
+            "status": "held",
+            "flags": [
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "arm",
+                "axis": "stub",
+                "token": "control group",
+                "location": "p16",
+                "quote": "control group, sham laser",
+                "label": "sham laser"
+              },
+              {
+                "field": "visit",
+                "axis": "header",
+                "token": "Week 0",
+                "location": "p7",
+                "quote": "baseline (week 0)",
+                "label": "baseline"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "Control group (n = 15) / VAS",
+            "header": "Week 4 / (M\u00b1SD) orm(Q1,Q3)",
+            "footnotes": [],
+            "value": "36.20",
+            "spread": "19.06",
+            "status": "held",
+            "flags": [
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "arm",
+                "axis": "stub",
+                "token": "control group",
+                "location": "p16",
+                "quote": "control group, sham laser",
+                "label": "sham laser"
+              },
+              {
+                "field": "visit",
+                "axis": "header",
+                "token": "Week 4",
+                "location": "p17",
+                "quote": "intervention endpoint (week 4)",
+                "label": "intervention endpoint"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Control group (n = 15) / VAS",
+            "header": "Week 8 / (M\u00b1SD) orm(Q1,Q3)",
+            "footnotes": [],
+            "value": "34.13",
+            "spread": "20.65",
+            "status": "held",
+            "flags": [
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "arm",
+                "axis": "stub",
+                "token": "control group",
+                "location": "p16",
+                "quote": "control group, sham laser",
+                "label": "sham laser"
+              },
+              {
+                "field": "visit",
+                "axis": "header",
+                "token": "Week 8",
+                "location": "p17",
+                "quote": "4 weeks after intervention completion (week 8)",
+                "label": "4 weeks after intervention completion"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "Control group (n = 15) / VAS",
+            "header": "\u03c7\u00b2(p)",
+            "footnotes": [
+              "t003fn002"
+            ],
+            "value": "8.28",
+            "spread": "0.001",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "VAS) for pain",
+                "label": "pain"
+              },
+              {
+                "field": "unit",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p11",
+                "quote": "100 mm visual analog scale (VAS)",
+                "label": "mm"
+              },
+              {
+                "field": "arm",
+                "axis": "stub",
+                "token": "control group",
+                "location": "p16",
+                "quote": "control group, sham laser",
+                "label": "sham laser"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": []
+      },
+      {
+        "id": "pone.0269282.t004",
+        "cells": [],
+        "excluded": [],
+        "status": "merged statistic"
+      },
+      {
+        "id": "pone.0269282.t005",
+        "cells": [],
+        "excluded": [],
+        "status": "merged statistic"
+      },
+      {
+        "id": "pone.0269282.t006",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "pone.0269282.t007",
+        "cells": [],
+        "excluded": [],
+        "status": "merged statistic"
+      }
+    ]
+  },
+  {
+    "sha256": "a998911e8ecd4ea91d4d97d12be4ce19b3af8827b706b8625afc0b33bc42849a",
+    "identifiers": {
+      "pmcid": "PMC5513533",
+      "pmcid-ver": "PMC5513533.1",
+      "pmcaid": "5513533",
+      "pmcaiid": "5513533",
+      "pmid": "28715459",
+      "doi": "10.1371/journal.pone.0181360",
+      "publisher-id": "PONE-D-17-06486"
+    },
+    "tables": [
+      {
+        "id": "pone.0181360.t001",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "pone.0181360.t002",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "pone.0181360.t003",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "pone.0181360.t004",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "pone.0181360.t005",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "e6d38d4978427f1df896fb00943dced8ce2a4ed5507cd82a98872e270f543a3f",
+    "identifiers": {
+      "pmcid": "PMC7850897",
+      "pmcid-ver": "PMC7850897.1",
+      "pmcaid": "7850897",
+      "pmcaiid": "7850897",
+      "pmid": "33536781",
+      "doi": "10.2147/JPR.S276941",
+      "publisher-id": "276941"
+    },
+    "tables": [
+      {
+        "id": "t0001",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t0002",
+        "cells": [
+          {
+            "row": 18,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "EQ-5D VAS / Baseline",
+            "header": "TEA Group",
+            "footnotes": [],
+            "value": "59.22",
+            "spread": "2.44",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 18,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "EQ-5D VAS / Baseline",
+            "header": "PT Group",
+            "footnotes": [],
+            "value": "62.19",
+            "spread": "2.04",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 19,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "EQ-5D VAS",
+            "header": "TEA Group",
+            "footnotes": [],
+            "value": "70.55",
+            "spread": "1.97",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 19,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "EQ-5D VAS",
+            "header": "PT Group",
+            "footnotes": [],
+            "value": "61.55",
+            "spread": "2.21",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 20,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "EQ-5D VAS",
+            "header": "TEA Group",
+            "footnotes": [],
+            "value": "67.32",
+            "spread": "2.50",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 20,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "EQ-5D VAS",
+            "header": "PT Group",
+            "footnotes": [],
+            "value": "60.97",
+            "spread": "2.53",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 21,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "EQ-5D VAS",
+            "header": "TEA Group",
+            "footnotes": [],
+            "value": "68.53",
+            "spread": "2.46",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          },
+          {
+            "row": 21,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "EQ-5D VAS",
+            "header": "PT Group",
+            "footnotes": [],
+            "value": "63.38",
+            "spread": "2.37",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": []
+      },
+      {
+        "id": "t0003",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "288ee337c6ccc9af52694625c9a7349214eb1a373471e52e08c500b2ba4c4aeb",
+    "identifiers": {
+      "pmcid": "PMC4588355",
+      "pmcid-ver": "PMC4588355.1",
+      "pmcaid": "4588355",
+      "pmcaiid": "4588355",
+      "pmid": "26451155",
+      "doi": "10.1155/2015/523851"
+    },
+    "tables": [
+      {
+        "id": "tab1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "tab2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ]
+  }
+]

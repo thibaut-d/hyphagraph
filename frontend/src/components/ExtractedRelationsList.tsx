@@ -5,6 +5,8 @@
  */
 import { ComputedRiskDifferenceNote } from "./extraction/ComputedRiskDifferenceNote";
 import React from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import {
   Box,
   Card,
@@ -27,9 +29,6 @@ import type {
   RelationType,
   ConfidenceLevel,
   ExtractedRelationEvidenceContext,
-  StatementKind,
-  FindingPolarity,
-  StudyDesign,
   ExtractedEntity,
 } from "../types/extraction";
 import {
@@ -49,26 +48,6 @@ const confidenceColors: Record<ConfidenceLevel, "success" | "warning" | "error">
   high: "success",
   medium: "warning",
   low: "error",
-};
-
-const relationTypeLabels: Record<RelationType, string> = {
-  treats: "Treats",
-  causes: "Causes",
-  prevents: "Prevents",
-  increases_risk: "Increases Risk",
-  decreases_risk: "Decreases Risk",
-  associated_with: "Associated With",
-  prevalence_in: "Prevalence In",
-  mechanism: "Mechanism",
-  contraindicated: "Contraindicated",
-  interacts_with: "Interacts With",
-  metabolized_by: "Metabolized By",
-  biomarker_for: "Biomarker For",
-  affects_population: "Affects Population",
-  measures: "Measures",
-  diagnoses: "Diagnoses",
-  predicts: "Predicts",
-  other: "Other",
 };
 
 const relationTypeIcons: Record<RelationType, React.ReactElement> = {
@@ -91,44 +70,11 @@ const relationTypeIcons: Record<RelationType, React.ReactElement> = {
   other: <ScienceIcon fontSize="small" />,
 };
 
-const statementKindLabels: Record<StatementKind, string> = {
-  finding: "Finding",
-  background: "Background",
-  hypothesis: "Hypothesis",
-  methodology: "Methodology",
-};
-
-const findingPolarityLabels: Record<FindingPolarity, string> = {
-  supports: "Supports",
-  contradicts: "Contradicts",
-  mixed: "Mixed",
-  neutral: "Neutral",
-  uncertain: "Uncertain",
-};
-
-const studyDesignLabels: Record<StudyDesign, string> = {
-  meta_analysis: "Meta-analysis",
-  systematic_review: "Systematic review",
-  randomized_controlled_trial: "Randomized trial",
-  nonrandomized_trial: "Non-randomized trial",
-  cohort_study: "Cohort study",
-  case_control_study: "Case-control study",
-  cross_sectional_study: "Cross-sectional study",
-  case_series: "Case series",
-  case_report: "Case report",
-  guideline: "Guideline",
-  review: "Review",
-  animal_study: "Animal study",
-  in_vitro: "In vitro",
-  background: "Background",
-  unknown: "Unknown design",
-};
-
 function humanizeScopeKey(key: string) {
   return key.replace(/[_-]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-function renderEvidenceContextChips(evidenceContext?: ExtractedRelationEvidenceContext | null) {
+function renderEvidenceContextChips(t: TFunction, evidenceContext?: ExtractedRelationEvidenceContext | null) {
   if (!evidenceContext) {
     return null;
   }
@@ -136,7 +82,7 @@ function renderEvidenceContextChips(evidenceContext?: ExtractedRelationEvidenceC
   const chips: React.ReactElement[] = [
     <Chip
       key="statement-kind"
-      label={statementKindLabels[evidenceContext.statement_kind]}
+      label={t("extraction_preview.relation.statementKind." + evidenceContext.statement_kind)}
       size="small"
       variant="outlined"
       color={evidenceContext.statement_kind === "finding" ? "primary" : "default"}
@@ -147,7 +93,7 @@ function renderEvidenceContextChips(evidenceContext?: ExtractedRelationEvidenceC
     chips.push(
       <Chip
         key="finding-polarity"
-        label={findingPolarityLabels[evidenceContext.finding_polarity]}
+        label={t("extraction_preview.relation.findingPolarity." + evidenceContext.finding_polarity)}
         size="small"
         variant="outlined"
         color={
@@ -165,7 +111,9 @@ function renderEvidenceContextChips(evidenceContext?: ExtractedRelationEvidenceC
     chips.push(
       <Chip
         key="evidence-strength"
-        label={`Evidence: ${evidenceContext.evidence_strength}`}
+        label={t("extraction_preview.relation.evidence", {
+          value: t("extraction_preview.relation.strength." + evidenceContext.evidence_strength),
+        })}
         size="small"
         variant="outlined"
       />,
@@ -176,7 +124,7 @@ function renderEvidenceContextChips(evidenceContext?: ExtractedRelationEvidenceC
     chips.push(
       <Chip
         key="study-design"
-        label={studyDesignLabels[evidenceContext.study_design]}
+        label={t("extraction_preview.relation.studyDesign." + evidenceContext.study_design)}
         size="small"
         variant="outlined"
       />,
@@ -197,7 +145,7 @@ function renderEvidenceContextChips(evidenceContext?: ExtractedRelationEvidenceC
   return chips;
 }
 
-function renderScopeChips(scope?: ExtractedRelation["scope"]) {
+function renderScopeChips(t: TFunction, scope?: ExtractedRelation["scope"]) {
   if (!scope) {
     return null;
   }
@@ -205,7 +153,7 @@ function renderScopeChips(scope?: ExtractedRelation["scope"]) {
   return Object.entries(scope).map(([key, value]) => (
     <Chip
       key={`scope-${key}`}
-      label={`${humanizeScopeKey(key)}: ${String(value)}`}
+      label={`${t("extraction_preview.relation.scope." + key, humanizeScopeKey(key))} · ${String(value)}`}
       size="small"
       variant="outlined"
     />
@@ -223,6 +171,7 @@ function RelationToken({
     <Box
       sx={{
         display: "inline-flex",
+        flexWrap: "wrap",
         alignItems: "center",
         maxWidth: "100%",
         minWidth: 0,
@@ -240,7 +189,7 @@ function RelationToken({
         <Typography
           variant="caption"
           color="text.secondary"
-          sx={{ flexShrink: 0, textTransform: "uppercase", letterSpacing: 0.3 }}
+          sx={{ overflowWrap: "anywhere", textTransform: "uppercase", letterSpacing: 0.3 }}
         >
           {role}
         </Typography>
@@ -262,6 +211,7 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
   selectedRelations,
   onToggle,
 }) => {
+  const { t } = useTranslation();
   const entityLabels = new Map(
     entities.map((entity) => [entity.slug, getExtractedEntityDisplayLabel(entity)] as const),
   );
@@ -269,7 +219,7 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
   if (relations.length === 0) {
     return (
       <Alert severity="info">
-        No relations were extracted from the document.
+        {t("extraction_preview.relation.empty")}
       </Alert>
     );
   }
@@ -280,12 +230,12 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
         const relationKey = getRelationKey(relation);
         const isSelected = selectedRelations.has(relationKey);
         const roles = getRelationDisplayRoles(relation).map(({ role, value }) => ({
-          role,
+          role: t("extraction_preview.relation.role." + role, role),
           value: entityLabels.get(value) || value,
         }));
         const evidenceContext = relation.evidence_context ?? relation.study_context;
-        const evidenceChips = renderEvidenceContextChips(evidenceContext);
-        const scopeChips = renderScopeChips(relation.scope);
+        const evidenceChips = renderEvidenceContextChips(t, evidenceContext);
+        const scopeChips = renderScopeChips(t, relation.scope);
 
         return (
           <Card
@@ -309,12 +259,19 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                   }}
                 >
                   <Checkbox
+                    slotProps={{ input: { "aria-label": t("extraction_preview.relation.select", { number: index + 1 }) } }}
                     checked={isSelected}
                     onChange={() => onToggle(relationKey)}
                     sx={{ mt: -1 }}
                   />
 
-                  <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Box sx={{
+                    flex: { xs: "1 0 100%", sm: "1 1 0" },
+                    order: { xs: 1, sm: 0 },
+                    minWidth: 0,
+                    "& .MuiChip-root": { height: "auto" },
+                    "& .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere", py: 0.5 },
+                  }}>
                     {/* Relation type and hyperedge role set */}
                     <Box
                       sx={{
@@ -339,7 +296,7 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                       >
                         {relationTypeIcons[relation.relation_type]}
                         <Typography variant="body2" fontWeight="medium" sx={{ overflowWrap: "anywhere" }}>
-                          {relationTypeLabels[relation.relation_type]}
+                          {t("extraction_preview.relation.relationType." + relation.relation_type)}
                         </Typography>
                       </Box>
                     </Box>
@@ -368,14 +325,14 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                         color="text.secondary"
                         sx={{ mt: 1, fontStyle: "italic" }}
                       >
-                        Note: {relation.notes}
+                        {t("extraction_preview.relation.note")} · {relation.notes}
                       </Typography>
                     )}
 
-                    {evidenceContext?.assertion_text && (
+                    {evidenceContext?.assertion_text && evidenceContext.assertion_text !== relation.text_span.trim() && (
                       <Box sx={{ mt: 1 }}>
                         <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
-                          Core statement
+                          {t("extraction_preview.relation.core")}
                         </Typography>
                         <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>
                           {evidenceContext.assertion_text}
@@ -386,7 +343,7 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                     {evidenceContext?.methodology_text && (
                       <Box sx={{ mt: 1 }}>
                         <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
-                          Evidence / methodology
+                          {t("extraction_preview.relation.methods")}
                         </Typography>
                         <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>
                           {evidenceContext.methodology_text}
@@ -397,7 +354,7 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                     {evidenceContext?.statistical_support && (
                       <Box sx={{ mt: 1 }}>
                         <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
-                          Statistical support
+                          {t("extraction_preview.relation.statistics")}
                         </Typography>
                         <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>
                           {evidenceContext.statistical_support}
@@ -410,10 +367,10 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
 
                   {/* Confidence */}
                   <Chip
-                    label={relation.confidence}
+                    label={t("extraction_preview.relation.confidence." + relation.confidence)}
                     size="small"
                     color={confidenceColors[relation.confidence]}
-                    sx={{ ml: { xs: 0, sm: 0 } }}
+                    sx={{ ml: { xs: "auto", sm: 0 } }}
                   />
                 </Box>
 

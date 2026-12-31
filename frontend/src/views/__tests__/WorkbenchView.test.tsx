@@ -6,6 +6,7 @@ import { mockWorkbench } from '../../workbench/fixtures';
 import { ManualWorkspace } from '../../workbench/ManualWorkspace';
 import { recordLink, startDraft } from '../../workbench/manual';
 import { AppThemeProvider } from '../../theme';
+import { journeyButton, journeyOptions } from './workbenchJourney';
 
 vi.unmock('react-i18next');
 afterEach(() => cleanup());
@@ -18,10 +19,10 @@ async function start() {
   await screen.findByText('When might a doctor seek specialist advice?');
 }
 function click(name: string) {
-  fireEvent.click(screen.getByRole('button', { name }));
+  fireEvent.click(journeyButton(name));
 }
 
-describe('Workbench user paths', () => {
+describe('Workbench user paths', journeyOptions, () => {
   it('keeps search and both readings free of editing tasks and reuses the question in the workspace', async () => {
     await start();
     click('Change question');

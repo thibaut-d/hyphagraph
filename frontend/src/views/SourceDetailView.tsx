@@ -1,15 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Link as RouterLink, useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
+import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
 import { useTranslation } from "react-i18next";
 import { useNotification } from "../notifications/NotificationContext";
+import { useAuthContext } from "../auth/AuthContext";
 
 import {
   Alert,
   Box,
+  Button,
   CircularProgress,
   Stack,
 } from "@mui/material";
 
+import { assertionText, readingTrail, selectedRelation } from "../components/research/readingTrail";
+import { guidanceReturn } from "../components/research/guidanceNavigation";
+import en from "../components/research/indexedGuidance.en.json";
+import fr from "../components/research/indexedGuidance.fr.json";
 import { getSource, deleteSource } from "../api/sources";
 import { deleteRelation } from "../api/relations";
 import { uploadAndExtract, startExtractFromUrlJob } from "../api/extraction";
@@ -31,9 +38,11 @@ import { useSourceRelations } from "../hooks/useSourceRelations";
 export function SourceDetailView() {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
-  const { t } = useTranslation();
+  const { state } = useLocation();
+  const { t, i18n } = useTranslation();
   const { showError } = useNotification();
   const navigate = useNavigate();
+  const { user } = useAuthContext();
   const handlePageError = usePageErrorHandler();
 
   const {
@@ -59,7 +68,7 @@ export function SourceDetailView() {
   // URL extraction state
   const [urlDialogOpen, setUrlDialogOpen] = useState(false);
   const [urlExtracting, setUrlExtracting] = useState(false);
-  const extractionJobStorageKey = id ? `hyphagraph.sourceUrlExtractionJobId.${id}` : null;
+  const extractionJobStorageKey = user && id ? `hyphagraph.sourceUrlExtractionJobId.${id}` : null;
 
   const loadSource = useCallback(async (): Promise<SourceRead> => {
     if (!id) {
@@ -67,6 +76,7 @@ export function SourceDetailView() {
     }
 
     const sourceData = await getSource(id);
+    if (sourceData.id !== id) throw new Error("Source ID mismatch");
     await reloadRelations();
     return sourceData;
   }, [id, reloadRelations]);
@@ -85,7 +95,8 @@ export function SourceDetailView() {
   const highlightedRelationId = searchParams.get("relation");
 
   useEffect(() => {
-    if (!highlightedRelationId || relations.length === 0) {
+    if (loading || !source || !highlightedRelationId || relations.length === 0) {
+      lastScrolledRelationIdRef.current = null;
       return;
     }
 
@@ -93,7 +104,9 @@ export function SourceDetailView() {
       return;
     }
 
-    const relationExists = relations.some((relation) => relation.id === highlightedRelationId);
+    const relationExists = relations.some(
+      (relation) => relation.id === highlightedRelationId && relation.source_id === source.id,
+    );
     if (!relationExists) {
       return;
     }
@@ -103,9 +116,9 @@ export function SourceDetailView() {
       return;
     }
 
-    row.scrollIntoView({ behavior: "smooth", block: "center" });
+    row.scrollIntoView({ behavior: "instant", block: "center" });
     lastScrolledRelationIdRef.current = highlightedRelationId;
-  }, [highlightedRelationId, relations]);
+  }, [highlightedRelationId, relations, loading, source]);
 
   useEffect(() => {
     if (!extractionPreview) {
@@ -324,33 +337,40 @@ export function SourceDetailView() {
   const hasUrl = !!source.url;
   const hasRelations = relations.length > 0;
   const isHighQuality = source.trust_level != null && source.trust_level >= 0.75;
-  const statementCount = relations.filter((relation) => {
-    if (!relation.notes) {
-      return false;
-    }
-
-    if (typeof relation.notes === "string") {
-      return relation.notes.trim().length > 0;
-    }
-
-    return Object.values(relation.notes).some((value) => value.trim().length > 0);
-  }).length;
+  const trail = readingTrail(state, source.id);
+  const ownRelations = relations.filter((relation) => relation.source_id === source.id);
+  const back = guidanceReturn(state, source, ownRelations, highlightedRelationId);
+  const selected = selectedRelation(ownRelations, source.id, trail?.focusId);
+  const statementCount = ownRelations.filter(assertionText).length;
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={2} sx={{ maxWidth: 1050, mx: "auto", overflowWrap: "anywhere" }}>
       <SourceMetadataSection
         source={source}
-        relationsCount={relations.length}
+        trail={trail}
+        selected={selected}
+        relationsCount={ownRelations.length}
         statementsCount={statementCount}
-        onDelete={() => setDeleteDialogOpen(true)}
+        onDelete={user ? () => setDeleteDialogOpen(true) : undefined}
       />
 
+      {user && source.status === "confirmed" && (
+        <Button
+          variant="outlined"
+          sx={{ alignSelf: "start" }}
+          onClick={() => navigate("/?prepare=&publication=" + encodeURIComponent(source.id))}
+        >
+          {t("publicationDraft.start")}
+        </Button>
+      )}
       <SourceEvidenceSection
         source={source}
-        relations={relations}
+        relations={ownRelations}
+        trail={trail}
+        selectedId={selected?.id}
       />
 
-      {extractionPreview && (
+      {user && extractionPreview && (
         <Box ref={extractionPreviewRef}>
           <ExtractionPreview
             preview={extractionPreview}
@@ -361,46 +381,69 @@ export function SourceDetailView() {
       )}
 
       <SourceRelationsSection
-        relations={relations}
+        relations={ownRelations}
+        trail={trail}
         relationsError={relationsError}
         highlightedRelationId={highlightedRelationId}
-        onDeleteRelation={openDeleteRelationDialog}
+        onDeleteRelation={user ? openDeleteRelationDialog : undefined}
       />
 
-      <SourceExtractionSection
-        hasUrl={hasUrl}
-        hasRelations={hasRelations}
-        relationsCount={relations.length}
-        relationsError={relationsError}
-        isHighQuality={isHighQuality}
-        autoExtracting={autoExtracting}
-        uploading={uploading}
-        urlExtracting={urlExtracting}
-        uploadedFileName={uploadedFileName}
-        saveResult={saveResult}
-        onClearSaveResult={() => setSaveResult(null)}
-        onAutoExtract={() => void handleAutoExtract()}
-        onFileUpload={handleFileUpload}
-        onOpenUrlDialog={() => setUrlDialogOpen(true)}
-        onClearUploadedFile={() => setUploadedFileName(null)}
-      />
+      {user && (
+        <>
+          <SourceExtractionSection
+            hasUrl={hasUrl}
+            hasRelations={hasRelations}
+            relationsCount={relations.length}
+            relationsError={relationsError}
+            isHighQuality={isHighQuality}
+            autoExtracting={autoExtracting}
+            uploading={uploading}
+            urlExtracting={urlExtracting}
+            uploadedFileName={uploadedFileName}
+            saveResult={saveResult}
+            onClearSaveResult={() => setSaveResult(null)}
+            onAutoExtract={() => void handleAutoExtract()}
+            onFileUpload={handleFileUpload}
+            onOpenUrlDialog={() => setUrlDialogOpen(true)}
+            onClearUploadedFile={() => setUploadedFileName(null)}
+          />
 
-      <SourceDetailDialogs
-        source={source}
-        deleteDialogOpen={deleteDialogOpen}
-        deleting={deleting}
-        onCloseDeleteDialog={() => setDeleteDialogOpen(false)}
-        onConfirmDelete={() => void handleDelete()}
-        deleteRelationDialogOpen={deleteRelationDialogOpen}
-        deletingRelation={deletingRelation}
-        relationToDelete={relationToDelete}
-        onCloseDeleteRelationDialog={() => setDeleteRelationDialogOpen(false)}
-        onConfirmDeleteRelation={() => void handleDeleteRelation()}
-        urlDialogOpen={urlDialogOpen}
-        urlExtracting={urlExtracting}
-        onCloseUrlDialog={() => setUrlDialogOpen(false)}
-        onSubmitUrlExtraction={handleUrlExtraction}
-      />
+          <SourceDetailDialogs
+            source={source}
+            deleteDialogOpen={deleteDialogOpen}
+            deleting={deleting}
+            onCloseDeleteDialog={() => setDeleteDialogOpen(false)}
+            onConfirmDelete={() => void handleDelete()}
+            deleteRelationDialogOpen={deleteRelationDialogOpen}
+            deletingRelation={deletingRelation}
+            relationToDelete={relationToDelete}
+            onCloseDeleteRelationDialog={() => setDeleteRelationDialogOpen(false)}
+            onConfirmDeleteRelation={() => void handleDeleteRelation()}
+            urlDialogOpen={urlDialogOpen}
+            urlExtracting={urlExtracting}
+            onCloseUrlDialog={() => setUrlDialogOpen(false)}
+            onSubmitUrlExtraction={handleUrlExtraction}
+          />
+        </>
+      )}
+      {back && (
+        <Button
+          component={RouterLink}
+          {...back}
+          replace
+          startIcon={<ArrowBackRounded />}
+          variant="contained"
+          sx={{
+            position: "sticky",
+            bottom: "max(12px, env(safe-area-inset-bottom))",
+            zIndex: 1,
+            alignSelf: "start",
+            minHeight: 44,
+          }}
+        >
+          {i18n.language.startsWith("fr") ? fr.back : en.back}
+        </Button>
+      )}
     </Stack>
   );
 }

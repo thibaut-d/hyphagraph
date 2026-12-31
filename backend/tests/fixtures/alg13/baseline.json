@@ -1,0 +1,2059 @@
+[
+  {
+    "sha256": "e94255ce68b5822621ff2fdaad8920a6fdd834f006c1fdfdc2e23b8c34eb7536",
+    "identifiers": {
+      "pmcid": "PMC7387022",
+      "pmcid-ver": "PMC7387022.1",
+      "pmcaid": "7387022",
+      "pmcaiid": "7387022",
+      "pmid": "32791693",
+      "doi": "10.1097/MD.0000000000021184",
+      "publisher-id": "MD-D-20-05257"
+    },
+    "tables": [
+      {
+        "id": "T1",
+        "cells": [],
+        "excluded": [],
+        "status": "no unique text table"
+      },
+      {
+        "id": "T2",
+        "cells": [],
+        "excluded": [],
+        "status": "no unique text table"
+      },
+      {
+        "id": "T3",
+        "cells": [],
+        "excluded": [],
+        "status": "no unique text table"
+      },
+      {
+        "id": "T4",
+        "cells": [],
+        "excluded": [],
+        "status": "no unique text table"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "6272e729af9c0be17b43f75beca127de502160a711ade017714fec88e716e100",
+    "identifiers": {
+      "pmcid": "PMC7520975",
+      "pmcid-ver": "PMC7520975.1",
+      "pmcaid": "7520975",
+      "pmcaiid": "7520975",
+      "pmid": "33005432",
+      "doi": "10.1186/s40814-020-00687-x",
+      "publisher-id": "687"
+    },
+    "tables": [
+      {
+        "id": "Tab1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "b93be2a13f761990c978bacc178e5f4dbdd95cf46501db3f44a3c4c1a41cad9a",
+    "identifiers": {
+      "pmcid": "PMC9175460",
+      "pmcid-ver": "PMC9175460.1",
+      "pmcaid": "9175460",
+      "pmcaiid": "9175460",
+      "pmid": "35676697",
+      "doi": "10.1186/s13020-022-00626-3",
+      "publisher-id": "626"
+    },
+    "tables": [
+      {
+        "id": "Tab1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab3",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "0b07552803bd18343839e1a55db0846fc3dbea8d1e392a1a0f3361a8c24be8f8",
+    "identifiers": {
+      "pmcid": "PMC10758196",
+      "pmcid-ver": "PMC10758196.1",
+      "pmcaid": "10758196",
+      "pmcaiid": "10758196",
+      "pmid": "38164227",
+      "doi": "10.2147/JPR.S445770",
+      "publisher-id": "445770"
+    },
+    "tables": [
+      {
+        "id": "t0001",
+        "cells": [
+          {
+            "row": 12,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS, mean(SD)",
+            "header": "Treatment Group A(N=35)",
+            "footnotes": [],
+            "value": "5.63",
+            "spread": "1.59",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group A(N=35)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 12,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS, mean(SD)",
+            "header": "Treatment Group B(N=34)",
+            "footnotes": [],
+            "value": "5.50",
+            "spread": "1.52",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group B(N=34)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 12,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS, mean(SD)",
+            "header": "Control Group (N=35)",
+            "footnotes": [],
+            "value": "5.31",
+            "spread": "1.47",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Control Group",
+              "n": 35,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 12,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "VAS, mean(SD)",
+            "header": "All(N=104)",
+            "footnotes": [],
+            "value": "5.48",
+            "spread": "1.52",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "cohort",
+              "label": "All(N=104)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Characteristics of the Patients at Baseline"
+      },
+      {
+        "id": "t0002",
+        "cells": [
+          {
+            "row": 7,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS, mean(SD) / Baseline",
+            "header": "Treatment Group A(N=35)",
+            "footnotes": [],
+            "value": "5.63",
+            "spread": "1.59",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group A(N=35)",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 7,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS, mean(SD) / Baseline",
+            "header": "Treatment Group B(N=34)",
+            "footnotes": [],
+            "value": "5.50",
+            "spread": "1.52",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group B(N=34)",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 7,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS, mean(SD) / Baseline",
+            "header": "Control Group (N=35)",
+            "footnotes": [],
+            "value": "5.31",
+            "spread": "1.47",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Control Group",
+              "n": 35,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS, mean(SD) / Week4",
+            "header": "Treatment Group A(N=35)",
+            "footnotes": [],
+            "value": "2.57",
+            "spread": "1.42",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group A(N=35)",
+              "n": null,
+              "members": [],
+              "visit": "week 4"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS, mean(SD) / Week4",
+            "header": "Treatment Group B(N=34)",
+            "footnotes": [],
+            "value": "1.68",
+            "spread": "1.72",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group B(N=34)",
+              "n": null,
+              "members": [],
+              "visit": "week 4"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS, mean(SD) / Week4",
+            "header": "Control Group (N=35)",
+            "footnotes": [],
+            "value": "3.06",
+            "spread": "1.81",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Control Group",
+              "n": 35,
+              "members": [],
+              "visit": "week 4"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Primary and Secondary Outcomes (ITT)"
+      },
+      {
+        "id": "t0003",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t0004",
+        "cells": [
+          {
+            "row": 7,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS, mean(SD) / Baseline",
+            "header": "Treatment Group A(N=34)",
+            "footnotes": [],
+            "value": "5.62",
+            "spread": "1.61",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group A(N=34)",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 7,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS, mean(SD) / Baseline",
+            "header": "Treatment Group B(N=31)",
+            "footnotes": [],
+            "value": "5.45",
+            "spread": "1.52",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group B(N=31)",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 7,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS, mean(SD) / Baseline",
+            "header": "Control Group (N=28)",
+            "footnotes": [],
+            "value": "5.39",
+            "spread": "1.45",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Control Group",
+              "n": 28,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS, mean(SD) / Week4",
+            "header": "Treatment Group A(N=34)",
+            "footnotes": [],
+            "value": "2.50",
+            "spread": "1.38",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group A(N=34)",
+              "n": null,
+              "members": [],
+              "visit": "week 4"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS, mean(SD) / Week4",
+            "header": "Treatment Group B(N=31)",
+            "footnotes": [],
+            "value": "1.32",
+            "spread": "1.28",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Treatment Group B(N=31)",
+              "n": null,
+              "members": [],
+              "visit": "week 4"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS, mean(SD) / Week4",
+            "header": "Control Group (N=28)",
+            "footnotes": [],
+            "value": "2.61",
+            "spread": "1.55",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Control Group",
+              "n": 28,
+              "members": [],
+              "visit": "week 4"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Primary and Secondary Outcomes (PP)"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "dc313d2f351e2cf7773474cd9659dc6cac01c0f74f85924b1b4db1efda3d73a1",
+    "identifiers": {
+      "pmcid": "PMC11379033",
+      "pmcid-ver": "PMC11379033.1",
+      "pmcaid": "11379033",
+      "pmcaiid": "11379033",
+      "pmid": "39247172",
+      "doi": "10.2147/JPR.S465058",
+      "publisher-id": "465058"
+    },
+    "tables": [
+      {
+        "id": "t0001",
+        "cells": [
+          {
+            "row": 27,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS, mean (SD)",
+            "header": "AP (n=35)",
+            "footnotes": [],
+            "value": "6.2",
+            "spread": "1.5",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "AP",
+              "n": 35,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 27,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS, mean (SD)",
+            "header": "ER (n=36)",
+            "footnotes": [],
+            "value": "6.2",
+            "spread": "1.3",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "ER",
+              "n": 36,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 27,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS, mean (SD)",
+            "header": "AE (n=39)",
+            "footnotes": [],
+            "value": "6.2",
+            "spread": "1.5",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "AE",
+              "n": 39,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Baseline Characteristics*"
+      },
+      {
+        "id": "t0002",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "d5ef33ccade8d093c75f847d429f4552b19ee19924796adb08cd8d094bcfedb0",
+    "identifiers": {
+      "pmcid": "PMC11725237",
+      "pmcid-ver": "PMC11725237.1",
+      "pmcaid": "11725237",
+      "pmcaiid": "11725237",
+      "pmid": "39802413",
+      "doi": "10.2147/JPR.S453133",
+      "publisher-id": "453133"
+    },
+    "tables": [
+      {
+        "id": "t0001",
+        "cells": [
+          {
+            "row": 29,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS",
+            "header": "Treatment group (n=6) / N(%)",
+            "footnotes": [],
+            "value": "54.17",
+            "spread": "18.78",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "Treatment group",
+              "n": 6,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 29,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS",
+            "header": "Control group (n=6) / N(%)",
+            "footnotes": [],
+            "value": "53.00",
+            "spread": "15.09",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "Control group",
+              "n": 6,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Demographic and Clinical Characteristics at Baseline"
+      },
+      {
+        "id": "t0002",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t0003",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t0004",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t0005",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "f8f93160e7e51ebc3d555e90886ac25c8d32bee68fb13fa72e19d4d7f8c2e30e",
+    "identifiers": {
+      "pmcid": "PMC11914559",
+      "pmcid-ver": "PMC11914559.1",
+      "pmcaid": "11914559",
+      "pmcaiid": "11914559",
+      "pmid": "39961986",
+      "doi": "10.1007/s40122-025-00713-x",
+      "publisher-id": "713"
+    },
+    "tables": [
+      {
+        "id": "Taba",
+        "cells": [],
+        "excluded": [],
+        "status": "no explicit header"
+      },
+      {
+        "id": "Tab1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab3",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "4c4a826dbc9ee7a53509b88579dc5b8bed1321366d79e4269c103082741a516e",
+    "identifiers": {
+      "pmcid": "PMC5015670",
+      "pmcid-ver": "PMC5015670.1",
+      "pmcaid": "5015670",
+      "pmcaiid": "5015670",
+      "pmid": "27556389",
+      "doi": "10.1590/bjpt-rbf.2014.0158"
+    },
+    "tables": [
+      {
+        "id": "t01",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t02",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "28588eedbfdfc92264ece6084b79478bddcd745b291dcf84e637fd3e3cc511a5",
+    "identifiers": {
+      "pmcid": "PMC6291972",
+      "pmcid-ver": "PMC6291972.1",
+      "pmcaid": "6291972",
+      "pmcaiid": "6291972",
+      "pmid": "30541604",
+      "doi": "10.1186/s13063-018-3049-x",
+      "publisher-id": "3049"
+    },
+    "tables": [
+      {
+        "id": "Tab1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab3",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab4",
+        "cells": [
+          {
+            "row": 7,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS",
+            "header": "Group / TEA group (n = 20)",
+            "footnotes": [],
+            "value": "6.04",
+            "spread": "0.29",
+            "status": "held",
+            "flags": [
+              "SD not explicit",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Group",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 7,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS",
+            "header": "Group / Acupuncture group (n = 20)",
+            "footnotes": [],
+            "value": "5.91",
+            "spread": "0.34",
+            "status": "held",
+            "flags": [
+              "SD not explicit",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Group",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Baseline characteristics and outcome measurements for participants with chronic low back pain who received TEA or acupuncture"
+      },
+      {
+        "id": "Tab5",
+        "cells": [
+          {
+            "row": 3,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS / TEA group",
+            "header": "Time, mean(se) / Screeninga)",
+            "footnotes": [],
+            "value": "6.04",
+            "spread": "0.29",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS / TEA group",
+            "header": "Time, mean(se) / 2 weekb)",
+            "footnotes": [],
+            "value": "4.54",
+            "spread": "0.35",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "VAS / TEA group",
+            "header": "Time, mean(se) / 4 weekc)",
+            "footnotes": [],
+            "value": "3.97",
+            "spread": "0.41",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "VAS / TEA group",
+            "header": "Time, mean(se) / 6 weekd)",
+            "footnotes": [],
+            "value": "3.40",
+            "spread": "0.44",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 7,
+            "sd_column": 7,
+            "stub": "VAS / TEA group",
+            "header": "Time, mean(se) / 8 weeke)",
+            "footnotes": [],
+            "value": "2.93",
+            "spread": "0.47",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 8,
+            "sd_column": 8,
+            "stub": "VAS / TEA group",
+            "header": "Time, mean(se) / 10 weekf)",
+            "footnotes": [],
+            "value": "2.34",
+            "spread": "0.42",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS / Acupuncture group",
+            "header": "Time, mean(se) / Screeninga)",
+            "footnotes": [],
+            "value": "5.91",
+            "spread": "0.34",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS / Acupuncture group",
+            "header": "Time, mean(se) / 2 weekb)",
+            "footnotes": [],
+            "value": "4.81",
+            "spread": "0.37",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "VAS / Acupuncture group",
+            "header": "Time, mean(se) / 4 weekc)",
+            "footnotes": [],
+            "value": "3.99",
+            "spread": "0.37",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "VAS / Acupuncture group",
+            "header": "Time, mean(se) / 6 weekd)",
+            "footnotes": [],
+            "value": "3.89",
+            "spread": "0.40",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 7,
+            "sd_column": 7,
+            "stub": "VAS / Acupuncture group",
+            "header": "Time, mean(se) / 8 weeke)",
+            "footnotes": [],
+            "value": "3.38",
+            "spread": "0.38",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 8,
+            "sd_column": 8,
+            "stub": "VAS / Acupuncture group",
+            "header": "Time, mean(se) / 10 weekf)",
+            "footnotes": [],
+            "value": "2.79",
+            "spread": "0.35",
+            "status": "held",
+            "flags": [
+              "ambiguous dispersion",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Time, mean(se)",
+              "n": null,
+              "members": [],
+              "visit": null
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Changes in VAS, SF-MPQ, and ODI scores in participants with chronic low back pain who received TEA or acupuncture"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "04f58cd982bf25ed4d5e22d274a18705768553583744f54301357b527061b69d",
+    "identifiers": {
+      "pmcid": "PMC7412620",
+      "pmcid-ver": "PMC7412620.1",
+      "pmcaid": "7412620",
+      "pmcaiid": "7412620",
+      "pmid": "32764081",
+      "doi": "10.1136/bmjopen-2019-034157",
+      "publisher-id": "bmjopen-2019-034157"
+    },
+    "tables": [
+      {
+        "id": "T1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "88b49d5f62fe512c93ac8d26cab19653fa3e4fc28449763d42b4c5d6281253c2",
+    "identifiers": {
+      "pmcid": "PMC7717797",
+      "pmcid-ver": "PMC7717797.1",
+      "pmcaid": "7717797",
+      "pmcaiid": "7717797",
+      "pmid": "33285673",
+      "doi": "10.1097/MD.0000000000022526",
+      "publisher-id": "MD-D-20-05857"
+    },
+    "tables": [
+      {
+        "id": "T1",
+        "cells": [
+          {
+            "row": 9,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS",
+            "header": "Group / TEA + AT (n = 19)",
+            "footnotes": [],
+            "value": "63.4",
+            "spread": "11.9",
+            "status": "held",
+            "flags": [
+              "SD not explicit",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Group",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 9,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS",
+            "header": "Group / AT (n = 19)",
+            "footnotes": [],
+            "value": "59.5",
+            "spread": "11.3",
+            "status": "held",
+            "flags": [
+              "SD not explicit",
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Group",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [
+          {
+            "row": 12,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "EQ-VAS",
+            "header": "Group / TEA + AT (n = 19)",
+            "footnotes": [],
+            "value": "60.2",
+            "spread": "16.5",
+            "status": "excluded",
+            "flags": [
+              "non-pain health scale"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "other",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "excluded",
+            "comparison_allowed": false
+          },
+          {
+            "row": 12,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "EQ-VAS",
+            "header": "Group / AT (n = 19)",
+            "footnotes": [],
+            "value": "55.6",
+            "spread": "14.9",
+            "status": "excluded",
+            "flags": [
+              "non-pain health scale"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "other",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "excluded",
+            "comparison_allowed": false
+          }
+        ],
+        "caption": "Baseline characteristics and outcome measures of participants."
+      },
+      {
+        "id": "T2",
+        "cells": [],
+        "excluded": [
+          [
+            2,
+            3,
+            "contrast or change"
+          ],
+          [
+            3,
+            3,
+            "contrast or change"
+          ],
+          [
+            20,
+            3,
+            "contrast or change"
+          ],
+          [
+            21,
+            3,
+            "contrast or change"
+          ]
+        ],
+        "status": "scanned"
+      },
+      {
+        "id": "T3",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "T4",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "T5",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "7eb1afdda9ad4181fb3443d5d63e479676135008e7454638808bf6ec54dd393c",
+    "identifiers": {
+      "pmcid": "PMC8217681",
+      "pmcid-ver": "PMC8217681.1",
+      "pmcaid": "8217681",
+      "pmcaiid": "8217681",
+      "pmid": "34189032",
+      "doi": "10.1016/j.imr.2021.100748",
+      "pii": "S2213-4220(21)00035-4",
+      "publisher-id": "100748"
+    },
+    "tables": [
+      {
+        "id": "tbl0001",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "tbl0002",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  }
+]

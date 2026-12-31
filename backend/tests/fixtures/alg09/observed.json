@@ -1,0 +1,278 @@
+[
+  {
+    "sha256": "1d0fa32fadd02778ac971a3b08e58ccc9cfabbe8304390406d2203f5eb6c78b0",
+    "identifiers": {
+      "pmcid": "PMC8432086",
+      "pmcid-ver": "PMC8432086.1",
+      "pmcaid": "8432086",
+      "pmcaiid": "8432086",
+      "pmid": "34501213",
+      "doi": "10.3390/jcm10173765",
+      "publisher-id": "jcm-10-03765"
+    },
+    "tables": []
+  },
+  {
+    "sha256": "43436349c14c95b23c1fa6047a81be408febb90c0e7b2cf611a5b02d1f2bfef7",
+    "identifiers": {
+      "pmcid": "PMC7146219",
+      "pmcid-ver": "PMC7146219.1",
+      "pmcaid": "7146219",
+      "pmcaiid": "7146219",
+      "pmid": "32204554",
+      "doi": "10.3390/nu12030821",
+      "publisher-id": "nutrients-12-00821"
+    },
+    "tables": []
+  },
+  {
+    "sha256": "9a45801e7e9782def13193626e191a21e6de97679758163182ba8356b98f32c4",
+    "identifiers": {
+      "pmcid": "PMC3518980",
+      "pmcaid": "3518980",
+      "pmcaiid": "3518980",
+      "pmid": "23285415"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "tbl548",
+        "cells": [],
+        "status": "invalid span"
+      },
+      {
+        "label": "Table 2",
+        "id": "tbl527",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3",
+        "id": "tbl528",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 4",
+        "id": "tbl529",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "e4db7b5a6ecaef7493313313ae2d6a89f2d97e6f9ee92cf0385a17bb299ca998",
+    "identifiers": {
+      "pmcid": "PMC2852376",
+      "pmcid-ver": "PMC2852376.1",
+      "pmcaid": "2852376",
+      "pmcaiid": "2852376",
+      "pmid": "20331844",
+      "doi": "10.1186/1749-8546-5-11",
+      "publisher-id": "1749-8546-5-11"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "T1",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 2",
+        "id": "T2",
+        "cells": [
+          {
+            "row": 5,
+            "column": 2,
+            "stub": "VAS (mm)",
+            "header": "Group A",
+            "value": "74.2",
+            "spread": "8.4",
+            "status": "candidate"
+          },
+          {
+            "row": 5,
+            "column": 3,
+            "stub": "VAS (mm)",
+            "header": "Group B",
+            "value": "77.9",
+            "spread": "10.1",
+            "status": "candidate"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3",
+        "id": "T3",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 4",
+        "id": "T4",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "3b75060e0ea15dd261b28eef4859ab7f99a5a53f7ddee47a8039b4141d7e41df",
+    "identifiers": {
+      "pmcid": "PMC12239255",
+      "pmcaid": "12239255",
+      "pmcaiid": "12239255",
+      "pmid": "40634927",
+      "doi": "10.1186/s12906-025-04985-w"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "Tab1",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 2",
+        "id": "Tab2",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3",
+        "id": "Tab3",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 4",
+        "id": "Tab4",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 5",
+        "id": "Tab5",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "4d9ee3994f1130002b6411f36fd1f6f553f7750c7a94ce8769b6d3e28e3be646",
+    "identifiers": {
+      "pmcid": "PMC12257676",
+      "pmcid-ver": "PMC12257676.1",
+      "pmcaid": "12257676",
+      "pmcaiid": "12257676",
+      "pmid": "40660313",
+      "doi": "10.1186/s12984-025-01692-y",
+      "publisher-id": "1692"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "Tab1",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "fa94ae067783fdabb9e83dda84b2a75d739e91e5f111b9d512fc26f608e737de",
+    "identifiers": {
+      "pmcid": "PMC9351930",
+      "pmcid-ver": "PMC9351930.1",
+      "pmcaid": "9351930",
+      "pmcaiid": "9351930",
+      "pmid": "35945733",
+      "doi": "10.1097/MD.0000000000029306"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "T1",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 2",
+        "id": "T2",
+        "cells": [
+          {
+            "row": 7,
+            "column": 2,
+            "stub": "Sex, n (%) / VAS",
+            "header": "Group / TEA group (n = 20)",
+            "value": "5.20",
+            "spread": "1.30",
+            "status": "SD not explicit"
+          },
+          {
+            "row": 7,
+            "column": 3,
+            "stub": "Sex, n (%) / VAS",
+            "header": "Group / Acupuncture group (n = 20)",
+            "value": "5.18",
+            "spread": "0.86",
+            "status": "SD not explicit"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3",
+        "id": "T3",
+        "cells": [
+          {
+            "row": 3,
+            "column": 3,
+            "stub": "VAS / TEA",
+            "header": "Time (mean \u00b1 SD) / Baseline",
+            "value": "5.21",
+            "spread": "1.30",
+            "status": "candidate"
+          },
+          {
+            "row": 3,
+            "column": 4,
+            "stub": "VAS / TEA",
+            "header": "Time (mean \u00b1 SD) / 3 weeks",
+            "value": "4.96",
+            "spread": "1.29",
+            "status": "candidate"
+          },
+          {
+            "row": 4,
+            "column": 3,
+            "stub": "VAS / Acupuncture",
+            "header": "Time (mean \u00b1 SD) / Baseline",
+            "value": "5.18",
+            "spread": "0.86",
+            "status": "candidate"
+          }
+        ],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "f78d3fb2fd43c4fc7c7d4ded16938772e733e21e9bbb87cd9d1cf3b8c98ca570",
+    "identifiers": {
+      "pmcid": "PMC7478827",
+      "pmcaid": "7478827",
+      "pmcaiid": "7478827",
+      "pmid": "32899030",
+      "doi": "10.1097/MD.0000000000021957"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "T1",
+        "cells": [],
+        "status": "no unique text table"
+      }
+    ]
+  }
+]

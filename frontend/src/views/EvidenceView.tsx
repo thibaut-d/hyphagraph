@@ -15,7 +15,8 @@
  */
 
 import { useMemo, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { useEntityNavigation } from "../hooks/useEntityNavigation";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -64,7 +65,7 @@ function resolveRelationNotes(
 export function EvidenceView() {
   const { id, claimId } = useParams<{ id: string; claimId?: string }>();
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useEntityNavigation();
   const {
     data,
     error,

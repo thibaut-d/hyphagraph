@@ -1,0 +1,401 @@
+{
+  "sha256": "a298fae9c9ad44e833d71fb1dce5590bcd17d11002aaddb9c2b7d500548b0a3c",
+  "identifiers": {
+    "pmcid": "PMC6168192",
+    "pmcid-ver": "PMC6168192.1",
+    "pmcaid": "6168192",
+    "pmcaiid": "6168192",
+    "pmid": "30283702",
+    "doi": "10.3831/KPI.2018.21.018",
+    "publisher-id": "2093-6966-v21-n03-151"
+  },
+  "tables": [
+    {
+      "id": "t1-2093-6966-v21-n03-151",
+      "caption": "Baseline characteristics and outcome measurements for participants",
+      "notes": "Values are expressed as means ± standard deviationsSD: Standard deviationVAS: Visual analogue scaleSF-MPQ: Short-form McGill pain questionnairePPI: Present pain intensityWOMAC: Western Ontario and McMaster Universities Osteoarthritis Index",
+      "cells": [
+        {
+          "row": 8,
+          "column": 3,
+          "sd_column": 3,
+          "value": "5.53",
+          "spread": "2.15",
+          "stub": "VAS",
+          "header": "Group ± SD / Experiment group",
+          "raw_group": "Experiment group",
+          "raw_visit": "Baseline characteristics and outcome measurements for participants",
+          "scale": "VAS",
+          "footnotes": [],
+          "analysis": {
+            "label": "Experiment group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "baseline"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0,
+          "possible_visit_conflict": [
+            [
+              "t2-2093-6966-v21-n03-151",
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "row": 8,
+          "column": 4,
+          "sd_column": 4,
+          "value": "4.90",
+          "spread": "1.72",
+          "stub": "VAS",
+          "header": "Group ± SD / Control group",
+          "raw_group": "Control group",
+          "raw_visit": "Baseline characteristics and outcome measurements for participants",
+          "scale": "VAS",
+          "footnotes": [],
+          "analysis": {
+            "label": "Control group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "baseline"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0,
+          "possible_visit_conflict": [
+            [
+              "t2-2093-6966-v21-n03-151",
+              4,
+              3
+            ]
+          ]
+        }
+      ],
+      "maps": [
+        {
+          "table": "t1-2093-6966-v21-n03-151",
+          "rows": [
+            8
+          ],
+          "columns": [
+            3,
+            4
+          ],
+          "group": "column:2",
+          "visit": "caption",
+          "scale": "VAS",
+          "section": null,
+          "location": "p9",
+          "quote": "severity of pain measured on a visual analogue scale (VAS)"
+        }
+      ]
+    },
+    {
+      "id": "t2-2093-6966-v21-n03-151",
+      "caption": "Changes in visual analogue scale score for Knee osteoarthritis",
+      "notes": "Values represent mean ±SD.P values between baseline measurement and measurements at 1,2,3 and 5 weeks in each group:*p<0.05;**p<.0.01.†Repeated-measures ANOVASD: Standard deviationMA: Miniscalpel acupuncture",
+      "cells": [
+        {
+          "row": 3,
+          "column": 2,
+          "sd_column": 2,
+          "value": "7.14",
+          "spread": "1.63",
+          "stub": "MA group",
+          "header": "Time, mean ±SD / Screening",
+          "raw_group": "MA group",
+          "raw_visit": "Screening",
+          "scale": "VAS",
+          "footnotes": [],
+          "analysis": {
+            "label": "MA group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "screening"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "sd_column": 3,
+          "value": "5.53",
+          "spread": "2.15",
+          "stub": "MA group",
+          "header": "Time, mean ±SD / Week 1",
+          "raw_group": "MA group",
+          "raw_visit": "Week 1",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn9-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "MA group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 1"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0,
+          "possible_visit_conflict": [
+            [
+              "t1-2093-6966-v21-n03-151",
+              8,
+              3
+            ]
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "sd_column": 4,
+          "value": "4.74",
+          "spread": "2.04",
+          "stub": "MA group",
+          "header": "Time, mean ±SD / Week 2",
+          "raw_group": "MA group",
+          "raw_visit": "Week 2",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn10-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "MA group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 2"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "sd_column": 5,
+          "value": "3.72",
+          "spread": "2.70",
+          "stub": "MA group",
+          "header": "Time, mean ±SD / Week 3",
+          "raw_group": "MA group",
+          "raw_visit": "Week 3",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn10-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "MA group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 3"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        },
+        {
+          "row": 3,
+          "column": 6,
+          "sd_column": 6,
+          "value": "3.33",
+          "spread": "2.67",
+          "stub": "MA group",
+          "header": "Time, mean ±SD / Week 5",
+          "raw_group": "MA group",
+          "raw_visit": "Week 5",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn10-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "MA group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 5"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "sd_column": 2,
+          "value": "6.60",
+          "spread": "1.68",
+          "stub": "Acupuncture group",
+          "header": "Time, mean ±SD / Screening",
+          "raw_group": "Acupuncture group",
+          "raw_visit": "Screening",
+          "scale": "VAS",
+          "footnotes": [],
+          "analysis": {
+            "label": "Acupuncture group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "screening"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "sd_column": 3,
+          "value": "4.90",
+          "spread": "1.72",
+          "stub": "Acupuncture group",
+          "header": "Time, mean ±SD / Week 1",
+          "raw_group": "Acupuncture group",
+          "raw_visit": "Week 1",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn9-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "Acupuncture group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 1"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0,
+          "possible_visit_conflict": [
+            [
+              "t1-2093-6966-v21-n03-151",
+              8,
+              4
+            ]
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "sd_column": 4,
+          "value": "4.19",
+          "spread": "1.64",
+          "stub": "Acupuncture group",
+          "header": "Time, mean ±SD / Week 2",
+          "raw_group": "Acupuncture group",
+          "raw_visit": "Week 2",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn10-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "Acupuncture group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 2"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "sd_column": 5,
+          "value": "3.46",
+          "spread": "2.08",
+          "stub": "Acupuncture group",
+          "header": "Time, mean ±SD / Week 3",
+          "raw_group": "Acupuncture group",
+          "raw_visit": "Week 3",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn9-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "Acupuncture group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 3"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        },
+        {
+          "row": 4,
+          "column": 6,
+          "sd_column": 6,
+          "value": "2.67",
+          "spread": "2.17",
+          "stub": "Acupuncture group",
+          "header": "Time, mean ±SD / Week 5",
+          "raw_group": "Acupuncture group",
+          "raw_visit": "Week 5",
+          "scale": "VAS",
+          "footnotes": [
+            "tfn10-2093-6966-v21-n03-151"
+          ],
+          "analysis": {
+            "label": "Acupuncture group",
+            "n": null,
+            "kind": "reported_group",
+            "visit": "week 5"
+          },
+          "flags": [],
+          "status": "candidate",
+          "comparison_allowed": false,
+          "independent_count_allowed": false,
+          "map": 0
+        }
+      ],
+      "maps": [
+        {
+          "table": "t2-2093-6966-v21-n03-151",
+          "rows": [
+            3,
+            4
+          ],
+          "columns": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "group": "row:1",
+          "visit": "column:2",
+          "scale": "VAS",
+          "section": null,
+          "location": "p9",
+          "quote": "severity of pain measured on a visual analogue scale (VAS)"
+        }
+      ]
+    }
+  ],
+  "rejected": []
+}

@@ -1,0 +1,695 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "f492e6682f35ec1d516fa1c65ec9508af833d5df3d0f6e497579cb92a431e9ae",
+  "topics": [
+    {
+      "slug": "relaxation-therapy",
+      "entity": "4c22e356-d06b-4fe7-a956-3e7567e473fa",
+      "question": {
+        "fr": "Syndrome de fatigue chronique et relaxation — quels écarts dans les essais ?",
+        "en": "Chronic fatigue syndrome and relaxation — what differences did trials report?"
+      },
+      "answer": {
+        "fr": "Fatigue — estimation plus haute. Fonction physique — estimation plus basse.",
+        "en": "Fatigue — higher estimate. Physical function — lower estimate."
+      },
+      "limits": {
+        "fr": "Modèle additif des composantes de TCC. Ces associations ne mesurent pas une thérapie isolée. La fonction augmente avec l’amélioration, la fatigue diminue.",
+        "en": "Additive CBT component model. Associations do not measure standalone therapy. Improvement means higher function and lower fatigue."
+      },
+      "alerts": [
+        {
+          "fr": "Modèle additif des composantes de TCC. Ces associations ne mesurent pas une thérapie isolée. La fonction augmente avec l’amélioration, la fatigue diminue. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Additive CBT component model. Associations do not measure standalone therapy. Improvement means higher function and lower fatigue. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "73e2fb0aa2c121ca",
+          "relation": "988b981d-d562-44c3-9ed0-66149da56d9a",
+          "revision": "34ab960e-2090-4ed6-86e5-932d6bab8c32",
+          "source": "8ed93b11-fc2d-4c44-968d-dadef755a80e",
+          "sourceRevision": "7a6739d4-9d78-4271-a66a-5354d2175d0b",
+          "pmid": "42219745",
+          "pmcid": "PMC13239200",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 876,
+          "contextKind": "paragraph",
+          "block": "brb371513-sec-0230",
+          "position": 1,
+          "column": null,
+          "document": "6a4cf25838902f4f771ef337e8290ea50d696b233992a0ab7525c7b2494acece",
+          "excerpt": "1b14c2c8db2a00a937f4a3dee74f257fa7667c753d316aa805bdf735b5dc890f",
+          "direction": "contradicts",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "3.2.2 · ¶ 1",
+            "en": "3.2.2 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Effets non spécifiques du traitement",
+            "en": "Non-specific treatment effects"
+          },
+          "timeframe": {
+            "fr": "Fin de suivi, médiane 48 semaines",
+            "en": "Follow-up end, median 48 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue · différence moyenne incrémentale de 3,98 (IC à 95 % de 0,55 à 7,41) · I² non vérifié pour cette estimation",
+            "en": "Fatigue · incremental mean difference 3.98 (95% CI 0.55 to 7.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1ce53f7d40515124",
+          "relation": "646f770f-2c2a-4631-bee8-ba089b4977fd",
+          "revision": "e4f6880a-69cb-4d3a-a25a-8756990e280b",
+          "source": "8ed93b11-fc2d-4c44-968d-dadef755a80e",
+          "sourceRevision": "7a6739d4-9d78-4271-a66a-5354d2175d0b",
+          "pmid": "42219745",
+          "pmcid": "PMC13239200",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 876,
+          "contextKind": "paragraph",
+          "block": "brb371513-sec-0230",
+          "position": 1,
+          "column": null,
+          "document": "6a4cf25838902f4f771ef337e8290ea50d696b233992a0ab7525c7b2494acece",
+          "excerpt": "1b14c2c8db2a00a937f4a3dee74f257fa7667c753d316aa805bdf735b5dc890f",
+          "direction": "contradicts",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "3.2.2 · ¶ 1",
+            "en": "3.2.2 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Effets non spécifiques du traitement",
+            "en": "Non-specific treatment effects"
+          },
+          "timeframe": {
+            "fr": "Fin de suivi, médiane 48 semaines",
+            "en": "Follow-up end, median 48 weeks"
+          },
+          "finding": {
+            "fr": "Fonction physique · différence moyenne incrémentale de −10,52 (IC à 95 % de −18,35 à −2,69) · I² non vérifié pour cette estimation",
+            "en": "Physical function · incremental mean difference −10.52 (95% CI −18.35 to −2.69) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "problem-solving",
+      "entity": "4eaf6738-d9ca-45c5-9702-2aec1f6eb981",
+      "question": {
+        "fr": "Syndrome de fatigue chronique et résolution de problèmes — quels écarts dans les essais ?",
+        "en": "Chronic fatigue syndrome and problem solving — what differences did trials report?"
+      },
+      "answer": {
+        "fr": "Fonction physique — écart incertain. Fatigue — estimation plus haute.",
+        "en": "Physical function — uncertain difference. Fatigue — higher estimate."
+      },
+      "limits": {
+        "fr": "Composante de TCC. Pour la fonction, la borne supérieure atteint 0,04 malgré le qualificatif défavorable du texte.",
+        "en": "CBT component. For function the upper bound reaches 0.04 despite adverse wording in the text."
+      },
+      "alerts": [
+        {
+          "fr": "Composante de TCC. Pour la fonction, la borne supérieure atteint 0,04 malgré le qualificatif défavorable du texte. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "CBT component. For function the upper bound reaches 0.04 despite adverse wording in the text. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d52bf5e09996145e",
+          "relation": "ff2e0d55-0ea8-49e1-9b48-e6fd4c2acbfd",
+          "revision": "09b75b65-e0a6-4ea7-8269-99bed7948a4c",
+          "source": "8ed93b11-fc2d-4c44-968d-dadef755a80e",
+          "sourceRevision": "7a6739d4-9d78-4271-a66a-5354d2175d0b",
+          "pmid": "42219745",
+          "pmcid": "PMC13239200",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 597,
+          "contextKind": "paragraph",
+          "block": "brb371513-sec-0220",
+          "position": 1,
+          "column": null,
+          "document": "6a4cf25838902f4f771ef337e8290ea50d696b233992a0ab7525c7b2494acece",
+          "excerpt": "fd068fda0f491a68bfa9c0e380d94dfd7d2aae5d322d6a022df8f875ec98e94e",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "3.2.1 · ¶ 1",
+            "en": "3.2.1 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Effets non spécifiques du traitement",
+            "en": "Non-specific treatment effects"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, médiane 24 semaines",
+            "en": "Treatment end, median 24 weeks"
+          },
+          "finding": {
+            "fr": "Fonction physique · différence moyenne incrémentale de −6,89 (IC à 95 % de −13,82 à 0,04) · I² non vérifié pour cette estimation",
+            "en": "Physical function · incremental mean difference −6.89 (95% CI −13.82 to 0.04) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b71df45b245cda1c",
+          "relation": "30f24cfb-be53-40b8-a80e-2a4fd961e7e1",
+          "revision": "93b26002-196f-4fd3-841e-96d367fbba8d",
+          "source": "8ed93b11-fc2d-4c44-968d-dadef755a80e",
+          "sourceRevision": "7a6739d4-9d78-4271-a66a-5354d2175d0b",
+          "pmid": "42219745",
+          "pmcid": "PMC13239200",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 876,
+          "contextKind": "paragraph",
+          "block": "brb371513-sec-0230",
+          "position": 1,
+          "column": null,
+          "document": "6a4cf25838902f4f771ef337e8290ea50d696b233992a0ab7525c7b2494acece",
+          "excerpt": "1b14c2c8db2a00a937f4a3dee74f257fa7667c753d316aa805bdf735b5dc890f",
+          "direction": "contradicts",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "3.2.2 · ¶ 1",
+            "en": "3.2.2 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Effets non spécifiques du traitement",
+            "en": "Non-specific treatment effects"
+          },
+          "timeframe": {
+            "fr": "Fin de suivi, médiane 48 semaines",
+            "en": "Follow-up end, median 48 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue · différence moyenne incrémentale de 4,50 (IC à 95 % de 0,55 à 8,45) · I² non vérifié pour cette estimation",
+            "en": "Fatigue · incremental mean difference 4.50 (95% CI 0.55 to 8.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "resistance-training",
+      "entity": "564f4e01-8ec4-4e69-8eea-95ca50d09b8a",
+      "question": {
+        "fr": "Syndrome de fatigue chronique et renforcement musculaire — quels écarts dans les essais ?",
+        "en": "Chronic fatigue syndrome and resistance training — what differences did trials report?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Fatigue et Dépression), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Fatigue and Depression), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Comparaisons de réseau avec critères diagnostiques variables. Ces données ne justifient pas de progression imposée de l’effort. Tolérance individuelle non évaluée ici.",
+        "en": "Network with different diagnostic criteria. Results do not justify fixed exercise increments. Individual tolerance is not assessed here."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons de réseau avec critères diagnostiques variables. Ces données ne justifient pas de progression imposée de l’effort. Tolérance individuelle non évaluée ici. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network with different diagnostic criteria. Results do not justify fixed exercise increments. Individual tolerance is not assessed here. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6d38a9cae45d69c1",
+          "relation": "743c1cb5-8386-4f67-a59d-05a8e6e8a937",
+          "revision": "8d790679-db64-456e-9a3e-76f689d58d72",
+          "source": "d42931e3-9155-4209-adbf-af7642db3a81",
+          "sourceRevision": "7b24e3d9-43c4-47aa-b0b0-d2fd9d786529",
+          "pmid": "41467182",
+          "pmcid": "PMC12744296",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 986,
+          "contextKind": "paragraph",
+          "block": "sec2.1.1",
+          "position": 1,
+          "column": null,
+          "document": "27cc4c442974c11645afaad237f8416a06ace5b1067ffbcaae4a3cfb11af0cbc",
+          "excerpt": "5cd716f0b1a261ba177dffc2202318f2edf2ee1c4093a7a62cb0c9201aa48a3f",
+          "direction": "neutral",
+          "author": "Liao",
+          "year": "2025",
+          "locator": {
+            "fr": "Fatigue · ¶ 1",
+            "en": "Fatigue · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Liste d’attente",
+            "en": "Waiting list"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, environ 12 semaines",
+            "en": "Treatment end, about 12 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue · différence moyenne de −5,79 (IC à 95 % de −14,17 à 2,58) · I² non vérifié pour cette estimation",
+            "en": "Fatigue · mean difference −5.79 (95% CI −14.17 to 2.58) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "18c09f6350507bd8",
+          "relation": "54fc04a0-307f-42e7-ab6c-429bec3c64b6",
+          "revision": "4b841649-8a4b-4473-87b2-ebcd5a84bfd2",
+          "source": "d42931e3-9155-4209-adbf-af7642db3a81",
+          "sourceRevision": "7b24e3d9-43c4-47aa-b0b0-d2fd9d786529",
+          "pmid": "41467182",
+          "pmcid": "PMC12744296",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 482,
+          "contextKind": "paragraph",
+          "block": "sec2.1.2",
+          "position": 1,
+          "column": null,
+          "document": "27cc4c442974c11645afaad237f8416a06ace5b1067ffbcaae4a3cfb11af0cbc",
+          "excerpt": "b17a7fb8dcda79fb30bf9e248a6aef4c37c808f24efc74dd1da09d34835091aa",
+          "direction": "neutral",
+          "author": "Liao",
+          "year": "2025",
+          "locator": {
+            "fr": "Depression · ¶ 1",
+            "en": "Depression · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Liste d’attente",
+            "en": "Waiting list"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, environ 12 semaines",
+            "en": "Treatment end, about 12 weeks"
+          },
+          "finding": {
+            "fr": "Dépression · différence moyenne de −4,22 (IC à 95 % de −8,65 à 0,21) · I² non vérifié pour cette estimation",
+            "en": "Depression · mean difference −4.22 (95% CI −8.65 to 0.21) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "graded-exercise-therapy",
+      "entity": "216f632d-5ece-4ee1-ba1d-2a64e534704f",
+      "question": {
+        "fr": "Syndrome de fatigue chronique et exercice gradué — quels écarts dans les essais ?",
+        "en": "Chronic fatigue syndrome and graded exercise — what differences did trials report?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Fatigue et Dépression), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Fatigue and Depression), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Comparaisons de réseau avec critères diagnostiques variables. Ces données ne justifient pas de progression imposée de l’effort. Tolérance individuelle non évaluée ici.",
+        "en": "Network with different diagnostic criteria. Results do not justify fixed exercise increments. Individual tolerance is not assessed here."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons de réseau avec critères diagnostiques variables. Ces données ne justifient pas de progression imposée de l’effort. Tolérance individuelle non évaluée ici. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network with different diagnostic criteria. Results do not justify fixed exercise increments. Individual tolerance is not assessed here. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3a3d9c602f46ad93",
+          "relation": "6a32d0c6-faa3-4273-b542-5f9cdfce5369",
+          "revision": "7af3541d-c7f0-4561-9c66-177d166b0c2c",
+          "source": "d42931e3-9155-4209-adbf-af7642db3a81",
+          "sourceRevision": "7b24e3d9-43c4-47aa-b0b0-d2fd9d786529",
+          "pmid": "41467182",
+          "pmcid": "PMC12744296",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 319,
+          "contextKind": "paragraph",
+          "block": "sec2.1.1",
+          "position": 2,
+          "column": null,
+          "document": "27cc4c442974c11645afaad237f8416a06ace5b1067ffbcaae4a3cfb11af0cbc",
+          "excerpt": "e2325950f1eceb01c5320b04bc668e9f722db841be381c6136756a00da306d59",
+          "direction": "neutral",
+          "author": "Liao",
+          "year": "2025",
+          "locator": {
+            "fr": "Fatigue · ¶ 2",
+            "en": "Fatigue · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Liste d’attente",
+            "en": "Waiting list"
+          },
+          "timeframe": {
+            "fr": "Fin du suivi, médiane 44 semaines",
+            "en": "Follow-up end, median 44 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue · différence moyenne de −7,06 (IC à 95 % de −18,64 à 4,51) · I² non vérifié pour cette estimation",
+            "en": "Fatigue · mean difference −7.06 (95% CI −18.64 to 4.51) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bb6f16bc693392a7",
+          "relation": "6e319267-1411-44af-b34d-d34480cc228f",
+          "revision": "69531a3e-842c-4a8f-aa58-4006c0b1f334",
+          "source": "d42931e3-9155-4209-adbf-af7642db3a81",
+          "sourceRevision": "7b24e3d9-43c4-47aa-b0b0-d2fd9d786529",
+          "pmid": "41467182",
+          "pmcid": "PMC12744296",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 207,
+          "contextKind": "paragraph",
+          "block": "sec2.1.2",
+          "position": 2,
+          "column": null,
+          "document": "27cc4c442974c11645afaad237f8416a06ace5b1067ffbcaae4a3cfb11af0cbc",
+          "excerpt": "84e3a08cc70b22f83d210f8cf50370cad8d821a340e6678e0f0888445192536c",
+          "direction": "neutral",
+          "author": "Liao",
+          "year": "2025",
+          "locator": {
+            "fr": "Depression · ¶ 2",
+            "en": "Depression · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Liste d’attente",
+            "en": "Waiting list"
+          },
+          "timeframe": {
+            "fr": "Fin du suivi, médiane 44 semaines",
+            "en": "Follow-up end, median 44 weeks"
+          },
+          "finding": {
+            "fr": "Dépression · différence moyenne de −3,33 (IC à 95 % de −6,80 à 0,14) · I² non vérifié pour cette estimation",
+            "en": "Depression · mean difference −3.33 (95% CI −6.80 to 0.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "chalder-physical-fatigue-score",
+      "entity": "b44b47d5-f23e-4df6-a3b8-15e795f4cd96",
+      "question": {
+        "fr": "Syndrome de fatigue chronique et fatigue physique (FS-14) — quels écarts dans les essais ?",
+        "en": "Chronic fatigue syndrome and physical fatigue (FS-14) — what differences did trials report?"
+      },
+      "answer": {
+        "fr": "Acupuncture — amélioration plus marquée. Médecine occidentale — écart incertain.",
+        "en": "Acupuncture — greater improvement. Western medicine — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les estimations positives correspondent à une amélioration plus marquée. Incohérences du réseau pour le score physique. Les essais portent sur le court terme. Le tableau 1C emploie une autre échelle mal documentée. Le texte est retenu.",
+        "en": "Positive estimates indicate more improvement. Network inconsistency for physical scores. Trials address short-term results. Table 1C uses a different, poorly documented scale. Estimates follow the text."
+      },
+      "alerts": [
+        {
+          "fr": "Les estimations positives correspondent à une amélioration plus marquée. Incohérences du réseau pour le score physique. Les essais portent sur le court terme. Le tableau 1C emploie une autre échelle mal documentée. Le texte est retenu.",
+          "en": "Positive estimates indicate more improvement. Network inconsistency for physical scores. Trials address short-term results. Table 1C uses a different, poorly documented scale. Estimates follow the text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e1ab6e8c7f88cbfd",
+          "relation": "fa1f9fe6-e67c-4c28-a1ee-a8587ce38356",
+          "revision": "f3f506bb-a1ad-4ba2-953f-62aa75e36c61",
+          "source": "283f9286-8b2a-4bbf-9075-8226825265a9",
+          "sourceRevision": "aba974cf-a051-4b14-8ad0-833f9e6bd058",
+          "pmid": "35945779",
+          "pmcid": "PMC9351926",
+          "anchorOrigin": "snapshot",
+          "block": "sec19",
+          "position": 2,
+          "column": null,
+          "document": "c320c01c776f556e28821c140f501e896763e4397e70351a531e74ca742b2a83",
+          "excerpt": "851400bdb040491bd20206e7c1cf87e96bec86b1d4f7f484869550382a0925d2",
+          "direction": "supports",
+          "author": "Fang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.5. Results of meta-analysis: FS-14 physical score of CFS patients · ¶ 2",
+            "en": "3.5. Results of meta-analysis: FS-14 physical score of CFS patients · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans traitement ajouté",
+            "en": "No additional treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, médiane 4 semaines",
+            "en": "Treatment end, median 4 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de 0,86 (intervalle de crédibilité à 95 % de 0,094 à 1,6) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture · mean difference 0.86 (95% credible interval 0.094 to 1.6) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e398fac2bbec234f",
+          "relation": "90b3044b-c656-4e82-b527-f71f80cb13ae",
+          "revision": "91197164-afb1-4f53-a906-ed91f6466cee",
+          "source": "283f9286-8b2a-4bbf-9075-8226825265a9",
+          "sourceRevision": "aba974cf-a051-4b14-8ad0-833f9e6bd058",
+          "pmid": "35945779",
+          "pmcid": "PMC9351926",
+          "anchorOrigin": "snapshot",
+          "block": "sec19",
+          "position": 2,
+          "column": null,
+          "document": "c320c01c776f556e28821c140f501e896763e4397e70351a531e74ca742b2a83",
+          "excerpt": "851400bdb040491bd20206e7c1cf87e96bec86b1d4f7f484869550382a0925d2",
+          "direction": "neutral",
+          "author": "Fang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.5. Results of meta-analysis: FS-14 physical score of CFS patients · ¶ 2",
+            "en": "3.5. Results of meta-analysis: FS-14 physical score of CFS patients · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans traitement ajouté",
+            "en": "No additional treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, médiane 4 semaines",
+            "en": "Treatment end, median 4 weeks"
+          },
+          "finding": {
+            "fr": "Médecine occidentale · différence moyenne de −0,21 (intervalle de crédibilité à 95 % de −1,9 à 1,4) · I² non vérifié pour cette estimation",
+            "en": "Western medicine · mean difference −0.21 (95% credible interval −1.9 to 1.4) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "chalder-mental-fatigue-score",
+      "entity": "a6d7d68b-ae69-42a4-a4a7-dbf42ac030a5",
+      "question": {
+        "fr": "Syndrome de fatigue chronique et fatigue mentale (FS-14) — quels écarts dans les essais ?",
+        "en": "Chronic fatigue syndrome and mental fatigue (FS-14) — what differences did trials report?"
+      },
+      "answer": {
+        "fr": "Acupuncture — amélioration plus marquée. Moxibustion — amélioration plus marquée.",
+        "en": "Acupuncture — greater improvement. Moxibustion — greater improvement."
+      },
+      "limits": {
+        "fr": "Les estimations positives correspondent à une amélioration plus marquée. Incohérences du réseau pour le score physique. Les essais portent sur le court terme.",
+        "en": "Positive estimates indicate more improvement. Network inconsistency for physical scores. Trials address short-term results."
+      },
+      "alerts": [
+        {
+          "fr": "Les estimations positives correspondent à une amélioration plus marquée. Incohérences du réseau pour le score physique. Les essais portent sur le court terme.",
+          "en": "Positive estimates indicate more improvement. Network inconsistency for physical scores. Trials address short-term results."
+        }
+      ],
+      "results": [
+        {
+          "claim": "75c0d393c1ae0b02",
+          "relation": "28f46e9f-b406-4085-9936-310684c913d8",
+          "revision": "9afbb21f-f03c-4457-b118-b9abc71a7b5b",
+          "source": "283f9286-8b2a-4bbf-9075-8226825265a9",
+          "sourceRevision": "aba974cf-a051-4b14-8ad0-833f9e6bd058",
+          "pmid": "35945779",
+          "pmcid": "PMC9351926",
+          "anchorOrigin": "snapshot",
+          "block": "sec20",
+          "position": 2,
+          "column": null,
+          "document": "c320c01c776f556e28821c140f501e896763e4397e70351a531e74ca742b2a83",
+          "excerpt": "382957d0e4d0bd158bd8c2b3d8b7ce0ebfb9eb90677eecdcf8cd06a1cdaac74b",
+          "direction": "supports",
+          "author": "Fang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.6. Results of meta-analysis: FS-14 mental score of CFS patients · ¶ 2",
+            "en": "3.6. Results of meta-analysis: FS-14 mental score of CFS patients · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans traitement ajouté",
+            "en": "No additional treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, médiane 4 semaines",
+            "en": "Treatment end, median 4 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de 0,94 (intervalle de crédibilité à 95 % de 0,13 à 1,7) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture · mean difference 0.94 (95% credible interval 0.13 to 1.7) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fcaccd0309d207ad",
+          "relation": "84727c22-cf71-4983-9ef9-40293181ef81",
+          "revision": "738c00e2-beb3-49a0-80de-807306c6249f",
+          "source": "283f9286-8b2a-4bbf-9075-8226825265a9",
+          "sourceRevision": "aba974cf-a051-4b14-8ad0-833f9e6bd058",
+          "pmid": "35945779",
+          "pmcid": "PMC9351926",
+          "anchorOrigin": "snapshot",
+          "block": "sec20",
+          "position": 2,
+          "column": null,
+          "document": "c320c01c776f556e28821c140f501e896763e4397e70351a531e74ca742b2a83",
+          "excerpt": "382957d0e4d0bd158bd8c2b3d8b7ce0ebfb9eb90677eecdcf8cd06a1cdaac74b",
+          "direction": "supports",
+          "author": "Fang",
+          "year": "2022",
+          "locator": {
+            "fr": "3.6. Results of meta-analysis: FS-14 mental score of CFS patients · ¶ 2",
+            "en": "3.6. Results of meta-analysis: FS-14 mental score of CFS patients · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans traitement ajouté",
+            "en": "No additional treatment"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, médiane 4 semaines",
+            "en": "Treatment end, median 4 weeks"
+          },
+          "finding": {
+            "fr": "Moxibustion · différence moyenne de 1,7 (intervalle de crédibilité à 95 % de 0,27 à 3,2) · I² non vérifié pour cette estimation",
+            "en": "Moxibustion · mean difference 1.7 (95% credible interval 0.27 to 3.2) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "group-cognitive-behavioral-therapy",
+      "entity": "c3b85e43-f2ac-4646-b011-3ed189a68380",
+      "question": {
+        "fr": "Syndrome de fatigue chronique et TCC de groupe — quels écarts dans les essais ?",
+        "en": "Chronic fatigue syndrome and group CBT — what differences did trials report?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Fatigue et Fonction physique), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Fatigue and Physical function), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Hétérogénéité très forte. Les auteurs parlent de d de Cohen sur des scores rééchelonnés. Unité à vérifier.",
+        "en": "Very high heterogeneity. Authors describe Cohen’s d on rescaled scores. Unit needs checking."
+      },
+      "alerts": [
+        {
+          "fr": "Hétérogénéité très forte. Les auteurs parlent de d de Cohen sur des scores rééchelonnés. Unité à vérifier. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Very high heterogeneity. Authors describe Cohen’s d on rescaled scores. Unit needs checking. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e8dac8d9598db9a9",
+          "relation": "b8b6d687-c41f-44af-9882-0adbcac22f8f",
+          "revision": "d3e76eee-3063-47c4-bf2a-489088cc4773",
+          "source": "c9388a51-d50a-4b8a-ba77-30c42367d42b",
+          "sourceRevision": "b8ef01a3-63b7-4c08-9700-d597f850d93b",
+          "pmid": "41244870",
+          "pmcid": "PMC12616423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 103,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 3,
+          "column": null,
+          "document": "6c2aef331221cf3eca66ed0f841c780595f562c78837fc1eb27612e69bdbb3e1",
+          "excerpt": "3f141146ab3cefe0030a15936ecdc9a4a16f70c2a845fb19a7255f113e3ccda9",
+          "direction": "neutral",
+          "author": "Kolala",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Comparateur sans TCC",
+            "en": "Non-CBT comparator"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Fatigue · écart publié, unité à vérifier de −0,59 (IC à 95 % de −14,93 à 13,75) · I² = 96 %",
+            "en": "Fatigue · reported difference, unit to check −0.59 (95% CI −14.93 to 13.75) · I² = 96%"
+          },
+          "i2": 96
+        },
+        {
+          "claim": "9ef4e7bf0f22f1ff",
+          "relation": "47da9f9e-91fd-4cff-a85e-c8f20f5145ed",
+          "revision": "2a0e78a0-9b65-4f12-84ce-db37b67c4d8a",
+          "source": "c9388a51-d50a-4b8a-ba77-30c42367d42b",
+          "sourceRevision": "b8ef01a3-63b7-4c08-9700-d597f850d93b",
+          "pmid": "41244870",
+          "pmcid": "PMC12616423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 90,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 8,
+          "column": null,
+          "document": "6c2aef331221cf3eca66ed0f841c780595f562c78837fc1eb27612e69bdbb3e1",
+          "excerpt": "64549c98d0c6ba5f495fd425745514fa8e3d2bbe940bbe0a3e6ac0aff07287c8",
+          "direction": "neutral",
+          "author": "Kolala",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8",
+            "en": "Table 2 · row 8"
+          },
+          "comparator": {
+            "fr": "Comparateur sans TCC",
+            "en": "Non-CBT comparator"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Fonction physique · écart publié, unité à vérifier de 1,98 (IC à 95 % de −18,63 à 22,59) · I² = 100 %",
+            "en": "Physical function · reported difference, unit to check 1.98 (95% CI −18.63 to 22.59) · I² = 100%"
+          },
+          "i2": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "c848a96a79dbc0db7b91fa85f18d2b014c19b2d93e6dcf11d9ad597713a311db",
+  "topics": [
+    {
+      "slug": "erenumab",
+      "entity": "ed344f87-265f-41bb-bcb0-e71fee187899",
+      "question": {
+        "fr": "Quel écart de jours de migraine observe-t-on sous érénumab selon les échecs préventifs antérieurs ?",
+        "en": "How do migraine days differ with erenumab by prior preventive treatment failure?"
+      },
+      "answer": {
+        "fr": "À trois mois, la revue rapporte moins de jours de migraine par mois que sous placebo dans les deux groupes. L’écart moyen est plus grand après un échec antérieur.",
+        "en": "At three months the review reports fewer monthly migraine days than placebo in both groups. The average difference was larger after prior failure."
+      },
+      "limits": {
+        "fr": "Les antécédents ne sont pas randomisés. La différence entre sous-groupes ne prédit pas la réponse individuelle.",
+        "en": "Prior treatment history was not randomised. Subgroup differences do not predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "I² de 80,3 % pour la différence entre sous-groupes uniquement. Les antécédents ne sont pas randomisés. La différence entre sous-groupes ne prédit pas la réponse individuelle.",
+          "en": "I² of 80.3% applies to subgroup differences only. Prior treatment history was not randomised. Subgroup differences do not predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8af720027f555921",
+          "relation": "a31f3fcd-5f5c-48e3-867d-6c01fe212bf2",
+          "revision": "201c6d2f-5567-4bd0-8eb2-f25486737c7d",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "block": "Tab3",
+          "position": 1,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "1084a948bd8411ca30e357aec1dace98cee88ac5323532200bafa1dcd71be54b",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · Échecs antérieurs · ligne 1",
+            "en": "Table 3 · Presence of previous failures · row 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Sans échec antérieur, jours/mois · différence moyenne de −1,24 (IC à 95 % de −1,82 à −0,67) · I² non rapporté pour cette estimation",
+            "en": "No prior failure, days/month · mean difference −1.24 (95% CI −1.82 to −0.67) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8af720027f555921",
+          "relation": "efebbdac-8007-4572-9778-7ada3139594a",
+          "revision": "d9f307b6-9844-4d1b-b01e-9c5aa959568b",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "block": "Tab3",
+          "position": 2,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "b0671ebd67be2c353f7de2965bd8786e448a2840fcb3ce2c7a585ba41b8835f8",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · Échec antérieur · ligne 2",
+            "en": "Table 3 · Prior failure · row 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Après échec, jours/mois · différence moyenne de −2,58 (IC à 95 % de −3,60 à −1,57) · I² non rapporté pour cette estimation",
+            "en": "Prior failure, days/month · mean difference −2.58 (95% CI −3.60 to −1.57) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "migraine-treatment-response",
+      "entity": "51ee7ec5-c909-490e-94db-ccc5c58af516",
+      "question": {
+        "fr": "Sous érénumab, davantage de patients réduisent-ils de moitié leurs jours de migraine ?",
+        "en": "Do more patients halve their migraine days with erenumab?"
+      },
+      "answer": {
+        "fr": "À trois mois, la proportion atteignant au moins 50 % de réduction est plus élevée sous chacune des deux doses que sous placebo. Les rapports de risques ne donnent pas les taux absolus.",
+        "en": "At three months more patients achieved at least a 50% reduction with each dose than with placebo. Risk ratios do not give absolute rates."
+      },
+      "limits": {
+        "fr": "Les deux doses sont comparées au placebo dans une même revue. Les essais peuvent partager des témoins. Ces résultats ne classent pas les doses.",
+        "en": "Both doses are compared with placebo in one review. Trials may share controls. These results cannot rank doses."
+      },
+      "alerts": [
+        {
+          "fr": "I² de 52,7 % pour la différence entre sous-groupes uniquement. Les deux doses sont comparées au placebo dans une même revue. Les essais peuvent partager des témoins. Ces résultats ne classent pas les doses.",
+          "en": "I² of 52.7% applies to subgroup differences only. Both doses are compared with placebo in one review. Trials may share controls. These results cannot rank doses."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7d92f4fb75ae0607",
+          "relation": "d9636396-0bb7-46db-aed4-1a0740228473",
+          "revision": "92374da9-d7e7-4445-96e0-1681e5242e0a",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "block": "Tab3",
+          "position": 15,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "c970f1d22fabcf5e91db1d8a03e0fbf1c2834c8a8584706b6f73e59af8c397ee",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · ≥ 50% de réduction des jours de migraine · ligne 15",
+            "en": "Table 3 · ≥ 50% reduction in MMD · row 15"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Réponse à 70 mg · risque relatif de 1,47 (IC à 95 % de 1,28 à 1,68) · I² non rapporté pour cette estimation",
+            "en": "Response at 70 mg · risk ratio 1.47 (95% CI 1.28 to 1.68) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "30f62f6f9ae44977",
+          "relation": "52f2a2a7-315b-4254-97ab-3f881a7bc03d",
+          "revision": "4cf96232-880b-4efa-84e4-cb37c78771bb",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "block": "Tab3",
+          "position": 16,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "218ce5ac0eebb9b59fa205e8158af389f4abced1fed4888767fc01254b466fa1",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · 140 mg · ligne 16",
+            "en": "Table 3 · 140 mg · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Réponse à 140 mg · risque relatif de 1,57 (IC à 95 % de 1,40 à 1,76) · I² non rapporté pour cette estimation",
+            "en": "Response at 140 mg · risk ratio 1.57 (95% CI 1.40 to 1.76) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "acute-migraine-specific-medication-days",
+      "entity": "80e82434-04f2-46f3-b9aa-36d9509fc5de",
+      "question": {
+        "fr": "L’érénumab réduit-il le nombre de jours de prise d’un traitement spécifique de crise migraineuse ?",
+        "en": "Does erenumab reduce days of acute migraine-specific medication use?"
+      },
+      "answer": {
+        "fr": "À trois mois, la revue rapporte en moyenne moins de jours de prise par mois que sous placebo aux deux doses étudiées. Le critère ne mesure pas le nombre de comprimés.",
+        "en": "At three months both doses were associated with fewer days of use per month than placebo. The outcome does not count tablets."
+      },
+      "limits": {
+        "fr": "Les deux doses sont comparées au placebo dans une même revue. Les essais peuvent partager des témoins. Ces résultats ne classent pas les doses.",
+        "en": "Both doses are compared with placebo in one review. Trials may share controls. These results cannot rank doses."
+      },
+      "alerts": [
+        {
+          "fr": "I² de 84 % pour la différence entre sous-groupes uniquement. Les deux doses sont comparées au placebo dans une même revue. Les essais peuvent partager des témoins. Ces résultats ne classent pas les doses.",
+          "en": "I² of 84% applies to subgroup differences only. Both doses are compared with placebo in one review. Trials may share controls. These results cannot rank doses."
+        }
+      ],
+      "results": [
+        {
+          "claim": "61cdb4e304449997",
+          "relation": "cfb22340-9d95-4aee-b93a-8b46809e6f07",
+          "revision": "15dcf4f4-d81c-4db3-8dd8-9480dff97893",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "block": "Tab3",
+          "position": 13,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "c55c91aac3c5e6e1bd9a0fec95b4ce70fd57acdd730b2fafed2ca9542d77fa6a",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · MSMD 3 mois · ligne 13",
+            "en": "Table 3 · MSMD 3 months · row 13"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "70 mg, jours/mois · différence moyenne de −1,18 (IC à 95 % de −1,69 à −0,67) · I² non rapporté pour cette estimation",
+            "en": "70 mg, days/month · mean difference −1.18 (95% CI −1.69 to −0.67) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7373fd267a9bc79e",
+          "relation": "59e14d17-3d56-4788-8345-4cd789e0220b",
+          "revision": "017e8add-7ab8-4a35-ab10-7194bcacdc23",
+          "source": "56668806-e14f-4283-a53a-0ea81009e54b",
+          "sourceRevision": "77b2138b-003f-457a-8f83-d8691517464a",
+          "pmid": "40134001",
+          "pmcid": "PMC11938773",
+          "block": "Tab3",
+          "position": 14,
+          "column": null,
+          "document": "c99468480d8665fcd3592104bb88ce108b5a3550277f5eb2c931bd4ae3720230",
+          "excerpt": "daf8721757b0383533ffe18e0760bbacdc9c29fc1a59ca524e3bf32ca849cefc",
+          "direction": "supports",
+          "author": "Haseeb",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · 140 mg · ligne 14",
+            "en": "Table 3 · 140 mg · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "140 mg, jours/mois · différence moyenne de −1,99 (IC à 95 % de −2,35 à −1,62) · I² non rapporté pour cette estimation",
+            "en": "140 mg, days/month · mean difference −1.99 (95% CI −2.35 to −1.62) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

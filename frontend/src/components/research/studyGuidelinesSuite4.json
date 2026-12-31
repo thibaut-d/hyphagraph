@@ -1,0 +1,42 @@
+{
+  "compilationSha256": "7aa779a49156bcd0bcf28ea25958c798b1f045fd06483e3cf1da65f5b181370f",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "chronic-non-specific-low-back-pain",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
+        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+      },
+      "limits": {
+        "fr": "La fiche ne tranche pas entre les exercices avec et sans charge externe aux deux échéances étudiées.",
+        "en": "The guidance does not compare loaded and unloaded exercise at these two time points."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "axial-spondyloarthritis",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2017 · NG65",
+      "title": "Spondyloarthritis in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+      "locator": "NG65 · 1.5.1 · 2017",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande le recours à un kinésithérapeute spécialisé pour établir un programme personnalisé associant notamment renforcement, étirements, travail postural et exercice aérobie.",
+        "en": "NICE recommends referral to a specialist physiotherapist for a tailored programme including strengthening, stretching, postural and aerobic exercises."
+      },
+      "limits": {
+        "fr": "Cette recommandation concerne un programme structuré. Elle ne privilégie aucune des pratiques regroupées dans la revue et ne chiffre pas leurs effets sur les deux scores.",
+        "en": "The recommendation covers a structured programme. It does not favour a specific practice in the review or quantify effects on the two scores."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

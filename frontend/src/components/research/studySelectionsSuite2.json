@@ -1,0 +1,191 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e7ae6d87e6dbf05528f69068037b486a47838436e6bbd48f91945f233ef4616e",
+  "topics": [
+    {
+      "slug": "myalgic-encephalomyelitis-chronic-fatigue-syndrome",
+      "entity": "44d43af3-3422-4b93-873d-9f65c22525f9",
+      "question": {
+        "fr": "Après une thérapie cognitivo-comportementale (TCC), comment les adultes évaluent-ils leur état de santé ?",
+        "en": "How do adults rate their health after cognitive behavioural therapy (CBT)?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, les adultes ayant suivi une TCC rapportent en moyenne un état de santé légèrement meilleur que les témoins. Entre 13 et 48 semaines plus tard, la différence reste incertaine.",
+        "en": "At treatment end, adults who received CBT rated their health slightly better on average than controls. At 13 to 48 weeks after treatment, the difference remains uncertain."
+      },
+      "limits": {
+        "fr": "La même revue regroupe 11 études en fin de traitement et 8 au suivi. Les résultats varient entre études. La santé perçue est un critère secondaire, distinct de la fatigue et de la guérison.",
+        "en": "The same review pooled 11 studies at treatment end and 8 at follow-up. Results varied across studies. Perceived health was a secondary outcome, distinct from fatigue and recovery."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais utilisaient surtout les critères d’Oxford ou des CDC. Les auteurs limitent la transposition aux personnes qui répondent aux critères du NICE de 2021.",
+          "en": "Trials mainly used Oxford or CDC criteria. The authors caution against applying these findings to people meeting the 2021 NICE criteria."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e80b537896b4d06c",
+          "relation": "9a3cd2f5-735f-420b-8707-b4d732b0d53a",
+          "revision": "09dd8bbb-443d-4e20-bca3-ac3354d09721",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "block": "Tab3",
+          "position": 3,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "ea3c7edcd101da59d05e94b0064e2c5420d5c29429fed427e05edc6acbc2447c",
+          "direction": "supports",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · santé perçue (PHS) · fin de traitement",
+            "en": "Table 3 · PHS · post-treatment"
+          },
+          "comparator": {
+            "fr": "Liste d’attente, soins habituels ou intervention témoin non spécifique",
+            "en": "Waiting list, usual care or non-specific control intervention"
+          },
+          "timeframe": {
+            "fr": "En fin de traitement",
+            "en": "At treatment end"
+          },
+          "finding": {
+            "fr": "Santé perçue, g de Hedges 0,29 (IC à 95 % de 0,11 à 0,47) · I² = 65,3 %",
+            "en": "Perceived health, Hedges’ g 0.29 (95% CI 0.11 to 0.47) · I² = 65.3%"
+          },
+          "i2": 65.3
+        },
+        {
+          "claim": "e80b537896b4d06c",
+          "relation": "b773da9d-ee46-46c6-8176-fabec68c757d",
+          "revision": "ed42eab9-0baa-4686-9d02-8edfb609d8c0",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "block": "Tab3",
+          "position": 8,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "9a0a1d025e51a7b8dc6881c48f892bb220aab4772adf9d78caa96be152ee3e80",
+          "direction": "neutral",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · santé perçue (PHS) · suivi",
+            "en": "Table 3 · PHS · long-term follow-up"
+          },
+          "comparator": {
+            "fr": "Liste d’attente, soins habituels ou intervention témoin non spécifique",
+            "en": "Waiting list, usual care or non-specific control intervention"
+          },
+          "timeframe": {
+            "fr": "13 à 48 semaines après le traitement",
+            "en": "13 to 48 weeks after treatment"
+          },
+          "finding": {
+            "fr": "Santé perçue, g de Hedges 0,15 (IC à 95 % de −0,18 à 0,47) · I² = 76,6 %",
+            "en": "Perceived health, Hedges’ g 0.15 (95% CI −0.18 to 0.47) · I² = 76.6%"
+          },
+          "i2": 76.6
+        }
+      ]
+    },
+    {
+      "slug": "chronic-migraine",
+      "entity": "643292ba-569e-454f-ab45-6e4a90a84886",
+      "question": {
+        "fr": "Face au placebo, combien de jours de migraine ou de céphalée en moins avec la toxine botulinique A ?",
+        "en": "How many fewer migraine or headache days were reported with botulinum toxin A versus placebo?"
+      },
+      "answer": {
+        "fr": "Douze semaines après le dernier cycle, la revue rapporte en moyenne 3,1 jours de migraine en moins par mois dans quatre essais et 1,9 jour de céphalée en moins dans deux essais. Ces jours peuvent se recouper.",
+        "en": "Twelve weeks after the last cycle, the review found an average of 3.1 fewer migraine days per month across four trials and 1.9 fewer headache days per month across two trials. These days can overlap."
+      },
+      "limits": {
+        "fr": "En écartant les petits essais, les auteurs estiment la réduction à 2,0 jours de migraine par mois. Les deux critères proviennent de la même revue et ne permettent pas de conclure sur le nombre de crises.",
+        "en": "After excluding small trials, the authors estimated 2.0 fewer migraine days per month. Both outcomes come from the same review and cannot establish how many attacks were prevented."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe classe les deux résultats comme neutres. La publication rapporte des différences en faveur de la toxine. Les deux réductions ne s’additionnent pas.",
+          "en": "The graph classifies both findings as neutral. The article reports differences favouring the toxin. The two reductions must not be added."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e80d35b67c5753dd",
+          "relation": "a2e7bf2b-e9ec-4f81-a6f3-59b51c6615ea",
+          "revision": "1560784b-ab89-4f5c-9e08-5d0fcfe45a7e",
+          "source": "c65c8933-6677-4a70-bfa0-b0262d4193cf",
+          "sourceRevision": "d1bee31c-f2e3-4ac9-a54d-d5c9e23dda03",
+          "pmid": "31315864",
+          "pmcid": "PMC6661560",
+          "block": "s3b",
+          "position": 2,
+          "column": null,
+          "document": "22adcf7d8361fb5e768828ff770f468a9aecfca75a11d16a01460b70ce5731bb",
+          "excerpt": "6c6d677b1c0d46654565f65b51f91f12c13cec41f5047f5bbaa534ab4caa191c",
+          "direction": "neutral",
+          "author": "Herd",
+          "year": "2019",
+          "locator": {
+            "fr": "Résultats face au placebo · figure 2, sous-groupe migraine chronique",
+            "en": "Effectiveness versus placebo · Figure 2, chronic migraine subgroup"
+          },
+          "comparator": {
+            "fr": "Injections de placebo",
+            "en": "Placebo injections"
+          },
+          "timeframe": {
+            "fr": "12 semaines après le dernier cycle",
+            "en": "12 weeks after the final treatment cycle"
+          },
+          "finding": {
+            "fr": "Jours de migraine par mois, différence moyenne de −3,1 (IC à 95 % de −4,7 à −1,4) · I² = 76 %",
+            "en": "Migraine days per month, mean difference −3.1 (95% CI −4.7 to −1.4) · I² = 76%"
+          },
+          "i2": 76
+        },
+        {
+          "claim": "a6d4c1b2eaceb074",
+          "relation": "0c65a0cc-0e50-4ff9-af86-07ed9c669a54",
+          "revision": "6e3152f0-a13d-4b2c-9185-f8cc87515c4b",
+          "source": "c65c8933-6677-4a70-bfa0-b0262d4193cf",
+          "sourceRevision": "d1bee31c-f2e3-4ac9-a54d-d5c9e23dda03",
+          "pmid": "31315864",
+          "pmcid": "PMC6661560",
+          "block": "s3b",
+          "position": 4,
+          "column": null,
+          "document": "22adcf7d8361fb5e768828ff770f468a9aecfca75a11d16a01460b70ce5731bb",
+          "excerpt": "212be3598979cc2e60d68dc3f1ca6fb3fb66a7acf88f87f971b755173084c20f",
+          "direction": "neutral",
+          "author": "Herd",
+          "year": "2019",
+          "locator": {
+            "fr": "Résultats face au placebo · paragraphe 4, jours de céphalée",
+            "en": "Effectiveness versus placebo · paragraph 4, headache days"
+          },
+          "comparator": {
+            "fr": "Injections de placebo",
+            "en": "Placebo injections"
+          },
+          "timeframe": {
+            "fr": "12 semaines après le dernier cycle",
+            "en": "12 weeks after the final treatment cycle"
+          },
+          "finding": {
+            "fr": "Jours de céphalée par mois, différence moyenne de −1,9 (IC à 95 % de −2,7 à −1,0) · I² non précisé dans cet article",
+            "en": "Headache days per month, mean difference −1.9 (95% CI −2.7 to −1.0) · I² not reported in this article"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

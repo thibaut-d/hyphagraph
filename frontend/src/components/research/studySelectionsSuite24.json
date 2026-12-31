@@ -1,0 +1,927 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "032d629bfe478bdbc7c09dce8b43f3679f0d9e53007412e293731e0b0f316cb7",
+  "topics": [
+    {
+      "slug": "comt-rs4680",
+      "entity": "418a7210-6f05-4c1a-a267-079c78b364d4",
+      "question": {
+        "fr": "Intestin irritable et COMT rs4680 — que montrent deux modèles génétiques ?",
+        "en": "IBS and COMT rs4680 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour COMT rs4680, les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For COMT rs4680, both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "85266a09141b6c9e",
+          "relation": "8951a008-c0ad-4e24-8799-85dafde4a89f",
+          "revision": "8e5d842b-94c9-4071-a949-3f1327a1da39",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 6,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "ed5c6bec75157fbae18f4329b87c5202a783d488732f8b25e5b4009a268b778c",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 6",
+            "en": "Table 1 · row 6"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "A vs. G · rapport de cotes de 1,011 (IC à 95 % de 0,843 à 1,212) · I² non vérifié pour cette estimation",
+            "en": "A vs. G · odds ratio 1.011 (95% CI 0.843 to 1.212) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fa5d2d7166b84a0d",
+          "relation": "6e8de412-19c4-4bdd-b802-2b178f43002b",
+          "revision": "459dfe5e-3d79-4a85-95e3-ef3a060a4c4c",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 7,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "87bf866e836c3a2fd14180d1e245f69050de8964defaaf6492a3b2ffc2d65a0a",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7",
+            "en": "Table 1 · row 7"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "GA + AA vs. GG · rapport de cotes de 0,827 (IC à 95 % de 0,632 à 1,082) · I² non vérifié pour cette estimation",
+            "en": "GA + AA vs. GG · odds ratio 0.827 (95% CI 0.632 to 1.082) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "gnb3-rs5443",
+      "entity": "d7c308b6-4d0f-46a8-8159-2cc34977c015",
+      "question": {
+        "fr": "Intestin irritable et GNB3 rs5443 — que montrent deux modèles génétiques ?",
+        "en": "IBS and GNB3 rs5443 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour GNB3 rs5443, les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For GNB3 rs5443, both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "222ca2eb83c3714e",
+          "relation": "2bd77440-f27b-4110-9870-b4717d273f12",
+          "revision": "fcebdb88-5207-4165-af13-39063bb31cab",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 46,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "abe1eff7fafbf35dc5ed7c7611ffdaf587667498870c12b1dc4bf7487c64e61e",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 46",
+            "en": "Table 1 · row 46"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "T vs. C · rapport de cotes de 1,167 (IC à 95 % de 0,825 à 1,651) · I² non vérifié pour cette estimation",
+            "en": "T vs. C · odds ratio 1.167 (95% CI 0.825 to 1.651) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a093b8d242caf529",
+          "relation": "9660f619-a063-445e-8d7a-0e2ccc18b154",
+          "revision": "8114f9b0-799b-4a30-b8d3-f3aa9b44d413",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 47,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "68e83157a13209a2f9685bdac71949cb28a4e2359dfa17bec896d7a51d572682",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 47",
+            "en": "Table 1 · row 47"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "CT + TT vs. CC · rapport de cotes de 1,196 (IC à 95 % de 0,762 à 1,877) · I² non vérifié pour cette estimation",
+            "en": "CT + TT vs. CC · odds ratio 1.196 (95% CI 0.762 to 1.877) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "slc6a4-5-httlpr",
+      "entity": "6a572ede-4ccc-4f33-9de6-372aee547166",
+      "question": {
+        "fr": "Intestin irritable et SLC6A4 5-HTTLPR — que montrent deux modèles génétiques ?",
+        "en": "IBS and SLC6A4 5-HTTLPR — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour SLC6A4 5-HTTLPR, les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For SLC6A4 5-HTTLPR, both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ef78e3fd155dcbba",
+          "relation": "2b7907e1-55a6-44dc-89bd-3f610815dc4b",
+          "revision": "0cc7039f-f6c9-42cd-adc6-550a1032a78a",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 2,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "449c5793a018aff7250a29185c181dc1be38cd38c6c760c322bf8dc5b59b7064",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 2",
+            "en": "Table 1 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "ls + ss vs. ll · rapport de cotes de 0,967 (IC à 95 % de 0,689 à 1,358) · I² non vérifié pour cette estimation",
+            "en": "ls + ss vs. ll · odds ratio 0.967 (95% CI 0.689 to 1.358) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f0d09d1fdc690902",
+          "relation": "2d731f69-6b10-43cd-8a56-2cf389e64e6e",
+          "revision": "ba69309c-b7d2-48fc-9c10-cf596886ed85",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 4,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "2b5b35ae77f57535efc85a49a84d9d79154882bf55206d488a55cfd1abf62dbb",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 4",
+            "en": "Table 1 · row 4"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "ss vs. ll · rapport de cotes de 1,114 (IC à 95 % de 0,724 à 1,714) · I² non vérifié pour cette estimation",
+            "en": "ss vs. ll · odds ratio 1.114 (95% CI 0.724 to 1.714) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tnf-alpha-308-a-g-polymorphism",
+      "entity": "3bc9f472-0d99-42ad-8f6e-85e2622c0c48",
+      "question": {
+        "fr": "Intestin irritable et TNF-α rs1800629 (−308) — que montrent deux modèles génétiques ?",
+        "en": "IBS and TNF-α rs1800629 (−308) — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour TNF-α rs1800629 (−308), les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For TNF-α rs1800629 (−308), both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f0b218d8535830ce",
+          "relation": "2e5247de-85dd-471e-974f-251d1bea64e9",
+          "revision": "c9292bb5-42c0-4597-af53-8540f0efce22",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 11,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "d28ccf7c8ddf884fc77d0f0790da6964fe74b6f05a6834a3757d0be15cbc3e34",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 11",
+            "en": "Table 1 · row 11"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "A vs. G · rapport de cotes de 0,95 (IC à 95 % de 0,831 à 1,086) · I² non vérifié pour cette estimation",
+            "en": "A vs. G · odds ratio 0.95 (95% CI 0.831 to 1.086) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "693c04f11002a1fd",
+          "relation": "49597f48-0000-46a2-b5ae-d44d84c33b68",
+          "revision": "f85b1adb-92ee-467d-b31e-16c479295364",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 12,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "cdcc6af6e67d810c222d8febab63acf6e4d9486e9564c6dc27f0392577a36164",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 12",
+            "en": "Table 1 · row 12"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "GA + AA vs. GG · rapport de cotes de 0,866 (IC à 95 % de 0,576 à 1,303) · I² non vérifié pour cette estimation",
+            "en": "GA + AA vs. GG · odds ratio 0.866 (95% CI 0.576 to 1.303) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "il10-rs1800896",
+      "entity": "3d4eae46-e1c9-4b0c-83eb-83ce92c838d7",
+      "question": {
+        "fr": "Intestin irritable et IL10 rs1800896 — que montrent deux modèles génétiques ?",
+        "en": "IBS and IL10 rs1800896 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Seul le modèle récessif suggère des cotes plus basses avec GG. La borne supérieure est proche de 1.",
+        "en": "Only the recessive model suggests lower odds with GG. The upper bound is close to 1."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1c17f8acecb25585",
+          "relation": "0a81b6ff-8bf0-430a-9a31-159ac1371f62",
+          "revision": "7d31a2e5-bd49-4d6a-9f93-547dd284d607",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 17,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "b5320a890729ed1efb3d3e356394d6d384379077fce5c6272c4cc88fbb2934fd",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 17",
+            "en": "Table 1 · row 17"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "GA + GG vs. AA · rapport de cotes de 1,024 (IC à 95 % de 0,842 à 1,245) · I² non vérifié pour cette estimation",
+            "en": "GA + GG vs. AA · odds ratio 1.024 (95% CI 0.842 to 1.245) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "15e514c33b9d3049",
+          "relation": "b2eb3c55-6c76-4cc1-bc57-5f2ed3f00f12",
+          "revision": "f2ba0868-9911-441e-b122-ed638b40bcd2",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 18,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "8a913c71e60132504a427b6554c359f14753b95fee523ce378ac03de2fb876fa",
+          "direction": "supports",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 18",
+            "en": "Table 1 · row 18"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "GG vs. AA + GA · rapport de cotes de 0,806 (IC à 95 % de 0,655 à 0,992) · I² non vérifié pour cette estimation",
+            "en": "GG vs. AA + GA · odds ratio 0.806 (95% CI 0.655 to 0.992) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "il10-rs1800871",
+      "entity": "2935ff3f-8dee-4ecf-a9fa-24d4d5b8d488",
+      "question": {
+        "fr": "Intestin irritable et IL10 rs1800871 — que montrent deux modèles génétiques ?",
+        "en": "IBS and IL10 rs1800871 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour IL10 rs1800871, les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For IL10 rs1800871, both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7d1dc61aa9dc8c51",
+          "relation": "567ab768-b83b-47f4-90e9-0101cc4387e0",
+          "revision": "e68e5f7c-4bff-4d40-bc9b-23ebff05253d",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 21,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "8183b39185f3d1af4105f103e70753d06ee370fe5f941ad8fc9c63ebf3e0e115",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 21",
+            "en": "Table 1 · row 21"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "C vs. T · rapport de cotes de 0,944 (IC à 95 % de 0,764 à 1,167) · I² non vérifié pour cette estimation",
+            "en": "C vs. T · odds ratio 0.944 (95% CI 0.764 to 1.167) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "3f02e9f86e60f852",
+          "relation": "23fc0011-902a-417a-9989-ca48552f9cf7",
+          "revision": "50e55ce5-936f-46a4-860e-2814b4c4e380",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 22,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "48a5ead3c168474dba64dbbaa5e6043bf8ef130730b767e2644784bb1d7382f0",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 22",
+            "en": "Table 1 · row 22"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "TC + CC vs. TT · rapport de cotes de 1,022 (IC à 95 % de 0,766 à 1,345) · I² non vérifié pour cette estimation",
+            "en": "TC + CC vs. TT · odds ratio 1.022 (95% CI 0.766 to 1.345) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "il6-rs1800795",
+      "entity": "109c03a4-59b5-4229-83e1-ddf428b7537a",
+      "question": {
+        "fr": "Intestin irritable et IL6 rs1800795 — que montrent deux modèles génétiques ?",
+        "en": "IBS and IL6 rs1800795 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour IL6 rs1800795, les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For IL6 rs1800795, both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4b5ba07ac5bf2d8d",
+          "relation": "a7b30095-cf59-4ada-a559-f4ebb67d3421",
+          "revision": "43c23714-c6b7-4e66-b1c2-4cd80e3fea22",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 27,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "aff5642fd83d4a96fc7e9b7ff2bf503024027fea1d0c2f4e9bbd691a1a27e2c4",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 27",
+            "en": "Table 1 · row 27"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "CG + GG vs. CC · rapport de cotes de 1,092 (IC à 95 % de 0,888 à 1,346) · I² non vérifié pour cette estimation",
+            "en": "CG + GG vs. CC · odds ratio 1.092 (95% CI 0.888 to 1.346) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bd6e0a4fa3a9d993",
+          "relation": "ad0019e1-6f6e-40cd-b065-aa7b0a31ab3a",
+          "revision": "39324427-e9c2-4fcc-a261-cde6179b6d44",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 28,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "cd95feaf4937bc569fa58a2e534c078e39cb11a4738f54eb9f79298e954b98f8",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 28",
+            "en": "Table 1 · row 28"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "GG vs. CC + CG · rapport de cotes de 1,373 (IC à 95 % de 0,858 à 2,198) · I² non vérifié pour cette estimation",
+            "en": "GG vs. CC + CG · odds ratio 1.373 (95% CI 0.858 to 2.198) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "il23r-rs11465804",
+      "entity": "d8ea619c-456b-4236-8ced-fc76289e0b95",
+      "question": {
+        "fr": "Intestin irritable et IL23R rs11465804 — que montrent deux modèles génétiques ?",
+        "en": "IBS and IL23R rs11465804 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour IL23R rs11465804, les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For IL23R rs11465804, both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8cb80be231190bc1",
+          "relation": "0b9034df-891f-4299-9775-41ddc47c44dd",
+          "revision": "396ba21a-9af3-4578-b1f8-d467e077541b",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 31,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "b52dd69faf339d87ecde17ba5d4ff1a22dbd8baeea1d799e6383a56e1feba07e",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 31",
+            "en": "Table 1 · row 31"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "G vs. T · rapport de cotes de 1,266 (IC à 95 % de 0,813 à 1,971) · I² non vérifié pour cette estimation",
+            "en": "G vs. T · odds ratio 1.266 (95% CI 0.813 to 1.971) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c1bcc01c67010aa3",
+          "relation": "df369b04-58fb-422a-83f1-759c5a553941",
+          "revision": "712c8ee0-8d98-47cb-954a-e3b8c4c73075",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 32,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "751b2d8c3c943733c88770ff86a4f1a8072d3f967d86f7117c595500d03644b6",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 32",
+            "en": "Table 1 · row 32"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "TG + GG vs. TT · rapport de cotes de 1,265 (IC à 95 % de 0,789 à 2,029) · I² non vérifié pour cette estimation",
+            "en": "TG + GG vs. TT · odds ratio 1.265 (95% CI 0.789 to 2.029) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tnfsf15-rs4263839",
+      "entity": "245974f0-5717-4c07-be77-0349c452f233",
+      "question": {
+        "fr": "Intestin irritable et TNFSF15 rs4263839 — que montrent deux modèles génétiques ?",
+        "en": "IBS and TNFSF15 rs4263839 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Les deux modèles associent G à des cotes plus élevées. L’OR dominant est inférieur aux deux OR génotypiques du même tableau. Cohérence à vérifier.",
+        "en": "Both models link G to higher odds. The dominant OR is lower than both genotype ORs in the same table. Consistency needs review."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b3b0faa4d3bbb917",
+          "relation": "adc71362-277d-4c1b-a63d-a74c1e553817",
+          "revision": "4526f71b-a322-4d3f-86ce-bafdbf5511f3",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 36,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "2dd5be345c35696a9a1b0cb1ad5f31e60d8801c2340e9cba2c18615bc09c0b33",
+          "direction": "supports",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 36",
+            "en": "Table 1 · row 36"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "G vs. A · rapport de cotes de 5,139 (IC à 95 % de 3,859 à 6,844) · I² non vérifié pour cette estimation",
+            "en": "G vs. A · odds ratio 5.139 (95% CI 3.859 to 6.844) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "52a40d37338240b3",
+          "relation": "270f4ecf-779b-4ed7-9e5b-94c962b16452",
+          "revision": "e32a58d4-1cc7-450b-82af-c5976f6c181b",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 37,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "f94e7e0193dd39cd147e3a55b94d054b8d32dcee8feb3d6629cbf1c4a55c2424",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 37",
+            "en": "Table 1 · row 37"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "GA + GG vs. AA · rapport de cotes de 6,527 (IC à 95 % de 4,616 à 9,229) · I² non vérifié pour cette estimation",
+            "en": "GA + GG vs. AA · odds ratio 6.527 (95% CI 4.616 to 9.229) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tnfsf15-rs6478108",
+      "entity": "f08fa694-07dc-4183-832a-e33822b341b7",
+      "question": {
+        "fr": "Intestin irritable et TNFSF15 rs6478108 — que montrent deux modèles génétiques ?",
+        "en": "IBS and TNFSF15 rs6478108 — what do two genetic models show?"
+      },
+      "answer": {
+        "fr": "Pour TNFSF15 rs6478108, les deux intervalles incluent 1. Ces contrastes ne montrent pas d’association nette avec le syndrome.",
+        "en": "For TNFSF15 rs6478108, both intervals include 1. Neither contrast shows a clear association with IBS."
+      },
+      "limits": {
+        "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+        "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+      },
+      "alerts": [
+        {
+          "fr": "Modèles issus des mêmes données. Comparaisons multiples, sans valeur diagnostique établie. Le tableau 1 indique 96 % en tête et 95 % en note b. Niveau de la note retenu.",
+          "en": "Models share data. Multiple comparisons with no established diagnostic value. Table 1 prints 96% in its heading but 95% in footnote b. Footnote used."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9601532514b8b338",
+          "relation": "3a0a8325-0469-414a-801c-79ac4fb92920",
+          "revision": "14824042-fd0d-4fa9-bfec-5418e802ea96",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 42,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "456fc795db01bbaa8d1a851ecb232aacb1d1ae6898f7670990b4175c92414f9b",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 42",
+            "en": "Table 1 · row 42"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "CT + TT vs. CC · rapport de cotes de 1,235 (IC à 95 % de 0,964 à 1,581) · I² non vérifié pour cette estimation",
+            "en": "CT + TT vs. CC · odds ratio 1.235 (95% CI 0.964 to 1.581) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6b621e0792d2e5ba",
+          "relation": "0349518b-717f-4b35-93af-bbfe90cac1fb",
+          "revision": "ccf934cc-bdd5-41e9-b942-02dc0ce48d01",
+          "source": "7b88e668-dc79-4bff-baec-f9de2b0447e2",
+          "sourceRevision": "e9aac2af-7599-4cb2-a4e4-55dacf045b0e",
+          "pmid": "31615448",
+          "pmcid": "PMC6792237",
+          "block": "Tab1",
+          "position": 43,
+          "column": null,
+          "document": "fcc5b8fc844d5bbc259e9486ec858b18f216289a2fc10a002c7f1d3d4d4b6ba9",
+          "excerpt": "b571a232f618425de9da784268db08ca96c3406c0376f490179ce168aefc6263",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 1 · ligne 43",
+            "en": "Table 1 · row 43"
+          },
+          "comparator": {
+            "fr": "Témoins sains, contraste génétique indiqué",
+            "en": "Healthy controls, genetic contrast shown"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "TT vs. CC + CT · rapport de cotes de 1,171 (IC à 95 % de 0,997 à 1,374) · I² non vérifié pour cette estimation",
+            "en": "TT vs. CC + CT · odds ratio 1.171 (95% CI 0.997 to 1.374) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

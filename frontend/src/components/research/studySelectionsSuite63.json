@@ -1,0 +1,1272 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+  "topics": [
+    {
+      "slug": "inflammatory-bowel-disease",
+      "entity": "70d97bc7-f5f4-471d-8b4b-683900870bb6",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · incidence des MICI sous anti-IL-17 — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · IBD incidence on IL-17 inhibitors — what did the review find?"
+      },
+      "answer": {
+        "fr": "Le tableau donne 2,48 et 0,45 nouveaux cas pour 1 000 patients-années. Les taux ne comparent pas deux traitements.",
+        "en": "The table reports 2.48 and 0.45 new cases per 1,000 patient-years. These rates do not compare two treatments."
+      },
+      "limits": {
+        "fr": "Scénario défavorable du tableau. Les définitions divergent dans la publication. Le sous-groupe recoupe le total.",
+        "en": "Table worst-case scenario. Definitions conflict in the publication. Subgroup overlaps total."
+      },
+      "alerts": [
+        {
+          "fr": "Scénario défavorable du tableau. Les définitions divergent dans la publication. Le sous-groupe recoupe le total.",
+          "en": "Table worst-case scenario. Definitions conflict in the publication. Subgroup overlaps total."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c433dc6c80cd7542",
+          "relation": "61d6d49b-b208-4ee0-9ea0-db89158acde6",
+          "revision": "b9777b41-53d2-459d-a6ff-4fa310d503c9",
+          "source": "2826dcf3-feda-4de8-b71d-b31aaff18964",
+          "sourceRevision": "4f985d50-0b94-45b1-a43c-1d0e50aace7e",
+          "pmid": "32459816",
+          "pmcid": "PMC7252630",
+          "anchorOrigin": "snapshot",
+          "block": "sec016",
+          "position": 3,
+          "column": null,
+          "document": "4ec3adf48fe762345c8eecc6e9e70aed670a632ed34c0335e07783bb420159d5",
+          "excerpt": "8e87e62f52f0c9f7ada4533d73a0ed689fc6f9ce045bbdab5218866147808212",
+          "direction": "neutral",
+          "author": "Burisch",
+          "year": "2020",
+          "locator": {
+            "fr": "Discussion · ¶ 3",
+            "en": "Discussion · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Pendant le traitement",
+            "en": "During treatment"
+          },
+          "finding": {
+            "fr": "Spondylarthrite, pour 1 000 patients-années · estimation publiée de 2,48 (IC à 95 % de 0,00 à 5,03) · I² non vérifié pour cette estimation",
+            "en": "AS per 1,000 patient-years · reported estimate 2.48 (95% CI 0.00 to 5.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "01c8aa02190bc703",
+          "relation": "3ab27002-c077-40af-847a-6ea17926157a",
+          "revision": "26c2e3b1-d533-472e-af21-5cf879439f1b",
+          "source": "2826dcf3-feda-4de8-b71d-b31aaff18964",
+          "sourceRevision": "4f985d50-0b94-45b1-a43c-1d0e50aace7e",
+          "pmid": "32459816",
+          "pmcid": "PMC7252630",
+          "anchorOrigin": "snapshot",
+          "block": "sec016",
+          "position": 2,
+          "column": null,
+          "document": "4ec3adf48fe762345c8eecc6e9e70aed670a632ed34c0335e07783bb420159d5",
+          "excerpt": "a35bfa395d217cdd2b86172abeb1a9b2b23eeb2c2aae38c637727a3e5855a66e",
+          "direction": "neutral",
+          "author": "Burisch",
+          "year": "2020",
+          "locator": {
+            "fr": "Discussion · ¶ 2",
+            "en": "Discussion · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Pendant le traitement",
+            "en": "During treatment"
+          },
+          "finding": {
+            "fr": "Toutes indications pour 1 000 patients-années · estimation publiée de 0,45 (IC à 95 % de 0,07 à 0,82) · I² non vérifié pour cette estimation",
+            "en": "All indications per 1,000 patient-years · reported estimate 0.45 (95% CI 0.07 to 0.82) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "anterior-uveitis",
+      "entity": "126ea2e5-6298-42b9-ad8b-1fb2c0d97eb7",
+      "question": {
+        "fr": "Spondyloarthrite axiale et poussées d’uvéite antérieure sous anticorps anti-TNF — que rapporte la revue ?",
+        "en": "Axial spondyloarthritis and anterior uveitis flares on TNF antibodies — what did the review find?"
+      },
+      "answer": {
+        "fr": "Poussées vs Placebo — estimation plus basse. Poussées vs Anti-IL-17A — estimation plus basse.",
+        "en": "Flares vs Placebo — lower estimate. Flares vs IL-17A inhibitors — lower estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a9105497d249778a",
+          "relation": "79d92c4d-21e5-4ee3-ac21-6288c7282084",
+          "revision": "8ca9084a-892d-4877-a9c5-1501798cf769",
+          "source": "660381b7-3358-41e0-9b80-9ff18f783197",
+          "sourceRevision": "f6749707-ddc0-437b-8041-3915c3ad70b5",
+          "pmid": "34271991",
+          "pmcid": "PMC8283999",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 932,
+          "contextKind": "paragraph",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "70123d2642e2e239e77e4cd0f37ae09c0cb67c0d5620d2a64ee69fa347e40464",
+          "excerpt": "c1e718310908402b5c96b40d0ce7ab80be005a33553107cc9edcb641cd25630e",
+          "direction": "supports",
+          "author": "Roche",
+          "year": "2021",
+          "locator": {
+            "fr": "Network meta-analysis · ¶ 1",
+            "en": "Network meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Double aveugle, médiane 16 semaines",
+            "en": "Double-blind period, median 16 weeks"
+          },
+          "finding": {
+            "fr": "Poussées vs Placebo · odds ratio de 0,46 (IC à 95 % de 0,24 à 0,90) · I² non vérifié pour cette estimation",
+            "en": "Flares vs Placebo · odds ratio 0.46 (95% CI 0.24 to 0.90) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b97dbe850329a7ad",
+          "relation": "b2daf060-cb59-492f-a949-25fc76ad074c",
+          "revision": "8a81148b-2956-4ba4-8439-0b8bedc7818a",
+          "source": "660381b7-3358-41e0-9b80-9ff18f783197",
+          "sourceRevision": "f6749707-ddc0-437b-8041-3915c3ad70b5",
+          "pmid": "34271991",
+          "pmcid": "PMC8283999",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 932,
+          "contextKind": "paragraph",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "70123d2642e2e239e77e4cd0f37ae09c0cb67c0d5620d2a64ee69fa347e40464",
+          "excerpt": "c1e718310908402b5c96b40d0ce7ab80be005a33553107cc9edcb641cd25630e",
+          "direction": "supports",
+          "author": "Roche",
+          "year": "2021",
+          "locator": {
+            "fr": "Network meta-analysis · ¶ 1",
+            "en": "Network meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Anti-IL-17A",
+            "en": "IL-17A inhibitors"
+          },
+          "timeframe": {
+            "fr": "Double aveugle, médiane 16 semaines",
+            "en": "Double-blind period, median 16 weeks"
+          },
+          "finding": {
+            "fr": "Poussées vs Anti-IL-17A · odds ratio de 0,34 (IC à 95 % de 0,12 à 0,92) · I² non vérifié pour cette estimation",
+            "en": "Flares vs IL-17A inhibitors · odds ratio 0.34 (95% CI 0.12 to 0.92) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "gut-microbiota-diversity",
+      "entity": "9ce38bf9-778c-4a19-9349-0a28cca57e0c",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · diversité du microbiote — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · gut microbial diversity — what did the review find?"
+      },
+      "answer": {
+        "fr": "Indice de Shannon — écart incertain. Indice Chao1 — écart incertain.",
+        "en": "Shannon index — uncertain difference. Chao1 index — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1c3db10e239282e1",
+          "relation": "ece5d2d8-adf3-4f99-9038-1c9008f5fd51",
+          "revision": "008aed15-a8a8-4f88-a947-6b4a6dc20c6b",
+          "source": "9075eba7-bc89-49b2-b692-257ef8b57c06",
+          "sourceRevision": "94938231-23e6-4416-80de-cf1dd09d8bfb",
+          "pmid": "41918741",
+          "pmcid": "PMC13033507",
+          "anchorOrigin": "snapshot",
+          "block": "s3_4",
+          "position": 4,
+          "column": null,
+          "document": "7cc7610d6ce5ce7c305d57cb532346609f2c16fe27e9f3d84652e003994ccbaf",
+          "excerpt": "0efd42a89fddc23e5d2d432bb7325afdbab468edffca9b051c942b0ebbdccd64",
+          "direction": "neutral",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "Shannon index · ¶ 4",
+            "en": "Shannon index · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Indice de Shannon · différence moyenne standardisée de −0,17 (IC à 95 % de −0,37 à 0,03) · I² = 57,0 %",
+            "en": "Shannon index · standardised mean difference −0.17 (95% CI −0.37 to 0.03) · I² = 57.0%"
+          },
+          "i2": 57
+        },
+        {
+          "claim": "1c3db10e239282e1",
+          "relation": "e8fd3dfc-a96e-4575-8512-2590acac7c87",
+          "revision": "a96b22bc-556d-4162-bde7-dae7b3589436",
+          "source": "9075eba7-bc89-49b2-b692-257ef8b57c06",
+          "sourceRevision": "94938231-23e6-4416-80de-cf1dd09d8bfb",
+          "pmid": "41918741",
+          "pmcid": "PMC13033507",
+          "anchorOrigin": "snapshot",
+          "block": "s3_6",
+          "position": 4,
+          "column": null,
+          "document": "7cc7610d6ce5ce7c305d57cb532346609f2c16fe27e9f3d84652e003994ccbaf",
+          "excerpt": "6166ee0b028c5fd65329f508b0100b6d52c684c1b2bef11be2cf76821762b6cd",
+          "direction": "neutral",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "Chao1 index · ¶ 4",
+            "en": "Chao1 index · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Indice Chao1 · différence moyenne standardisée de −0,32 (IC à 95 % de −0,67 à 0,03) · I² = 80,0 %",
+            "en": "Chao1 index · standardised mean difference −0.32 (95% CI −0.67 to 0.03) · I² = 80.0%"
+          },
+          "i2": 80
+        }
+      ]
+    },
+    {
+      "slug": "mthfr-rs1801133",
+      "entity": "d77d5d8e-1e46-4e17-be19-942a57cd1c65",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · variant MTHFR rs1801133 — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · MTHFR rs1801133 — what did the review find?"
+      },
+      "answer": {
+        "fr": "CT — écart incertain. TT — estimation plus élevée.",
+        "en": "CT — uncertain difference. TT — higher estimate."
+      },
+      "limits": {
+        "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+        "en": "Group-level genetic association. These estimates cannot predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+          "en": "Group-level genetic association. These estimates cannot predict individual risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f06d9974743d3b7c",
+          "relation": "fd54c105-5fc6-4746-861a-b388b98787aa",
+          "revision": "7b619362-537b-488c-8c45-3a96e91f0096",
+          "source": "fb3ed823-1d5e-4ada-9d06-7b5e141028fb",
+          "sourceRevision": "046af9e3-2e5d-4c97-93fe-8ca38135c8c4",
+          "pmid": "35686035",
+          "pmcid": "PMC9173919",
+          "anchorOrigin": "snapshot",
+          "block": "tab2",
+          "position": 16,
+          "column": 4,
+          "document": "44d11ae77af2f494362c7871756da81f4e872378e987e966f4ba6f92140c5bc7",
+          "excerpt": "db4547a4e3f88a3377f3b5de054ffa792bfaf449634ea022005fc1a902b836b1",
+          "direction": "neutral",
+          "author": "Lu",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 16 · colonne 4",
+            "en": "Table 2 · row 16 · column 4"
+          },
+          "comparator": {
+            "fr": "Génotype CC",
+            "en": "CC genotype"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "CT · odds ratio de 1,00 (IC à 95 % de 0,76 à 1,32) · I² non vérifié pour cette estimation",
+            "en": "CT · odds ratio 1.00 (95% CI 0.76 to 1.32) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a12afb5b4cb4ef2a",
+          "relation": "b88ece9b-1843-4532-8f87-61db0b0dc86e",
+          "revision": "b457401d-eaea-4dad-a410-2e139d0c11e8",
+          "source": "fb3ed823-1d5e-4ada-9d06-7b5e141028fb",
+          "sourceRevision": "046af9e3-2e5d-4c97-93fe-8ca38135c8c4",
+          "pmid": "35686035",
+          "pmcid": "PMC9173919",
+          "anchorOrigin": "snapshot",
+          "block": "tab2",
+          "position": 16,
+          "column": 7,
+          "document": "44d11ae77af2f494362c7871756da81f4e872378e987e966f4ba6f92140c5bc7",
+          "excerpt": "db4547a4e3f88a3377f3b5de054ffa792bfaf449634ea022005fc1a902b836b1",
+          "direction": "supports",
+          "author": "Lu",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 16 · colonne 7",
+            "en": "Table 2 · row 16 · column 7"
+          },
+          "comparator": {
+            "fr": "Génotype CC",
+            "en": "CC genotype"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "TT · odds ratio de 3,09 (IC à 95 % de 1,99 à 4,80) · I² non vérifié pour cette estimation",
+            "en": "TT · odds ratio 3.09 (95% CI 1.99 to 4.80) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "item-25-hydroxyvitamin-d",
+      "entity": "69f5c74d-ebe9-46fe-b412-b77f7db9062a",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · vitamine D et inflammation — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · vitamin D and inflammation — what did the review find?"
+      },
+      "answer": {
+        "fr": "La concentration est plus basse dans le sous-groupe asiatique. La corrélation avec la CRP est négative.",
+        "en": "Concentration was lower in the Asian subgroup. The correlation with CRP was negative."
+      },
+      "limits": {
+        "fr": "Turquie et Chine dans le groupe Asie. Quatre études de corrélation dans les tableaux contre cinq dans le texte.",
+        "en": "Asia includes Turkey and China. Four correlation studies in tables versus five in text."
+      },
+      "alerts": [
+        {
+          "fr": "Turquie et Chine dans le groupe Asie. Quatre études de corrélation dans les tableaux contre cinq dans le texte. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Asia includes Turkey and China. Four correlation studies in tables versus five in text. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "369b6b7c042ab8e0",
+          "relation": "306bc752-9023-41aa-96bb-67c0efb5f3b6",
+          "revision": "8e6436ba-e09c-431e-bb8a-546a66e4b3cd",
+          "source": "32c52fe0-6ea3-4117-a73b-08f742cdd3e2",
+          "sourceRevision": "9b2c91eb-ed36-41e9-b39f-3b6b458dbfd6",
+          "pmid": "36401455",
+          "pmcid": "PMC9678609",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 81,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 1,
+          "column": null,
+          "document": "b1aca795968fbe0a125df766b0c494308cbc01ac6e96ef8e3568f7705bf12bfc",
+          "excerpt": "95b9c2ad1c306d8e5d993e1d0a813d3354ea9bca2ccae89565c1e6a1cd63d667",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1",
+            "en": "Table 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "25(OH)D en Asie (ng/mL) · différence moyenne de −7,77 (IC à 95 % de −10,38 à −5,16) · I² non vérifié pour cette estimation",
+            "en": "25(OH)D in Asia (ng/mL) · mean difference −7.77 (95% CI −10.38 to −5.16) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "01b9955daa5483e7",
+          "relation": "de90e949-4bbd-4f3b-8b46-ee89fc609afe",
+          "revision": "eddacb93-99df-4912-b88b-d7d974f9285e",
+          "source": "32c52fe0-6ea3-4117-a73b-08f742cdd3e2",
+          "sourceRevision": "9b2c91eb-ed36-41e9-b39f-3b6b458dbfd6",
+          "pmid": "36401455",
+          "pmcid": "PMC9678609",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 46,
+          "contextKind": "row",
+          "block": "T5",
+          "position": 20,
+          "column": null,
+          "document": "b1aca795968fbe0a125df766b0c494308cbc01ac6e96ef8e3568f7705bf12bfc",
+          "excerpt": "9f23387fe1c207fb14b98903e1bf60eb744fec8f8dc50bacd40b7b7caaa054cc",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 5 · ligne 20",
+            "en": "Table 5 · row 20"
+          },
+          "comparator": {
+            "fr": "Association chez les patients",
+            "en": "Within-patient association"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Corrélation avec la CRP, z de Fisher · estimation publiée de −0,35 (IC à 95 % de −0,69 à −0,01) · I² = 89,0 %",
+            "en": "Correlation with CRP, Fisher z · reported estimate −0.35 (95% CI −0.69 to −0.01) · I² = 89.0%"
+          },
+          "i2": 89
+        }
+      ]
+    },
+    {
+      "slug": "antxr2-rs4389526",
+      "entity": "c978898b-0359-404f-85c1-23a4e821b059",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · allèle T du variant ANTXR2 rs4389526 — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · ANTXR2 rs4389526 T allele — what did the review find?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus basse. Han de Chine — estimation plus basse.",
+        "en": "Overall — lower estimate. Chinese Han — lower estimate."
+      },
+      "limits": {
+        "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+        "en": "Group-level genetic association. These estimates cannot predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+          "en": "Group-level genetic association. These estimates cannot predict individual risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "acd42de21974769d",
+          "relation": "00276127-40f9-4d90-99b6-7a3ebe9eebae",
+          "revision": "420ba113-8184-49d0-b72b-0cd276ee470c",
+          "source": "ad52c8f2-ac0e-49e7-87f7-0795462a8f42",
+          "sourceRevision": "e0373865-2958-4647-82ab-92bb4dd629ce",
+          "pmid": "30255098",
+          "pmcid": "PMC6145054",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.2",
+          "position": 2,
+          "column": null,
+          "document": "deccf9a50958c299cde285bd992fcbfd317c4d1fb3032e42e0295833ba0ed385",
+          "excerpt": "7a64199562f123d48bf9f2725b519474ce67596fb1e83c486329948a8d1d8dc6",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2018",
+          "locator": {
+            "fr": "3.2. Meta-Analysis · ¶ 2",
+            "en": "3.2. Meta-Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins sans spondylarthrite",
+            "en": "Controls without AS"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Ensemble · odds ratio de 0,85 (IC à 95 % de 0,81 à 0,88) · I² non vérifié pour cette estimation",
+            "en": "Overall · odds ratio 0.85 (95% CI 0.81 to 0.88) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "537202a38ff9f0fe",
+          "relation": "07df2f75-492c-464b-8918-196b661e5520",
+          "revision": "a58b77c0-53a2-4678-9625-0abc1f2cc538",
+          "source": "ad52c8f2-ac0e-49e7-87f7-0795462a8f42",
+          "sourceRevision": "e0373865-2958-4647-82ab-92bb4dd629ce",
+          "pmid": "30255098",
+          "pmcid": "PMC6145054",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.2",
+          "position": 2,
+          "column": null,
+          "document": "deccf9a50958c299cde285bd992fcbfd317c4d1fb3032e42e0295833ba0ed385",
+          "excerpt": "7a64199562f123d48bf9f2725b519474ce67596fb1e83c486329948a8d1d8dc6",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2018",
+          "locator": {
+            "fr": "3.2. Meta-Analysis · ¶ 2",
+            "en": "3.2. Meta-Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins sans spondylarthrite",
+            "en": "Controls without AS"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Han de Chine · odds ratio de 0,73 (IC à 95 % de 0,64 à 0,84) · I² non vérifié pour cette estimation",
+            "en": "Chinese Han · odds ratio 0.73 (95% CI 0.64 to 0.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "serum-rankl",
+      "entity": "108ff188-84ee-4e77-89a4-769f273f5d11",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · RANKL sérique en Chine — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · serum RANKL in China — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les concentrations publiées sont plus élevées chez les patients dans les deux régions. Leur ampleur reste incertaine.",
+        "en": "Reported concentrations were higher in patients in both regions. The magnitude remains uncertain."
+      },
+      "limits": {
+        "fr": "I² = 97 % concerne les 12 études réunies, pas le sous-groupe du Sud. Amplitude inhabituelle et absence de comparaison directe des régions.",
+        "en": "I² = 97% refers to all 12 studies, not the southern subgroup. Unusual magnitude and no direct regional comparison."
+      },
+      "alerts": [
+        {
+          "fr": "I² = 97 % concerne les 12 études réunies, pas le sous-groupe du Sud. Amplitude inhabituelle et absence de comparaison directe des régions. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "I² = 97% refers to all 12 studies, not the southern subgroup. Unusual magnitude and no direct regional comparison. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f436d9789c19cae0",
+          "relation": "4fffa54a-18ac-44e9-a12e-92e6392d4a28",
+          "revision": "5a577810-014d-4500-9b9e-fe4d51fa2d84",
+          "source": "7556959c-4cf3-464b-a9ec-2a21f7564cf0",
+          "sourceRevision": "d4f8d35f-3e3d-4645-b33d-047688373e5d",
+          "pmid": "34663371",
+          "pmcid": "PMC8522048",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1272,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 2,
+          "column": null,
+          "document": "ed7aba200e010856561b831fde5350e915b5aa755fdc0d1ea363cfa6866d6a6a",
+          "excerpt": "66855b1aa80e5a85ab4362161c5f9e16aca699a9e06ac037366b79b6c6aebfab",
+          "direction": "neutral",
+          "author": "Ni",
+          "year": "2021",
+          "locator": {
+            "fr": "Meta-analysis in AS · ¶ 2",
+            "en": "Meta-analysis in AS · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Chine du Sud · différence moyenne standardisée de 3,55 (IC à 95 % de 2,18 à 4,92) · I² non vérifié pour cette estimation",
+            "en": "South China · standardised mean difference 3.55 (95% CI 2.18 to 4.92) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "266191388fd393aa",
+          "relation": "61254787-a30a-4d8a-a7b5-53e22b7edfa1",
+          "revision": "76c3df11-4bc9-4e91-adfb-bab8945c2e22",
+          "source": "7556959c-4cf3-464b-a9ec-2a21f7564cf0",
+          "sourceRevision": "d4f8d35f-3e3d-4645-b33d-047688373e5d",
+          "pmid": "34663371",
+          "pmcid": "PMC8522048",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1272,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 2,
+          "column": null,
+          "document": "ed7aba200e010856561b831fde5350e915b5aa755fdc0d1ea363cfa6866d6a6a",
+          "excerpt": "66855b1aa80e5a85ab4362161c5f9e16aca699a9e06ac037366b79b6c6aebfab",
+          "direction": "supports",
+          "author": "Ni",
+          "year": "2021",
+          "locator": {
+            "fr": "Meta-analysis in AS · ¶ 2",
+            "en": "Meta-analysis in AS · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Chine du Nord · différence moyenne standardisée de 2,62 (IC à 95 % de 0,34 à 4,9) · I² non vérifié pour cette estimation",
+            "en": "North China · standardised mean difference 2.62 (95% CI 0.34 to 4.9) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "carotid-intima-media-thickness",
+      "entity": "f1b581a8-3cea-45f7-8064-542b3146f67a",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · épaisseur intima-média carotidienne — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · carotid intima-media thickness — what did the review find?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus élevée. Asie — estimation plus élevée.",
+        "en": "Overall — higher estimate. Asia — higher estimate."
+      },
+      "limits": {
+        "fr": "Marqueur vasculaire, sans mesure directe des événements cliniques. Le sous-groupe recoupe le total.",
+        "en": "Vascular marker without direct measurement of clinical events. Subgroup overlaps total."
+      },
+      "alerts": [
+        {
+          "fr": "Marqueur vasculaire, sans mesure directe des événements cliniques. Le sous-groupe recoupe le total. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Vascular marker without direct measurement of clinical events. Subgroup overlaps total. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Marqueur vasculaire, sans mesure directe des événements cliniques. Le sous-groupe recoupe le total.",
+          "en": "Vascular marker without direct measurement of clinical events. Subgroup overlaps total."
+        }
+      ],
+      "results": [
+        {
+          "claim": "022ec7bcef64c51e",
+          "relation": "4c0b54d1-4f5d-4380-8be4-ad94b7789a05",
+          "revision": "d52a5dfa-f8a6-4223-88c5-7ad48bf84a22",
+          "source": "41977d5e-41e4-4e52-b51a-d0f871fdfb7c",
+          "sourceRevision": "8c4e12d2-3728-4282-902e-5b53c5f59272",
+          "pmid": "30089757",
+          "pmcid": "PMC6402883",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 76,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 1,
+          "column": null,
+          "document": "74d92d96547eed4138cb9791bcd86843f46172621e6ac168ee92e10011526df7",
+          "excerpt": "0d1388b2e9c73050b3c2f0f53470f9b6c77bb48781c6cefaf725d0f6f3376e55",
+          "direction": "supports",
+          "author": "Yuan",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1",
+            "en": "Table 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de 0,725 (IC à 95 % de 0,443 à 1,008) · I² non vérifié pour cette estimation",
+            "en": "Overall · standardised mean difference 0.725 (95% CI 0.443 to 1.008) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c116f762c0c857e4",
+          "relation": "34581c95-be54-44fa-b312-9070a5b051c4",
+          "revision": "4e694a4f-4365-48b0-8b87-8df9b855e6fa",
+          "source": "41977d5e-41e4-4e52-b51a-d0f871fdfb7c",
+          "sourceRevision": "8c4e12d2-3728-4282-902e-5b53c5f59272",
+          "pmid": "30089757",
+          "pmcid": "PMC6402883",
+          "anchorOrigin": "snapshot",
+          "block": "T3",
+          "position": 6,
+          "column": null,
+          "document": "74d92d96547eed4138cb9791bcd86843f46172621e6ac168ee92e10011526df7",
+          "excerpt": "2515071c59b2a531a95e90dbd8281ee2243e42075e3ef87f57931575820a9241",
+          "direction": "neutral",
+          "author": "Yuan",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6",
+            "en": "Table 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Asie · différence moyenne standardisée de 0,695 (IC à 95 % de 0,343 à 1,047) · I² non vérifié pour cette estimation",
+            "en": "Asia · standardised mean difference 0.695 (95% CI 0.343 to 1.047) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "erap1-rs30187",
+      "entity": "1deaf2ae-828e-4870-ad1e-0b7df3a9a6c8",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · allèle T ERAP1 rs30187 — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · ERAP1 rs30187 T allele — what did the review find?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus élevée. Ascendance européenne — estimation plus élevée.",
+        "en": "Overall — higher estimate. European ancestry — higher estimate."
+      },
+      "limits": {
+        "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+        "en": "Group-level genetic association. These estimates cannot predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Group-level genetic association. These estimates cannot predict individual risk. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "92a321ed24559b4f",
+          "relation": "c033e6f2-bd33-4e83-b327-5fa00a292672",
+          "revision": "ffc84d1d-db09-4e6c-97f9-62a292b98971",
+          "source": "2863edde-724c-4f9e-9572-f48d6c8ab91b",
+          "sourceRevision": "cbb1729e-192d-43bb-a4cb-550d12d05c21",
+          "pmid": "28901420",
+          "pmcid": "PMC5865822",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 76,
+          "contextKind": "row",
+          "block": "tIII-mmr-16-05-6532",
+          "position": 2,
+          "column": null,
+          "document": "d04b9f29f9066dafbc195756156257effc8619db561d7b383168ab5fad4489fc",
+          "excerpt": "88c1b9ff854d85e76bceb8a9e7d33c71668ab632f53ff7eac2509a8db7afa5c4",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2017",
+          "locator": {
+            "fr": "Tableau III · ligne 2",
+            "en": "Table III · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sans spondylarthrite",
+            "en": "Controls without AS"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Ensemble · odds ratio de 1,27 (IC à 95 % de 1,15 à 1,40) · I² non vérifié pour cette estimation",
+            "en": "Overall · odds ratio 1.27 (95% CI 1.15 to 1.40) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "07dab7d37ddadd87",
+          "relation": "72cc2403-65d9-4b88-bfd5-bd1f90ac7b07",
+          "revision": "38c0769e-7cee-407f-9464-4a7bd460924f",
+          "source": "2863edde-724c-4f9e-9572-f48d6c8ab91b",
+          "sourceRevision": "cbb1729e-192d-43bb-a4cb-550d12d05c21",
+          "pmid": "28901420",
+          "pmcid": "PMC5865822",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 75,
+          "contextKind": "row",
+          "block": "tIII-mmr-16-05-6532",
+          "position": 4,
+          "column": null,
+          "document": "d04b9f29f9066dafbc195756156257effc8619db561d7b383168ab5fad4489fc",
+          "excerpt": "390d41617bf961752cc86143103f6f6745cc65b8bf65d8bf0d9737056ab060c3",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2017",
+          "locator": {
+            "fr": "Tableau III · ligne 4",
+            "en": "Table III · row 4"
+          },
+          "comparator": {
+            "fr": "Témoins sans spondylarthrite",
+            "en": "Controls without AS"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Ascendance européenne · odds ratio de 1,29 (IC à 95 % de 1,17 à 1,41) · I² non vérifié pour cette estimation",
+            "en": "European ancestry · odds ratio 1.29 (95% CI 1.17 to 1.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tnf-alpha-857-c-t-polymorphism",
+      "entity": "d8f6acdd-0f3c-4227-ad43-8e1dcfa1e16e",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · variant TNF-α −857 C/T — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · TNF-α −857 C/T variant — what did the review find?"
+      },
+      "answer": {
+        "fr": "TT contre CC — écart incertain. TT contre CC ou CT — écart incertain.",
+        "en": "TT versus CC — uncertain difference. TT versus CC or CT — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+        "en": "Group-level genetic association. These estimates cannot predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Group-level genetic association. These estimates cannot predict individual risk. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "41001448fb3483e6",
+          "relation": "ac52a431-d9fd-409b-b426-9e6362a8bab1",
+          "revision": "c954864f-38dd-4706-9bac-c83ecf4fd196",
+          "source": "2b34be10-81e5-4c19-8a62-cc5ebe8492a8",
+          "sourceRevision": "99f0aae7-4c60-4603-89b3-4817b3aef136",
+          "pmid": "27917334",
+          "pmcid": "PMC5099303",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 73,
+          "contextKind": "row",
+          "block": "Tab2",
+          "position": 5,
+          "column": null,
+          "document": "6e14ad487cbf0d0c72ac675b5eb5baad5b7404b8ed85befbcbbf5f2d7c10dea6",
+          "excerpt": "6069f3632c2ac20579fed1e1f8d0c8a6ab51c72089f828fc9967ced4e69703ce",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau 2 · ligne 5",
+            "en": "Table 2 · row 5"
+          },
+          "comparator": {
+            "fr": "CC",
+            "en": "CC"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "TT contre CC · odds ratio de 2,41 (IC à 95 % de 0,96 à 6,06) · I² non vérifié pour cette estimation",
+            "en": "TT versus CC · odds ratio 2.41 (95% CI 0.96 to 6.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6749cb3326a37f5a",
+          "relation": "05e79f09-a70d-4ff0-9d74-44e02ad80cca",
+          "revision": "b5bc76af-e43d-4301-87f3-3c23746b86a2",
+          "source": "2b34be10-81e5-4c19-8a62-cc5ebe8492a8",
+          "sourceRevision": "99f0aae7-4c60-4603-89b3-4817b3aef136",
+          "pmid": "27917334",
+          "pmcid": "PMC5099303",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 77,
+          "contextKind": "row",
+          "block": "Tab2",
+          "position": 17,
+          "column": null,
+          "document": "6e14ad487cbf0d0c72ac675b5eb5baad5b7404b8ed85befbcbbf5f2d7c10dea6",
+          "excerpt": "a270c3f4f9a545ffe1a9d808573f3f1e5cf2714d8c206e4612c8c65753ae9be1",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau 2 · ligne 17",
+            "en": "Table 2 · row 17"
+          },
+          "comparator": {
+            "fr": "CC ou CT",
+            "en": "CC or CT"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "TT contre CC ou CT · odds ratio de 1,54 (IC à 95 % de 0,71 à 3,35) · I² non vérifié pour cette estimation",
+            "en": "TT versus CC or CT · odds ratio 1.54 (95% CI 0.71 to 3.35) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ulcerative-colitis",
+      "entity": "215b9b2e-14ff-401f-9a39-4a59e73df7b4",
+      "question": {
+        "fr": "Spondylarthrite apparue après rectocolite hémorragique — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis after ulcerative colitis — what did the review find?"
+      },
+      "answer": {
+        "fr": "Environ 1,7 % des patients dans les deux analyses qui se recoupent.",
+        "en": "About 1.7% of patients in both overlapping analyses."
+      },
+      "limits": {
+        "fr": "Durées très différentes. Les proportions ne sont pas des taux annuels.",
+        "en": "Follow-up varied widely. Proportions are not annual rates."
+      },
+      "alerts": [
+        {
+          "fr": "Durées très différentes. Les proportions ne sont pas des taux annuels.",
+          "en": "Follow-up varied widely. Proportions are not annual rates."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d4996eba1e8757e3",
+          "relation": "05b29ea3-7835-4bd7-b594-a38ce1dc2557",
+          "revision": "275c10b5-6917-4f94-8334-1836e4fe0b38",
+          "source": "898e5ed4-1f89-45be-b7a7-14262c9de85e",
+          "sourceRevision": "cb7efee7-eb10-4b6e-8c34-570fe87cc9cb",
+          "pmid": "37527250",
+          "pmcid": "PMC10393153",
+          "anchorOrigin": "snapshot",
+          "block": "sec023",
+          "position": 1,
+          "column": null,
+          "document": "87b67799ab5ab0f353c990045e691ba0ad60c280734347f551bc886df9b7a9a9",
+          "excerpt": "d16ebd58ce38d6abc1cea22bd1f13be2362c8aa122eff47766b066921638ba6a",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5.1 Meta-analysis of the prevalence of AS in UC patients during follow-up · ¶ 1",
+            "en": "3.5.1 Meta-analysis of the prevalence of AS in UC patients during follow-up · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "0,3 à 40 ans",
+            "en": "0.3–40 years"
+          },
+          "finding": {
+            "fr": "Proportion globale (%) · proportion de 1,66 (IC à 95 % de 0,89 à 2,62) · I² = 93,0 %",
+            "en": "Overall proportion (%) · proportion 1.66 (95% CI 0.89 to 2.62) · I² = 93.0%"
+          },
+          "i2": 93
+        },
+        {
+          "claim": "d4996eba1e8757e3",
+          "relation": "74c12e80-5191-4502-8e46-82817e02fffc",
+          "revision": "c8b80316-00c4-4cb1-ad98-5617ddadb1a3",
+          "source": "898e5ed4-1f89-45be-b7a7-14262c9de85e",
+          "sourceRevision": "cb7efee7-eb10-4b6e-8c34-570fe87cc9cb",
+          "pmid": "37527250",
+          "pmcid": "PMC10393153",
+          "anchorOrigin": "snapshot",
+          "block": "sec026",
+          "position": 4,
+          "column": null,
+          "document": "87b67799ab5ab0f353c990045e691ba0ad60c280734347f551bc886df9b7a9a9",
+          "excerpt": "3a704b4b133d68630b193339ebd64d9bcce0776bb4578832cb6210342a5dd4d5",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2023",
+          "locator": {
+            "fr": "4. Discussion · ¶ 4",
+            "en": "4. Discussion · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Au moins 5 ans",
+            "en": "At least 5 years"
+          },
+          "finding": {
+            "fr": "Suivi prolongé (%) · proportion de 1,75 (IC à 95 % de 0,62 à 3,37) · I² = 95,0 %",
+            "en": "Longer follow-up (%) · proportion 1.75 (95% CI 0.62 to 3.37) · I² = 95.0%"
+          },
+          "i2": 95
+        }
+      ]
+    },
+    {
+      "slug": "bone-mineral-density",
+      "entity": "f59c6558-966f-4d3f-ac26-963488b7556a",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · prédisposition génétique et densité osseuse du talon — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · genetic liability and heel bone density — what did the review find?"
+      },
+      "answer": {
+        "fr": "Le signal de la médiane pondérée disparaît après correction des valeurs atypiques.",
+        "en": "The weighted median signal disappears after outlier correction."
+      },
+      "limits": {
+        "fr": "Les auteurs rapportent des OR pour la densité. Ce résultat ne mesure pas directement l’ostéoporose.",
+        "en": "Authors report ORs for density. This does not directly measure osteoporosis."
+      },
+      "alerts": [
+        {
+          "fr": "Les auteurs rapportent des OR pour la densité. Ce résultat ne mesure pas directement l’ostéoporose. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Authors report ORs for density. This does not directly measure osteoporosis. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7ebfc444e7d8447a",
+          "relation": "483b33ee-fe17-40d5-9d20-85a0fe246660",
+          "revision": "870d7bc3-cceb-4ec7-89b0-91a7d82ca7e1",
+          "source": "3fbbf8a1-f13f-4686-a6fa-b9871846eae4",
+          "sourceRevision": "b0377a5e-0ab9-4a83-93bf-0bfa8a521486",
+          "pmid": "37359532",
+          "pmcid": "PMC10285397",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2090,
+          "contextKind": "paragraph",
+          "block": "s3_1",
+          "position": 2,
+          "column": null,
+          "document": "68ea8276fcbf9c386fcc1bb313cee3c98f6b4af7882918d0016d96062adfafa1",
+          "excerpt": "ec00110b7a2f8c76f17b305db8ffb191236530388ef8c763e44df0ab11f8d4d0",
+          "direction": "neutral",
+          "author": "Mei",
+          "year": "2023",
+          "locator": {
+            "fr": "Causal effects of AS on BMD by site or at different ages · ¶ 2",
+            "en": "Causal effects of AS on BMD by site or at different ages · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition",
+            "en": "Per unit of liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Médiane pondérée · odds ratio de 1,045 (IC à 95 % de 1,013 à 1,079) · I² non vérifié pour cette estimation",
+            "en": "Weighted median · odds ratio 1.045 (95% CI 1.013 to 1.079) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "dd55037bb4a6e307",
+          "relation": "4aa48f61-edf8-4fa1-bb62-9437d15ab5b1",
+          "revision": "3a73be60-7795-4da8-a6e0-2c5b06edaaa0",
+          "source": "3fbbf8a1-f13f-4686-a6fa-b9871846eae4",
+          "sourceRevision": "b0377a5e-0ab9-4a83-93bf-0bfa8a521486",
+          "pmid": "37359532",
+          "pmcid": "PMC10285397",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2090,
+          "contextKind": "paragraph",
+          "block": "s3_1",
+          "position": 2,
+          "column": null,
+          "document": "68ea8276fcbf9c386fcc1bb313cee3c98f6b4af7882918d0016d96062adfafa1",
+          "excerpt": "ec00110b7a2f8c76f17b305db8ffb191236530388ef8c763e44df0ab11f8d4d0",
+          "direction": "neutral",
+          "author": "Mei",
+          "year": "2023",
+          "locator": {
+            "fr": "Causal effects of AS on BMD by site or at different ages · ¶ 2",
+            "en": "Causal effects of AS on BMD by site or at different ages · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition",
+            "en": "Per unit of liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "MR-PRESSO corrigé · odds ratio de 0,994 (IC à 95 % de 0,969 à 1,019) · I² non vérifié pour cette estimation",
+            "en": "Corrected MR-PRESSO · odds ratio 0.994 (95% CI 0.969 to 1.019) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "lung-cancer",
+      "entity": "ef3db178-914c-4b5a-b1a1-15682e0159f4",
+      "question": {
+        "fr": "Spondylarthrite ankylosante · prédisposition génétique et cancer pulmonaire — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis · genetic liability and lung cancer — what did the review find?"
+      },
+      "answer": {
+        "fr": "UK Biobank — écart incertain. Neale Lab, autodéclaration — écart incertain.",
+        "en": "UK Biobank — uncertain difference. Neale Lab, self-report — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+        "en": "Group-level genetic association. These estimates cannot predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Association génétique à l’échelle de groupes. Ces estimations ne permettent pas de prédire le risque individuel.",
+          "en": "Group-level genetic association. These estimates cannot predict individual risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "714dee6353ef91c1",
+          "relation": "304bd6e8-c50d-45b2-80d7-8d2561828bf5",
+          "revision": "766b5e2a-074f-4150-8402-1b6c99f55121",
+          "source": "9fa4669d-9023-49fe-b992-ef50a5801b28",
+          "sourceRevision": "4e23579a-9c9b-46d2-bda7-427f46e34dca",
+          "pmid": "35910198",
+          "pmcid": "PMC9337881",
+          "anchorOrigin": "snapshot",
+          "block": "s3-2-2",
+          "position": 1,
+          "column": null,
+          "document": "5f9fd9f23596a3054046309f399b44974bbe76397501119b74e6ff17643f5758",
+          "excerpt": "6d534c9b23a4f3bf27957a48645f9b402a6c49f85383f47ca5453fd927f49c27",
+          "direction": "neutral",
+          "author": "Ao",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.2 MR Results of the Causality Between AS and Lung Cancer · ¶ 1",
+            "en": "3.2.2 MR Results of the Causality Between AS and Lung Cancer · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition",
+            "en": "Per unit of liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "UK Biobank · odds ratio de 1,0009 (IC à 95 % de 0,9987 à 1,0031) · I² non vérifié pour cette estimation",
+            "en": "UK Biobank · odds ratio 1.0009 (95% CI 0.9987 to 1.0031) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "028e369fdeab8365",
+          "relation": "cf837825-7dff-410b-adc6-fb202cf63653",
+          "revision": "5a37b32c-0802-44ef-859f-4c22cf58cdf0",
+          "source": "9fa4669d-9023-49fe-b992-ef50a5801b28",
+          "sourceRevision": "4e23579a-9c9b-46d2-bda7-427f46e34dca",
+          "pmid": "35910198",
+          "pmcid": "PMC9337881",
+          "anchorOrigin": "snapshot",
+          "block": "s3-2-2",
+          "position": 1,
+          "column": null,
+          "document": "5f9fd9f23596a3054046309f399b44974bbe76397501119b74e6ff17643f5758",
+          "excerpt": "6d534c9b23a4f3bf27957a48645f9b402a6c49f85383f47ca5453fd927f49c27",
+          "direction": "neutral",
+          "author": "Ao",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.2 MR Results of the Causality Between AS and Lung Cancer · ¶ 1",
+            "en": "3.2.2 MR Results of the Causality Between AS and Lung Cancer · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition",
+            "en": "Per unit of liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Neale Lab, autodéclaration · odds ratio de 1,0002 (IC à 95 % de 0,9996 à 1,0007) · I² non vérifié pour cette estimation",
+            "en": "Neale Lab, self-report · odds ratio 1.0002 (95% CI 0.9996 to 1.0007) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

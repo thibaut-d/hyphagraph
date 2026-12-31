@@ -1,0 +1,643 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-30",
+  "topics": [
+    {
+      "slug": "mhealth-app-adherence",
+      "entity": "309944fa-72d7-48a4-a5c4-6063f1342c61",
+      "question": {
+        "fr": "Qui a rempli les critères d’utilisation d’eDOL à trois mois dans l’étude de faisabilité ?",
+        "en": "Who met the study criteria for using eDOL at three months in the feasibility study?"
+      },
+      "answer": {
+        "fr": "Dans l’étude de Kerckhove de 2022, 10 des 12 centres français de la douleur ont inclus des patients. Parmi les 105 patients analysés, 65 (61,9 %) ont rempli tous les questionnaires initiaux et 75 % des évaluations à trois mois, selon la définition de l’étude. Dans le groupe 4, où la douleur pesait davantage sur le quotidien, 24 sur 30 (80 %) ont rempli ces critères.",
+        "en": "In Kerckhove’s 2022 study, 10 of 12 French pain clinics enrolled patients. Of the 105 patients analysed, 65 (61.9%) met the study definition of adherence, completing all baseline questionnaires and 75% of assessments at three months. In cluster 4, where pain had a greater impact on daily life, 24 of 30 (80%) met these criteria."
+      },
+      "limits": {
+        "fr": "Sur 133 adultes inclus, utilisateurs de smartphone souffrant de douleur chronique hors cancer, 28 n’ont pas installé l’application. La répartition en groupes est exploratoire. Cette étude observationnelle mesure la participation, sans établir de bénéfice sur la douleur.",
+        "en": "Of 133 adults with chronic non-cancer pain who regularly used smartphones, 28 did not install the app. The cluster analysis was exploratory. This observational study measures participation and cannot establish a benefit for pain."
+      },
+      "alerts": [
+        {
+          "fr": "Les quatre groupes totalisent 62 participants répondant aux critères sur 104, contre 65 sur 105 dans l’analyse globale. Le rapport 24/62 décrit la part du groupe 4 parmi ceux qui ont rempli les critères. Seul 24/30 décrit l’adhésion dans ce groupe. Ces résultats ne s’additionnent pas.",
+          "en": "Across the four clusters, 62 of 104 met the criteria, compared with 65 of 105 overall. The fraction 24/62 gives the share of adherent participants who were in cluster 4. Only 24/30 measures adherence within that cluster. These results cannot be added."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7663027ec359989d",
+          "relation": "5b97fe1c-8f93-4342-9409-495ec48dd56a",
+          "revision": "62fd36f4-cb2e-4a11-b326-f0d2ef6b0241",
+          "source": "f9720ce8-152d-4446-9062-6c8822bc775c",
+          "sourceRevision": "5ed50b16-7b6b-4782-83c9-c1ed28bdcf1b",
+          "pmid": "35234654",
+          "pmcid": "PMC8928045",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.2196/30052",
+          "start": 0,
+          "block": "sec19",
+          "position": 1,
+          "column": null,
+          "document": "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283",
+          "excerpt": "4528c52eb1808350b31269b3293f5d6d65046a505ffddee1124a0b9c385e45eb",
+          "direction": "supports",
+          "label": {
+            "fr": "Suivi eDOL dans l’ensemble analysé",
+            "en": "eDOL follow-up in the full analysis"
+          },
+          "author": "Kerckhove",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats · objectif principal, premier paragraphe",
+            "en": "Results · Primary Objective, first paragraph"
+          },
+          "comparator": {
+            "fr": "105 patients analysés sur 133 inclus",
+            "en": "105 patients analysed out of 133 enrolled"
+          },
+          "timeframe": {
+            "fr": "À trois mois, recrutement en 2019",
+            "en": "At three months, recruitment in 2019"
+          },
+          "finding": {
+            "fr": "Kerckhove, 2022 · 65 patients sur 105 remplissaient les critères d’utilisation d’eDOL (61,9 %).",
+            "en": "Kerckhove, 2022 · 65 of 105 patients met the eDOL adherence criteria (61.9%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "eb4c4cf1601277a0",
+          "relation": "a64dcea7-d648-43c8-967d-28a2617a1e0a",
+          "revision": "8c9787e8-a8c8-47a2-acf8-687b68e6590d",
+          "source": "f9720ce8-152d-4446-9062-6c8822bc775c",
+          "sourceRevision": "5ed50b16-7b6b-4782-83c9-c1ed28bdcf1b",
+          "pmid": "35234654",
+          "pmcid": "PMC8928045",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.2196/30052",
+          "start": 0,
+          "block": "sec20",
+          "position": 2,
+          "column": null,
+          "document": "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283",
+          "excerpt": "718d9cc14aaf8062406fcf186ef932afafdbe9054f0ed8b2554b5c9f806ddad1",
+          "direction": "supports",
+          "label": {
+            "fr": "Suivi eDOL dans le groupe 4",
+            "en": "eDOL follow-up in cluster 4"
+          },
+          "author": "Kerckhove",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats · objectifs secondaires, deuxième paragraphe",
+            "en": "Results · Secondary Objectives, second paragraph"
+          },
+          "comparator": {
+            "fr": "30 patients du groupe 4, retentissement quotidien plus marqué",
+            "en": "30 patients in cluster 4, with greater interference in daily life"
+          },
+          "timeframe": {
+            "fr": "À trois mois, analyse exploratoire",
+            "en": "At three months, exploratory analysis"
+          },
+          "finding": {
+            "fr": "Dans le groupe 4, 24 patients sur 30 remplissaient les critères (80 %).",
+            "en": "In cluster 4, 24 of 30 patients met the criteria (80%)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "french-adult",
+      "entity": "a114f48e-f10f-4705-bafd-3ee1d7c43789",
+      "question": {
+        "fr": "Quelle prévalence de la douleur chronique les données de soins françaises permettent-elles d’estimer chez l’adulte ?",
+        "en": "What prevalence of chronic pain can be estimated from French adult healthcare records?"
+      },
+      "answer": {
+        "fr": "D’après les données de 2013 à 2015, les estimations vont de 27,2 à 32,7 % pour toute douleur chronique et de 5,55 à 7,30 % pour la douleur neuropathique chronique. Les auteurs ont croisé les données de prescriptions, d’hospitalisation et des centres de la douleur pour estimer aussi les cas manquant dans ces sources.",
+        "en": "Using records from 2013 to 2015, estimates ranged from 27.2% to 32.7% for any chronic pain and from 5.55% to 7.30% for chronic neuropathic pain. The authors linked prescription, hospital and pain clinic records to estimate how many cases these sources missed."
+      },
+      "limits": {
+        "fr": "La méthode de capture-recapture dépend du repérage des cas et des hypothèses des modèles. Les deux populations se recouvrent. Les pourcentages ne s’additionnent pas.",
+        "en": "Capture–recapture depends on case identification and modelling assumptions. The two populations overlap and the percentages cannot be added."
+      },
+      "alerts": [
+        {
+          "fr": "Chaque plage résume plusieurs estimations. Les intervalles de confiance de chaque borne, parfois larges, sont présentés séparément dans les deux résultats.",
+          "en": "Each range spans several estimates. The confidence intervals for the endpoints are shown separately in the two results and can be wide."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cd6d1cceac0b199b",
+          "relation": "a8d72023-b6e1-4921-85b8-0be46d9e7f80",
+          "revision": "ac014d2a-d852-4139-8120-a7293ad1724a",
+          "source": "ff61232c-6ff2-4091-b2df-d39df75d4882",
+          "sourceRevision": "7fa01953-3dd4-4f00-9a5e-2747dbd7ad4e",
+          "pmid": "30028790",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1097/j.pain.0000000000001347",
+          "start": 1006,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "f81ff1f38ecc56e226da4c53f61b492ce3ff2fd32836dfa546eead7fe113f50c",
+          "excerpt": "98981d5d2becdbe6570231f24ec2fb077b3b4eaee3e00565b089b484d3970ae1",
+          "direction": "supports",
+          "label": {
+            "fr": "Toute douleur chronique chez l’adulte",
+            "en": "Any chronic pain in adults"
+          },
+          "author": "Chenaf",
+          "year": "2018",
+          "locator": {
+            "fr": "Résumé PubMed, paragraphe unique, estimations des prévalences",
+            "en": "PubMed abstract, single paragraph, prevalence estimates"
+          },
+          "comparator": {
+            "fr": "Adultes de 18 ans et plus, 63 557 cas repérés",
+            "en": "Adults aged 18 and over, 63,557 cases identified"
+          },
+          "timeframe": {
+            "fr": "France, 2013 à 2015",
+            "en": "France, 2013 to 2015"
+          },
+          "finding": {
+            "fr": "La prévalence estimée va de 27,2 % (IC à 95 % de 26,1 à 28,4 %) à 32,7 % (26,0 à 43,3 %).",
+            "en": "Estimated prevalence ranged from 27.2% (95% CI 26.1–28.4%) to 32.7% (26.0–43.3%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "9af38e66793a7784",
+          "relation": "3d952866-c77c-4e12-b572-f4326cddee11",
+          "revision": "6226712b-6614-4245-a451-b63ff41d387c",
+          "source": "ff61232c-6ff2-4091-b2df-d39df75d4882",
+          "sourceRevision": "7fa01953-3dd4-4f00-9a5e-2747dbd7ad4e",
+          "pmid": "30028790",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1097/j.pain.0000000000001347",
+          "start": 1079,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "f81ff1f38ecc56e226da4c53f61b492ce3ff2fd32836dfa546eead7fe113f50c",
+          "excerpt": "c5eb61ee753c00155ffc24dc79d55e4156bd008c96c1f646ce4445ad11d84d80",
+          "direction": "supports",
+          "label": {
+            "fr": "Douleur neuropathique chronique chez l’adulte",
+            "en": "Chronic neuropathic pain in adults"
+          },
+          "author": "Chenaf",
+          "year": "2018",
+          "locator": {
+            "fr": "Résumé PubMed, paragraphe unique, estimations des prévalences",
+            "en": "PubMed abstract, single paragraph, prevalence estimates"
+          },
+          "comparator": {
+            "fr": "Adultes de 18 ans et plus, 9 852 cas repérés",
+            "en": "Adults aged 18 and over, 9,852 cases identified"
+          },
+          "timeframe": {
+            "fr": "France, 2013 à 2015",
+            "en": "France, 2013 to 2015"
+          },
+          "finding": {
+            "fr": "La prévalence estimée va de 5,55 % (IC à 95 % de 2,89 à 19,0 %) à 7,30 % (6,40 à 8,41 %).",
+            "en": "Estimated prevalence ranged from 5.55% (95% CI 2.89–19.0%) to 7.30% (6.40–8.41%)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "strong-opioids",
+      "entity": "4c3c89b2-837a-4302-9e8f-7d709760ef04",
+      "question": {
+        "fr": "Comment le recours aux opioïdes forts a-t-il évolué en France de 2004 à 2017 ?",
+        "en": "How did strong opioid use change in France from 2004 to 2017?"
+      },
+      "answer": {
+        "fr": "La proportion annuelle de personnes ayant reçu un opioïde fort est passée de 0,54 % à 1,1 %, soit une augmentation relative de 104 %. Dans le contexte de la douleur chronique hors cancer, la hausse relative rapportée est de 88 %.",
+        "en": "The annual proportion of people dispensed a strong opioid rose from 0.54% to 1.1%, a relative increase of 104%. For chronic non-cancer pain, the reported relative increase was 88%."
+      },
+      "limits": {
+        "fr": "Les estimations reposent sur des données de délivrance. Les populations se recouvrent. Ces tendances nationales ne renseignent pas sur l’évolution des doses d’une personne ou le bien-fondé d’une prescription.",
+        "en": "Estimates are based on dispensing data. The populations overlap. These national trends cannot establish changes in an individual’s dose or whether a prescription was appropriate."
+      },
+      "alerts": [
+        {
+          "fr": "Une hausse relative de 88 % ne signifie pas que 88 % des patients ont reçu ces médicaments. Le résumé ne donne pas les proportions de départ et d’arrivée pour la douleur chronique hors cancer.",
+          "en": "An 88% relative increase does not mean that 88% of patients received these medicines. The abstract does not give the starting and ending proportions for chronic non-cancer pain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8fd81bab90840cb6",
+          "relation": "9d6627da-f487-4946-8245-1d8de6181808",
+          "revision": "d08dc93d-4583-4bd1-9568-46bcd67275f2",
+          "source": "084b748f-a498-4446-8e27-3e51f899c4c2",
+          "sourceRevision": "ca497bd9-a80c-4755-beaa-721cc7b88374",
+          "pmid": "30051548",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1002/ejp.1291",
+          "start": 138,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "499fbb2870072f44ff7ca43a8654f84a1b73744413ce32c5b6db969b0113afb4",
+          "excerpt": "8d26961e693a3cd190bbc29a3b028e7ba3d11b902e655c6d18ec800f485c262a",
+          "direction": "supports",
+          "label": {
+            "fr": "Opioïdes forts, tous usages confondus",
+            "en": "Strong opioids across all uses"
+          },
+          "author": "Chenaf",
+          "year": "2019",
+          "locator": {
+            "fr": "Résumé PubMed, Résultats, paragraphe 3",
+            "en": "PubMed abstract, Results, paragraph 3"
+          },
+          "comparator": {
+            "fr": "Proportion annuelle en 2017 par rapport à 2004",
+            "en": "Annual proportion in 2017 compared with 2004"
+          },
+          "timeframe": {
+            "fr": "France, 2004 à 2017",
+            "en": "France, 2004 to 2017"
+          },
+          "finding": {
+            "fr": "Passage de 0,54 % à 1,1 %, soit une hausse relative de 104 % (p < 0,05).",
+            "en": "The annual proportion rose from 0.54% to 1.1%, a relative increase of 104% (p < 0.05)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "82d7b297d0da30f6",
+          "relation": "17b787af-44b0-422e-bd4c-d29e5b120821",
+          "revision": "a1abd0d2-53f5-490a-a0db-4d2e0d627ee9",
+          "source": "084b748f-a498-4446-8e27-3e51f899c4c2",
+          "sourceRevision": "ca497bd9-a80c-4755-beaa-721cc7b88374",
+          "pmid": "30051548",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1002/ejp.1291",
+          "start": 242,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "499fbb2870072f44ff7ca43a8654f84a1b73744413ce32c5b6db969b0113afb4",
+          "excerpt": "fa0077312d484d7732f32ec2061a20cf0b32bd96712ca374cfaadc463ca50903",
+          "direction": "supports",
+          "label": {
+            "fr": "Opioïdes forts pour douleur chronique hors cancer",
+            "en": "Strong opioids for chronic non-cancer pain"
+          },
+          "author": "Chenaf",
+          "year": "2019",
+          "locator": {
+            "fr": "Résumé PubMed, Résultats, paragraphe 3",
+            "en": "PubMed abstract, Results, paragraph 3"
+          },
+          "comparator": {
+            "fr": "Variation relative dans cette indication",
+            "en": "Relative change for this indication"
+          },
+          "timeframe": {
+            "fr": "France, 2004 à 2017",
+            "en": "France, 2004 to 2017"
+          },
+          "finding": {
+            "fr": "Le recours aux opioïdes forts a augmenté de 88 % en valeur relative (p < 0,05).",
+            "en": "Strong opioid use increased by 88% in relative terms (p < 0.05)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "children",
+      "entity": "e7ae7c58-8088-42e0-bf6f-b3d487725702",
+      "question": {
+        "fr": "Combien d’enfants de 15 ans ou moins ont reçu de la codéine ou du tramadol en France en 2012 puis en 2018 ?",
+        "en": "How many children aged 15 or younger were dispensed codeine or tramadol in France in 2012 and 2018?"
+      },
+      "answer": {
+        "fr": "Pour la codéine, le nombre d’enfants avec au moins une délivrance remboursée dans l’année est passé de 401 872 à 47 295 (−88,2 %). Pour le tramadol, il est passé de 45 313 à 123 046 (+171,5 %).",
+        "en": "For codeine, the number of children with at least one reimbursed dispensing during the year fell from 401,872 to 47,295 (−88.2%). For tramadol, it rose from 45,313 to 123,046 (+171.5%)."
+      },
+      "limits": {
+        "fr": "L’étude compare deux années dans les données de l’Assurance Maladie. Elle ne suit pas le passage individuel d’un médicament à l’autre et ne mesure pas la prise effective.",
+        "en": "The study compares two years of health insurance records. It does not track individuals switching between medicines or measure actual intake."
+      },
+      "alerts": [
+        {
+          "fr": "Les variations portent sur les effectifs. Les taux pour 10 000 sont présentés séparément. Le résumé indique 36 pour 10 000 et +171 %. Le tableau 1 donne 36,3 et +171,5 %.",
+          "en": "The percentage changes refer to counts. Rates per 10,000 are shown separately. The abstract reports 36 per 10,000 and +171%. Table 1 gives 36.3 and +171.5%."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c98ee4261de0447d",
+          "relation": "71aacf07-05c6-4681-a6c8-4dd91e781fa8",
+          "revision": "a8e3f979-b77a-4ca0-ad70-7ae4020845f0",
+          "source": "6a33918c-aff6-45b8-99d3-c39652085270",
+          "sourceRevision": "e610293d-1301-4ad2-85dc-08fe5d482f71",
+          "pmid": "34948923",
+          "pmcid": "PMC8702064",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3390/ijerph182413316",
+          "start": 0,
+          "block": "ijerph-18-13316-t001",
+          "position": 12,
+          "column": 7,
+          "document": "1dc54d718ab3c055f190e173d969ebf389330eafb47558da91b3dd97667a75bd",
+          "excerpt": "4149e98839177a6f9887c6fbe51b66cfa2065e7df92292c627b229e22ddc05de",
+          "direction": "supports",
+          "label": {
+            "fr": "Enfants ayant reçu de la codéine",
+            "en": "Children dispensed codeine"
+          },
+          "author": "Choufi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 1, ligne Codeine, variation en dernière colonne",
+            "en": "Table 1, Codeine row, change in the final column"
+          },
+          "comparator": {
+            "fr": "Au moins une délivrance remboursée dans l’année, jusqu’à 15 ans inclus",
+            "en": "At least one reimbursed dispensing during the year, up to and including age 15"
+          },
+          "timeframe": {
+            "fr": "France, années 2012 et 2018",
+            "en": "France, 2012 and 2018"
+          },
+          "finding": {
+            "fr": "401 872 puis 47 295 enfants (−88,2 %). Les taux passent de 308,5 à 36,3 pour 10 000 enfants (p < 0,0001).",
+            "en": "401,872 then 47,295 children (−88.2%). Rates fell from 308.5 to 36.3 per 10,000 children (p < 0.0001)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "acc9f62066fa1e44",
+          "relation": "dcbfdc92-9bb9-4ab0-8a35-ea7beb33e0cf",
+          "revision": "c333ca41-3190-49b7-a080-2a0e3fd2c10b",
+          "source": "6a33918c-aff6-45b8-99d3-c39652085270",
+          "sourceRevision": "e610293d-1301-4ad2-85dc-08fe5d482f71",
+          "pmid": "34948923",
+          "pmcid": "PMC8702064",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3390/ijerph182413316",
+          "start": 0,
+          "block": "ijerph-18-13316-t001",
+          "position": 15,
+          "column": 7,
+          "document": "1dc54d718ab3c055f190e173d969ebf389330eafb47558da91b3dd97667a75bd",
+          "excerpt": "9c88506b2a26209d12fb658e3bba2598d84bd3865ed17c4ce45438cb8a5c85ce",
+          "direction": "supports",
+          "label": {
+            "fr": "Enfants ayant reçu du tramadol",
+            "en": "Children dispensed tramadol"
+          },
+          "author": "Choufi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 1, ligne Tramadol, variation en dernière colonne",
+            "en": "Table 1, Tramadol row, change in the final column"
+          },
+          "comparator": {
+            "fr": "Au moins une délivrance remboursée dans l’année, jusqu’à 15 ans inclus",
+            "en": "At least one reimbursed dispensing during the year, up to and including age 15"
+          },
+          "timeframe": {
+            "fr": "France, années 2012 et 2018",
+            "en": "France, 2012 and 2018"
+          },
+          "finding": {
+            "fr": "45 313 puis 123 046 enfants (+171,5 %). Les taux passent de 34,7 à 94,6 pour 10 000 enfants (p < 0,0001).",
+            "en": "45,313 then 123,046 children (+171.5%). Rates rose from 34.7 to 94.6 per 10,000 children (p < 0.0001)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alzheimers-disease-and-related-dementias",
+      "entity": "53d87b7a-a306-4e8f-aa5a-17e62076dd9b",
+      "question": {
+        "fr": "La prévalence estimée de la douleur chronique diffère-t-elle en présence d’une maladie d’Alzheimer ou d’une démence apparentée ?",
+        "en": "Does estimated chronic pain prevalence differ in people with Alzheimer’s disease or related dementias?"
+      },
+      "answer": {
+        "fr": "Dans cette étude française, les estimations vont de 57,7 à 57,9 % chez 16 096 personnes avec démence, contre 49,9 à 50,4 % chez 32 192 personnes sans démence appariées pour la comparaison. L’écart entre les groupes est statistiquement significatif (p < 0,001).",
+        "en": "In this French study, estimates ranged from 57.7% to 57.9% in 16,096 people with dementia and from 49.9% to 50.4% in 32,192 matched people without dementia. The difference between groups was statistically significant (p < 0.001)."
+      },
+      "limits": {
+        "fr": "L’étude estime les cas à partir de données de soins chez des personnes de plus de 40 ans à domicile ou en établissement. L’association ne prouve pas que la démence cause la douleur.",
+        "en": "Cases were estimated from healthcare records of people over 40 living at home or in nursing homes. The association does not establish that dementia causes pain."
+      },
+      "alerts": [
+        {
+          "fr": "Les plages décrivent plusieurs estimations par capture-recapture, une méthode qui tient compte des cas non observés. La valeur de p concerne la comparaison des groupes. Le résumé ne précise pas le niveau des intervalles entre crochets.",
+          "en": "The ranges reflect several capture–recapture estimates accounting for unobserved cases. The p-value refers to the group comparison. The abstract does not specify the level of the intervals in brackets."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cc33223d2e899520",
+          "relation": "887903a5-9408-4c42-90e9-a2b2c12f642c",
+          "revision": "3349155e-e4cd-431a-a475-d261f8e326dd",
+          "source": "032c8d5d-08ab-4356-ac55-053e675bafbf",
+          "sourceRevision": "d1834b23-8f10-4ede-a23f-7bea76a1e83c",
+          "pmid": "37468390",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jagp.2023.06.015",
+          "start": 155,
+          "block": "abstract",
+          "position": 8,
+          "column": null,
+          "document": "9638b14048cdeb6e7944adf0c8ae8ff37dd793c692bf5a8af96f2bf6979ef6df",
+          "excerpt": "25ee595c9873b962904b69618cbc4ef0e44711ae523ada5e710a31b93a2506a5",
+          "direction": "supports",
+          "label": {
+            "fr": "Douleur chronique en présence de démence",
+            "en": "Chronic pain in people with dementia"
+          },
+          "author": "Kerckhove",
+          "year": "2023",
+          "locator": {
+            "fr": "Résumé PubMed, Résultats, paragraphe 8",
+            "en": "PubMed abstract, Results, paragraph 8"
+          },
+          "comparator": {
+            "fr": "16 096 personnes avec maladie d’Alzheimer ou démence apparentée",
+            "en": "16,096 people with Alzheimer’s disease or related dementias"
+          },
+          "timeframe": {
+            "fr": "Enquête transversale en France, publiée en 2023",
+            "en": "French cross-sectional study published in 2023"
+          },
+          "finding": {
+            "fr": "Prévalence estimée de 57,7 % [52,9 à 63,3] à 57,9 % [53,0 à 63,9].",
+            "en": "Estimated prevalence ranged from 57.7% [52.9–63.3] to 57.9% [53.0–63.9]."
+          },
+          "i2": null
+        },
+        {
+          "claim": "ea5d1f3400eb23ea",
+          "relation": "9f73fa18-b3d5-49d6-b5ac-4cc14eff58d7",
+          "revision": "1159d0bd-348f-4a24-bd1f-eca87ae6fbb7",
+          "source": "032c8d5d-08ab-4356-ac55-053e675bafbf",
+          "sourceRevision": "d1834b23-8f10-4ede-a23f-7bea76a1e83c",
+          "pmid": "37468390",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jagp.2023.06.015",
+          "start": 198,
+          "block": "abstract",
+          "position": 8,
+          "column": null,
+          "document": "9638b14048cdeb6e7944adf0c8ae8ff37dd793c692bf5a8af96f2bf6979ef6df",
+          "excerpt": "a2f70718cdebe55f4355596a915cf80e8695e7ed753570d9dc988be4cf0e6242",
+          "direction": "supports",
+          "label": {
+            "fr": "Écart avec les personnes sans démence",
+            "en": "Difference from people without dementia"
+          },
+          "author": "Kerckhove",
+          "year": "2023",
+          "locator": {
+            "fr": "Résumé PubMed, Résultats, paragraphe 8",
+            "en": "PubMed abstract, Results, paragraph 8"
+          },
+          "comparator": {
+            "fr": "32 192 témoins appariés sans démence",
+            "en": "32,192 matched controls without dementia"
+          },
+          "timeframe": {
+            "fr": "Enquête transversale en France, publiée en 2023",
+            "en": "French cross-sectional study published in 2023"
+          },
+          "finding": {
+            "fr": "La prévalence estimée était plus élevée dans le groupe avec démence que chez les témoins, dont les estimations allaient de 49,9 % [47,0 à 53,2] à 50,4 % [47,3 à 53,9] (comparaison des groupes, p < 0,001).",
+            "en": "Estimated prevalence was higher in the dementia group than among controls, whose estimates ranged from 49.9% [47.0–53.2] to 50.4% [47.3–53.9] (between-group comparison, p < 0.001)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "rheumatic-diseases",
+      "entity": "45bf0b6b-d6f2-43ca-aef2-1825d8e1993a",
+      "question": {
+        "fr": "Dans les études en rhumatologie, combien de patients avaient déjà consommé du cannabis et combien en consommaient au moment de l’enquête ?",
+        "en": "In rheumatology studies, how many patients had ever used cannabis and how many reported current use?"
+      },
+      "answer": {
+        "fr": "Pour l’usage déclaré au moins une fois, 15 études comptaient 2 900 déclarations parmi 10 873 patients. L’estimation combinée était de 40,4 %. Pour l’usage actuel, cinq études comptaient 485 déclarations parmi 4 122 patients, avec une estimation combinée de 15,3 %.",
+        "en": "For ever use, 2,900 of 10,873 patients in 15 studies reported cannabis use. The pooled estimate was 40.4%. For current use, 485 of 4,122 patients in five studies reported using cannabis, with a pooled estimate of 15.3%."
+      },
+      "limits": {
+        "fr": "Les études portent sur des maladies et des usages différents. Le motif était rarement précisé. Ces deux résultats ne permettent pas de mesurer un effet antalgique ni le nombre de personnes ayant arrêté.",
+        "en": "The studies covered different diseases and patterns of use. The reason for use was rarely specified. These two findings cannot establish pain relief or how many people stopped using cannabis."
+      },
+      "alerts": [
+        {
+          "fr": "Les pourcentages combinent les proportions des études. Les calculer en divisant simplement les effectifs cumulés donnerait des valeurs différentes. Le terme « incidence » de l’article ne désigne pas ici un décompte de nouveaux usages au cours du temps.",
+          "en": "The percentages pool study-level proportions. Simply dividing the combined counts would give different values. The article’s term “incidence” does not denote a count of new users over time here."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b9613ce689655ee2",
+          "relation": "dd550321-5d38-4a61-8968-a7f03edbda66",
+          "revision": "4647a92e-ca78-4cfd-a7a8-2ca164eb2caa",
+          "source": "bee83981-6b9f-4ea4-b60b-de84391386fa",
+          "sourceRevision": "8e5dde4b-1a13-47cf-a9e2-34781b2d13ce",
+          "pmid": "33159797",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1093/rheumatology/keaa534",
+          "start": 97,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "2e3a827c00406bd736a32f9faf967e02c04a673703903bf595cc5b01bf47e60c",
+          "excerpt": "f108e9508ac68457282b4f396ae4e999a5c2c336389a5d555bc291c94455e402",
+          "direction": "supports",
+          "label": {
+            "fr": "Cannabis déjà consommé au moins une fois",
+            "en": "Ever use of cannabis"
+          },
+          "author": "Guillouard",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, Résultats, § 3 · effectifs dans l’article p. 551, Cannabis consumption",
+            "en": "Abstract, Results, paragraph 3 · counts in the article, p. 551, Cannabis consumption"
+          },
+          "comparator": {
+            "fr": "15 études, 2 900 patients sur 10 873",
+            "en": "15 studies, 2,900 of 10,873 patients"
+          },
+          "timeframe": {
+            "fr": "Études recherchées jusqu’en juin 2020",
+            "en": "Studies identified up to June 2020"
+          },
+          "finding": {
+            "fr": "Estimation combinée de 40,4 % (IC à 95 % de 0,28 à 0,54 en proportion).",
+            "en": "Pooled estimate of 40.4% (95% CI 0.28 to 0.54 as a proportion)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "c3bcf103188af2c9",
+          "relation": "507c04c8-12e2-47f0-abb1-ca7c22beefd4",
+          "revision": "391a8cc8-da84-49cc-81e8-ea41bcd29399",
+          "source": "bee83981-6b9f-4ea4-b60b-de84391386fa",
+          "sourceRevision": "8e5dde4b-1a13-47cf-a9e2-34781b2d13ce",
+          "pmid": "33159797",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1093/rheumatology/keaa534",
+          "start": 152,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "2e3a827c00406bd736a32f9faf967e02c04a673703903bf595cc5b01bf47e60c",
+          "excerpt": "6252478c5fcb24beb68ab36f21907a6bc6a7292e39d6ffb6249157bc759b1867",
+          "direction": "supports",
+          "label": {
+            "fr": "Cannabis consommé au moment de l’enquête",
+            "en": "Current cannabis use at the time of the survey"
+          },
+          "author": "Guillouard",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, Résultats, § 3 · effectifs dans l’article p. 551, Cannabis consumption",
+            "en": "Abstract, Results, paragraph 3 · counts in the article, p. 551, Cannabis consumption"
+          },
+          "comparator": {
+            "fr": "5 études, 485 patients sur 4 122",
+            "en": "5 studies, 485 of 4,122 patients"
+          },
+          "timeframe": {
+            "fr": "Études recherchées jusqu’en juin 2020",
+            "en": "Studies identified up to June 2020"
+          },
+          "finding": {
+            "fr": "Estimation combinée de 15,3 % (IC à 95 % de 0,07 à 0,27 en proportion).",
+            "en": "Pooled estimate of 15.3% (95% CI 0.07 to 0.27 as a proportion)."
+          },
+          "i2": null
+        }
+      ]
+    }
+  ],
+  "outputSha256": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a"
+}

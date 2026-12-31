@@ -1,0 +1,471 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+  "topics": [
+    {
+      "slug": "occlusal-splints",
+      "entity": "d48b85ec-ddf9-4970-980d-2aeb8df04519",
+      "question": {
+        "fr": "Troubles temporomandibulaires — les gouttières soulagent-elles la douleur et font-elles disparaître les claquements ?",
+        "en": "Do splints relieve pain and resolve clicking in temporomandibular disorders?"
+      },
+      "answer": {
+        "fr": "La revue rapporte une diminution plus importante de la douleur avec gouttière. Pour la disparition des claquements, la différence reste incertaine.",
+        "en": "The review reports greater pain relief with splints. The difference in resolution of clicking remains uncertain."
+      },
+      "limits": {
+        "fr": "Échelle insuffisamment décrite et témoins variables, écarts-types estimés dans plusieurs essais. La confiance dans le résultat sur la douleur est limitée.",
+        "en": "Scale details are limited, controls vary and several trials use estimated standard deviations. Confidence in the pain finding is limited."
+      },
+      "alerts": [
+        {
+          "fr": "Échelle insuffisamment décrite et témoins variables, écarts-types estimés dans plusieurs essais. La confiance dans le résultat sur la douleur est limitée.",
+          "en": "Scale details are limited, controls vary and several trials use estimated standard deviations. Confidence in the pain finding is limited."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0e11739162786ca5",
+          "relation": "53cddbb7-58af-4e8e-94d6-8983bb10171a",
+          "revision": "bdb8ef76-a0f6-4354-818c-fa9b4e476745",
+          "source": "7c620638-7361-42be-9632-6cc687a6c1e7",
+          "sourceRevision": "47c7497a-2501-43f0-bc9d-cbd8b0d37152",
+          "pmid": "27823980",
+          "pmcid": "PMC5356643",
+          "block": "s2_4_2",
+          "position": 1,
+          "column": null,
+          "document": "cb5e8d28508138fed5902dc8312ea9a828db3f12845b0fc4401f5244b59f926e",
+          "excerpt": "2abef8c53596923d52a230218176d46203cb41b9f8dcda2d45989f89cae158c5",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2016",
+          "locator": {
+            "fr": "Figure 3",
+            "en": "Figure 3"
+          },
+          "comparator": {
+            "fr": "Témoins variés, dont dispositifs témoins et autosoins",
+            "en": "Various controls including control devices and self-care"
+          },
+          "timeframe": {
+            "fr": "Suivis variables selon les essais",
+            "en": "Follow-up varied by trial"
+          },
+          "finding": {
+            "fr": "Douleur, variation sur échelle visuelle · différence moyenne de 2,02 (IC à 95 % de 1,55 à 2,49) · I² = 0 %",
+            "en": "Pain change on visual scale · mean difference 2.02 (95% CI 1.55 to 2.49) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "b3e72e88fc9a8fbb",
+          "relation": "a4e3ea73-88a4-41ab-b874-17c38d056537",
+          "revision": "20521887-a458-474b-88a7-71e83db14e51",
+          "source": "7c620638-7361-42be-9632-6cc687a6c1e7",
+          "sourceRevision": "47c7497a-2501-43f0-bc9d-cbd8b0d37152",
+          "pmid": "27823980",
+          "pmcid": "PMC5356643",
+          "block": "s2_4_3",
+          "position": 1,
+          "column": null,
+          "document": "cb5e8d28508138fed5902dc8312ea9a828db3f12845b0fc4401f5244b59f926e",
+          "excerpt": "aed5c8c67b0e818093c1738868d5c54f718801e10ab1953cfc01f7aa7b7ae005",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2016",
+          "locator": {
+            "fr": "Figure 4",
+            "en": "Figure 4"
+          },
+          "comparator": {
+            "fr": "Témoins variés, dont dispositifs témoins et autosoins",
+            "en": "Various controls including control devices and self-care"
+          },
+          "timeframe": {
+            "fr": "Suivis variables selon les essais",
+            "en": "Follow-up varied by trial"
+          },
+          "finding": {
+            "fr": "Disparition du claquement · risque relatif de 1,17 (IC à 95 % de 0,69 à 1,98) · I² = 0 %",
+            "en": "Resolution of clicking · risk ratio 1.17 (95% CI 0.69 to 1.98) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "galcanezumab",
+      "entity": "dac4d4ed-5fb3-46ea-ba21-cab0b9cc27df",
+      "question": {
+        "fr": "Quelles réactions locales observe-t-on sous galcanézumab en prévention de la migraine ?",
+        "en": "Which local reactions occur with galcanezumab for migraine prevention?"
+      },
+      "answer": {
+        "fr": "Les rougeurs et les réactions au point d’injection sont plus fréquentes que sous placebo dans cette revue. L’ampleur du second écart est très incertaine.",
+        "en": "Redness and injection site reactions were more frequent than with placebo in this review. The magnitude of the second difference is very uncertain."
+      },
+      "limits": {
+        "fr": "Les catégories peuvent se recouper. Ne pas additionner ces événements ni attribuer ces risques à une dose précise.",
+        "en": "Categories may overlap. Events cannot be added or attributed to a specific dose."
+      },
+      "alerts": [
+        {
+          "fr": "Le correctif PMID 33555421 ne remplace pas ces lignes du tableau 3. Les catégories peuvent se recouper. Ne pas additionner ces événements ni attribuer ces risques à une dose précise.",
+          "en": "Correction PMID 33555421 does not replace these Table 3 rows. Categories may overlap. Events cannot be added or attributed to a specific dose."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e9eb614f9de36648",
+          "relation": "1382521b-e838-471e-b1be-a46cbcb087bd",
+          "revision": "f0eaa7f5-586e-426a-93b9-01730f0c9b76",
+          "source": "1136ebde-0549-46a5-a926-b410342e0d13",
+          "sourceRevision": "d0e47e73-8267-49b3-9237-7a1866de3c2d",
+          "pmid": "32006159",
+          "pmcid": "PMC8217057",
+          "block": "Tab3",
+          "position": 4,
+          "column": null,
+          "document": "12529211a05befbb716bb01464789797d6f74dd3f38949b428202e47ef60e765",
+          "excerpt": "061a093104fa3979ae79960eff1dcb8c65d168c42ed384916f588ad02071296e",
+          "direction": "supports",
+          "author": "Zhao",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 3 · Érythème local · ligne 4",
+            "en": "Table 3 · Injection-site erythema · row 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Essais de 12 à 24 semaines",
+            "en": "Trials lasting 12 to 24 weeks"
+          },
+          "finding": {
+            "fr": "Rougeur locale · risque relatif de 2,44 (IC à 95 % de 1,46 à 4,06) · I² = 0 %",
+            "en": "Local redness · risk ratio 2.44 (95% CI 1.46 to 4.06) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "948bcc3e49b7d410",
+          "relation": "3c1aafb6-4772-4a9e-b5ca-d2b76853c496",
+          "revision": "4735202d-d2ce-4a5f-b5ad-f17f72527bcc",
+          "source": "1136ebde-0549-46a5-a926-b410342e0d13",
+          "sourceRevision": "d0e47e73-8267-49b3-9237-7a1866de3c2d",
+          "pmid": "32006159",
+          "pmcid": "PMC8217057",
+          "block": "Tab3",
+          "position": 12,
+          "column": null,
+          "document": "12529211a05befbb716bb01464789797d6f74dd3f38949b428202e47ef60e765",
+          "excerpt": "548eae7ac5fad68082f8262f00fd3b5a97365bad99a18b62a34bcc92117be06b",
+          "direction": "supports",
+          "author": "Zhao",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 3 · Réaction locale · ligne 12",
+            "en": "Table 3 · Injection site reaction · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Essais de 12 à 24 semaines",
+            "en": "Trials lasting 12 to 24 weeks"
+          },
+          "finding": {
+            "fr": "Réaction au point d’injection · risque relatif de 4,87 (IC à 95 % de 1,20 à 19,85) · I² = 73 %",
+            "en": "Injection site reaction · risk ratio 4.87 (95% CI 1.20 to 19.85) · I² = 73%"
+          },
+          "i2": 73
+        }
+      ]
+    },
+    {
+      "slug": "repetitive-transcranial-magnetic-stimulation",
+      "entity": "32653e09-fd4e-41aa-b25c-f55e1cd3ac62",
+      "question": {
+        "fr": "Fibromyalgie — les symptômes dépressifs évoluent-ils après stimulation magnétique répétée ?",
+        "en": "Does repetitive magnetic stimulation affect depressive symptoms in fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Le score de dépression de Beck est en moyenne plus bas après stimulation que chez les témoins, en fin de traitement et au suivi court.",
+        "en": "Average Beck Depression Inventory scores were lower after stimulation than in controls at treatment end and short follow-up."
+      },
+      "limits": {
+        "fr": "Un score de symptômes ne démontre ni rémission clinique ni effet durable. Les protocoles de stimulation varient.",
+        "en": "Symptom scores establish neither clinical remission nor lasting benefit. Stimulation protocols vary."
+      },
+      "alerts": [
+        {
+          "fr": "Un score de symptômes ne démontre ni rémission clinique ni effet durable. Les protocoles de stimulation varient.",
+          "en": "Symptom scores establish neither clinical remission nor lasting benefit. Stimulation protocols vary."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6a7a4bc149096794",
+          "relation": "6c215a52-2725-4eea-bd6d-5f1251b38c04",
+          "revision": "8f268a62-0f2b-4a56-ba3c-b2567c6920a5",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot6-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "4b890401323fee637ef0cb97cea9c1d8e5f7402fed21fd94bd07874dc9b95cc2",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "§ 3.3.6 · Figure 15",
+            "en": "§ 3.3.6 · Figure 15"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Score de Beck · différence moyenne standardisée de −0,390 (IC à 95 % de −0,673 à −0,108) · I² = 0 %",
+            "en": "Beck score · standardised mean difference −0.390 (95% CI −0.673 to −0.108) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "6a7a4bc149096794",
+          "relation": "c743e1a6-32dc-490c-b724-3a2962689eab",
+          "revision": "ee3115b4-781d-49b6-acc0-297c313cf344",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot6-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "4ad7ec8caafc4882a1a0b7770ad59e5911fa647a90ff8e27464b0186e5e3b1af",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "§ 3.3.6 · Figure 16",
+            "en": "§ 3.3.6 · Figure 16"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 1 mois après la dernière séance",
+            "en": "2 weeks to 1 month after the last session"
+          },
+          "finding": {
+            "fr": "Score de Beck · différence moyenne standardisée de −0,374 (IC à 95 % de −0,683 à −0,066) · I² = 0 %",
+            "en": "Beck score · standardised mean difference −0.374 (95% CI −0.683 to −0.066) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "fecal-microbiota-transplantation",
+      "entity": "9d2e4fff-408d-4165-a440-44aada6071ce",
+      "question": {
+        "fr": "Le microbiote de donneur améliore-t-il les symptômes de l’intestin irritable à 12 semaines ?",
+        "en": "Does donor microbiota improve irritable bowel syndrome symptoms at 12 weeks?"
+      },
+      "answer": {
+        "fr": "Aucun bénéfice global net ne ressort des essais incluant la forme avec constipation ni de ceux qui l’excluent. Le premier intervalle est particulièrement large.",
+        "en": "No clear overall benefit emerged in trials including or excluding constipation-predominant disease. The first interval is particularly wide."
+      },
+      "limits": {
+        "fr": "La revue classe les essais selon les formes recrutées. Elle ne compare pas directement les patients selon leur transit. Le texte et le tableau divergent sur un I².",
+        "en": "The review groups trials by eligible subtypes. It does not directly compare patients by bowel habit. One I² differs between text and table."
+      },
+      "alerts": [
+        {
+          "fr": "La revue classe les essais selon les formes recrutées. Elle ne compare pas directement les patients selon leur transit. Le texte et le tableau divergent sur un I².",
+          "en": "The review groups trials by eligible subtypes. It does not directly compare patients by bowel habit. One I² differs between text and table."
+        },
+        {
+          "fr": "I² de 31 % dans le texte et de 32 % dans le tableau 4. Le risque relatif et son intervalle concordent.",
+          "en": "I² is 31% in the text and 32% in Table 4. The risk ratio and its interval agree."
+        }
+      ],
+      "results": [
+        {
+          "claim": "814849aba7f22744",
+          "relation": "e28d924e-ea4f-4410-b55e-d3c5d996fac7",
+          "revision": "cf55fe21-d212-40fb-aa77-6e29c10a90c1",
+          "source": "db6e83f8-d8ce-4f2f-b600-3a84ddbe2126",
+          "sourceRevision": "341fc13d-28c2-422a-8b00-924c83391e7a",
+          "pmid": "36902512",
+          "pmcid": "PMC10003588",
+          "block": "sec3dot5dot5-jcm-12-01725",
+          "position": 2,
+          "column": null,
+          "document": "8d54c4e229a2a93fb43d299d72089d156276ab8bdd2977b1e522d09a8390c706",
+          "excerpt": "48930b75958299ea74c4379ae0272a3ebddcd14ec92baa9c28109b343804d42d",
+          "direction": "neutral",
+          "author": "Rodrigues",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.5.5 · Tableau 4",
+            "en": "§ 3.5.5 · Table 4"
+          },
+          "comparator": {
+            "fr": "Placebo ou greffe autologue",
+            "en": "Placebo or autologous transplant"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Essais incluant la forme avec constipation · risque relatif de 1,61 (IC à 95 % de 0,30 à 8,69) · I² = 93 %",
+            "en": "Trials including constipation subtype · risk ratio 1.61 (95% CI 0.30 to 8.69) · I² = 93%"
+          },
+          "i2": 93
+        },
+        {
+          "claim": "814849aba7f22744",
+          "relation": "d0fb7934-0a72-4e4d-9cff-cdf6a1b58df0",
+          "revision": "bb5df616-2c54-4629-9417-7293f003beb3",
+          "source": "db6e83f8-d8ce-4f2f-b600-3a84ddbe2126",
+          "sourceRevision": "341fc13d-28c2-422a-8b00-924c83391e7a",
+          "pmid": "36902512",
+          "pmcid": "PMC10003588",
+          "block": "sec3dot5dot5-jcm-12-01725",
+          "position": 2,
+          "column": null,
+          "document": "8d54c4e229a2a93fb43d299d72089d156276ab8bdd2977b1e522d09a8390c706",
+          "excerpt": "48930b75958299ea74c4379ae0272a3ebddcd14ec92baa9c28109b343804d42d",
+          "direction": "neutral",
+          "author": "Rodrigues",
+          "year": "2023",
+          "locator": {
+            "fr": "§ 3.5.5 · Tableau 4",
+            "en": "§ 3.5.5 · Table 4"
+          },
+          "comparator": {
+            "fr": "Placebo ou greffe autologue",
+            "en": "Placebo or autologous transplant"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Essais excluant cette forme · risque relatif de 1,25 (IC à 95 % de 0,87 à 1,79) · I² = 31 %",
+            "en": "Trials excluding constipation subtype · risk ratio 1.25 (95% CI 0.87 to 1.79) · I² = 31%"
+          },
+          "i2": 31
+        }
+      ]
+    },
+    {
+      "slug": "gluten-free-diet",
+      "entity": "a23d0678-5be0-4e6a-a9f6-e10f19b36b72",
+      "question": {
+        "fr": "Dans le syndrome de l’intestin irritable, quel effet du régime sans gluten sur les symptômes et la qualité de vie ?",
+        "en": "How does a gluten-free diet affect symptoms and quality of life in irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "La revue ne met pas en évidence de différence nette sur ces deux critères par rapport à une alimentation contenant du gluten.",
+        "en": "The review found no clear difference in either outcome compared with a gluten-containing diet."
+      },
+      "limits": {
+        "fr": "Les résultats sur les symptômes sont très hétérogènes. Deux essais seulement évaluent la qualité de vie. Ces données ne concernent pas le traitement de la maladie cœliaque.",
+        "en": "Symptom results are highly heterogeneous. Only two trials assessed quality of life. These data do not address treatment of coeliac disease."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats sur les symptômes sont très hétérogènes. Deux essais seulement évaluent la qualité de vie. Ces données ne concernent pas le traitement de la maladie cœliaque.",
+          "en": "Symptom results are highly heterogeneous. Only two trials assessed quality of life. These data do not address treatment of coeliac disease."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b2ccdd5e8b47ff04",
+          "relation": "b0935349-6a63-4841-aae5-6f2123579386",
+          "revision": "6e9acd57-979c-4716-ab19-6d8cf7cd9cea",
+          "source": "89ec770f-80d0-41ba-8d92-049284aa8816",
+          "sourceRevision": "e7b030aa-fd0c-46e0-920c-1c56f38c1064",
+          "pmid": "38024368",
+          "pmcid": "PMC10646307",
+          "block": "sec14",
+          "position": 1,
+          "column": null,
+          "document": "d3c93b58345e992e796778f4219a13987bd0ea53e13fc5210cdbc9b44cb87a92",
+          "excerpt": "14227bd94c4535dcab2ddb9625e2cf57771188cd92fe387900bc08c27195e008",
+          "direction": "neutral",
+          "author": "Arabpour",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 2 · Symptômes globaux",
+            "en": "Figure 2 · Overall symptoms"
+          },
+          "comparator": {
+            "fr": "Alimentation contenant du gluten",
+            "en": "Gluten-containing diet"
+          },
+          "timeframe": {
+            "fr": "Essais de 1 à 12 semaines",
+            "en": "Trials lasting 1 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,31 (IC à 95 % de −0,92 à 0,31) · I² = 87,8 %",
+            "en": "Overall symptoms · standardised mean difference −0.31 (95% CI −0.92 to 0.31) · I² = 87.8%"
+          },
+          "i2": 87.8
+        },
+        {
+          "claim": "4c6ac11b970bdf6e",
+          "relation": "fa3069e2-8912-4219-9c65-946269f88b2d",
+          "revision": "9d47a6bd-6205-46b9-b32a-c87ff03ae68e",
+          "source": "89ec770f-80d0-41ba-8d92-049284aa8816",
+          "sourceRevision": "e7b030aa-fd0c-46e0-920c-1c56f38c1064",
+          "pmid": "38024368",
+          "pmcid": "PMC10646307",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "d3c93b58345e992e796778f4219a13987bd0ea53e13fc5210cdbc9b44cb87a92",
+          "excerpt": "ae8a9977460ecc9b1281bb12ce49b3f728f5cafcec68334b8a0ec63b2ea6f229",
+          "direction": "neutral",
+          "author": "Arabpour",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 2 · Qualité de vie",
+            "en": "Figure 2 · Quality of life"
+          },
+          "comparator": {
+            "fr": "Alimentation contenant du gluten",
+            "en": "Gluten-containing diet"
+          },
+          "timeframe": {
+            "fr": "Essais de 1 à 12 semaines",
+            "en": "Trials lasting 1 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de −0,12 (IC à 95 % de −0,64 à 0,39) · I² = 55,3 %",
+            "en": "Quality of life · standardised mean difference −0.12 (95% CI −0.64 to 0.39) · I² = 55.3%"
+          },
+          "i2": 55.3
+        }
+      ]
+    }
+  ]
+}

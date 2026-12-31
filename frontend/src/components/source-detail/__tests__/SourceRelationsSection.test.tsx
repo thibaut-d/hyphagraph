@@ -1,6 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import i18n from "../../../i18n";
 
 import { SourceRelationsSection } from "../SourceRelationsSection";
 import type { RelationRead } from "../../../types/relation";
@@ -32,7 +33,69 @@ function makeRelation(overrides: Partial<RelationRead> = {}): RelationRead {
   };
 }
 
+vi.unmock("react-i18next");
+
 describe("SourceRelationsSection", () => {
+  afterEach(async () => {
+    cleanup();
+    await i18n.changeLanguage("en");
+  });
+
+  it.each([
+    ["fr", "Énoncé", "Votre sélection · Énoncé", "Soutient", "Neutre"],
+    ["en", "Statement", "Your selection · Statement", "Supports", "Neutral"],
+  ])("localizes the other kind without changing targets or filters in %s", async (language, label, title, supports, neutral) => {
+    await i18n.changeLanguage(language);
+    const target = makeRelation({ kind: "other", direction: null, notes: "HAS · R.106" });
+    render(
+      <MemoryRouter>
+        <SourceRelationsSection
+          relations={[target, makeRelation({ id: "relation-2" })]}
+          relationsError={null}
+          highlightedRelationId={target.id}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: new RegExp(label) })).toHaveAttribute("aria-expanded", "true");
+    const link = screen.getByRole("link", { name: label });
+    expect(link).toHaveAttribute("href", "/relations/relation-1");
+    expect(link.closest("li")).toHaveAttribute("data-highlighted", "true");
+    expect(screen.getByText("HAS · R.106")).toBeInTheDocument();
+    expect(screen.queryByText("other")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: supports }));
+    expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "treats" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: neutral }));
+    expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", "/relations/relation-1");
+    expect(target.kind).toBe("other");
+  });
+
+  it.each([["fr", "Votre sélection"], ["en", "Your selection"]])(
+    "links to the indexed locator and preserves the verification note in %s",
+    async (language, selected) => {
+      await i18n.changeLanguage(language);
+      const locator = "HAS 2025 · R.106 · p. 30 · AE";
+      const assertion = locator + " — Texte indexé — seconde partie.";
+      const target = makeRelation({
+        kind: "other", direction: null, scope: { guidance_key: "fm/R.106" },
+        evidence_context: { assertion_text: assertion },
+        notes: assertion + " · Indexation automatique à vérifier.",
+      });
+      render(
+        <MemoryRouter>
+          <SourceRelationsSection relations={[target]} relationsError={null} highlightedRelationId={target.id} />
+        </MemoryRouter>,
+      );
+      expect(screen.getByText(selected)).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: locator })).toHaveAttribute("href", "/relations/relation-1");
+      expect(screen.getByText("Texte indexé — seconde partie. · Indexation automatique à vérifier.")).toBeInTheDocument();
+      expect(screen.queryByText(/Autre relation|Other relation|evidence trace|trace des preuves/)).toBeNull();
+    },
+  );
+
   it("links relation rows to the relation detail page", () => {
     render(
       <MemoryRouter>
@@ -62,11 +125,36 @@ describe("SourceRelationsSection", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("Requested from evidence trace")).toBeInTheDocument();
+    expect(screen.getByText("Your selection")).toBeInTheDocument();
     expect(screen.getByText("A highlighted passage from the source.")).toBeInTheDocument();
   });
 
-  it("renders entity-first role labels with a readable role caption", () => {
+  it.each([
+    ["fr", "Affection", "Fibromyalgie", "Sujets abordés", "Hypnose"],
+    ["en", "Condition", "Fibromyalgia", "Topics", "Hypnosis"],
+  ])("labels the source participants in %s without changing their links", async (language, condition, name, topic, hypnosis) => {
+    await i18n.changeLanguage(language);
+    const relation = makeRelation({ kind: "other", direction: null });
+    const base = relation.roles[0];
+    relation.roles = [
+      { ...base, role_type: "condition", entity_slug: "fibromyalgia", display_names: { en: "Fibromyalgia", fr: "Fibromyalgie" } },
+      { ...base, id: "2", entity_id: "2", role_type: "target", entity_slug: "acupuncture", display_names: { en: "Acupuncture" } },
+      { ...base, id: "3", entity_id: "3", role_type: "target", entity_slug: "hypnosis" },
+    ];
+    render(
+      <MemoryRouter>
+        <SourceRelationsSection relations={[relation]} relationsError={null} highlightedRelationId={relation.id} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(condition)).toBeInTheDocument();
+    expect(screen.getByText(topic)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name })).toHaveAttribute("href", "/entities/fibromyalgia");
+    expect(screen.getByRole("link", { name: "Acupuncture" })).toHaveAttribute("href", "/entities/acupuncture");
+    expect(screen.getByRole("link", { name: hypnosis })).toHaveAttribute("href", "/entities/hypnosis");
+    expect(screen.queryByText(/\(Target\)|\(Condition\)/)).not.toBeInTheDocument();
+  });
+
+  it("keeps a readable link when only a slug or ID is available", () => {
     render(
       <MemoryRouter>
         <SourceRelationsSection
@@ -95,16 +183,17 @@ describe("SourceRelationsSection", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("link", { name: "aspirin" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Aspirin" })).toHaveAttribute(
       "href",
       "/entities/aspirin",
     );
-    expect(screen.getByRole("link", { name: "entity-2" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Name unavailable" })).toHaveAttribute(
       "href",
       "/entities/entity-2",
     );
-    expect(screen.getByText("(Primary Agent)")).toBeInTheDocument();
-    expect(screen.getByText("(Target)")).toBeInTheDocument();
+    expect(screen.getByText("Main factor")).toBeInTheDocument();
+    expect(screen.getByText("Topic")).toBeInTheDocument();
+    expect(screen.queryByText("entity-2")).not.toBeInTheDocument();
   });
 
   it("shows summary counts, filter chips, and expandable kind groups", () => {
@@ -131,8 +220,8 @@ describe("SourceRelationsSection", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Contradicts" }));
 
-    expect(screen.getByText("ibuprofen")).toBeInTheDocument();
-    expect(screen.queryByText("fever")).not.toBeInTheDocument();
+    expect(screen.getByText("Ibuprofen")).toBeInTheDocument();
+    expect(screen.queryByText("Fever")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "All" }));
     const preventsGroupToggle = screen.getByRole("button", { name: /prevents/i });

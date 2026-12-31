@@ -1,0 +1,689 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+  "topics": [
+    {
+      "slug": "general-population",
+      "entity": "871ee20d-6565-45b8-9ebf-d18247723d94",
+      "question": {
+        "fr": "Intestin irritable · prévalence en population générale selon Rome III et IV — que rapporte la revue ?",
+        "en": "IBS · general population prevalence under Rome III and IV — what did the review find?"
+      },
+      "answer": {
+        "fr": "Prévalence combinée de 13,21 % avec Rome III et 17,14 % avec Rome IV dans des études distinctes.",
+        "en": "Pooled prevalence was 13.21% under Rome III and 17.14% under Rome IV in separate studies."
+      },
+      "limits": {
+        "fr": "Les études et populations diffèrent. Comparer les moyennes ne mesure pas un changement au fil du temps.",
+        "en": "Studies and populations differ. Comparing estimates does not measure a time trend."
+      },
+      "alerts": [
+        {
+          "fr": "Les études et populations diffèrent. Comparer les moyennes ne mesure pas un changement au fil du temps. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Studies and populations differ. Comparing estimates does not measure a time trend. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "097bbdbeab67ad77",
+          "relation": "354db681-7f08-4bab-b47c-0336dfabadb6",
+          "revision": "e9edf143-5bff-4ec7-a33e-4f1f8914bdd5",
+          "source": "5a6f27ed-dc4b-4313-b017-76320dfdeee3",
+          "sourceRevision": "2022037f-a565-49ef-85e4-cc69ab43a699",
+          "pmid": "41488823",
+          "pmcid": "PMC12758091",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 294,
+          "contextKind": "paragraph",
+          "block": "s3c",
+          "position": 1,
+          "column": null,
+          "document": "f9bc8ccddba9c6e468fee9f8eadd0588ad082925240c1d20844eaef52a38c288",
+          "excerpt": "85356c823e7db7519806c02fa4630ea7a448d0acb843dbecc60f57d005409470",
+          "direction": "supports",
+          "author": "Ballena-Caicedo",
+          "year": "2025",
+          "locator": {
+            "fr": "Meta-analysis of IBS prevalence - Rome III · ¶ 1",
+            "en": "Meta-analysis of IBS prevalence - Rome III · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Études de 2008 à 2024",
+            "en": "Studies from 2008 to 2024"
+          },
+          "finding": {
+            "fr": "Rome III · prévalence (%) de 13,21 (IC à 95 % de 10,70 à 15,94) · I² non vérifié pour cette estimation",
+            "en": "Rome III · prevalence (%) 13.21 (95% CI 10.70 to 15.94) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0956dd1ece13b43c",
+          "relation": "a5e380ac-0102-447c-94c0-43bc5c4c6c2e",
+          "revision": "742d442a-4a83-4227-b36b-e90e3522f497",
+          "source": "5a6f27ed-dc4b-4313-b017-76320dfdeee3",
+          "sourceRevision": "2022037f-a565-49ef-85e4-cc69ab43a699",
+          "pmid": "41488823",
+          "pmcid": "PMC12758091",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 253,
+          "contextKind": "paragraph",
+          "block": "s3d",
+          "position": 1,
+          "column": null,
+          "document": "f9bc8ccddba9c6e468fee9f8eadd0588ad082925240c1d20844eaef52a38c288",
+          "excerpt": "97bbc0a923c47008af951ed394abf7ec45a5915bd831dc74d5416514fb8c5a8a",
+          "direction": "supports",
+          "author": "Ballena-Caicedo",
+          "year": "2025",
+          "locator": {
+            "fr": "Meta-analysis of IBS prevalence - Rome IV · ¶ 1",
+            "en": "Meta-analysis of IBS prevalence - Rome IV · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Études de 2008 à 2024",
+            "en": "Studies from 2008 to 2024"
+          },
+          "finding": {
+            "fr": "Rome IV · prévalence (%) de 17,14 (IC à 95 % de 12,00 à 22,99) · I² non vérifié pour cette estimation",
+            "en": "Rome IV · prevalence (%) 17.14 (95% CI 12.00 to 22.99) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "fecal-propionate",
+      "entity": "cd0cb0d8-3ca4-4bb7-90d2-587b9f8d5066",
+      "question": {
+        "fr": "Intestin irritable · propionate fécal — que rapporte la revue ?",
+        "en": "IBS · faecal propionate — what did the review find?"
+      },
+      "answer": {
+        "fr": "Après régime pauvre en FODMAP — estimation plus basse. Patients avec intestin irritable — estimation plus élevée.",
+        "en": "After low-FODMAP diet — lower estimate. IBS patients — higher estimate."
+      },
+      "limits": {
+        "fr": "Les comparaisons alimentaires et diagnostiques répondent à deux questions différentes.",
+        "en": "Dietary and diagnostic comparisons address different questions."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons alimentaires et diagnostiques répondent à deux questions différentes. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Dietary and diagnostic comparisons address different questions. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "65ab273045917a92",
+          "relation": "49404207-562f-43b2-a3f7-6a024c0bfc3a",
+          "revision": "269f365b-722b-479a-953b-1dbbb75c13a0",
+          "source": "b55187f6-10d5-4f21-8fff-8fbda4563a17",
+          "sourceRevision": "47096a31-408f-4bb5-9036-7b4feb0ab229",
+          "pmid": "38892659",
+          "pmcid": "PMC11174707",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1516,
+          "contextKind": "paragraph",
+          "block": "sec3dot4-nutrients-16-01727",
+          "position": 4,
+          "column": null,
+          "document": "812c0c6326f33636a9bd7d45cd565fec301ec0c735af814674ceb547eec0cea0",
+          "excerpt": "e39a1ec7cf4779e0bf7864bb90c928b82530ca85f5103f2754e61adc28190f1b",
+          "direction": "neutral",
+          "author": "Ju",
+          "year": "2024",
+          "locator": {
+            "fr": "3.4. Results of Synthesis · ¶ 4",
+            "en": "3.4. Results of Synthesis · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Avant régime ou régime témoin",
+            "en": "Baseline or control diet"
+          },
+          "timeframe": {
+            "fr": "Après régime",
+            "en": "After diet"
+          },
+          "finding": {
+            "fr": "Après régime pauvre en FODMAP · différence moyenne standardisée de −0,29 (IC à 95 % de −0,55 à −0,04) · I² non vérifié pour cette estimation",
+            "en": "After low-FODMAP diet · standardised mean difference −0.29 (95% CI −0.55 to −0.04) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1b05d12c6216abdd",
+          "relation": "9226c0ad-708e-4619-afd0-296e312657dd",
+          "revision": "83ee92f0-ab0b-4e0e-9583-2786e2fbf92a",
+          "source": "b55187f6-10d5-4f21-8fff-8fbda4563a17",
+          "sourceRevision": "47096a31-408f-4bb5-9036-7b4feb0ab229",
+          "pmid": "38892659",
+          "pmcid": "PMC11174707",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1318,
+          "contextKind": "paragraph",
+          "block": "sec3dot4-nutrients-16-01727",
+          "position": 2,
+          "column": null,
+          "document": "812c0c6326f33636a9bd7d45cd565fec301ec0c735af814674ceb547eec0cea0",
+          "excerpt": "fd08df48ccea40c3f0425f6e6eb2a88b30752db3df4a8bae8537d0359a233779",
+          "direction": "supports",
+          "author": "Ju",
+          "year": "2024",
+          "locator": {
+            "fr": "3.4. Results of Synthesis · ¶ 2",
+            "en": "3.4. Results of Synthesis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Patients avec intestin irritable · différence moyenne standardisée de 0,27 (IC à 95 % de 0,03 à 0,51) · I² non vérifié pour cette estimation",
+            "en": "IBS patients · standardised mean difference 0.27 (95% CI 0.03 to 0.51) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ultra-processed-food",
+      "entity": "ff384bc0-bcca-436e-87d5-a7b068108304",
+      "question": {
+        "fr": "Intestin irritable · aliments ultra-transformés — que rapporte la revue ?",
+        "en": "IBS · ultra-processed foods — what did the review find?"
+      },
+      "answer": {
+        "fr": "Quartile supérieur — estimation plus élevée. Consommateurs — estimation plus élevée.",
+        "en": "Highest quartile — higher estimate. Consumers — higher estimate."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6f7de25e63e961e6",
+          "relation": "35ddc801-7d8e-4fba-9541-a667cbb84645",
+          "revision": "198966cf-49e9-4197-9485-efad2590ad17",
+          "source": "642eff7e-1e81-4895-ba40-8dd81a33cb2e",
+          "sourceRevision": "935a7ee8-3b64-4292-bbad-f824cbab248a",
+          "pmid": "41952894",
+          "pmcid": "PMC13053308",
+          "anchorOrigin": "snapshot",
+          "block": "sec13",
+          "position": 2,
+          "column": null,
+          "document": "027b223d3e60a80172066c4a0df429caf9a0421f2869897d182195557b2fc7a3",
+          "excerpt": "37486d1b69738148b1f950902e3d8deb7098936a4412366db2ae92adea0d34c8",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Subgroup analysis of IBS risk · ¶ 2",
+            "en": "Subgroup analysis of IBS risk · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Quartile inférieur",
+            "en": "Lowest quartile"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Quartile supérieur · odds ratio de 1,23 (IC à 95 % de 1,14 à 1,32) · I² non vérifié pour cette estimation",
+            "en": "Highest quartile · odds ratio 1.23 (95% CI 1.14 to 1.32) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6f7de25e63e961e6",
+          "relation": "6c3537be-24c7-4252-9223-974200efaf73",
+          "revision": "12f327cb-708b-4592-90f9-6b4d9749c2ec",
+          "source": "642eff7e-1e81-4895-ba40-8dd81a33cb2e",
+          "sourceRevision": "935a7ee8-3b64-4292-bbad-f824cbab248a",
+          "pmid": "41952894",
+          "pmcid": "PMC13053308",
+          "anchorOrigin": "snapshot",
+          "block": "sec13",
+          "position": 2,
+          "column": null,
+          "document": "027b223d3e60a80172066c4a0df429caf9a0421f2869897d182195557b2fc7a3",
+          "excerpt": "9287440ac518cf364ff6e5b5ff468bc0bdae0ad6aef277585ae3e83c62d36b9e",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Subgroup analysis of IBS risk · ¶ 2",
+            "en": "Subgroup analysis of IBS risk · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Non-consommateurs",
+            "en": "Non-consumers"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Consommateurs · odds ratio de 1,42 (IC à 95 % de 1,01 à 2,00) · I² non vérifié pour cette estimation",
+            "en": "Consumers · odds ratio 1.42 (95% CI 1.01 to 2.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "chromogranin-a-cell-density",
+      "entity": "6e7af88b-e124-4922-acdd-164143e4160b",
+      "question": {
+        "fr": "Intestin irritable · cellules gastriques à chromogranine A — que rapporte la revue ?",
+        "en": "IBS · gastric chromogranin A cells — what did the review find?"
+      },
+      "answer": {
+        "fr": "Densité antrale — écart incertain. Densité du corps gastrique — écart incertain.",
+        "en": "Antral density — uncertain difference. Gastric body density — uncertain difference."
+      },
+      "limits": {
+        "fr": "Deux études par localisation et forte hétérogénéité.",
+        "en": "Two studies per site and high heterogeneity."
+      },
+      "alerts": [
+        {
+          "fr": "Deux études par localisation et forte hétérogénéité.",
+          "en": "Two studies per site and high heterogeneity."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5eddc5822951febd",
+          "relation": "0019a838-2234-497b-8638-78b284cfe9c3",
+          "revision": "4390e565-ca0f-4550-8190-08eae953f1ba",
+          "source": "bc7cd14b-4261-4208-a1a7-b62ecc7edc76",
+          "sourceRevision": "934a7611-d18a-48ef-ac4d-e73b16371074",
+          "pmid": "40994804",
+          "pmcid": "PMC12456167",
+          "anchorOrigin": "snapshot",
+          "block": "s4-1",
+          "position": 1,
+          "column": null,
+          "document": "70938338b36981b977db9b891644e8e74591ddd0b911238dd5d598db2877ed09",
+          "excerpt": "362ed5217a6d3a62451000e3ecabe7dec7f310d5ca8e369f525788ee9af5b904",
+          "direction": "neutral",
+          "author": "Muzellina",
+          "year": "2025",
+          "locator": {
+            "fr": "Gastric CgA Cell Density · ¶ 1",
+            "en": "Gastric CgA Cell Density · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Densité antrale · différence moyenne standardisée de 0,82 (IC à 95 % de −2,76 à 4,40) · I² = 98,0 %",
+            "en": "Antral density · standardised mean difference 0.82 (95% CI −2.76 to 4.40) · I² = 98.0%"
+          },
+          "i2": 98
+        },
+        {
+          "claim": "062fc2d6bc483e10",
+          "relation": "cddabf08-8954-4e71-a992-280e3769ae5e",
+          "revision": "9d005892-844e-4fe8-91d0-850d8509b7a0",
+          "source": "bc7cd14b-4261-4208-a1a7-b62ecc7edc76",
+          "sourceRevision": "934a7611-d18a-48ef-ac4d-e73b16371074",
+          "pmid": "40994804",
+          "pmcid": "PMC12456167",
+          "anchorOrigin": "snapshot",
+          "block": "s4-1",
+          "position": 1,
+          "column": null,
+          "document": "70938338b36981b977db9b891644e8e74591ddd0b911238dd5d598db2877ed09",
+          "excerpt": "362ed5217a6d3a62451000e3ecabe7dec7f310d5ca8e369f525788ee9af5b904",
+          "direction": "neutral",
+          "author": "Muzellina",
+          "year": "2025",
+          "locator": {
+            "fr": "Gastric CgA Cell Density · ¶ 1",
+            "en": "Gastric CgA Cell Density · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Densité du corps gastrique · différence moyenne standardisée de 1,03 (IC à 95 % de −4,32 à 6,38) · I² = 99,0 %",
+            "en": "Gastric body density · standardised mean difference 1.03 (95% CI −4.32 to 6.38) · I² = 99.0%"
+          },
+          "i2": 99
+        }
+      ]
+    },
+    {
+      "slug": "parkinsons-disease",
+      "entity": "1aa1381c-a2ee-40fa-92e3-7c5c1d4ea8d7",
+      "question": {
+        "fr": "Intestin irritable · diagnostic ultérieur de maladie de Parkinson — que rapporte la revue ?",
+        "en": "IBS · subsequent Parkinson’s disease diagnosis — what did the review find?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus élevée. Hommes — estimation plus élevée.",
+        "en": "Overall — higher estimate. Men — higher estimate."
+      },
+      "limits": {
+        "fr": "Trois études de registres. Le sous-groupe masculin recoupe l’ensemble. Association sans preuve de causalité.",
+        "en": "Three registry studies. Men are a subgroup of the total. Association without proof of causation."
+      },
+      "alerts": [
+        {
+          "fr": "Trois études de registres. Le sous-groupe masculin recoupe l’ensemble. Association sans preuve de causalité. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Three registry studies. Men are a subgroup of the total. Association without proof of causation. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "23dc36eaef70d912",
+          "relation": "e7f90f72-6ff2-411f-b979-536b3425573c",
+          "revision": "d67ad1ac-cb43-4fe9-bb5c-09201e459d47",
+          "source": "71d67456-00df-482c-80a9-625a5d609445",
+          "sourceRevision": "698b8f3b-f6cb-4d45-bd7b-aadd3b4d791a",
+          "pmid": "34630293",
+          "pmcid": "PMC8492947",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 45,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 1,
+          "column": null,
+          "document": "95884e37c6a0457d88285f2f86456f8a6d574bf7cb7ebbbd8270ccfa2a8f118d",
+          "excerpt": "fc58fc56414066b229d1a5efda9eac7c1de0585f07246cc0ebc69ffe9eae552a",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 4 · ligne 1",
+            "en": "Table 4 · row 1"
+          },
+          "comparator": {
+            "fr": "Personnes sans intestin irritable",
+            "en": "People without IBS"
+          },
+          "timeframe": {
+            "fr": "Suivi des registres",
+            "en": "Registry follow-up"
+          },
+          "finding": {
+            "fr": "Ensemble · rapport de risques instantanés ajusté de 1,48 (IC à 95 % de 1,35 à 1,62) · I² = 0,0 %",
+            "en": "Overall · adjusted hazard ratio 1.48 (95% CI 1.35 to 1.62) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "0dec9e056faf56d6",
+          "relation": "8405693e-99bb-4d1d-87bf-a3402033b2b1",
+          "revision": "2cfaa661-4fa6-45b8-852b-fc0494cb3e11",
+          "source": "71d67456-00df-482c-80a9-625a5d609445",
+          "sourceRevision": "698b8f3b-f6cb-4d45-bd7b-aadd3b4d791a",
+          "pmid": "34630293",
+          "pmcid": "PMC8492947",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 2,
+          "column": null,
+          "document": "95884e37c6a0457d88285f2f86456f8a6d574bf7cb7ebbbd8270ccfa2a8f118d",
+          "excerpt": "93897ff9b4116a9aa0d33025e22000b052aa314acb348a0bf2277cf5ae918fa2",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 4 · ligne 2",
+            "en": "Table 4 · row 2"
+          },
+          "comparator": {
+            "fr": "Personnes sans intestin irritable",
+            "en": "People without IBS"
+          },
+          "timeframe": {
+            "fr": "Suivi des registres",
+            "en": "Registry follow-up"
+          },
+          "finding": {
+            "fr": "Hommes · rapport de risques instantanés ajusté de 1,45 (IC à 95 % de 1,25 à 1,67) · I² = 0,3 %",
+            "en": "Men · adjusted hazard ratio 1.45 (95% CI 1.25 to 1.67) · I² = 0.3%"
+          },
+          "i2": 0.3
+        }
+      ]
+    },
+    {
+      "slug": "helicobacter-pylori-infection",
+      "entity": "7f38e40e-feae-4f38-bedd-a9610afa3549",
+      "question": {
+        "fr": "Intestin irritable · infection à Helicobacter pylori — que rapporte la revue ?",
+        "en": "IBS · Helicobacter pylori infection — what did the review find?"
+      },
+      "answer": {
+        "fr": "Asie — écart incertain. Europe — écart incertain.",
+        "en": "Asia — uncertain difference. Europe — uncertain difference."
+      },
+      "limits": {
+        "fr": "Sous-groupes distincts, sans comparaison directe entre eux.",
+        "en": "Separate subgroups without a direct comparison between them."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes distincts, sans comparaison directe entre eux. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Separate subgroups without a direct comparison between them. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e03a48b35ea05c35",
+          "relation": "f3248039-2423-4f6f-b346-529990b9997e",
+          "revision": "db9730f8-6121-4783-9a0f-d370ab19dbe7",
+          "source": "268ec07b-8537-4b3b-9a43-b26c834fe641",
+          "sourceRevision": "387499da-b38c-40f5-afec-8b14bf8bb946",
+          "pmid": "36013502",
+          "pmcid": "PMC9413972",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 60,
+          "contextKind": "row",
+          "block": "medicina-58-01035-t002",
+          "position": 2,
+          "column": null,
+          "document": "597d27bca4f49956c4b62037c74cd8d817b4a5acc0d51e469b1a6ee5cd9f8e87",
+          "excerpt": "b85c53d07809a3e3bb3886c58625dede4b94d8f3876a40b80cef7f1a5eb0b114",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Personnes sans intestin irritable",
+            "en": "People without IBS"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Asie · odds ratio de 1,14 (IC à 95 % de 0,78 à 1,66) · I² non vérifié pour cette estimation",
+            "en": "Asia · odds ratio 1.14 (95% CI 0.78 to 1.66) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6b46ef46aaa2e725",
+          "relation": "96552b14-1b44-436b-a490-b2d3e840e220",
+          "revision": "e1799da4-4a28-46bc-9748-ceadf16b22ff",
+          "source": "268ec07b-8537-4b3b-9a43-b26c834fe641",
+          "sourceRevision": "387499da-b38c-40f5-afec-8b14bf8bb946",
+          "pmid": "36013502",
+          "pmcid": "PMC9413972",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 59,
+          "contextKind": "row",
+          "block": "medicina-58-01035-t002",
+          "position": 3,
+          "column": null,
+          "document": "597d27bca4f49956c4b62037c74cd8d817b4a5acc0d51e469b1a6ee5cd9f8e87",
+          "excerpt": "4709e06ab5373e8d581c2256973a3ecf5bd029d73fdb7306f33bfe54da405330",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Personnes sans intestin irritable",
+            "en": "People without IBS"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Europe · odds ratio de 0,84 (IC à 95 % de 0,60 à 1,17) · I² non vérifié pour cette estimation",
+            "en": "Europe · odds ratio 0.84 (95% CI 0.60 to 1.17) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "major-depression",
+      "entity": "2bc22e38-401a-48d6-be67-763035bb3cd6",
+      "question": {
+        "fr": "Intestin irritable · prédisposition génétique à la dépression majeure — que rapporte la revue ?",
+        "en": "IBS · genetic liability to major depression — what did the review find?"
+      },
+      "answer": {
+        "fr": "Pondération par variance inverse — estimation plus élevée. Médiane pondérée — estimation plus élevée.",
+        "en": "Inverse variance weighting — higher estimate. Weighted median — higher estimate."
+      },
+      "limits": {
+        "fr": "Même analyse de randomisation mendélienne, deux méthodes. Ascendance européenne. Aucun risque individuel déductible.",
+        "en": "Two methods in the same Mendelian randomisation study. European ancestry. No individual risk prediction."
+      },
+      "alerts": [
+        {
+          "fr": "Même analyse de randomisation mendélienne, deux méthodes. Ascendance européenne. Aucun risque individuel déductible.",
+          "en": "Two methods in the same Mendelian randomisation study. European ancestry. No individual risk prediction."
+        }
+      ],
+      "results": [
+        {
+          "claim": "128a2f4cb980dce9",
+          "relation": "0a63605f-e822-4b89-a20f-7ed3d3f4c460",
+          "revision": "f5ccd036-5fc5-40e3-9260-83600823d0aa",
+          "source": "006a5f4e-13ee-4250-882a-c98c0d5e5e91",
+          "sourceRevision": "daf5b0c2-7327-477a-b7db-3a9067c84291",
+          "pmid": "38439604",
+          "pmcid": "PMC10912794",
+          "anchorOrigin": "snapshot",
+          "block": "mgg32413-sec-0014",
+          "position": 1,
+          "column": null,
+          "document": "6b255d8db1bc99a403bbd33ec5af843499c3b2fae660ed502b72bdf9578d5f11",
+          "excerpt": "23ea5b98062858ad1e7e04bfd6419d8199e8127630907dcbe410daf916421e97",
+          "direction": "supports",
+          "author": "Zhu",
+          "year": "2024",
+          "locator": {
+            "fr": "IBS in the UK biobank study · ¶ 1",
+            "en": "IBS in the UK biobank study · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition génétique",
+            "en": "Per unit of genetic liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Pondération par variance inverse · odds ratio de 1,011 (IC à 95 % de 1,006 à 1,015) · I² non vérifié pour cette estimation",
+            "en": "Inverse variance weighting · odds ratio 1.011 (95% CI 1.006 to 1.015) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e1a8238f1f5e4acb",
+          "relation": "3f18f8b3-81d7-46c7-837d-e407df275b4d",
+          "revision": "83e83173-6dfa-4ecc-94de-743b474a8ef0",
+          "source": "006a5f4e-13ee-4250-882a-c98c0d5e5e91",
+          "sourceRevision": "daf5b0c2-7327-477a-b7db-3a9067c84291",
+          "pmid": "38439604",
+          "pmcid": "PMC10912794",
+          "anchorOrigin": "snapshot",
+          "block": "mgg32413-sec-0014",
+          "position": 1,
+          "column": null,
+          "document": "6b255d8db1bc99a403bbd33ec5af843499c3b2fae660ed502b72bdf9578d5f11",
+          "excerpt": "f88ef63b75dfa97f3ee4b35204526aff2f653f51806c02e947eac3daf841759e",
+          "direction": "supports",
+          "author": "Zhu",
+          "year": "2024",
+          "locator": {
+            "fr": "IBS in the UK biobank study · ¶ 1",
+            "en": "IBS in the UK biobank study · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition génétique",
+            "en": "Per unit of genetic liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Médiane pondérée · odds ratio de 1,011 (IC à 95 % de 1,005 à 1,016) · I² non vérifié pour cette estimation",
+            "en": "Weighted median · odds ratio 1.011 (95% CI 1.005 to 1.016) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1102 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+  "topics": [
+    {
+      "slug": "sex",
+      "entity": "e5f86baa-79fa-49f5-965a-089f7f18f1fe",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · sexe et pronostic — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · sex and prognosis — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur, évolution défavorable — écart incertain. Fonction, évolution défavorable — écart incertain.",
+        "en": "Worse pain course — uncertain difference. Worse functional outcome — uncertain difference."
+      },
+      "limits": {
+        "fr": "Le tableau indique le genre sans préciser le codage. Certitude faible à très faible.",
+        "en": "Tables report gender without specifying coding. Low to very low certainty."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau indique le genre sans préciser le codage. Certitude faible à très faible. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Tables report gender without specifying coding. Low to very low certainty. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "19379ef702f632de",
+          "relation": "988d922b-6daf-4a97-add4-ee6dbf6a5fd9",
+          "revision": "5b3c3528-2878-4663-8ea3-f79ff4790009",
+          "source": "5bf9f327-eb55-4a05-a890-51c10c1e1beb",
+          "sourceRevision": "427665b4-f12f-4f83-9850-3e1d7c4e2da6",
+          "pmid": "41760141",
+          "pmcid": "PMC12958897",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 46,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "3327dbd0f2f1538c83d3b32a15afcb8be02befd6e5e220be016eb4e81fdace53",
+          "excerpt": "d6109c8c8db91028d33a6e9172013a9a87d13400ea00dea7d0f99ab95b559410",
+          "direction": "neutral",
+          "author": "Amaral",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Catégorie de référence non précisée",
+            "en": "Reference category unspecified"
+          },
+          "timeframe": {
+            "fr": "6 mois à 11 ans",
+            "en": "6 months to 11 years"
+          },
+          "finding": {
+            "fr": "Douleur, évolution défavorable · odds ratio ajusté de 1,12 (IC à 95 % de 0,47 à 2,65) · I² non vérifié pour cette estimation",
+            "en": "Worse pain course · adjusted odds ratio 1.12 (95% CI 0.47 to 2.65) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "33a2df8080b52543",
+          "relation": "8667ea4b-f4d7-49be-893d-aab4d4aafda2",
+          "revision": "f3456d68-83e0-400f-83a5-82477f2e05e3",
+          "source": "5bf9f327-eb55-4a05-a890-51c10c1e1beb",
+          "sourceRevision": "427665b4-f12f-4f83-9850-3e1d7c4e2da6",
+          "pmid": "41760141",
+          "pmcid": "PMC12958897",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 12,
+          "column": null,
+          "document": "3327dbd0f2f1538c83d3b32a15afcb8be02befd6e5e220be016eb4e81fdace53",
+          "excerpt": "7bb78ae0dab0825a5136742c35e7b687ea479e1c989df0260980fcd9128aebed",
+          "direction": "neutral",
+          "author": "Amaral",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 12",
+            "en": "Table 3 · row 12"
+          },
+          "comparator": {
+            "fr": "Catégorie de référence non précisée",
+            "en": "Reference category unspecified"
+          },
+          "timeframe": {
+            "fr": "6 mois à 11 ans",
+            "en": "6 months to 11 years"
+          },
+          "finding": {
+            "fr": "Fonction, évolution défavorable · odds ratio ajusté de 1,28 (IC à 95 % de 0,44 à 3,71) · I² non vérifié pour cette estimation",
+            "en": "Worse functional outcome · adjusted odds ratio 1.28 (95% CI 0.44 to 3.71) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pain-on-movement",
+      "entity": "09a766c0-cfe2-4196-9861-0e4fa238b1d2",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · douleur au mouvement et pronostic fonctionnel — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · pain on movement and functional prognosis — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur musculaire et fonction défavorable — estimation plus élevée. Douleur articulaire et fonction défavorable — écart incertain.",
+        "en": "Muscle pain and poor function — higher estimate. Joint pain and poor function — uncertain difference."
+      },
+      "limits": {
+        "fr": "Résultats de cohortes, une étude par facteur. La seconde borne basse vaut 1.",
+        "en": "Cohort results, one study per factor. The second lower bound is 1."
+      },
+      "alerts": [
+        {
+          "fr": "Résultats de cohortes, une étude par facteur. La seconde borne basse vaut 1. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Cohort results, one study per factor. The second lower bound is 1. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "251be1b18faa1d2f",
+          "relation": "7d8cc1b3-cf40-4980-9f87-8a7c46f9ee71",
+          "revision": "9e3c05bc-9849-475b-94ba-d2e025d4ba4d",
+          "source": "5bf9f327-eb55-4a05-a890-51c10c1e1beb",
+          "sourceRevision": "427665b4-f12f-4f83-9850-3e1d7c4e2da6",
+          "pmid": "41760141",
+          "pmcid": "PMC12958897",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 16,
+          "column": null,
+          "document": "3327dbd0f2f1538c83d3b32a15afcb8be02befd6e5e220be016eb4e81fdace53",
+          "excerpt": "94af166e03cee4e7d83a6c9118bef006595d50bf8021ed1e6523577f22d16d16",
+          "direction": "supports",
+          "author": "Amaral",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 16",
+            "en": "Table 3 · row 16"
+          },
+          "comparator": {
+            "fr": "Référence du modèle ajusté",
+            "en": "Adjusted model reference"
+          },
+          "timeframe": {
+            "fr": "6 mois à 11 ans",
+            "en": "6 months to 11 years"
+          },
+          "finding": {
+            "fr": "Douleur musculaire et fonction défavorable · odds ratio ajusté de 2,10 (IC à 95 % de 1,33 à 3,31) · I² non vérifié pour cette estimation",
+            "en": "Muscle pain and poor function · adjusted odds ratio 2.10 (95% CI 1.33 to 3.31) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "393c77ccf51ac0fb",
+          "relation": "0a840d9c-520d-4ab7-875f-704ffcdfa1c3",
+          "revision": "d24fcbbd-c041-4539-a054-18f010a9aa2c",
+          "source": "5bf9f327-eb55-4a05-a890-51c10c1e1beb",
+          "sourceRevision": "427665b4-f12f-4f83-9850-3e1d7c4e2da6",
+          "pmid": "41760141",
+          "pmcid": "PMC12958897",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 60,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 27,
+          "column": null,
+          "document": "3327dbd0f2f1538c83d3b32a15afcb8be02befd6e5e220be016eb4e81fdace53",
+          "excerpt": "6f05c169b428b5390909443e915c1c6042469841affe90158d6c8724b12e229a",
+          "direction": "neutral",
+          "author": "Amaral",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 27",
+            "en": "Table 3 · row 27"
+          },
+          "comparator": {
+            "fr": "Référence du modèle ajusté",
+            "en": "Adjusted model reference"
+          },
+          "timeframe": {
+            "fr": "6 mois à 11 ans",
+            "en": "6 months to 11 years"
+          },
+          "finding": {
+            "fr": "Douleur articulaire et fonction défavorable · odds ratio ajusté de 1,50 (IC à 95 % de 1,00 à 2,25) · I² non vérifié pour cette estimation",
+            "en": "Joint pain and poor function · adjusted odds ratio 1.50 (95% CI 1.00 to 2.25) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "jaw-function",
+      "entity": "8f223806-2475-46ca-9fc3-766a4b458251",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · âge, anxiété et fonction de la mâchoire — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · age, anxiety and jaw function — what did the review find?"
+      },
+      "answer": {
+        "fr": "Âge et fonction défavorable — écart incertain. Anxiété et fonction défavorable — écart incertain.",
+        "en": "Age and poor function — uncertain difference. Anxiety and poor function — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "adab1b4bc5407b56",
+          "relation": "4c9bdccb-7594-449a-ae2d-908ba60a4c9a",
+          "revision": "0e3372b8-5e94-41a2-b269-20c09b589018",
+          "source": "5bf9f327-eb55-4a05-a890-51c10c1e1beb",
+          "sourceRevision": "427665b4-f12f-4f83-9850-3e1d7c4e2da6",
+          "pmid": "41760141",
+          "pmcid": "PMC12958897",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 44,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 1,
+          "column": null,
+          "document": "3327dbd0f2f1538c83d3b32a15afcb8be02befd6e5e220be016eb4e81fdace53",
+          "excerpt": "ae7415d6088e073e6aa80526a85afddb73ae7d16470166c7d943a1e0c837e192",
+          "direction": "neutral",
+          "author": "Amaral",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1",
+            "en": "Table 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Référence du modèle ajusté",
+            "en": "Adjusted model reference"
+          },
+          "timeframe": {
+            "fr": "6 mois à 11 ans",
+            "en": "6 months to 11 years"
+          },
+          "finding": {
+            "fr": "Âge et fonction défavorable · odds ratio ajusté de 1,00 (IC à 95 % de 0,98 à 1,02) · I² non vérifié pour cette estimation",
+            "en": "Age and poor function · adjusted odds ratio 1.00 (95% CI 0.98 to 1.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b71fe50247185a6d",
+          "relation": "73804b53-c626-43ea-b3c4-6589854bf1ea",
+          "revision": "297c4b81-7fb5-4183-bab7-c4dc322b2e9b",
+          "source": "5bf9f327-eb55-4a05-a890-51c10c1e1beb",
+          "sourceRevision": "427665b4-f12f-4f83-9850-3e1d7c4e2da6",
+          "pmid": "41760141",
+          "pmcid": "PMC12958897",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 2,
+          "column": null,
+          "document": "3327dbd0f2f1538c83d3b32a15afcb8be02befd6e5e220be016eb4e81fdace53",
+          "excerpt": "3b681d8bc1780dddcf69591dc5890958d2655feee50bbf8026c24f89d3190d2a",
+          "direction": "neutral",
+          "author": "Amaral",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Référence du modèle ajusté",
+            "en": "Adjusted model reference"
+          },
+          "timeframe": {
+            "fr": "6 mois à 11 ans",
+            "en": "6 months to 11 years"
+          },
+          "finding": {
+            "fr": "Anxiété et fonction défavorable · odds ratio ajusté de 0,90 (IC à 95 % de 0,70 à 1,16) · I² non vérifié pour cette estimation",
+            "en": "Anxiety and poor function · adjusted odds ratio 0.90 (95% CI 0.70 to 1.16) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "myogenic-temporomandibular-disorders",
+      "entity": "d61101f6-099e-4767-9b71-e0e7e5015073",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · photobiomodulation et douleur musculaire — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · photobiomodulation for muscle pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur vs Ondes de choc — écart incertain. Douleur vs Neuromodulation centrale — écart incertain.",
+        "en": "Pain vs Shock waves — uncertain difference. Pain vs Central neuromodulation — uncertain difference."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f5ad4c32f7ffce5e",
+          "relation": "947424bc-6958-4340-b7f6-0b76c3f18dcc",
+          "revision": "b3d242d9-b4a4-4c39-97cc-50438f39edcc",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 80,
+          "contextKind": "row",
+          "block": "Tab1",
+          "position": 4,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "9b63e50cd30e71c00d87304352db4a6a5e4ce7cbf2b73a8a2df7fc36ae7b1c67",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 4",
+            "en": "Table 1 · row 4"
+          },
+          "comparator": {
+            "fr": "Ondes de choc",
+            "en": "Shock waves"
+          },
+          "timeframe": {
+            "fr": "Court terme",
+            "en": "Short term"
+          },
+          "finding": {
+            "fr": "Douleur vs Ondes de choc · différence moyenne standardisée de −0,43 (IC à 95 % de −2,42 à 1,56) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Shock waves · standardised mean difference −0.43 (95% CI −2.42 to 1.56) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f5ad4c32f7ffce5e",
+          "relation": "eb47237a-844e-444b-90ff-9b5bc7679eda",
+          "revision": "18a153a0-4908-40ba-aa18-3a2b4d5c4d3b",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 99,
+          "contextKind": "row",
+          "block": "Tab1",
+          "position": 5,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "08e74e5b36d8dc4d0fb7fc2acd4fcf384b53349abc1588dd1853fb949e473ef7",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 5",
+            "en": "Table 1 · row 5"
+          },
+          "comparator": {
+            "fr": "Neuromodulation centrale",
+            "en": "Central neuromodulation"
+          },
+          "timeframe": {
+            "fr": "Court terme",
+            "en": "Short term"
+          },
+          "finding": {
+            "fr": "Douleur vs Neuromodulation centrale · différence moyenne standardisée de −0,68 (IC à 95 % de −2,78 à 1,41) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Central neuromodulation · standardised mean difference −0.68 (95% CI −2.78 to 1.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "temporomandibular-myofascial-pain-syndrome",
+      "entity": "520e1a84-ca07-471e-8b3f-34aa294a8343",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · douleur myofasciale — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · myofascial pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur sous lidocaïne — estimation plus basse. Douleur sous compression ischémique — estimation plus basse.",
+        "en": "Pain with lidocaine — lower estimate. Pain with ischaemic compression — lower estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+        }
+      ],
+      "results": [
+        {
+          "claim": "37ae63a3434afe43",
+          "relation": "29cfa624-bd0f-4bf6-8bee-30031ad0e6c8",
+          "revision": "49f174a0-0c99-4951-b428-971746a6b505",
+          "source": "056683cd-59ea-43d9-b67d-a5aa1507c4ca",
+          "sourceRevision": "8bac22ad-0f8e-4ee3-bd11-9b067cc32563",
+          "pmid": "42010612",
+          "pmcid": "PMC13270680",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 131,
+          "contextKind": "row",
+          "block": "Tab2",
+          "position": 1,
+          "column": null,
+          "document": "ec5e3cd99649d44fae001838c799303cd940c78ee2ccd2512e66dc4531307a5b",
+          "excerpt": "4691bab2a92855d615e967a5475a80e23d019a3c94d4138e5b7849b03831b05b",
+          "direction": "supports",
+          "author": "Ma",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 1",
+            "en": "Table 2 · row 1"
+          },
+          "comparator": {
+            "fr": "Traitement de base du réseau",
+            "en": "Network baseline treatment"
+          },
+          "timeframe": {
+            "fr": "0 à 4 semaines",
+            "en": "0–4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur sous lidocaïne · différence moyenne standardisée de −2,37 (intervalle de crédibilité à 95 % de −3,67 à −0,90) · I² non vérifié pour cette estimation",
+            "en": "Pain with lidocaine · standardised mean difference −2.37 (95% CrI −3.67 to −0.90) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "5c5c61e6c0b12574",
+          "relation": "310dc4fa-d9ec-4dc8-a92f-4d9ed4efda30",
+          "revision": "d418ac0a-b202-4a64-9428-3ab3bd21c2db",
+          "source": "056683cd-59ea-43d9-b67d-a5aa1507c4ca",
+          "sourceRevision": "8bac22ad-0f8e-4ee3-bd11-9b067cc32563",
+          "pmid": "42010612",
+          "pmcid": "PMC13270680",
+          "anchorOrigin": "snapshot",
+          "block": "Sec21",
+          "position": 1,
+          "column": null,
+          "document": "ec5e3cd99649d44fae001838c799303cd940c78ee2ccd2512e66dc4531307a5b",
+          "excerpt": "83fe7386b1a6cfa616cce0543ab459009cbc0367ed010d308cd69dcbd1a4faf1",
+          "direction": "supports",
+          "author": "Ma",
+          "year": "2026",
+          "locator": {
+            "fr": "NMA results (with BT as reference) · ¶ 1",
+            "en": "NMA results (with BT as reference) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement de base du réseau",
+            "en": "Network baseline treatment"
+          },
+          "timeframe": {
+            "fr": "0 à 4 semaines",
+            "en": "0–4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur sous compression ischémique · différence moyenne standardisée de −2,21 (intervalle de crédibilité à 95 % de −3,63 à −0,75) · I² non vérifié pour cette estimation",
+            "en": "Pain with ischaemic compression · standardised mean difference −2.21 (95% CrI −3.63 to −0.75) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "therapeutic-ultrasound",
+      "entity": "0de39275-aa9a-4d0d-a215-ded8405d317d",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · ultrasons thérapeutiques — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · therapeutic ultrasound — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur vs Témoin — estimation plus basse. Douleur vs Laser de faible intensité — écart incertain.",
+        "en": "Pain vs Control — lower estimate. Pain vs Low-level laser — uncertain difference."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1b2ee2c6ede0af42",
+          "relation": "995ab2e7-be9c-4e31-8618-77d894dee3fa",
+          "revision": "c309d55f-f63a-47f4-9425-3eb07293814c",
+          "source": "0cf97b27-1fc8-4f64-91e3-55ef4ee1ba66",
+          "sourceRevision": "7d9c0f77-1521-4c42-a3b4-f1a96cd6ff6d",
+          "pmid": "42332459",
+          "pmcid": "PMC13286317",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 470,
+          "contextKind": "paragraph",
+          "block": "sec20",
+          "position": 1,
+          "column": null,
+          "document": "ae5d695c620e4feddf1d51ca7e8180b01eed1db81823411e3cce7c6355496417",
+          "excerpt": "c0e7112239a464a9b66266c24c4e2f65ac7bc0c1fd281dc6fbf8bcbb6667bb73",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "3.4. Primary outcome · ¶ 1",
+            "en": "3.4. Primary outcome · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin",
+            "en": "Control"
+          },
+          "timeframe": {
+            "fr": "Court terme",
+            "en": "Short term"
+          },
+          "finding": {
+            "fr": "Douleur vs Témoin · différence moyenne standardisée de −2,74 (IC à 95 % de −4,39 à −1,08) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Control · standardised mean difference −2.74 (95% CI −4.39 to −1.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1b2ee2c6ede0af42",
+          "relation": "f9f6e299-3bd5-4cf3-9171-062f1356313a",
+          "revision": "2d129ea5-b47e-4f6b-bd88-5ad79925e3c3",
+          "source": "0cf97b27-1fc8-4f64-91e3-55ef4ee1ba66",
+          "sourceRevision": "7d9c0f77-1521-4c42-a3b4-f1a96cd6ff6d",
+          "pmid": "42332459",
+          "pmcid": "PMC13286317",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 131,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 1,
+          "column": null,
+          "document": "ae5d695c620e4feddf1d51ca7e8180b01eed1db81823411e3cce7c6355496417",
+          "excerpt": "6c87c617f55d4bb08b70319bdd5b588b2ffe45e5898143cbaad39c64d797fcf1",
+          "direction": "neutral",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 1",
+            "en": "Table 2 · row 1"
+          },
+          "comparator": {
+            "fr": "Laser de faible intensité",
+            "en": "Low-level laser"
+          },
+          "timeframe": {
+            "fr": "Court terme",
+            "en": "Short term"
+          },
+          "finding": {
+            "fr": "Douleur vs Laser de faible intensité · différence moyenne standardisée de −0,69 (IC à 95 % de −2,34 à 0,95) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Low-level laser · standardised mean difference −0.69 (95% CI −2.34 to 0.95) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "home-based-rehabilitation-plus-manual-therapy",
+      "entity": "f4bda9e3-d29c-4e67-bea3-2752a84c3941",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · ajout de thérapie manuelle à domicile — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · adding manual therapy to home rehabilitation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Ouverture maximale (mm) — estimation plus basse. Seuil douloureux du masséter — écart incertain.",
+        "en": "Maximum opening (mm) — lower estimate. Masseter pain threshold — uncertain difference."
+      },
+      "limits": {
+        "fr": "Le calcul soustrait le groupe combiné du groupe à domicile seul. Une valeur négative indique une mesure plus grande sous traitement combiné.",
+        "en": "The combined group is subtracted from home rehabilitation alone. Negative values mean larger measurements with combined care."
+      },
+      "alerts": [
+        {
+          "fr": "Le calcul soustrait le groupe combiné du groupe à domicile seul. Une valeur négative indique une mesure plus grande sous traitement combiné. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The combined group is subtracted from home rehabilitation alone. Negative values mean larger measurements with combined care. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "278f04342b5c44bf",
+          "relation": "5e181630-5954-4aa3-abbb-7834d6f11afa",
+          "revision": "b8e3cc78-86a5-48f5-8325-ad45a2f931ba",
+          "source": "bb22667c-1939-4a70-9dbf-2de1183cd340",
+          "sourceRevision": "01d81381-5ae4-4246-9d00-7fa2531b62af",
+          "pmid": "39788572",
+          "pmcid": "PMC11798648",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1505,
+          "contextKind": "paragraph",
+          "block": "S3.SS3.SSS2.SSSS2",
+          "position": 1,
+          "column": null,
+          "document": "66c27400548cbc889fb83aa7456337c275a4b5ccb772f19d2b8747c831fabcad",
+          "excerpt": "ed69aa0275d76f97d82c705f1ae2ed970b1e3ec64368962ff111bbd75642de84",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3.2.2 Maximal mouth opening (MMO) · ¶ 1",
+            "en": "3.3.2.2 Maximal mouth opening (MMO) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Rééducation seule moins association",
+            "en": "Home rehabilitation alone minus combined care"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 3 mois",
+            "en": "Up to 3 months"
+          },
+          "finding": {
+            "fr": "Ouverture maximale (mm) · différence moyenne pondérée de −2,93 (IC à 95 % de −5,3 à −0,54) · I² = 81,7 %",
+            "en": "Maximum opening (mm) · weighted mean difference −2.93 (95% CI −5.3 to −0.54) · I² = 81.7%"
+          },
+          "i2": 81.7
+        },
+        {
+          "claim": "0939ebbe1fc913f7",
+          "relation": "9b2d626b-ebee-400a-a7dc-838c2c25ff49",
+          "revision": "efb31c17-488c-46ea-8ab2-eddeb55984cf",
+          "source": "bb22667c-1939-4a70-9dbf-2de1183cd340",
+          "sourceRevision": "01d81381-5ae4-4246-9d00-7fa2531b62af",
+          "pmid": "39788572",
+          "pmcid": "PMC11798648",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 998,
+          "contextKind": "paragraph",
+          "block": "S3.SS3.SSS2.SSSS3",
+          "position": 1,
+          "column": null,
+          "document": "66c27400548cbc889fb83aa7456337c275a4b5ccb772f19d2b8747c831fabcad",
+          "excerpt": "bc60385b2ea1c000d357aaa27c6de624f33fc13840f9a81d6ad92684c0e5cc45",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3.2.3 Pressure pain thresholds (PPT) · ¶ 1",
+            "en": "3.3.2.3 Pressure pain thresholds (PPT) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Rééducation seule moins association",
+            "en": "Home rehabilitation alone minus combined care"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 3 mois",
+            "en": "Up to 3 months"
+          },
+          "finding": {
+            "fr": "Seuil douloureux du masséter · différence moyenne standardisée de −0,57 (IC à 95 % de −1,14 à 0,01) · I² = 81,1 %",
+            "en": "Masseter pain threshold · standardised mean difference −0.57 (95% CI −1.14 to 0.01) · I² = 81.1%"
+          },
+          "i2": 81.1
+        }
+      ]
+    },
+    {
+      "slug": "rehabilitation",
+      "entity": "2265d5cd-8748-496b-a2fe-f920fdf2ba45",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · rééducation à domicile ou gouttière — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · home rehabilitation or splint — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur sur 100 — estimation plus élevée. Ouverture maximale (mm) — estimation plus élevée.",
+        "en": "Pain out of 100 — higher estimate. Maximum opening (mm) — higher estimate."
+      },
+      "limits": {
+        "fr": "Critères et échéances différents. Une douleur plus haute et une ouverture plus grande ne traduisent pas le même bénéfice.",
+        "en": "Different outcomes and timings. Higher pain and wider opening do not imply the same benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Critères et échéances différents. Une douleur plus haute et une ouverture plus grande ne traduisent pas le même bénéfice. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Different outcomes and timings. Higher pain and wider opening do not imply the same benefit. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b35eb83157cc61f2",
+          "relation": "e650342b-796b-4be5-a639-97c2b25ef231",
+          "revision": "71399bc9-b9cc-4ede-9ee5-f1d58142f163",
+          "source": "bb22667c-1939-4a70-9dbf-2de1183cd340",
+          "sourceRevision": "01d81381-5ae4-4246-9d00-7fa2531b62af",
+          "pmid": "39788572",
+          "pmcid": "PMC11798648",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 947,
+          "contextKind": "paragraph",
+          "block": "S3.SS3.SSS1.SSSS1",
+          "position": 1,
+          "column": null,
+          "document": "66c27400548cbc889fb83aa7456337c275a4b5ccb772f19d2b8747c831fabcad",
+          "excerpt": "8038b14b934ae6e718bf4f73608a08e52994544c4f87445570af18bc9a571b8a",
+          "direction": "contradicts",
+          "author": "Wang",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3.1.1 Pain intensity · ¶ 1",
+            "en": "3.3.1.1 Pain intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Gouttières occlusales",
+            "en": "Occlusal splints"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 3 mois",
+            "en": "Up to 3 months"
+          },
+          "finding": {
+            "fr": "Douleur sur 100 · différence moyenne pondérée de 7,75 (IC à 95 % de 2,17 à 13,32) · I² = 80,4 %",
+            "en": "Pain out of 100 · weighted mean difference 7.75 (95% CI 2.17 to 13.32) · I² = 80.4%"
+          },
+          "i2": 80.4
+        },
+        {
+          "claim": "01dd4f47d986d670",
+          "relation": "3ee24818-86b6-46f6-a8ef-92c67ec49bc4",
+          "revision": "76f0ec1e-9c2c-4d20-95d1-cac3b65d04f6",
+          "source": "bb22667c-1939-4a70-9dbf-2de1183cd340",
+          "sourceRevision": "01d81381-5ae4-4246-9d00-7fa2531b62af",
+          "pmid": "39788572",
+          "pmcid": "PMC11798648",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 973,
+          "contextKind": "paragraph",
+          "block": "S3.SS3.SSS1.SSSS2",
+          "position": 1,
+          "column": null,
+          "document": "66c27400548cbc889fb83aa7456337c275a4b5ccb772f19d2b8747c831fabcad",
+          "excerpt": "f5cfae227e73eb8498701e069ab881d9773096a850a8477f3cd844eabb021c48",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3.1.2 Maximal mouth opening (MMO) · ¶ 1",
+            "en": "3.3.1.2 Maximal mouth opening (MMO) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Gouttières occlusales",
+            "en": "Occlusal splints"
+          },
+          "timeframe": {
+            "fr": "Au moins 6 mois",
+            "en": "At least 6 months"
+          },
+          "finding": {
+            "fr": "Ouverture maximale (mm) · différence moyenne pondérée de 4,50 (IC à 95 % de 0,11 à 8,89) · I² = 89,4 %",
+            "en": "Maximum opening (mm) · weighted mean difference 4.50 (95% CI 0.11 to 8.89) · I² = 89.4%"
+          },
+          "i2": 89.4
+        }
+      ]
+    },
+    {
+      "slug": "depressive-symptoms",
+      "entity": "2cc5d8b7-7eb2-436c-92e3-592535ac3732",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · symptômes dépressifs après traitement — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · depressive symptoms after treatment — what did the review find?"
+      },
+      "answer": {
+        "fr": "La comparaison contrôlée reste incertaine malgré un changement avant-après.",
+        "en": "The controlled contrast remains uncertain despite a pre-post change."
+      },
+      "limits": {
+        "fr": "Le changement sans témoin ne mesure pas un effet propre du traitement.",
+        "en": "Uncontrolled change cannot isolate a treatment effect."
+      },
+      "alerts": [
+        {
+          "fr": "Le changement sans témoin ne mesure pas un effet propre du traitement.",
+          "en": "Uncontrolled change cannot isolate a treatment effect."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bb0ce27a06175014",
+          "relation": "818186a5-628d-4952-b0fd-3b1d9044e046",
+          "revision": "8614fa9e-4e71-4008-a153-e1b38291498e",
+          "source": "f35eb6bc-1922-4a97-9ac9-5ebe9db8d652",
+          "sourceRevision": "aebc31a8-bb39-46af-9271-5b73e9774a87",
+          "pmid": "36832144",
+          "pmcid": "PMC9955945",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot6-diagnostics-13-00653",
+          "position": 5,
+          "column": null,
+          "document": "b7c59878a552533b88ac757f2ca2ea9996d69a31cc2024c5309063e8ec9ceebb",
+          "excerpt": "397e636650acd61c5eff24e2a05c0949bb4d836ea301ac1650550f380ac73e26",
+          "direction": "neutral",
+          "author": "Luo",
+          "year": "2023",
+          "locator": {
+            "fr": "3.6. Meta-Analysis · ¶ 5",
+            "en": "3.6. Meta-Analysis · ¶ 5"
+          },
+          "comparator": {
+            "fr": "Gouttière placebo ou conseils",
+            "en": "Sham splint or advice"
+          },
+          "timeframe": {
+            "fr": "2 à 6 mois",
+            "en": "2–6 months"
+          },
+          "finding": {
+            "fr": "Dépression, entre groupes · différence moyenne standardisée de 0,40 (IC à 95 % de −0,06 à 0,87) · I² non vérifié pour cette estimation",
+            "en": "Depression between groups · standardised mean difference 0.40 (95% CI −0.06 to 0.87) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bb0ce27a06175014",
+          "relation": "61f3656b-59af-4e60-9c48-0bf19187cb00",
+          "revision": "000a23b0-f2a6-4cc6-bc22-3024e61de054",
+          "source": "f35eb6bc-1922-4a97-9ac9-5ebe9db8d652",
+          "sourceRevision": "aebc31a8-bb39-46af-9271-5b73e9774a87",
+          "pmid": "36832144",
+          "pmcid": "PMC9955945",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot5-diagnostics-13-00653",
+          "position": 5,
+          "column": null,
+          "document": "b7c59878a552533b88ac757f2ca2ea9996d69a31cc2024c5309063e8ec9ceebb",
+          "excerpt": "7f19f7ad7cb132ae45fef535e3f8c508f4cb0908c938f9a46a1d587726192ff0",
+          "direction": "neutral",
+          "author": "Luo",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5. Narrative Analysis · ¶ 5",
+            "en": "3.5. Narrative Analysis · ¶ 5"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "1 à 12 mois",
+            "en": "1–12 months"
+          },
+          "finding": {
+            "fr": "Dépression, avant et après · différence moyenne standardisée de 1,76 (IC à 95 % de 0,94 à 2,59) · I² = 88,0 %",
+            "en": "Depression before and after · standardised mean difference 1.76 (95% CI 0.94 to 2.59) · I² = 88.0%"
+          },
+          "i2": 88
+        }
+      ]
+    },
+    {
+      "slug": "non-surgical-interventions-other-than-education-and-self-management",
+      "entity": "12dc23c2-c52c-456a-81ea-4b3359a12d22",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · soins non chirurgicaux comparés à l’autogestion — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · non-surgical care versus self-management — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — écart incertain. Qualité de vie — estimation plus élevée.",
+        "en": "Pain — uncertain difference. Quality of life — higher estimate."
+      },
+      "limits": {
+        "fr": "Les effectifs rapportés pour la douleur divergent. Certitude très faible pour ce critère.",
+        "en": "Pain sample sizes differ across reports. Very low certainty for this outcome."
+      },
+      "alerts": [
+        {
+          "fr": "Les effectifs rapportés pour la douleur divergent. Certitude très faible pour ce critère. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Pain sample sizes differ across reports. Very low certainty for this outcome. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1da2583aaf2473e4",
+          "relation": "647a6b24-4808-43ab-b756-ee6e6580428b",
+          "revision": "911133f9-381b-44ed-ae95-c0cab33f9552",
+          "source": "55e6e5af-2b7f-4a00-8af5-b1252161490b",
+          "sourceRevision": "3e54ec18-82d6-4864-aac8-5f66cdb11bf0",
+          "pmid": "41858088",
+          "pmcid": "PMC13261784",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1777,
+          "contextKind": "paragraph",
+          "block": "joor70187-sec-0021",
+          "position": 1,
+          "column": null,
+          "document": "791733b70671f7e483ee66cefeac37b0d2d2d6988a996737be5d2d84fe84f958",
+          "excerpt": "209f7d07d018c14ebbcf5cea6ca3be8399a2562db9da89357599c3b5d0fb8e2f",
+          "direction": "neutral",
+          "author": "Ferland",
+          "year": "2026",
+          "locator": {
+            "fr": "3.4 · ¶ 1",
+            "en": "3.4 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Éducation et autogestion",
+            "en": "Education and self-management"
+          },
+          "timeframe": {
+            "fr": "7 à 26 semaines",
+            "en": "7–26 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 0,43 (IC à 95 % de −0,25 à 1,10) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference 0.43 (95% CI −0.25 to 1.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "841fb3d3adb48351",
+          "relation": "906f6009-b0f9-4b85-8ad8-72b7b32eb3b5",
+          "revision": "3ed38999-da4c-4f1c-a550-28dec39018d1",
+          "source": "55e6e5af-2b7f-4a00-8af5-b1252161490b",
+          "sourceRevision": "3e54ec18-82d6-4864-aac8-5f66cdb11bf0",
+          "pmid": "41858088",
+          "pmcid": "PMC13261784",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 996,
+          "contextKind": "paragraph",
+          "block": "joor70187-sec-0003",
+          "position": 1,
+          "column": null,
+          "document": "791733b70671f7e483ee66cefeac37b0d2d2d6988a996737be5d2d84fe84f958",
+          "excerpt": "89bfc78bfb424c1bec08a69f8c0c660b11a43566bbaa242e7857d0c1074ead3b",
+          "direction": "supports",
+          "author": "Ferland",
+          "year": "2026",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Éducation et autogestion",
+            "en": "Education and self-management"
+          },
+          "timeframe": {
+            "fr": "1 à 6 semaines",
+            "en": "1–6 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de 0,61 (IC à 95 % de 0,20 à 1,01) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · standardised mean difference 0.61 (95% CI 0.20 to 1.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "education-and-self-management-combined-with-other-non-surgical-interventions",
+      "entity": "93a2eea8-d53c-4e78-b00e-5360e2f9b50a",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires · éducation et autogestion associées aux soins — que rapporte la revue ?",
+        "en": "Temporomandibular disorders · education and self-management combined with care — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur vs Autres soins seuls — écart incertain. Douleur vs Éducation et autogestion seules — écart incertain.",
+        "en": "Pain vs Other care alone — uncertain difference. Pain vs Education and self-management alone — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eafa54cd77f92965",
+          "relation": "75011b7b-64d0-4b05-8e9e-998cc15644f4",
+          "revision": "307662fb-02ce-439a-bb42-f26d772723c8",
+          "source": "55e6e5af-2b7f-4a00-8af5-b1252161490b",
+          "sourceRevision": "3e54ec18-82d6-4864-aac8-5f66cdb11bf0",
+          "pmid": "41858088",
+          "pmcid": "PMC13261784",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 284,
+          "contextKind": "row",
+          "block": "joor70187-tbl-0002",
+          "position": 5,
+          "column": null,
+          "document": "791733b70671f7e483ee66cefeac37b0d2d2d6988a996737be5d2d84fe84f958",
+          "excerpt": "56aad36ffbbefc56d377dd66477b4b83df1905aa2d897a270546f031c9a2697e",
+          "direction": "neutral",
+          "author": "Ferland",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 5",
+            "en": "TABLE 2 · row 5"
+          },
+          "comparator": {
+            "fr": "Autres soins seuls",
+            "en": "Other care alone"
+          },
+          "timeframe": {
+            "fr": "1 à 6 semaines",
+            "en": "1–6 weeks"
+          },
+          "finding": {
+            "fr": "Douleur vs Autres soins seuls · différence moyenne standardisée de −0,44 (IC à 95 % de −2,11 à 1,23) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Other care alone · standardised mean difference −0.44 (95% CI −2.11 to 1.23) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "eafa54cd77f92965",
+          "relation": "6aa8bb77-e066-4dac-8347-6a0a23e5d76f",
+          "revision": "1e3c059b-7cd8-462a-80a0-56a14edaf3a1",
+          "source": "55e6e5af-2b7f-4a00-8af5-b1252161490b",
+          "sourceRevision": "3e54ec18-82d6-4864-aac8-5f66cdb11bf0",
+          "pmid": "41858088",
+          "pmcid": "PMC13261784",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 293,
+          "contextKind": "row",
+          "block": "joor70187-tbl-0002",
+          "position": 6,
+          "column": null,
+          "document": "791733b70671f7e483ee66cefeac37b0d2d2d6988a996737be5d2d84fe84f958",
+          "excerpt": "f88a83325a80440b1077fa1b4661ea5afe8725507d58d62eb7429750f5b47a28",
+          "direction": "neutral",
+          "author": "Ferland",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 6",
+            "en": "TABLE 2 · row 6"
+          },
+          "comparator": {
+            "fr": "Éducation et autogestion seules",
+            "en": "Education and self-management alone"
+          },
+          "timeframe": {
+            "fr": "1 à 6 semaines",
+            "en": "1–6 weeks"
+          },
+          "finding": {
+            "fr": "Douleur vs Éducation et autogestion seules · différence moyenne standardisée de 0,25 (IC à 95 % de −0,06 à 0,56) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Education and self-management alone · standardised mean difference 0.25 (95% CI −0.06 to 0.56) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

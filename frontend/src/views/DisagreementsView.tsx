@@ -15,7 +15,8 @@
  * Also accessible from: SynthesisView → View Disagreements button
  */
 
-import { useParams, useNavigate, Link as RouterLink } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { useEntityNavigation } from "../hooks/useEntityNavigation";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -55,7 +56,7 @@ import { entityPath, entitySubpath } from "../utils/entityPath";
 export function DisagreementsView() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useEntityNavigation();
   const { data, error, loading } = useEntityInferenceDetail(id, "Failed to load disagreements");
   const entity = data?.entity ?? null;
   const inference = data?.inference ?? null;

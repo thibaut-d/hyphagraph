@@ -49,6 +49,20 @@ describe("Navbar", () => {
     expect(breadcrumb()).toHaveTextContent("Explore/Entities");
   });
 
+  it.each([
+    ["/", "Explore/Home"],
+    ["/?q=fibrom", "Explore/Home"],
+    ["/?topic=fibromyalgia&claim=one", "Explore/Researcher"],
+    ["/?topic=fibromyalgia&work=1&workNode=node", "Explore/Researcher/My graph"],
+    ["/?topic=fibromyalgia&work=1&mode=physician", "Explore/Physician"],
+    ["/?topic=fibromyalgia&prepare=", "Explore/Prepare"],
+    ["/?review=id&topic=fibromyalgia&work=1", "Explore/Review"],
+    ["/entities/fibromyalgia?topic=fibromyalgia", "Explore/Entities"],
+  ])("identifies the active view at %s", (path, expected) => {
+    renderNavbar(path);
+    expect(breadcrumb().textContent).toBe(expected);
+  });
+
   it("names pages outside the sidebar", () => {
     renderNavbar("/search");
     expect(breadcrumb()).toHaveTextContent("Search");

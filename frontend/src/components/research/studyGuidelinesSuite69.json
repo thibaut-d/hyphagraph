@@ -1,0 +1,168 @@
+{
+  "compilationSha256": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "combined-acupuncture-and-moxibustion",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Ce passage concerne le recours facultatif à la thérapie cognitivo-comportementale pour gérer les symptômes de l’EM/SFC. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This passage covers the optional use of cognitive behavioural therapy to manage ME/CFS symptoms. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "rating-of-perceived-exertion",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Le NICE traite ici du soutien par thérapie cognitivo-comportementale en cas d’EM/SFC. Les résultats sur l’effort perçu incluent aussi la fibromyalgie. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This NICE passage concerns cognitive behavioural support for ME/CFS. The perceived exertion findings also include fibromyalgia. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "natural-killer-cell-cytotoxicity",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Ce passage concerne le recours facultatif à la thérapie cognitivo-comportementale pour gérer les symptômes de l’EM/SFC. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This passage covers the optional use of cognitive behavioural therapy to manage ME/CFS symptoms. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "monoamine-oxidase-inhibitors",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+      "locator": "p. 24 · R.61",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS juge modeste le bénéfice attendu des médicaments dans la fibromyalgie. Elle situe leur discussion en deuxième ligne, après mise en œuvre et évaluation des approches non médicamenteuses.",
+        "en": "HAS considers the expected benefit of medicines for fibromyalgia modest. It places their discussion in second-line care after non-drug approaches have been tried and evaluated."
+      },
+      "limits": {
+        "fr": "Ce principe général ne précise pas l’efficacité des inhibiteurs de la monoamine oxydase sur la douleur ou les points douloureux.",
+        "en": "This general principle does not establish the effect of monoamine oxidase inhibitors on pain or tender points."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "adapted-physical-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Activités physiques adaptées · grade B",
+      "scope": "direct",
+      "statement": {
+        "fr": "Après diagnostic de lombalgie commune, la HAS place les activités physiques adaptées en première intention. L’activité est progressive, fractionnée et choisie selon les préférences de la personne.",
+        "en": "Once non-specific low back pain has been diagnosed, HAS places adapted physical activity in first-line care. Activity is gradual, spread over shorter periods and guided by the person’s preferences."
+      },
+      "limits": {
+        "fr": "La recommandation est indépendante des résultats de la revue, qui inclut un essai rétracté. Elle ne confirme pas ses estimations.",
+        "en": "The guidance is independent of the review, which includes a retracted trial. It does not confirm the estimates."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "multidisciplinary-treatment",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Réadaptation pluridisciplinaire · grade B",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS envisage en troisième intention une réadaptation pluridisciplinaire pour une lombalgie ou une douleur radiculaire persistante, si des obstacles psychosociaux freinent le rétablissement ou après échec des soins actifs recommandés.",
+        "en": "HAS considers multidisciplinary rehabilitation as a third-line option for persistent low back or radicular pain when psychosocial barriers hinder recovery or recommended active care has failed."
+      },
+      "limits": {
+        "fr": "Cette option est conditionnelle. La recommandation ne résout pas l’incertitude liée à l’essai rétracté inclus dans la revue.",
+        "en": "This option is conditional. The guidance does not resolve uncertainty about the retracted trial included in the review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "omega-3-polyunsaturated-fatty-acids",
+      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
+      "edition": "2022",
+      "title": "ESHRE Guideline: Endometriosis",
+      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
+      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "scope": "context",
+      "statement": {
+        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
+        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+      },
+      "limits": {
+        "fr": "Ce passage se limite aux interventions nutritionnelles contre la douleur liée à l’endométriose. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This passage is limited to nutritional interventions for endometriosis-related pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "low-dose-naltrexone",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+      "locator": "p. 27 · R.85",
+      "scope": "direct",
+      "statement": {
+        "fr": "En juin 2025, la HAS mentionnait un bénéfice antalgique possible de la naltrexone orale à faible dose dans certaines études internationales. Elle signalait alors l’absence de présentation à moins de 5 mg en France et le manque d’expérience du groupe de travail.",
+        "en": "In June 2025, HAS noted possible pain relief with low-dose oral naltrexone in some international studies. At the time, it reported no formulation below 5 mg in France and no experience of its use in the working group."
+      },
+      "limits": {
+        "fr": "La HAS décrit une possibilité, sans préconiser la prescription ni conclure sur le seuil de douleur mécanique. La disponibilité mentionnée se rapporte à l’édition de 2025.",
+        "en": "HAS describes a possibility without recommending prescribing or drawing a conclusion on mechanical pain threshold. The availability statement refers to the 2025 edition."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "balneotherapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+      "locator": "p. 28 · R.95",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS décrit des bénéfices modérés sur la douleur ou la fonction à court et moyen terme pour des soins thermaux associés à des exercices supervisés en piscine. Elle évoque notamment les formes modérées et stables.",
+        "en": "HAS describes moderate short- and medium-term benefits for pain or function with spa treatment combined with supervised pool exercise. It mentions moderate, stable disease in particular."
+      },
+      "limits": {
+        "fr": "Le cadre HAS associe systématiquement des exercices supervisés en piscine aux soins thermaux. Il ne couvre pas nécessairement toutes les formes de balnéothérapie de la revue.",
+        "en": "The HAS programme always pairs spa care with supervised pool exercise. It may not cover all forms of balneotherapy in the review."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

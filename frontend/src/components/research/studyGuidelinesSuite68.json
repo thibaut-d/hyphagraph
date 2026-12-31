@@ -1,0 +1,204 @@
+{
+  "compilationSha256": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "insomnia",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.55",
+      "scope": "context",
+      "statement": {
+        "fr": "En cas de sommeil perturbé ou non réparateur, la HAS propose d’explorer les habitudes de sommeil et une éventuelle insomnie. Elle recommande aussi de rechercher des signes d’apnées du sommeil ou de syndrome des jambes sans repos et d’examiner le rôle des médicaments.",
+        "en": "For disturbed or unrefreshing sleep, HAS suggests reviewing sleep habits and possible insomnia. It also recommends looking for signs of sleep apnoea or restless legs syndrome and reviewing the role of medicines."
+      },
+      "limits": {
+        "fr": "La HAS précise quoi explorer. Elle ne compare pas l’effet des traitements sur l’insomnie selon que les soins sont primaires ou spécialisés.",
+        "en": "HAS describes what to assess. It does not compare treatment effects on insomnia between primary and specialist care."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "anxiety-depression-symptoms",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=14",
+      "locator": "p. 14 · R.27",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS recommande de réévaluer avec la personne les effets des traitements sur la douleur, les capacités fonctionnelles, la qualité de vie, l’humeur et les activités quotidiennes.",
+        "en": "HAS recommends reviewing treatment effects with the person, including pain, function, quality of life, mood and everyday activities."
+      },
+      "limits": {
+        "fr": "Le suivi de l’humeur ne permet pas de déduire une différence entre soins primaires et spécialisés. Les scores de symptômes ne posent pas un diagnostic.",
+        "en": "Monitoring mood does not establish a difference between primary and specialist care. Symptom scores do not establish a diagnosis."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "suicidal-ideation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.57",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS recommande de rechercher un épisode dépressif caractérisé et d’en évaluer la sévérité dès le début de la prise en charge de la fibromyalgie et jusqu’à la stabilisation des symptômes.",
+        "en": "HAS recommends assessing for a major depressive episode and its severity from the start of fibromyalgia care until symptoms stabilise."
+      },
+      "limits": {
+        "fr": "Le repère sur le dépistage de la dépression dans la fibromyalgie ne fournit pas d’estimation du risque suicidaire. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This guidance on assessing depression in fibromyalgia does not provide an estimate of suicide risk. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "suicide-attempt",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.57",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS recommande de rechercher un épisode dépressif caractérisé et d’en évaluer la sévérité dès le début de la prise en charge de la fibromyalgie et jusqu’à la stabilisation des symptômes.",
+        "en": "HAS recommends assessing for a major depressive episode and its severity from the start of fibromyalgia care until symptoms stabilise."
+      },
+      "limits": {
+        "fr": "Le repère sur le dépistage de la dépression dans la fibromyalgie ne fournit pas d’estimation du risque suicidaire. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This guidance on assessing depression in fibromyalgia does not provide an estimate of suicide risk. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "suicide-risk",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.57",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS recommande de rechercher un épisode dépressif caractérisé et d’en évaluer la sévérité dès le début de la prise en charge de la fibromyalgie et jusqu’à la stabilisation des symptômes.",
+        "en": "HAS recommends assessing for a major depressive episode and its severity from the start of fibromyalgia care until symptoms stabilise."
+      },
+      "limits": {
+        "fr": "Le repère sur le dépistage de la dépression dans la fibromyalgie ne fournit pas d’estimation du risque suicidaire. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This guidance on assessing depression in fibromyalgia does not provide an estimate of suicide risk. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "treatment-non-completion",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2021-10-29",
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+      "locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE réserve la TCC aux personnes qui souhaitent, après discussion, une aide pour gérer leurs symptômes. Il précise que cette approche ne guérit pas l’EM/SFC.",
+        "en": "NICE limits CBT to people who want support managing their symptoms after discussion. It states that CBT does not cure ME/CFS."
+      },
+      "limits": {
+        "fr": "Ce passage concerne le recours facultatif à la thérapie cognitivo-comportementale pour gérer les symptômes de l’EM/SFC. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This passage covers the optional use of cognitive behavioural therapy to manage ME/CFS symptoms. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "maximal-strength",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+      "locator": "p. 17 · R.35 · encadré 2",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS inclut le renforcement musculaire et l’endurance aérobie parmi les exercices possibles d’un programme adapté. Elle décrit une progression à intensité faible à modérée, ajustée à la tolérance.",
+        "en": "HAS lists strength training and aerobic endurance exercise among the options for an adapted programme. It describes gradual exercise of low to moderate intensity, adjusted to tolerance."
+      },
+      "limits": {
+        "fr": "La HAS ne quantifie pas les gains de force sur ces deux tests chez les femmes. Les unités des deux mesures diffèrent.",
+        "en": "HAS does not quantify gains on these two strength tests in women. The measures use different units."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "physical-fitness",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+      "locator": "p. 17 · R.35 · encadré 2",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS inclut le renforcement musculaire et l’endurance aérobie parmi les exercices possibles d’un programme adapté. Elle décrit une progression à intensité faible à modérée, ajustée à la tolérance.",
+        "en": "HAS lists strength training and aerobic endurance exercise among the options for an adapted programme. It describes gradual exercise of low to moderate intensity, adjusted to tolerance."
+      },
+      "limits": {
+        "fr": "La HAS ne compare pas ici les intensités d’exercice aérobie et ne donne pas les estimations de capacité physique de la revue.",
+        "en": "HAS does not compare aerobic exercise intensities here or give the review’s fitness estimates."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "obstructive-sleep-apnea-hypopnea-syndrome",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.55",
+      "scope": "context",
+      "statement": {
+        "fr": "En cas de sommeil perturbé ou non réparateur, la HAS propose d’explorer les habitudes de sommeil et une éventuelle insomnie. Elle recommande aussi de rechercher des signes d’apnées du sommeil ou de syndrome des jambes sans repos et d’examiner le rôle des médicaments.",
+        "en": "For disturbed or unrefreshing sleep, HAS suggests reviewing sleep habits and possible insomnia. It also recommends looking for signs of sleep apnoea or restless legs syndrome and reviewing the role of medicines."
+      },
+      "limits": {
+        "fr": "Le sens de la question est inversé. La HAS part de la fibromyalgie et recherche des apnées. La revue estime la fréquence de la fibromyalgie chez des personnes ayant des apnées.",
+        "en": "The direction is reversed. HAS starts with fibromyalgia and looks for sleep apnoea. The review estimates how often people with sleep apnoea have fibromyalgia."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "six-minute-walk-test",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+      "locator": "p. 17 · R.35 · encadré 2",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS inclut le renforcement musculaire et l’endurance aérobie parmi les exercices possibles d’un programme adapté. Elle décrit une progression à intensité faible à modérée, ajustée à la tolérance.",
+        "en": "HAS lists strength training and aerobic endurance exercise among the options for an adapted programme. It describes gradual exercise of low to moderate intensity, adjusted to tolerance."
+      },
+      "limits": {
+        "fr": "Le passage ne donne pas de gain en mètres au test de six minutes. Les deux programmes de la revue ne sont pas comparés directement.",
+        "en": "The passage gives no gain in metres on the six-minute walk test. The review does not compare the two programmes directly."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "spouse-of-fibromyalgia-patient",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.57",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS recommande de rechercher un épisode dépressif caractérisé et d’en évaluer la sévérité dès le début de la prise en charge de la fibromyalgie et jusqu’à la stabilisation des symptômes.",
+        "en": "HAS recommends assessing for a major depressive episode and its severity from the start of fibromyalgia care until symptoms stabilise."
+      },
+      "limits": {
+        "fr": "Le repère concerne l’évaluation de la dépression chez les personnes atteintes de fibromyalgie. La revue porte sur leurs partenaires. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "The guidance concerns assessment for depression in people with fibromyalgia. The review concerns their partners. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

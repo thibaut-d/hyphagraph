@@ -1,0 +1,523 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+  "topics": [
+    {
+      "slug": "fibromyalgia",
+      "entity": "e5c4dd57-6d94-4ba3-8e4d-a9d7cd4c099f",
+      "question": {
+        "fr": "L’acupuncture réduit-elle la douleur en fin de traitement et au suivi ?",
+        "en": "Does acupuncture reduce pain at treatment end and at follow-up?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, la douleur est en moyenne moindre qu’avec l’acupuncture simulée. Au dernier suivi, la différence reste favorable face aux témoins, mais elle est sensible au choix des essais.",
+        "en": "At treatment end, mean pain was lower with acupuncture than with sham acupuncture. At the last follow-up, the difference still favoured acupuncture over controls but depended on which trials were included."
+      },
+      "limits": {
+        "fr": "Selon les essais, le suivi est compté depuis la première ou la dernière séance. Ces deux revues ne permettent pas de conclure à un effet maintenu pendant un an.",
+        "en": "Depending on the trial, follow-up was counted from either the first or the last session. These two reviews cannot establish a sustained one-year benefit."
+      },
+      "results": [
+        {
+          "claim": "282437f2171d1406",
+          "relation": "58b10d30-f3d4-40ba-b533-f1a4ee025d48",
+          "revision": "ab4b9908-6360-43b2-ad5c-1870f7655905",
+          "source": "13c7e97b-ae41-462d-bfce-156e18107790",
+          "sourceRevision": "34226203-773f-41ce-a603-782f8db8fc92",
+          "pmid": "35140516",
+          "pmcid": "PMC8820460",
+          "block": "t0002",
+          "position": 9,
+          "column": 4,
+          "document": "fa26398198e70f45563f1f6fc18a07fc81634d652c8b38031484863bb0deeb8c",
+          "excerpt": "f6de5d2d755018a275d3c788eb61f5da72c9ae622be3182efd620dc804d4c308",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2, douleur au suivi, voir aussi tableau 1",
+            "en": "Table 2, follow-up pain, see also Table 1"
+          },
+          "comparator": {
+            "fr": "Témoins, principalement acupuncture simulée",
+            "en": "Controls, mainly sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi variable",
+            "en": "Last follow-up, timing varied"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,40 (IC à 95 % de −0,77 à −0,03)",
+            "en": "Standardised mean difference −0.40 (95% CI −0.77 to −0.03)"
+          },
+          "i2": 60
+        },
+        {
+          "claim": "ae233d6e61570ae1",
+          "relation": "e98abaf1-f6f8-4ac9-b9e0-cbc519230022",
+          "revision": "0940c7b9-54db-44e5-bc42-470aa1b6a114",
+          "source": "7dd6b86f-52e9-410c-8900-fcdc7d452806",
+          "sourceRevision": "cdbeffca-6e1e-4c5c-88ea-ea17a9d317c9",
+          "pmid": "31534469",
+          "pmcid": "PMC6732586",
+          "block": "sec3.3",
+          "position": 1,
+          "column": null,
+          "document": "dcba1577b20348dad1641c65c77cbcacfef24223e97b187dfa23fedb3456eb8c",
+          "excerpt": "de67b90abf321392b77130cb51addb37801c3a43e37b9e32396bf9b4f78a4bf6",
+          "direction": "supports",
+          "author": "Kim",
+          "year": "2019",
+          "locator": {
+            "fr": "§ 3.3, intensité de la douleur",
+            "en": "§ 3.3, pain intensity"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,49 (IC à 95 % de −0,79 à −0,20)",
+            "en": "Standardised mean difference −0.49 (95% CI −0.79 to −0.20)"
+          },
+          "i2": 59
+        }
+      ]
+    },
+    {
+      "slug": "pain",
+      "entity": "7fbfa77d-f5be-4055-a78d-e2d86aea7989",
+      "question": {
+        "fr": "Dans la fibromyalgie, que montre la stimulation magnétique transcrânienne répétitive sur la douleur ?",
+        "en": "What does repetitive transcranial magnetic stimulation show for fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "Après la dernière séance, la revue qui regroupe plusieurs cibles observe moins de douleur qu’avec les témoins. Pour le cortex moteur primaire seul, la différence face à la stimulation simulée reste incertaine.",
+        "en": "After the last session, the review pooling several targets found lower pain than in controls. For the primary motor cortex alone, the difference from sham stimulation remains uncertain."
+      },
+      "limits": {
+        "fr": "Les revues ne comparent pas directement les sites. Su standardise les écarts entre groupes. Kim mesure la différence de variation du score de douleur sur quatre essais aux résultats très variables.",
+        "en": "The reviews do not compare sites directly. Su standardised the differences between groups. Kim measured the difference in pain score changes across four trials with widely varying results."
+      },
+      "results": [
+        {
+          "claim": "fba6569c268bdc28",
+          "relation": "8a9b873c-ad67-4931-96b9-962205d1bd34",
+          "revision": "694d6bf1-12d2-4f16-916c-5db267f1fffa",
+          "source": "66121ccc-6441-4db8-8732-475185b568cf",
+          "sourceRevision": "c80583b8-a308-4068-a980-142a15fe9663",
+          "pmid": "34682790",
+          "pmcid": "PMC8538417",
+          "block": "sec3dot3dot2-jcm-10-04669",
+          "position": 1,
+          "column": null,
+          "document": "95f6aae7b1c6a7f11b6a865d803d66bb1842cae2e7d877bb057e7a18c7c8a2f4",
+          "excerpt": "8c1f77b13dbdb05d0c0f0f5a5ca6681a546ce72456af3671a811bbfd922c9060",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "§ 3.3.2, figure 6",
+            "en": "§ 3.3.2, Figure 6"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée ou absence de stimulation",
+            "en": "Sham or no stimulation"
+          },
+          "timeframe": {
+            "fr": "Juste après la dernière séance",
+            "en": "Immediately after the last session"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,751 (IC à 95 % de −0,991 à −0,511)",
+            "en": "Standardised mean difference −0.751 (95% CI −0.991 to −0.511)"
+          },
+          "i2": 35.9
+        },
+        {
+          "claim": "a5269183c76795b1",
+          "relation": "930b0341-0128-4b67-bae7-8891f1e7aa9b",
+          "revision": "ce5725a7-482b-4c09-80f7-1953280bac46",
+          "source": "681875a4-0814-4fcb-96c1-100796cce272",
+          "sourceRevision": "1136b46b-93f0-4edb-8e78-c2fc7e85dd46",
+          "pmid": "35624957",
+          "pmcid": "PMC9139594",
+          "block": "sec3dot4-brainsci-12-00570",
+          "position": 1,
+          "column": null,
+          "document": "2b775b09d9c3d99182249a8088e33ef9605412dab8924d7c909b799e0e9b7efb",
+          "excerpt": "fd49ac3dd3d4e62eb0a9fa53b10dd3e67938b193bbde27dadc97310deb468757",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2022",
+          "locator": {
+            "fr": "§ 3.4, figure 3, variation de la douleur",
+            "en": "§ 3.4, Figure 3, change in pain"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée du cortex moteur primaire",
+            "en": "Sham stimulation over the primary motor cortex"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Différence moyenne de −1,00 (IC à 95 % de −2,30 à 0,30)",
+            "en": "Mean difference −1.00 (95% CI −2.30 to 0.30)"
+          },
+          "i2": 84
+        }
+      ]
+    },
+    {
+      "slug": "endometriosis",
+      "entity": "bab04eba-0572-42aa-b3b0-47048c678169",
+      "question": {
+        "fr": "Les compléments alimentaires réduisent-ils la douleur pelvienne selon la durée de prise ?",
+        "en": "Does pelvic pain relief with dietary supplements vary by treatment duration?"
+      },
+      "answer": {
+        "fr": "Les essais ne montrent pas de réduction nette par rapport au placebo, que la prise dure 60 jours ou moins, ou plus de 60 jours. Les deux intervalles de confiance incluent zéro.",
+        "en": "Trials showed no clear reduction versus placebo in either duration group (up to 60 days or longer). Both confidence intervals include zero."
+      },
+      "limits": {
+        "fr": "Les essais portent sur différents produits. Au-delà de 60 jours, les résultats varient fortement entre essais (I² de 97,3 %). Ces sous-groupes ne permettent pas d’isoler l’effet de la durée.",
+        "en": "Trials tested different products. Beyond 60 days, results varied substantially across trials (I² of 97.3%). These subgroups cannot isolate the effect of duration."
+      },
+      "results": [
+        {
+          "claim": "13456acbed0b9c8c",
+          "relation": "326b4958-b942-4402-8413-147124aa9fa6",
+          "revision": "c2eb9e53-3512-49c8-9111-024d260cc03e",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 18,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "955be12ef4d9f191acb281c48a5f92b4a81decec1f23b94b8afef39be3958e52",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025/2026",
+          "locator": {
+            "fr": "Tableau 2, A1, douleur pelvienne, ≤ 60 jours",
+            "en": "Table 2, A1, pelvic pain, ≤ 60 days"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de la prise, 60 jours ou moins",
+            "en": "End of supplementation, 60 days or less"
+          },
+          "finding": {
+            "fr": "Différence moyenne de −0,1 (IC à 95 % de −0,6 à 0,5)",
+            "en": "Mean difference −0.1 (95% CI −0.6 to 0.5)"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "64b87e6110405c5d",
+          "relation": "5127b0dd-230f-4d4d-bd23-efb1c3e18ad2",
+          "revision": "04484a56-a75f-4a12-8d47-f9c5198585a2",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 19,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "8f92c21cd90cd941521bcdd5a95416c36fdb2e6f48f0ed750afbcd3af8628817",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025/2026",
+          "locator": {
+            "fr": "Tableau 2, A1, douleur pelvienne, > 60 jours",
+            "en": "Table 2, A1, pelvic pain, > 60 days"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de la prise, plus de 60 jours",
+            "en": "End of supplementation, over 60 days"
+          },
+          "finding": {
+            "fr": "Différence moyenne de −2,2 (IC à 95 % de −5,4 à 1,0)",
+            "en": "Mean difference −2.2 (95% CI −5.4 to 1.0)"
+          },
+          "i2": 97.3
+        }
+      ]
+    },
+    {
+      "slug": "irritable-bowel-syndrome",
+      "entity": "8d4bea9b-23c3-44ee-80e0-35e3dde70613",
+      "question": {
+        "fr": "Les probiotiques réduisent-ils la douleur abdominale par rapport au placebo ?",
+        "en": "Do probiotics reduce abdominal pain compared with placebo?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, les deux revues estiment une baisse moyenne proche. Seule la revue de Li est assez précise pour écarter une différence nulle.",
+        "en": "At treatment end, both reviews estimated a similar average reduction. Only Li’s review was precise enough to exclude no difference."
+      },
+      "limits": {
+        "fr": "Les résultats varient beaucoup entre essais. Ces moyennes ne prédisent ni l’effet d’une souche précise ni l’évolution de l’ensemble des symptômes.",
+        "en": "Results vary widely across trials. These averages cannot predict the effect of a specific strain or the change in overall symptoms."
+      },
+      "results": [
+        {
+          "claim": "36b6ad26a36adc03",
+          "relation": "8c770306-f395-4489-9e16-741ef204910f",
+          "revision": "450aea20-20c5-407e-b345-c7717fc196a8",
+          "source": "d772e145-dc41-4651-88f4-8a4b8906bdf2",
+          "sourceRevision": "a29e9f14-d328-4cb2-a3c4-1149655c79dc",
+          "pmid": "27296254",
+          "pmcid": "PMC4907258",
+          "block": "Sec11",
+          "position": 2,
+          "column": null,
+          "document": "51573e2cf66a452782ece002a03cd66e146a4203fe5000dea7a9ec82c54dab6c",
+          "excerpt": "ef992d4dab5b7edb9cbc429d0acd2ac159a05f7b960655f01ab5d46b39e247cb",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2016",
+          "locator": {
+            "fr": "Douleur abdominale, paragraphe 2, fichier complémentaire 4",
+            "en": "Abdominal pain, paragraph 2, Additional file 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, durée variable",
+            "en": "Treatment end, duration varied"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,25 (IC à 95 % de −0,62 à 0,13)",
+            "en": "Standardised mean difference −0.25 (95% CI −0.62 to 0.13)"
+          },
+          "i2": 85.7
+        },
+        {
+          "claim": "444deedb427b3cd6",
+          "relation": "e3f73541-70a0-418e-af15-3dc2496a7362",
+          "revision": "72fb7caa-4d54-4baf-843d-703e4e2ea8e2",
+          "source": "47ea51f9-c0f3-4192-afe5-33b2317e0cb6",
+          "sourceRevision": "32f0d88a-5380-40ef-b303-03b206481f06",
+          "pmid": "32317962",
+          "pmcid": "PMC7147251",
+          "block": "s3_3",
+          "position": 1,
+          "column": null,
+          "document": "8f4acb984011315d29dfb904a39562fe9c668e2f2f0d838857ddccc6a152f88d",
+          "excerpt": "12fcc4a4d868570e3cef93aac5037c8fac6b6c92b16d9f1003ba7aa3d1293388",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2020",
+          "locator": {
+            "fr": "Symptômes individuels, douleur abdominale, figure S6",
+            "en": "Individual symptoms, abdominal pain, Figure S6"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, durée variable",
+            "en": "Treatment end, duration varied"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,22 (IC à 95 % de −0,33 à −0,11)",
+            "en": "Standardised mean difference −0.22 (95% CI −0.33 to −0.11)"
+          },
+          "i2": 70
+        }
+      ]
+    },
+    {
+      "slug": "ankylosing-spondylitis",
+      "entity": "b338e907-9201-43f4-9523-4e6a335842c8",
+      "question": {
+        "fr": "La kinésithérapie supervisée réduit-elle l’activité de la maladie ?",
+        "en": "Does supervised physiotherapy reduce disease activity?"
+      },
+      "answer": {
+        "fr": "Après le programme, le score d’activité de la maladie (BASDAI) est en moyenne plus bas qu’avec les soins habituels. Face aux exercices à domicile, l’avantage reste incertain.",
+        "en": "After the programme, the mean disease activity score (BASDAI) was lower than with usual care. The advantage over home exercise remains uncertain."
+      },
+      "limits": {
+        "fr": "Le résumé compte 629 patients (bras d’intervention) et les résultats 1 246 (tous les bras) : les deux chiffres décrivent les mêmes huit essais. La valeur de p imprimée ne correspond pas à l’intervalle, qui reste significatif. Le second résultat ne prouve pas l’équivalence avec les exercices à domicile.",
+        "en": "The abstract counts 629 patients (intervention arms) and the results 1,246 (all arms): both describe the same eight trials. The printed p value does not match the interval, which remains significant. The second finding does not establish equivalence to home exercise."
+      },
+      "results": [
+        {
+          "claim": "9a86c04ac3f4c09c",
+          "relation": "dd0ffc73-7fa5-4b19-880c-58fa32ec7eb0",
+          "revision": "421c02fa-df45-4be1-82a5-40eff3582bde",
+          "source": "c1bd34e2-b666-4e4e-a57b-33466e0322fd",
+          "sourceRevision": "0206800f-2e8e-400e-abfd-a45098dc6b32",
+          "pmid": "35052296",
+          "pmcid": "PMC8775656",
+          "block": "sec3dot3dot1-healthcare-10-00132",
+          "position": 1,
+          "column": null,
+          "document": "c19691e804bfecaf384e3a2fe8a960e342a9a82d54d6b80b166105190ef09f18",
+          "excerpt": "bb07f66f734c6982d974fccc81c60355c9c123f0b2fcfdba3b7955f23e6bb922",
+          "direction": "supports",
+          "author": "Gravaldi",
+          "year": "2022",
+          "locator": {
+            "fr": "§ 3.3.1, BASDAI, groupe I",
+            "en": "§ 3.3.1, BASDAI, group I"
+          },
+          "comparator": {
+            "fr": "Soins habituels ou exercices classiques",
+            "en": "Usual care or conventional exercises"
+          },
+          "timeframe": {
+            "fr": "Après le programme supervisé",
+            "en": "After supervised training"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,37 (IC à 95 % de −0,64 à −0,11)",
+            "en": "Standardised mean difference −0.37 (95% CI −0.64 to −0.11)"
+          },
+          "i2": 71.25
+        },
+        {
+          "claim": "7cd919c1c7a0e02d",
+          "relation": "18013804-7395-4fa9-bdb6-4260805fbf8a",
+          "revision": "8b6f6d37-d837-4415-8150-958c079f2bb0",
+          "source": "c1bd34e2-b666-4e4e-a57b-33466e0322fd",
+          "sourceRevision": "0206800f-2e8e-400e-abfd-a45098dc6b32",
+          "pmid": "35052296",
+          "pmcid": "PMC8775656",
+          "block": "sec3dot3dot1-healthcare-10-00132",
+          "position": 1,
+          "column": null,
+          "document": "c19691e804bfecaf384e3a2fe8a960e342a9a82d54d6b80b166105190ef09f18",
+          "excerpt": "07d6360d70be6b0f842fa21e521deab1b059fd290cd848ee82b17f04640a986b",
+          "direction": "neutral",
+          "author": "Gravaldi",
+          "year": "2022",
+          "locator": {
+            "fr": "§ 3.3.1, BASDAI, groupe II",
+            "en": "§ 3.3.1, BASDAI, group II"
+          },
+          "comparator": {
+            "fr": "Exercices à domicile",
+            "en": "Home exercise"
+          },
+          "timeframe": {
+            "fr": "Après le programme supervisé",
+            "en": "After supervised training"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,14 (IC à 95 % de −0,42 à 0,15)",
+            "en": "Standardised mean difference −0.14 (95% CI −0.42 to 0.15)"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "chronic-low-back-pain",
+      "entity": "3a8b48b7-c9bd-4e79-ada3-0afb8ae2c759",
+      "question": {
+        "fr": "Quel essai rétracté retrouve-t-on dans les deux revues sur la TCC et la lombalgie ?",
+        "en": "Low back pain and CBT — which retracted trial appears in both pain analyses?"
+      },
+      "answer": {
+        "fr": "Les deux analyses incluent l’essai de Monticone de 2013, rétracté en 2024. La rétractation concerne cet essai uniquement. Les chiffres publiés retracent son inclusion dans les deux revues.",
+        "en": "Both analyses include the 2013 Monticone trial, retracted in 2024. The retraction applies only to that trial. The published figures trace its inclusion in both reviews."
+      },
+      "limits": {
+        "fr": "Les estimations n’ont pas été recalculées après exclusion de cet essai. Elles ne permettent donc pas ici de conclure à l’efficacité de la thérapie cognitivo-comportementale (TCC).",
+        "en": "These estimates have not been recalculated here with the trial excluded. They cannot be used here to draw conclusions about the efficacy of cognitive behavioural therapy (CBT)."
+      },
+      "results": [
+        {
+          "claim": "8b38095362284f32",
+          "relation": "190b44cb-ec88-41ec-bb15-eff65404baa8",
+          "revision": "f886e88a-5273-45fe-9360-55c496036375",
+          "source": "07698913-21d4-47ae-a069-8903cae94770",
+          "sourceRevision": "dbf17ef6-f9b5-4343-aed5-9c83374cd6c4",
+          "pmid": "35345623",
+          "pmcid": "PMC8957446",
+          "block": "sec3.4",
+          "position": 1,
+          "column": null,
+          "document": "6b0c5e9fea99c4e854404ee2419d9a43484528d52ee7ad935fb0a1c716538ce2",
+          "excerpt": "7eadb3f29f1b8cb343941b76fe421dbc02b17bd794d76b74822db5ce9041a0fd",
+          "direction": "supports",
+          "author": "Yang",
+          "year": "2022",
+          "locator": {
+            "fr": "§ 3.4, figure 3, référence 33",
+            "en": "§ 3.4, Figure 3, reference 33"
+          },
+          "comparator": {
+            "fr": "Liste d’attente, soins habituels, traitement actif ou traitement associé seul",
+            "en": "Waiting list, usual care, active treatment or co-intervention alone"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,32 (IC à 95 % de −0,57 à −0,06)",
+            "en": "Standardised mean difference −0.32 (95% CI −0.57 to −0.06)"
+          },
+          "i2": 87
+        },
+        {
+          "claim": "8b38095362284f32",
+          "relation": "5134ec7c-60f5-4578-acce-9c5b5e2bcc37",
+          "revision": "428e3d13-405f-4c74-80ee-9125f87fbaa7",
+          "source": "eeb470ca-34c6-4a3e-bc1e-220b8febf76b",
+          "sourceRevision": "51ee00d0-e37f-42fc-a352-133bd18615be",
+          "pmid": "35010319",
+          "pmcid": "PMC8751135",
+          "block": "sec3dot6dot1-ijerph-19-00060",
+          "position": 1,
+          "column": null,
+          "document": "7e96504eb480dc713b4b5c13863030e10699aefa7216e4a95c54623437e161f3",
+          "excerpt": "5a8d4e31e200d3bc28b1ced095941036ebb6f712a331a2688e0e727403fbf415",
+          "direction": "supports",
+          "author": "Petrucci",
+          "year": "2021/2022",
+          "locator": {
+            "fr": "§ 3.6.1, figure 2, référence 29",
+            "en": "§ 3.6.1, Figure 2, reference 29"
+          },
+          "comparator": {
+            "fr": "Soins habituels, éducation, soutien, exercice, kinésithérapie ou liste d’attente",
+            "en": "Usual care, education, support, exercise, physiotherapy or waiting list"
+          },
+          "timeframe": {
+            "fr": "Suivis de durées variables",
+            "en": "Variable follow-up times"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,73 (IC à 95 % de −1,20 à −0,26)",
+            "en": "Standardised mean difference −0.73 (95% CI −1.20 to −0.26)"
+          },
+          "i2": 93
+        }
+      ]
+    }
+  ]
+}

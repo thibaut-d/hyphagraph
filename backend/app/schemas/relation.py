@@ -1,8 +1,12 @@
-from uuid import UUID
-from typing import List, Optional
 from datetime import datetime
+from typing import List, Optional
+from uuid import UUID
+
+from pydantic import Field
+
 from app.schemas.base import Schema
 from app.schemas.common_types import I18nText, JsonObject, ScopeFilter
+from app.schemas.passage import AbstractMatch, PassageRead, TranscriptionRef
 
 
 class RoleRevisionWrite(Schema):
@@ -18,6 +22,8 @@ class RoleRevisionRead(RoleRevisionWrite):
     id: UUID
     relation_revision_id: UUID
     entity_slug: Optional[str] = None  # Resolved entity slug for display
+    # Current labels for source navigation only. Keep other read payloads unchanged.
+    display_names: I18nText = Field(default_factory=dict, exclude_if=lambda names: not names)
     disagreement: Optional[float] = None  # Per-role computed disagreement
 
 
@@ -69,6 +75,9 @@ class RelationRead(Schema):
     source_id: UUID  # Immutable
     source_title: Optional[str] = None
     source_year: Optional[int] = None
+    passage: PassageRead | None = None
+    abstract_match: AbstractMatch | None = None
+    transcription_ref: TranscriptionRef | None = None
 
     # Current revision data
     kind: Optional[str] = None

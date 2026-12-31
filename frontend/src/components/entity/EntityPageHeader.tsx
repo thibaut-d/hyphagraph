@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Box, Breadcrumbs, Link, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Breadcrumbs, Button, Link, Tab, Tabs, Typography } from "@mui/material";
+import Back from "@mui/icons-material/ArrowBackRounded";
 
 import { PageHeader } from "../ui";
+import { topicReturn } from "../research/topicNavigation";
 
 export type EntityTab = "overview" | "synthesis" | "disagreements" | "evidence";
 
@@ -45,6 +47,7 @@ export function EntityPageHeader({
   const { t } = useTranslation();
   const location = useLocation();
   const base = `/entities/${entityRef}`;
+  const returnToTopic = topicReturn(location.state, entityRef);
   const crumbs: Crumb[] = [
     { label: t("menu.entities", "Entities"), to: "/entities" },
     { label: entityLabel, to: extraCrumbs.length > 0 || activeTab !== "overview" ? base : undefined },
@@ -60,12 +63,24 @@ export function EntityPageHeader({
 
   return (
     <Box>
+      {returnToTopic && (
+        <Button component={RouterLink} to={returnToTopic} startIcon={<Back />} sx={{ mb: 1 }}>
+          {t("workGraph.back", "Back to exploration")}
+        </Button>
+      )}
       <PageHeader
         overline={
           <Breadcrumbs aria-label={t("entity.breadcrumb", "Entity breadcrumb")} sx={{ fontSize: "0.875rem" }}>
             {crumbs.map((crumb, index) =>
               crumb.to ? (
-                <Link key={index} component={RouterLink} to={crumb.to} underline="hover" color="inherit">
+                <Link
+                  key={index}
+                  component={RouterLink}
+                  to={crumb.to}
+                  state={crumb.to === base && returnToTopic ? location.state : undefined}
+                  underline="hover"
+                  color="inherit"
+                >
                   {crumb.label}
                 </Link>
               ) : (

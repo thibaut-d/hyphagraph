@@ -1,0 +1,348 @@
+{
+  "compilationSha256": "4fd0190fb6538748e43dd1b03c4d05469aa3ad1185ef04364cfc249cd77d8405",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "sling-exercise-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "motor-control-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "core-stability-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mckenzie-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Kinésithérapie · exercices et participation active · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour une lombalgie chronique ou à risque de chronicité, la HAS recommande des exercices adaptés, enseignés par un kinésithérapeute puis poursuivis à domicile, avec participation active de la personne.",
+        "en": "For chronic low back pain or when chronicity is a risk, HAS recommends tailored exercises taught by a physiotherapist and continued at home with active participation."
+      },
+      "limits": {
+        "fr": "La fiche décrit les principes de la kinésithérapie active sans privilégier la méthode particulière étudiée ni la comparer aux autres programmes.",
+        "en": "The guidance describes principles of active physiotherapy without favouring this specific method or comparing it with other programmes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "other-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Activités physiques adaptées · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Après diagnostic de lombalgie commune, la HAS place les activités physiques adaptées en première intention. L’activité est progressive, fractionnée et choisie selon les préférences de la personne.",
+        "en": "Once non-specific low back pain has been diagnosed, HAS places adapted physical activity in first-line care. Activity is gradual, spread over shorter periods and guided by the person’s preferences."
+      },
+      "limits": {
+        "fr": "Les programmes regroupés dans la revue diffèrent. La HAS ne se prononce pas sur ce regroupement.",
+        "en": "Programmes pooled in the review vary. HAS does not assess this particular grouping."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "discontinuation-due-to-adverse-events",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "tanezumab",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "abnormal-peripheral-sensation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "platelet-rich-plasma",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "radiofrequency-treatment",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "corticosteroid-injections",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "function",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+      "locator": "p. 7 · Approches non médicamenteuses · acupuncture et acupression",
+      "scope": "context",
+      "statement": {
+        "fr": "Dans sa fiche de 2019, la HAS indique que l’efficacité de l’acupuncture et de l’acupression sur l’évolution de la lombalgie commune n’a pas été démontrée.",
+        "en": "In its 2019 guidance, HAS states that acupuncture and acupressure had not been shown to alter the course of non-specific low back pain."
+      },
+      "limits": {
+        "fr": "Le texte ne compare pas les techniques de simulation de la revue et ne donne pas leurs effets sur les critères mesurés.",
+        "en": "The guidance does not compare the review’s sham procedures or quantify their effects on the measured outcomes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "sham-acupuncture",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+      "locator": "p. 7 · Approches non médicamenteuses · acupuncture et acupression",
+      "scope": "context",
+      "statement": {
+        "fr": "Dans sa fiche de 2019, la HAS indique que l’efficacité de l’acupuncture et de l’acupression sur l’évolution de la lombalgie commune n’a pas été démontrée.",
+        "en": "In its 2019 guidance, HAS states that acupuncture and acupressure had not been shown to alter the course of non-specific low back pain."
+      },
+      "limits": {
+        "fr": "Le texte ne compare pas les techniques de simulation de la revue et ne donne pas leurs effets sur les critères mesurés.",
+        "en": "The guidance does not compare the review’s sham procedures or quantify their effects on the measured outcomes."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "vibration-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "whole-body-vibration-training",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
+        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "dropout-rate",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+      "locator": "p. 7 · Approches non médicamenteuses · acupuncture et acupression",
+      "scope": "context",
+      "statement": {
+        "fr": "Dans sa fiche de 2019, la HAS indique que l’efficacité de l’acupuncture et de l’acupression sur l’évolution de la lombalgie commune n’a pas été démontrée.",
+        "en": "In its 2019 guidance, HAS states that acupuncture and acupressure had not been shown to alter the course of non-specific low back pain."
+      },
+      "limits": {
+        "fr": "L’évolution de la lombalgie est un autre critère que les abandons ou la consommation d’antalgiques. La HAS ne chiffre pas ces deux critères ici.",
+        "en": "The course of low back pain differs from dropout and analgesic use. HAS does not quantify either outcome here."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "analgesic-use",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+      "locator": "p. 7 · Approches non médicamenteuses · acupuncture et acupression",
+      "scope": "context",
+      "statement": {
+        "fr": "Dans sa fiche de 2019, la HAS indique que l’efficacité de l’acupuncture et de l’acupression sur l’évolution de la lombalgie commune n’a pas été démontrée.",
+        "en": "In its 2019 guidance, HAS states that acupuncture and acupressure had not been shown to alter the course of non-specific low back pain."
+      },
+      "limits": {
+        "fr": "L’évolution de la lombalgie est un autre critère que les abandons ou la consommation d’antalgiques. La HAS ne chiffre pas ces deux critères ici.",
+        "en": "The course of low back pain differs from dropout and analgesic use. HAS does not quantify either outcome here."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "oswestry-disability-index",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Activités physiques adaptées · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Après diagnostic de lombalgie commune, la HAS place les activités physiques adaptées en première intention. L’activité est progressive, fractionnée et choisie selon les préférences de la personne.",
+        "en": "Once non-specific low back pain has been diagnosed, HAS places adapted physical activity in first-line care. Activity is gradual, spread over shorter periods and guided by the person’s preferences."
+      },
+      "limits": {
+        "fr": "La HAS traite de l’activité physique sans se prononcer ici sur cette pratique particulière ni sur les scores de la revue.",
+        "en": "HAS discusses physical activity in general without assessing this specific practice or the scores in the review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "roland-morris-disability-questionnaire",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Tableau 1 · Activités physiques adaptées · grade B",
+      "scope": "context",
+      "statement": {
+        "fr": "Après diagnostic de lombalgie commune, la HAS place les activités physiques adaptées en première intention. L’activité est progressive, fractionnée et choisie selon les préférences de la personne.",
+        "en": "Once non-specific low back pain has been diagnosed, HAS places adapted physical activity in first-line care. Activity is gradual, spread over shorter periods and guided by the person’s preferences."
+      },
+      "limits": {
+        "fr": "La HAS traite de l’activité physique sans se prononcer ici sur cette pratique particulière ni sur les scores de la revue.",
+        "en": "HAS discusses physical activity in general without assessing this specific practice or the scores in the review."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

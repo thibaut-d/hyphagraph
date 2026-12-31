@@ -1,0 +1,835 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e715b64361549d54bb88ae8ee8f685628c929081b0076c1a0ec8e7cfdacdcee2",
+  "topics": [
+    {
+      "slug": "uveitis",
+      "entity": "71a137cc-bc2e-4dee-9438-3e373b8fc2db",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — comment varie le risque de première uvéite sous biothérapie ?",
+        "en": "Ankylosing spondylitis — how does the risk of first uveitis episode vary with biologics?"
+      },
+      "answer": {
+        "fr": "Moins de premiers épisodes sous adalimumab que sous chacun des deux comparateurs dans le réseau.",
+        "en": "The network suggests fewer first episodes on adalimumab versus both comparators."
+      },
+      "limits": {
+        "fr": "Réseau bayésien mêlant essais et cohortes. Les auteurs nomment les intervalles IC. Les estimations incluent des données indirectes.",
+        "en": "Bayesian network combining trials and cohorts. Authors label intervals CI. Estimates include indirect evidence."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien mêlant essais et cohortes. Les auteurs nomment les intervalles IC. Les estimations incluent des données indirectes.",
+          "en": "Bayesian network combining trials and cohorts. Authors label intervals CI. Estimates include indirect evidence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bc93f39ba37d53e3",
+          "relation": "73f0ff0d-14f0-444f-a77f-0c425c445cd9",
+          "revision": "ccd5223d-d616-4404-8e3c-ed8ff543baa3",
+          "source": "9f714739-f790-4195-b01c-522ae7944fe5",
+          "sourceRevision": "5ecfcd38-89b6-4a99-8f32-75d0a433829b",
+          "pmid": "40621455",
+          "pmcid": "PMC12226306",
+          "block": "s3_5",
+          "position": 1,
+          "column": null,
+          "document": "8145b3448a08c11a82c4546d1ad8b4b1768ea7158af87ce83bc30de5669b57ef",
+          "excerpt": "69a9763f296ddf3c82c1f4950514005720956e33614ce8e85719e4ce0cb8feeb",
+          "direction": "supports",
+          "author": "Zhao",
+          "year": "2025",
+          "locator": {
+            "fr": "New-onset uveitis · ¶ 1",
+            "en": "New-onset uveitis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Étanercept",
+            "en": "Etanercept"
+          },
+          "timeframe": {
+            "fr": "Essais de 12 à 52 semaines et cohortes de durée mal précisée",
+            "en": "12–52 week trials and cohorts of unclear duration"
+          },
+          "finding": {
+            "fr": "Adalimumab · risque relatif de 0,30 (IC à 95 % de 0,22 à 0,41) · I² non vérifié pour cette estimation",
+            "en": "Adalimumab · risk ratio 0.30 (95% CI 0.22 to 0.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bc93f39ba37d53e3",
+          "relation": "27fc8cda-6292-42ce-8967-272a7bc644e4",
+          "revision": "ca7270be-699b-49aa-9793-8d9a96734870",
+          "source": "9f714739-f790-4195-b01c-522ae7944fe5",
+          "sourceRevision": "5ecfcd38-89b6-4a99-8f32-75d0a433829b",
+          "pmid": "40621455",
+          "pmcid": "PMC12226306",
+          "block": "s3_5",
+          "position": 1,
+          "column": null,
+          "document": "8145b3448a08c11a82c4546d1ad8b4b1768ea7158af87ce83bc30de5669b57ef",
+          "excerpt": "69a9763f296ddf3c82c1f4950514005720956e33614ce8e85719e4ce0cb8feeb",
+          "direction": "supports",
+          "author": "Zhao",
+          "year": "2025",
+          "locator": {
+            "fr": "New-onset uveitis · ¶ 1",
+            "en": "New-onset uveitis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Golimumab",
+            "en": "Golimumab"
+          },
+          "timeframe": {
+            "fr": "Essais de 12 à 52 semaines et cohortes de durée mal précisée",
+            "en": "12–52 week trials and cohorts of unclear duration"
+          },
+          "finding": {
+            "fr": "Adalimumab · risque relatif de 0,61 (IC à 95 % de 0,40 à 0,97) · I² non vérifié pour cette estimation",
+            "en": "Adalimumab · risk ratio 0.61 (95% CI 0.40 to 0.97) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "recurrent-uveitis",
+      "entity": "372e07fb-9a6f-477d-8711-6fff02585ff8",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — comment varie le risque de récidive d’uvéite sous biothérapie ?",
+        "en": "Ankylosing spondylitis — how does the risk of recurrent uveitis vary with biologics?"
+      },
+      "answer": {
+        "fr": "Le risque estimé est plus élevé sous étanercept dans les deux cas. Il sert de référence dans le premier calcul et de traitement étudié dans le second.",
+        "en": "Estimated risk was higher on etanercept in both contrasts. It is the reference in the first and the exposure in the second."
+      },
+      "limits": {
+        "fr": "Réseau bayésien mêlant essais et cohortes. Les auteurs nomment les intervalles IC. Les estimations incluent des données indirectes.",
+        "en": "Bayesian network combining trials and cohorts. Authors label intervals CI. Estimates include indirect evidence."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien mêlant essais et cohortes. Les auteurs nomment les intervalles IC. Les estimations incluent des données indirectes.",
+          "en": "Bayesian network combining trials and cohorts. Authors label intervals CI. Estimates include indirect evidence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "23040475661b876b",
+          "relation": "eb9596fd-d0a0-4614-914b-95b21f147703",
+          "revision": "8c8eb0a4-a449-4c2f-9564-a7889f36e9d0",
+          "source": "9f714739-f790-4195-b01c-522ae7944fe5",
+          "sourceRevision": "5ecfcd38-89b6-4a99-8f32-75d0a433829b",
+          "pmid": "40621455",
+          "pmcid": "PMC12226306",
+          "block": "s3_6",
+          "position": 1,
+          "column": null,
+          "document": "8145b3448a08c11a82c4546d1ad8b4b1768ea7158af87ce83bc30de5669b57ef",
+          "excerpt": "a3f5fb0da4e47b253039ea63a4c2a7693a9c2d0f9b7b5425feb84301f0f87c45",
+          "direction": "supports",
+          "author": "Zhao",
+          "year": "2025",
+          "locator": {
+            "fr": "Recurrent uveitis · ¶ 1",
+            "en": "Recurrent uveitis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Étanercept",
+            "en": "Etanercept"
+          },
+          "timeframe": {
+            "fr": "Essais de 12 à 52 semaines et cohortes de durée mal précisée",
+            "en": "12–52 week trials and cohorts of unclear duration"
+          },
+          "finding": {
+            "fr": "Adalimumab · risque relatif de 0,70 (IC à 95 % de 0,58 à 0,84) · I² non vérifié pour cette estimation",
+            "en": "Adalimumab · risk ratio 0.70 (95% CI 0.58 to 0.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7512f5ff0ec96b2b",
+          "relation": "589aab81-9d45-4eb0-8a0d-82a11c6c824e",
+          "revision": "2eb570e5-53a5-480a-9286-33a58a7a8c84",
+          "source": "9f714739-f790-4195-b01c-522ae7944fe5",
+          "sourceRevision": "5ecfcd38-89b6-4a99-8f32-75d0a433829b",
+          "pmid": "40621455",
+          "pmcid": "PMC12226306",
+          "block": "s3_6",
+          "position": 1,
+          "column": null,
+          "document": "8145b3448a08c11a82c4546d1ad8b4b1768ea7158af87ce83bc30de5669b57ef",
+          "excerpt": "7d63ff46e57a3a707dec2d510910e6edd96d3e8eb11e56f3c1de4c4dc17c419a",
+          "direction": "supports",
+          "author": "Zhao",
+          "year": "2025",
+          "locator": {
+            "fr": "Recurrent uveitis · ¶ 1",
+            "en": "Recurrent uveitis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Infliximab",
+            "en": "Infliximab"
+          },
+          "timeframe": {
+            "fr": "Essais de 12 à 52 semaines et cohortes de durée mal précisée",
+            "en": "12–52 week trials and cohorts of unclear duration"
+          },
+          "finding": {
+            "fr": "Étanercept · risque relatif de 1,37 (IC à 95 % de 1,12 à 1,68) · I² non vérifié pour cette estimation",
+            "en": "Etanercept · risk ratio 1.37 (95% CI 1.12 to 1.68) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bimekizumab",
+      "entity": "815ddf5f-2cde-4ff9-950e-bd0c9124f00c",
+      "question": {
+        "fr": "Spondyloarthrite axiale — quels taux d’événements indésirables sous bimékizumab ?",
+        "en": "Axial spondyloarthritis — what adverse event rates were reported on bimekizumab?"
+      },
+      "answer": {
+        "fr": "Les deux taux observés sont numériquement plus élevés sous bimékizumab à 160 mg toutes les quatre semaines. L’écart reste descriptif.",
+        "en": "Both observed rates were numerically higher with bimekizumab 160 mg every four weeks. This difference is descriptive."
+      },
+      "limits": {
+        "fr": "Taux ajustés sur l’exposition dans les essais de phase III, sans test entre bras. Ce ne sont pas des pourcentages de patients.",
+        "en": "Exposure-adjusted phase III rates without a between-arm test. These are not percentages of patients."
+      },
+      "alerts": [
+        {
+          "fr": "Taux ajustés sur l’exposition dans les essais de phase III, sans test entre bras. Ce ne sont pas des pourcentages de patients.",
+          "en": "Exposure-adjusted phase III rates without a between-arm test. These are not percentages of patients."
+        }
+      ],
+      "results": [
+        {
+          "claim": "341212e658f28b8b",
+          "relation": "5c24fec6-d326-4a5c-8e10-58ac9a047e2b",
+          "revision": "55d79faf-a82b-414d-9379-1a2b6b736fdc",
+          "source": "ab57d81a-b808-49cf-846d-e21c0c499cc9",
+          "sourceRevision": "26f6a0e8-8a4d-439d-aca8-9a551ed31412",
+          "pmid": "40194794",
+          "pmcid": "PMC11977475",
+          "block": "s3-2",
+          "position": 1,
+          "column": null,
+          "document": "43d4657a24e04488176af3fdf7a3e89d7cd292268f9a74a7d2a1ccc8a8583744",
+          "excerpt": "1eb0df0123fbff7061982f7a247ddf247960577d6023131f60029f3bbe5ecd58",
+          "direction": "neutral",
+          "author": "Mease",
+          "year": "2025",
+          "locator": {
+            "fr": "Overall safety · ¶ 1",
+            "en": "Overall safety · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaines 0 à 16",
+            "en": "Weeks 0–16"
+          },
+          "finding": {
+            "fr": "Tout événement · 304,2 contre 237,5 sous placebo pour 100 personnes-années · IC à 95 % respectifs [263,5 – 349,4] et [196,8 – 284,2] (tableau 2)",
+            "en": "Any event · 304.2 vs 237.5 on placebo per 100 person-years · respective 95% CIs [263.5 – 349.4] and [196.8 – 284.2] (Table 2)"
+          },
+          "i2": null
+        },
+        {
+          "claim": "293c4cc7426cd8b9",
+          "relation": "d04cf453-a615-4176-8c07-6c2bfadec2f7",
+          "revision": "79e7bfe0-746b-4aa1-b431-49198d7e6d49",
+          "source": "ab57d81a-b808-49cf-846d-e21c0c499cc9",
+          "sourceRevision": "26f6a0e8-8a4d-439d-aca8-9a551ed31412",
+          "pmid": "40194794",
+          "pmcid": "PMC11977475",
+          "block": "s3-2",
+          "position": 2,
+          "column": null,
+          "document": "43d4657a24e04488176af3fdf7a3e89d7cd292268f9a74a7d2a1ccc8a8583744",
+          "excerpt": "6b8b69f0962ee5d5e209befc7a8e8b949b5972e5515eea31a2e901f5d82b93ee",
+          "direction": "neutral",
+          "author": "Mease",
+          "year": "2025",
+          "locator": {
+            "fr": "Overall safety · ¶ 2",
+            "en": "Overall safety · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaines 0 à 16",
+            "en": "Weeks 0–16"
+          },
+          "finding": {
+            "fr": "Événement grave · 3,7 contre 2,8 sous placebo pour 100 personnes-années · IC à 95 % respectifs [1,0 – 9,5] et [0,3 – 9,9] (tableau 2)",
+            "en": "Serious event · 3.7 vs 2.8 on placebo per 100 person-years · respective 95% CIs [1.0 – 9.5] and [0.3 – 9.9] (Table 2)"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "psoriatic-arthritis",
+      "entity": "c2163549-3c0d-405c-8d96-6101b2d9d1bf",
+      "question": {
+        "fr": "Rhumatisme psoriasique — quels taux d’événements indésirables sous bimékizumab ?",
+        "en": "Psoriatic arthritis — what adverse event rates were reported on bimekizumab?"
+      },
+      "answer": {
+        "fr": "Les deux taux observés sont numériquement plus élevés sous bimékizumab à 160 mg toutes les quatre semaines. L’écart reste descriptif.",
+        "en": "Both observed rates were numerically higher with bimekizumab 160 mg every four weeks. This difference is descriptive."
+      },
+      "limits": {
+        "fr": "Taux ajustés sur l’exposition dans les essais de phase III, sans test entre bras. Ce ne sont pas des pourcentages de patients.",
+        "en": "Exposure-adjusted phase III rates without a between-arm test. These are not percentages of patients."
+      },
+      "alerts": [
+        {
+          "fr": "Taux ajustés sur l’exposition dans les essais de phase III, sans test entre bras. Ce ne sont pas des pourcentages de patients.",
+          "en": "Exposure-adjusted phase III rates without a between-arm test. These are not percentages of patients."
+        }
+      ],
+      "results": [
+        {
+          "claim": "89a0174700bff06b",
+          "relation": "69c059af-7989-437a-a242-3ed4fc627bce",
+          "revision": "fd244327-6a7d-43d3-986a-0ee114e62936",
+          "source": "ab57d81a-b808-49cf-846d-e21c0c499cc9",
+          "sourceRevision": "26f6a0e8-8a4d-439d-aca8-9a551ed31412",
+          "pmid": "40194794",
+          "pmcid": "PMC11977475",
+          "block": "s3-2",
+          "position": 1,
+          "column": null,
+          "document": "43d4657a24e04488176af3fdf7a3e89d7cd292268f9a74a7d2a1ccc8a8583744",
+          "excerpt": "cc645d83b6857202fb8f5f3c15b08cd2d5b36b525cb607a5e6194053e521bcad",
+          "direction": "neutral",
+          "author": "Mease",
+          "year": "2025",
+          "locator": {
+            "fr": "Overall safety · ¶ 1",
+            "en": "Overall safety · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaines 0 à 16",
+            "en": "Weeks 0–16"
+          },
+          "finding": {
+            "fr": "Tout événement · 245,9 contre 198,0 sous placebo pour 100 personnes-années · IC à 95 % respectifs [221,3 – 272,5] et [170,4 – 228,9] (tableau 2)",
+            "en": "Any event · 245.9 vs 198.0 on placebo per 100 person-years · respective 95% CIs [221.3 – 272.5] and [170.4 – 228.9] (Table 2)"
+          },
+          "i2": null
+        },
+        {
+          "claim": "754b0c7f2accff97",
+          "relation": "cc3041f4-45d9-40c7-b869-eee59251801a",
+          "revision": "cac94820-01ca-434a-832a-0e7488b849a0",
+          "source": "ab57d81a-b808-49cf-846d-e21c0c499cc9",
+          "sourceRevision": "26f6a0e8-8a4d-439d-aca8-9a551ed31412",
+          "pmid": "40194794",
+          "pmcid": "PMC11977475",
+          "block": "s3-2",
+          "position": 2,
+          "column": null,
+          "document": "43d4657a24e04488176af3fdf7a3e89d7cd292268f9a74a7d2a1ccc8a8583744",
+          "excerpt": "6b8b69f0962ee5d5e209befc7a8e8b949b5972e5515eea31a2e901f5d82b93ee",
+          "direction": "neutral",
+          "author": "Mease",
+          "year": "2025",
+          "locator": {
+            "fr": "Overall safety · ¶ 2",
+            "en": "Overall safety · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaines 0 à 16",
+            "en": "Weeks 0–16"
+          },
+          "finding": {
+            "fr": "Événement grave · 5,5 contre 2,3 sous placebo pour 100 personnes-années · IC à 95 % respectifs [2,9 – 9,7] et [0,5 – 6,9] (tableau 2)",
+            "en": "Serious event · 5.5 vs 2.3 on placebo per 100 person-years · respective 95% CIs [2.9 – 9.7] and [0.5 – 6.9] (Table 2)"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tnf-receptor-fc-fusion-protein",
+      "entity": "6f9c2dbc-4ee7-444e-9a10-f1fb6a8f7410",
+      "question": {
+        "fr": "Spondyloarthrite axiale et protéine de fusion récepteur du TNF-Fc — quelle réponse et quelle tolérance ?",
+        "en": "Axial spondyloarthritis and TNF receptor–Fc fusion protein — what response and adverse events were seen?"
+      },
+      "answer": {
+        "fr": "La réponse ASAS20 et les événements indésirables sont tous deux plus fréquents que sous placebo.",
+        "en": "Both ASAS20 response and treatment-emergent adverse events were more frequent than with placebo."
+      },
+      "limits": {
+        "fr": "Réseau par classe. Les événements survenus pendant le traitement ne lui sont pas tous imputables. Ces cotes ne mesurent pas le bénéfice net.",
+        "en": "Class-level network. Treatment-emergent events are not necessarily caused by therapy. These odds cannot establish net benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau par classe. Les événements survenus pendant le traitement ne lui sont pas tous imputables. Ces cotes ne mesurent pas le bénéfice net.",
+          "en": "Class-level network. Treatment-emergent events are not necessarily caused by therapy. These odds cannot establish net benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2ba63ddb82fb89fb",
+          "relation": "2f8d051c-b4ca-44cc-9913-33b461be1216",
+          "revision": "f1a7161b-6e7c-4b8b-a548-1df351cc4c52",
+          "source": "8a4cb12c-13d4-458e-814b-de9c83feed65",
+          "sourceRevision": "a699e304-bda6-478c-8f74-6f7e32ff3d98",
+          "pmid": "37942485",
+          "pmcid": "PMC10628508",
+          "block": "s3-3",
+          "position": 1,
+          "column": null,
+          "document": "54edbb7648a13560cf21640ac2ec026bc0cbfd0ec18b9566fa7a883afb38a459",
+          "excerpt": "6768485db344c70bf70e3b1cb62b3c862abb25e99dd4dd58212bd7885d9949d0",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2023",
+          "locator": {
+            "fr": "3.3 Efficacy analysis · ¶ 1",
+            "en": "3.3 Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de phase aveugle, 6 à 52 semaines",
+            "en": "End of blinded phase, 6–52 weeks"
+          },
+          "finding": {
+            "fr": "Réponse ASAS20 · rapport de cotes de 3,00 (IC à 95 % de 2,10 à 4,29) · I² non vérifié pour cette estimation",
+            "en": "ASAS20 response · odds ratio 3.00 (95% CI 2.10 to 4.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "520aaa25e9d12869",
+          "relation": "37d37e70-f04f-4d91-862b-c058720edf45",
+          "revision": "936f9884-0b11-4c07-a25a-98b785a4da3d",
+          "source": "8a4cb12c-13d4-458e-814b-de9c83feed65",
+          "sourceRevision": "a699e304-bda6-478c-8f74-6f7e32ff3d98",
+          "pmid": "37942485",
+          "pmcid": "PMC10628508",
+          "block": "s3-5",
+          "position": 1,
+          "column": null,
+          "document": "54edbb7648a13560cf21640ac2ec026bc0cbfd0ec18b9566fa7a883afb38a459",
+          "excerpt": "1e77d1639ea6d4985a4eeeaf15b11cb2f7a32df94c1436747eca73af2eb92f9a",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5 Safety analysis · ¶ 1",
+            "en": "3.5 Safety analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de phase aveugle, 6 à 52 semaines",
+            "en": "End of blinded phase, 6–52 weeks"
+          },
+          "finding": {
+            "fr": "Tout événement indésirable apparu sous traitement · rapport de cotes de 1,52 (IC à 95 % de 1,10 à 2,11) · I² non vérifié pour cette estimation",
+            "en": "Any treatment-emergent adverse event · odds ratio 1.52 (95% CI 1.10 to 2.11) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "anti-tnf-monoclonal-antibodies",
+      "entity": "48e74d7a-4827-4f89-8609-6562caabf88d",
+      "question": {
+        "fr": "Spondyloarthrite axiale et anticorps monoclonaux anti-TNF — quelle réponse et quelle tolérance ?",
+        "en": "Axial spondyloarthritis and anti-TNF monoclonal antibodies — what response and adverse events were seen?"
+      },
+      "answer": {
+        "fr": "La réponse ASAS20 et les événements indésirables sont tous deux plus fréquents que sous placebo.",
+        "en": "Both ASAS20 response and treatment-emergent adverse events were more frequent than with placebo."
+      },
+      "limits": {
+        "fr": "Réseau par classe. Les événements survenus pendant le traitement ne lui sont pas tous imputables. Ces cotes ne mesurent pas le bénéfice net.",
+        "en": "Class-level network. Treatment-emergent events are not necessarily caused by therapy. These odds cannot establish net benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau par classe. Les événements survenus pendant le traitement ne lui sont pas tous imputables. Ces cotes ne mesurent pas le bénéfice net.",
+          "en": "Class-level network. Treatment-emergent events are not necessarily caused by therapy. These odds cannot establish net benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fe034d56aa2c8cef",
+          "relation": "cc5c483d-8821-4176-b218-367812e20cf6",
+          "revision": "a7e5df06-f7c1-4fac-96b2-c2ad7679022f",
+          "source": "8a4cb12c-13d4-458e-814b-de9c83feed65",
+          "sourceRevision": "a699e304-bda6-478c-8f74-6f7e32ff3d98",
+          "pmid": "37942485",
+          "pmcid": "PMC10628508",
+          "block": "s3-3",
+          "position": 1,
+          "column": null,
+          "document": "54edbb7648a13560cf21640ac2ec026bc0cbfd0ec18b9566fa7a883afb38a459",
+          "excerpt": "6768485db344c70bf70e3b1cb62b3c862abb25e99dd4dd58212bd7885d9949d0",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2023",
+          "locator": {
+            "fr": "3.3 Efficacy analysis · ¶ 1",
+            "en": "3.3 Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de phase aveugle, 6 à 52 semaines",
+            "en": "End of blinded phase, 6–52 weeks"
+          },
+          "finding": {
+            "fr": "Réponse ASAS20 · rapport de cotes de 3,93 (IC à 95 % de 3,16 à 4,90) · I² non vérifié pour cette estimation",
+            "en": "ASAS20 response · odds ratio 3.93 (95% CI 3.16 to 4.90) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ad4c8618ac4cdec7",
+          "relation": "4896e3ca-1944-4af6-9ada-2826576b2462",
+          "revision": "49aef474-f775-4516-b699-643c37db370b",
+          "source": "8a4cb12c-13d4-458e-814b-de9c83feed65",
+          "sourceRevision": "a699e304-bda6-478c-8f74-6f7e32ff3d98",
+          "pmid": "37942485",
+          "pmcid": "PMC10628508",
+          "block": "s3-5",
+          "position": 1,
+          "column": null,
+          "document": "54edbb7648a13560cf21640ac2ec026bc0cbfd0ec18b9566fa7a883afb38a459",
+          "excerpt": "1e77d1639ea6d4985a4eeeaf15b11cb2f7a32df94c1436747eca73af2eb92f9a",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5 Safety analysis · ¶ 1",
+            "en": "3.5 Safety analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de phase aveugle, 6 à 52 semaines",
+            "en": "End of blinded phase, 6–52 weeks"
+          },
+          "finding": {
+            "fr": "Tout événement indésirable apparu sous traitement · rapport de cotes de 1,44 (IC à 95 % de 1,25 à 1,66) · I² non vérifié pour cette estimation",
+            "en": "Any treatment-emergent adverse event · odds ratio 1.44 (95% CI 1.25 to 1.66) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "il-17a-inhibitors",
+      "entity": "625ae985-ded9-432e-9153-8946eae6d3be",
+      "question": {
+        "fr": "Spondyloarthrite axiale et inhibiteurs de l’IL-17A — quelle réponse et quelle tolérance ?",
+        "en": "Axial spondyloarthritis and IL-17A inhibitors — what response and adverse events were seen?"
+      },
+      "answer": {
+        "fr": "La réponse ASAS20 et les événements indésirables sont tous deux plus fréquents que sous placebo.",
+        "en": "Both ASAS20 response and treatment-emergent adverse events were more frequent than with placebo."
+      },
+      "limits": {
+        "fr": "Réseau par classe. Les événements survenus pendant le traitement ne lui sont pas tous imputables. Ces cotes ne mesurent pas le bénéfice net.",
+        "en": "Class-level network. Treatment-emergent events are not necessarily caused by therapy. These odds cannot establish net benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau par classe. Les événements survenus pendant le traitement ne lui sont pas tous imputables. Ces cotes ne mesurent pas le bénéfice net.",
+          "en": "Class-level network. Treatment-emergent events are not necessarily caused by therapy. These odds cannot establish net benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d73361363ebc1d5d",
+          "relation": "cc645013-c899-40e3-85aa-18f29b41a85c",
+          "revision": "b17af0df-f15a-4e44-ade7-ba6a80380708",
+          "source": "8a4cb12c-13d4-458e-814b-de9c83feed65",
+          "sourceRevision": "a699e304-bda6-478c-8f74-6f7e32ff3d98",
+          "pmid": "37942485",
+          "pmcid": "PMC10628508",
+          "block": "s3-3",
+          "position": 1,
+          "column": null,
+          "document": "54edbb7648a13560cf21640ac2ec026bc0cbfd0ec18b9566fa7a883afb38a459",
+          "excerpt": "6768485db344c70bf70e3b1cb62b3c862abb25e99dd4dd58212bd7885d9949d0",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2023",
+          "locator": {
+            "fr": "3.3 Efficacy analysis · ¶ 1",
+            "en": "3.3 Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de phase aveugle, 6 à 52 semaines",
+            "en": "End of blinded phase, 6–52 weeks"
+          },
+          "finding": {
+            "fr": "Réponse ASAS20 · rapport de cotes de 2,65 (IC à 95 % de 2,01 à 3,48) · I² non vérifié pour cette estimation",
+            "en": "ASAS20 response · odds ratio 2.65 (95% CI 2.01 to 3.48) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9412917433024c49",
+          "relation": "4d8b5cbb-6168-4f5f-a7f7-587c61764c43",
+          "revision": "380bd7f9-3dc8-42cd-9ba3-361ed634ce1f",
+          "source": "8a4cb12c-13d4-458e-814b-de9c83feed65",
+          "sourceRevision": "a699e304-bda6-478c-8f74-6f7e32ff3d98",
+          "pmid": "37942485",
+          "pmcid": "PMC10628508",
+          "block": "s3-5",
+          "position": 1,
+          "column": null,
+          "document": "54edbb7648a13560cf21640ac2ec026bc0cbfd0ec18b9566fa7a883afb38a459",
+          "excerpt": "1e77d1639ea6d4985a4eeeaf15b11cb2f7a32df94c1436747eca73af2eb92f9a",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5 Safety analysis · ¶ 1",
+            "en": "3.5 Safety analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de phase aveugle, 6 à 52 semaines",
+            "en": "End of blinded phase, 6–52 weeks"
+          },
+          "finding": {
+            "fr": "Tout événement indésirable apparu sous traitement · rapport de cotes de 1,34 (IC à 95 % de 1,15 à 1,55) · I² non vérifié pour cette estimation",
+            "en": "Any treatment-emergent adverse event · odds ratio 1.34 (95% CI 1.15 to 1.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "biologic-or-targeted-synthetic-dmards",
+      "entity": "c249d1b5-e19d-42cf-adf4-a4f4a042af65",
+      "question": {
+        "fr": "Spondyloarthrite axiale — quelle incidence des infections sous traitement biologique ou synthétique ciblé ?",
+        "en": "Axial spondyloarthritis — how frequent were infections on biologic or targeted synthetic therapy?"
+      },
+      "answer": {
+        "fr": "Les infections non graves sont plus fréquentes et leur taux varie fortement entre études.",
+        "en": "Non-serious infections were more frequent and their rate varied widely."
+      },
+      "limits": {
+        "fr": "Taux descriptifs en personnes-années. Les comparaisons entre classes restent indirectes et les durées diffèrent.",
+        "en": "Descriptive person-year rates. Cross-class comparisons are indirect and durations vary."
+      },
+      "alerts": [
+        {
+          "fr": "Taux descriptifs en personnes-années. Les comparaisons entre classes restent indirectes et les durées diffèrent.",
+          "en": "Descriptive person-year rates. Cross-class comparisons are indirect and durations vary."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e98cddfd308f3636",
+          "relation": "558d5d42-2df6-447f-9af0-4e3b40023fcd",
+          "revision": "4c20781b-023e-43dd-b7a5-9da24c5ad5ed",
+          "source": "d99891b3-46e0-4804-b48c-14d29b57ca75",
+          "sourceRevision": "a16520c4-0fe2-4394-92f9-533a9a953ae9",
+          "pmid": "37714666",
+          "pmcid": "PMC10510924",
+          "block": "s3-2",
+          "position": 2,
+          "column": null,
+          "document": "11352895b9f3fe00aacca335127fcfc5a0ec57cf23727ae50e792b9133a1caae",
+          "excerpt": "110be558cd8598af8c9c9aa2a2943feef6fa2ce6ae416bff4b8f54a2449c8ee8",
+          "direction": "neutral",
+          "author": "Aureal",
+          "year": "2023",
+          "locator": {
+            "fr": "Serious infections · ¶ 2",
+            "en": "Serious infections · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Aucun groupe de référence",
+            "en": "No reference group"
+          },
+          "timeframe": {
+            "fr": "Exposition moyenne de 6 mois en essai, environ 2,5 ans hors essai contrôlé",
+            "en": "Mean exposure 6 months in trials, around 2.5 years outside controlled trials"
+          },
+          "finding": {
+            "fr": "Graves · taux pour 100 personnes-années de 1,09 (IC à 95 % de 0,76 à 1,46) · I² = 28 %",
+            "en": "Serious · rate per 100 person-years 1.09 (95% CI 0.76 to 1.46) · I² = 28%"
+          },
+          "i2": 28
+        },
+        {
+          "claim": "ac35dd65920eba80",
+          "relation": "85aadc14-8d5d-43b3-8dd3-9797da9aeb0e",
+          "revision": "20d538a5-cdf9-4449-8bd9-9cd77e9fe155",
+          "source": "d99891b3-46e0-4804-b48c-14d29b57ca75",
+          "sourceRevision": "a16520c4-0fe2-4394-92f9-533a9a953ae9",
+          "pmid": "37714666",
+          "pmcid": "PMC10510924",
+          "block": "s3-3",
+          "position": 2,
+          "column": null,
+          "document": "11352895b9f3fe00aacca335127fcfc5a0ec57cf23727ae50e792b9133a1caae",
+          "excerpt": "c79576a198de96b2947da9f8a80b80cb71dced9431b666f143e04d0d1b5e4e36",
+          "direction": "neutral",
+          "author": "Aureal",
+          "year": "2023",
+          "locator": {
+            "fr": "Non-serious infections · ¶ 2",
+            "en": "Non-serious infections · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Aucun groupe de référence",
+            "en": "No reference group"
+          },
+          "timeframe": {
+            "fr": "Exposition moyenne de 6 mois en essai, environ 2,5 ans hors essai contrôlé",
+            "en": "Mean exposure 6 months in trials, around 2.5 years outside controlled trials"
+          },
+          "finding": {
+            "fr": "Non graves · taux pour 100 personnes-années de 58,02 (IC à 95 % de 44,79 à 72,94) · I² = 98 %",
+            "en": "Non-serious · rate per 100 person-years 58.02 (95% CI 44.79 to 72.94) · I² = 98%"
+          },
+          "i2": 98
+        }
+      ]
+    },
+    {
+      "slug": "serious-infections",
+      "entity": "d200e021-7071-4d0c-b514-b3fbba43e295",
+      "question": {
+        "fr": "Spondyloarthrite axiale — quelle incidence des infections graves sous anti-TNF ou anti-IL-17 ?",
+        "en": "Axial spondyloarthritis — how frequent were serious infections on TNF or IL-17 inhibitors?"
+      },
+      "answer": {
+        "fr": "Les deux taux sont proches mais ne permettent pas de conclure à un risque identique.",
+        "en": "Rates are close but do not establish equal risk."
+      },
+      "limits": {
+        "fr": "Taux descriptifs en personnes-années. Les comparaisons entre classes restent indirectes et les durées diffèrent.",
+        "en": "Descriptive person-year rates. Cross-class comparisons are indirect and durations vary."
+      },
+      "alerts": [
+        {
+          "fr": "Taux descriptifs en personnes-années. Les comparaisons entre classes restent indirectes et les durées diffèrent.",
+          "en": "Descriptive person-year rates. Cross-class comparisons are indirect and durations vary."
+        }
+      ],
+      "results": [
+        {
+          "claim": "acd975f2d9e20676",
+          "relation": "66f8d776-de9b-4053-8e18-a3fa285053b1",
+          "revision": "c0483ebd-db92-4aa9-a5b2-0cd2a9c2a34f",
+          "source": "d99891b3-46e0-4804-b48c-14d29b57ca75",
+          "sourceRevision": "a16520c4-0fe2-4394-92f9-533a9a953ae9",
+          "pmid": "37714666",
+          "pmcid": "PMC10510924",
+          "block": "s3-2",
+          "position": 4,
+          "column": null,
+          "document": "11352895b9f3fe00aacca335127fcfc5a0ec57cf23727ae50e792b9133a1caae",
+          "excerpt": "0e44511069344c95e19d582b6be22878bebca9872fe033f97f75ccf69704219d",
+          "direction": "neutral",
+          "author": "Aureal",
+          "year": "2023",
+          "locator": {
+            "fr": "Serious infections · ¶ 4",
+            "en": "Serious infections · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Aucun groupe de référence",
+            "en": "No reference group"
+          },
+          "timeframe": {
+            "fr": "Exposition moyenne de 6 mois en essai, environ 2,5 ans hors essai contrôlé",
+            "en": "Mean exposure 6 months in trials, around 2.5 years outside controlled trials"
+          },
+          "finding": {
+            "fr": "Anti-TNF · taux pour 100 personnes-années de 1,24 (IC à 95 % de 0,78 à 1,77) · I² = 28 %",
+            "en": "TNF inhibitors · rate per 100 person-years 1.24 (95% CI 0.78 to 1.77) · I² = 28%"
+          },
+          "i2": 28
+        },
+        {
+          "claim": "fd0a2dfcec748971",
+          "relation": "8120bf1e-6bae-409f-8898-2909363c6988",
+          "revision": "6e5d2772-b418-467e-8cb0-6ed21eea7610",
+          "source": "d99891b3-46e0-4804-b48c-14d29b57ca75",
+          "sourceRevision": "a16520c4-0fe2-4394-92f9-533a9a953ae9",
+          "pmid": "37714666",
+          "pmcid": "PMC10510924",
+          "block": "s3-2",
+          "position": 4,
+          "column": null,
+          "document": "11352895b9f3fe00aacca335127fcfc5a0ec57cf23727ae50e792b9133a1caae",
+          "excerpt": "0e44511069344c95e19d582b6be22878bebca9872fe033f97f75ccf69704219d",
+          "direction": "neutral",
+          "author": "Aureal",
+          "year": "2023",
+          "locator": {
+            "fr": "Serious infections · ¶ 4",
+            "en": "Serious infections · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Aucun groupe de référence",
+            "en": "No reference group"
+          },
+          "timeframe": {
+            "fr": "Exposition moyenne de 6 mois en essai, environ 2,5 ans hors essai contrôlé",
+            "en": "Mean exposure 6 months in trials, around 2.5 years outside controlled trials"
+          },
+          "finding": {
+            "fr": "Anti-IL-17 · taux pour 100 personnes-années de 1,20 (IC à 95 % de 0,59 à 1,96) · I² = 40 %",
+            "en": "IL-17 inhibitors · rate per 100 person-years 1.20 (95% CI 0.59 to 1.96) · I² = 40%"
+          },
+          "i2": 40
+        }
+      ]
+    }
+  ]
+}
