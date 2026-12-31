@@ -4236,6 +4236,7 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     Closed without relation: 26 rankings, Egger or sensitivity items, 3 already admitted. Still
     deferred: 48 ambiguous objects, 14 opposite conclusions, 16 with a single printed version, plus
     the 62 ambiguous and 11 missing-material rows of the triage (`disposition-?.csv`).
+  - Décision de Thibaut, 31/12 : pas de questions aux auteurs pour l'instant. Il ne veut pas envoyer en son nom des questions rédigées par IA qu'il n'a pas le temps de relire et de comprendre. Ne pas préparer de brouillons sans nouvelle demande ; les résultats restent reportés et visibles.
 - [x] PAIN-MA-92 `.temp/pain-ma/PAIN-MA-80/aliases.jsonl:1` The alias audit found 82
   aliases longer than their entity's slug; only the clear subtypes were corrected (PAIN-MA-80).
   Needs a clinical decision: Traditional acupuncture, Clinical depression, dry-needling
