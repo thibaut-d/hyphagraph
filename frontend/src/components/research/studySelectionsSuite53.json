@@ -1,0 +1,1902 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "4fd0190fb6538748e43dd1b03c4d05469aa3ad1185ef04364cfc249cd77d8405",
+  "topics": [
+    {
+      "slug": "sling-exercise-therapy",
+      "entity": "ce61425f-4b82-495c-b279-575332933904",
+      "question": {
+        "fr": "Lombalgie chronique et exercices en suspension — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and sling exercises — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur face à Réadaptation conventionnelle — estimation plus basse. Douleur face à Sans intervention — estimation plus basse.",
+        "en": "Pain vs Conventional rehabilitation — lower estimate. Pain vs No intervention — lower estimate."
+      },
+      "limits": {
+        "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel.",
+        "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d3d1df54644a0632",
+          "relation": "3379818b-6a6b-4f26-8fff-fd8992d7ac2c",
+          "revision": "c0d0834b-372b-478a-a802-0f3bf7d1a1ea",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 965,
+          "contextKind": "paragraph",
+          "block": "sec3",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "047ed6ed3a009ffeacb23dad4509bf0a1dcd56a0ff3b51f65529b10dc69372e8",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Réadaptation conventionnelle",
+            "en": "Conventional rehabilitation"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,19 (IC à 95 % de −2,07 à −0,30) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.19 (95% CI −2.07 to −0.30) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "cbb2a5f812bbf3b5",
+          "relation": "239e2045-d08e-41fc-9e3f-b9315ea7ce07",
+          "revision": "2424bcee-9a88-4da9-aba0-37909385abb9",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,49 (IC à 95 % de −2,20 à −0,79) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.49 (95% CI −2.20 to −0.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "motor-control-exercise",
+      "entity": "031a54c6-0c1f-48a5-a4c6-b32da9abb3c9",
+      "question": {
+        "fr": "Lombalgie chronique et exercices de contrôle moteur — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and motor control exercises — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur face à Réadaptation conventionnelle — estimation plus basse. Douleur face à Sans intervention — estimation plus basse.",
+        "en": "Pain vs Conventional rehabilitation — lower estimate. Pain vs No intervention — lower estimate."
+      },
+      "limits": {
+        "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel.",
+        "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "51431bfb74ea55fa",
+          "relation": "c06084e4-53e5-4838-ae19-c3fad340cc62",
+          "revision": "d2b63156-aeef-43fc-9855-67947d93a91a",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Réadaptation conventionnelle",
+            "en": "Conventional rehabilitation"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,02 (IC à 95 % de −1,86 à −0,18) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.02 (95% CI −1.86 to −0.18) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "61f5b4100445f186",
+          "relation": "f42b31dd-def6-4666-901b-6e673ee16ecd",
+          "revision": "48c4e55e-3562-4d1f-be6b-8e8cd5890ba3",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,33 (IC à 95 % de −2,12 à −0,54) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.33 (95% CI −2.12 to −0.54) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "core-stability-exercise",
+      "entity": "c0db2d7e-2b96-490a-9a25-1e34bf138ef2",
+      "question": {
+        "fr": "Lombalgie chronique et stabilisation du tronc — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and core stability exercise — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur face à Réadaptation conventionnelle — estimation plus basse. Douleur face à Sans intervention — estimation plus basse.",
+        "en": "Pain vs Conventional rehabilitation — lower estimate. Pain vs No intervention — lower estimate."
+      },
+      "limits": {
+        "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel.",
+        "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4fa5fa20519986bb",
+          "relation": "c1afa851-4ddf-47a4-bee1-b13839858757",
+          "revision": "30b98ccb-2174-403d-b60e-28d285ffbd71",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Réadaptation conventionnelle",
+            "en": "Conventional rehabilitation"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,95 (IC à 95 % de −1,56 à −0,33) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.95 (95% CI −1.56 to −0.33) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f7cbf20165da375f",
+          "relation": "984f40e4-b870-4c41-99b9-59f2974d2e4c",
+          "revision": "4362b424-6dc1-468d-969f-1bc79e8f8cdd",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,25 (IC à 95 % de −1,71 à −0,79) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.25 (95% CI −1.71 to −0.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "mckenzie-therapy",
+      "entity": "e7ce26a5-f4b8-4e57-9bb4-f6e7db60b3e7",
+      "question": {
+        "fr": "Lombalgie chronique et méthode McKenzie — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and McKenzie therapy — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur face à Réadaptation conventionnelle — estimation plus basse. Douleur face à Sans intervention — estimation plus basse.",
+        "en": "Pain vs Conventional rehabilitation — lower estimate. Pain vs No intervention — lower estimate."
+      },
+      "limits": {
+        "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel.",
+        "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "02680a57b7740d92",
+          "relation": "a540c201-23c9-47e7-b528-c964f9071552",
+          "revision": "1e297a46-6c67-435d-97f4-a57b1bc0b4fe",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Réadaptation conventionnelle",
+            "en": "Conventional rehabilitation"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,91 (IC à 95 % de −1,81 à −0,01) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.91 (95% CI −1.81 to −0.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "16565b970a04e68b",
+          "relation": "e277d31d-f904-47cd-a8b2-c4bb0e65a8eb",
+          "revision": "701d6f03-f438-4c7f-9795-ba212daf94be",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,22 (IC à 95 % de −1,98 à −0,45) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.22 (95% CI −1.98 to −0.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "other-exercise",
+      "entity": "d7f68f86-0b12-4854-8856-ef44063c0fff",
+      "question": {
+        "fr": "Lombalgie chronique et autres exercices regroupés — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and other exercises pooled — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Incapacité — estimation plus basse.",
+        "en": "Pain — lower estimate. Disability — lower estimate."
+      },
+      "limits": {
+        "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel.",
+        "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "La fiche reprend les différences moyennes standardisées et les intervalles de confiance du texte. La légende de la figure 4 parle de différences moyennes et d’intervalles de crédibilité. Comparaisons de réseau, sans classement individuel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "This summary follows the text, which reports standardised mean differences and confidence intervals. The Figure 4 caption refers to mean differences and credible intervals. Network contrasts cannot rank options for an individual. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4f8bd646e31e2052",
+          "relation": "45f5d8fc-a792-4f83-bd2d-ca702442aed3",
+          "revision": "52756086-5afb-44f7-a433-5edf746813f9",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1778,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "f319d08568c442231baed696d62f55ad88313df255913b4e19f58d7246d31bde",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,97 (IC à 95 % de −1,52 à −0,43) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.97 (95% CI −1.52 to −0.43) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b19572aea4c0d7b5",
+          "relation": "c5bc733e-8465-4dc6-852f-8b1d96f4c0cc",
+          "revision": "95e737a3-3bc2-4b19-a1f8-e1f297bf0a5c",
+          "source": "02c214d7-a503-47a0-91f4-c7a9bd83bccd",
+          "sourceRevision": "cc5eb83a-51be-4ba7-9f94-9a22e4a22569",
+          "pmid": "38035307",
+          "pmcid": "PMC10687566",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1190,
+          "contextKind": "paragraph",
+          "block": "sec18",
+          "position": 1,
+          "column": null,
+          "document": "1c108e4fb48ce441a3d585150bf27a521210ec5239684c13274df38f16fcd203",
+          "excerpt": "0c2a539449693a9e0a9d243dc6813cb8aa8bfe7020672bed96ed82a083cba459",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Physical function · ¶ 1",
+            "en": "Physical function · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Dernière mesure de chaque essai",
+            "en": "Last measurement in each trial"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne standardisée de −1,05 (IC à 95 % de −1,66 à −0,43) · I² non vérifié pour cette estimation",
+            "en": "Disability · standardised mean difference −1.05 (95% CI −1.66 to −0.43) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "discontinuation-due-to-adverse-events",
+      "entity": "2f10c894-b391-4eef-8abd-2dcd7fe1f819",
+      "question": {
+        "fr": "Lombalgie chronique et tanézumab — que rapportent les essais sur les arrêts pour événement indésirable ?",
+        "en": "Chronic low back pain and tanezumab — what was reported for adverse event discontinuations?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (5 mg et 10 mg), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (5 mg and 10 mg), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Essais comparatifs, sans présumer du statut réglementaire ou de la disponibilité du traitement. Les doses ne sont pas comparées directement.",
+        "en": "Comparative trials without any assumption of approval or availability. Doses are not compared head to head."
+      },
+      "alerts": [
+        {
+          "fr": "Essais comparatifs, sans présumer du statut réglementaire ou de la disponibilité du traitement. Les doses ne sont pas comparées directement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Comparative trials without any assumption of approval or availability. Doses are not compared head to head. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cc311f154ae5269d",
+          "relation": "c1429c1e-d22f-4a50-88df-e48d22931b9d",
+          "revision": "274b3bd4-fc76-4203-b10a-1ee4044dfc3a",
+          "source": "9d9ba1f3-6118-4247-bcb4-6087511934f3",
+          "sourceRevision": "27a959f0-865b-4e71-a975-df2486b54da2",
+          "pmid": "40959499",
+          "pmcid": "PMC12434963",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 400,
+          "contextKind": "paragraph",
+          "block": "sec19",
+          "position": 1,
+          "column": null,
+          "document": "aaeea2d59191708a3bedbbbc2c393c1c75b36f7faeca0d5643c31930fb66b7a1",
+          "excerpt": "0ef78efe155e3febcdf163e2dc3dde669019cdf97f2d3af71b3e5df6d1a13360",
+          "direction": "contradicts",
+          "author": "Yao",
+          "year": "2025",
+          "locator": {
+            "fr": "3.5 · ¶ 1",
+            "en": "3.5 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "AINS",
+            "en": "NSAIDs"
+          },
+          "timeframe": {
+            "fr": "16 à 80 semaines",
+            "en": "16–80 weeks"
+          },
+          "finding": {
+            "fr": "5 mg · rapport de cotes de 1,20 (IC à 95 % de 0,57 à 2,56) · I² = 0 %",
+            "en": "5 mg · odds ratio 1.20 (95% CI 0.57 to 2.56) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "fc9a7b13f9f544c1",
+          "relation": "687720fc-4fb1-47e5-bcce-a851dfca8186",
+          "revision": "545e1a07-dafe-4649-9650-95d1b5d1d4b4",
+          "source": "9d9ba1f3-6118-4247-bcb4-6087511934f3",
+          "sourceRevision": "27a959f0-865b-4e71-a975-df2486b54da2",
+          "pmid": "40959499",
+          "pmcid": "PMC12434963",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 482,
+          "contextKind": "paragraph",
+          "block": "sec19",
+          "position": 2,
+          "column": null,
+          "document": "aaeea2d59191708a3bedbbbc2c393c1c75b36f7faeca0d5643c31930fb66b7a1",
+          "excerpt": "de28a67c00e0daf2a6f0cbf723350ca1c7df49620687c3f3e4a61c41577dec26",
+          "direction": "contradicts",
+          "author": "Yao",
+          "year": "2025",
+          "locator": {
+            "fr": "3.5 · ¶ 2",
+            "en": "3.5 · ¶ 2"
+          },
+          "comparator": {
+            "fr": "AINS",
+            "en": "NSAIDs"
+          },
+          "timeframe": {
+            "fr": "16 à 80 semaines",
+            "en": "16–80 weeks"
+          },
+          "finding": {
+            "fr": "10 mg · rapport de cotes de 1,12 (IC à 95 % de 0,87 à 1,45) · I² = 76 %",
+            "en": "10 mg · odds ratio 1.12 (95% CI 0.87 to 1.45) · I² = 76%"
+          },
+          "i2": 76
+        }
+      ]
+    },
+    {
+      "slug": "tanezumab",
+      "entity": "f9a736e5-0d09-4029-b662-c804b8f07322",
+      "question": {
+        "fr": "Lombalgie chronique et tanézumab — que rapportent les essais sur la douleur à 5 mg ?",
+        "en": "Chronic low back pain and tanezumab — what was reported for pain at 5 mg?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Douleur ».",
+        "en": "Neither analysis shows a clear difference for Pain."
+      },
+      "limits": {
+        "fr": "Essais comparatifs, sans présumer du statut réglementaire ou de la disponibilité du traitement. Les doses ne sont pas comparées directement.",
+        "en": "Comparative trials without any assumption of approval or availability. Doses are not compared head to head."
+      },
+      "alerts": [
+        {
+          "fr": "Essais comparatifs, sans présumer du statut réglementaire ou de la disponibilité du traitement. Les doses ne sont pas comparées directement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Comparative trials without any assumption of approval or availability. Doses are not compared head to head. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8edb9247e3a4076e",
+          "relation": "0903acb9-9b8e-46b5-abaf-86b6b93876bb",
+          "revision": "a924db0c-e45b-42e4-8c98-4a749344412f",
+          "source": "9d9ba1f3-6118-4247-bcb4-6087511934f3",
+          "sourceRevision": "27a959f0-865b-4e71-a975-df2486b54da2",
+          "pmid": "40959499",
+          "pmcid": "PMC12434963",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 759,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "aaeea2d59191708a3bedbbbc2c393c1c75b36f7faeca0d5643c31930fb66b7a1",
+          "excerpt": "bb3afe80d7a4b31a53857a7410c047e6a4ef411dc6791cebd6772ce4e1842ad0",
+          "direction": "neutral",
+          "author": "Yao",
+          "year": "2025",
+          "locator": {
+            "fr": "3.3 · ¶ 1",
+            "en": "3.3 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "AINS",
+            "en": "NSAIDs"
+          },
+          "timeframe": {
+            "fr": "2 semaines",
+            "en": "2 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne pondérée de 0,15 (IC à 95 % de −0,16 à 0,45) · I² = 100 %",
+            "en": "Pain · weighted mean difference 0.15 (95% CI −0.16 to 0.45) · I² = 100%"
+          },
+          "i2": 100
+        },
+        {
+          "claim": "8edb9247e3a4076e",
+          "relation": "173c5891-4d5c-43e8-96e1-41d95dc405f6",
+          "revision": "ba8bea42-bb17-44ee-9a64-28d3f2d5d465",
+          "source": "9d9ba1f3-6118-4247-bcb4-6087511934f3",
+          "sourceRevision": "27a959f0-865b-4e71-a975-df2486b54da2",
+          "pmid": "40959499",
+          "pmcid": "PMC12434963",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 759,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "aaeea2d59191708a3bedbbbc2c393c1c75b36f7faeca0d5643c31930fb66b7a1",
+          "excerpt": "bb3afe80d7a4b31a53857a7410c047e6a4ef411dc6791cebd6772ce4e1842ad0",
+          "direction": "neutral",
+          "author": "Yao",
+          "year": "2025",
+          "locator": {
+            "fr": "3.3 · ¶ 1",
+            "en": "3.3 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "AINS",
+            "en": "NSAIDs"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne pondérée de −0,11 (IC à 95 % de −0,42 à 0,19) · I² = 100 %",
+            "en": "Pain · weighted mean difference −0.11 (95% CI −0.42 to 0.19) · I² = 100%"
+          },
+          "i2": 100
+        }
+      ]
+    },
+    {
+      "slug": "abnormal-peripheral-sensation",
+      "entity": "9cc337b1-f42e-4728-abbd-0ed345b6bd5b",
+      "question": {
+        "fr": "Lombalgie chronique et tanézumab — que rapportent les essais sur les sensations périphériques anormales ?",
+        "en": "Chronic low back pain and tanezumab — what was reported for abnormal peripheral sensations?"
+      },
+      "answer": {
+        "fr": "5 mg — écart incertain. 10 mg — fréquence supérieure.",
+        "en": "5 mg — uncertain difference. 10 mg — higher frequency."
+      },
+      "limits": {
+        "fr": "Essais comparatifs, sans présumer du statut réglementaire ou de la disponibilité du traitement. Les doses ne sont pas comparées directement.",
+        "en": "Comparative trials without any assumption of approval or availability. Doses are not compared head to head."
+      },
+      "alerts": [
+        {
+          "fr": "Essais comparatifs, sans présumer du statut réglementaire ou de la disponibilité du traitement. Les doses ne sont pas comparées directement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Comparative trials without any assumption of approval or availability. Doses are not compared head to head. Full-text location matched by numbers, pending graph verification."
+        },
+        {
+          "fr": "Essais comparatifs, sans présumer du statut réglementaire ou de la disponibilité du traitement. Les doses ne sont pas comparées directement.",
+          "en": "Comparative trials without any assumption of approval or availability. Doses are not compared head to head."
+        }
+      ],
+      "results": [
+        {
+          "claim": "88dca387c85e49cf",
+          "relation": "15dcbc21-38a6-4189-800d-de9a8eb94aa9",
+          "revision": "1fe4c920-8a8d-4aff-a405-e0e30a33e594",
+          "source": "9d9ba1f3-6118-4247-bcb4-6087511934f3",
+          "sourceRevision": "27a959f0-865b-4e71-a975-df2486b54da2",
+          "pmid": "40959499",
+          "pmcid": "PMC12434963",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 400,
+          "contextKind": "paragraph",
+          "block": "sec19",
+          "position": 1,
+          "column": null,
+          "document": "aaeea2d59191708a3bedbbbc2c393c1c75b36f7faeca0d5643c31930fb66b7a1",
+          "excerpt": "0ef78efe155e3febcdf163e2dc3dde669019cdf97f2d3af71b3e5df6d1a13360",
+          "direction": "contradicts",
+          "author": "Yao",
+          "year": "2025",
+          "locator": {
+            "fr": "3.5 · ¶ 1",
+            "en": "3.5 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "AINS",
+            "en": "NSAIDs"
+          },
+          "timeframe": {
+            "fr": "16 à 80 semaines",
+            "en": "16–80 weeks"
+          },
+          "finding": {
+            "fr": "5 mg · rapport de cotes de 1,52 (IC à 95 % de 0,88 à 2,63) · I² = 0 %",
+            "en": "5 mg · odds ratio 1.52 (95% CI 0.88 to 2.63) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "158da093c07bed0e",
+          "relation": "91f1bec6-dbc0-4025-b047-cb4cbc19db24",
+          "revision": "eec256a8-b46f-406e-8f0f-7447a245f2a3",
+          "source": "9d9ba1f3-6118-4247-bcb4-6087511934f3",
+          "sourceRevision": "27a959f0-865b-4e71-a975-df2486b54da2",
+          "pmid": "40959499",
+          "pmcid": "PMC12434963",
+          "anchorOrigin": "snapshot",
+          "block": "sec19",
+          "position": 2,
+          "column": null,
+          "document": "aaeea2d59191708a3bedbbbc2c393c1c75b36f7faeca0d5643c31930fb66b7a1",
+          "excerpt": "728865845cbf05c3c223ed0d7d5683e3f2d6eb334fb1629cdb6dbb4e9286eb65",
+          "direction": "supports",
+          "author": "Yao",
+          "year": "2025",
+          "locator": {
+            "fr": "Adverse events (AEs) · ¶ 2",
+            "en": "Adverse events (AEs) · ¶ 2"
+          },
+          "comparator": {
+            "fr": "AINS",
+            "en": "NSAIDs"
+          },
+          "timeframe": {
+            "fr": "16 à 80 semaines",
+            "en": "16–80 weeks"
+          },
+          "finding": {
+            "fr": "10 mg · rapport de cotes de 2,99 (IC à 95 % de 1,87 à 4,79) · I² = 17,0 %",
+            "en": "10 mg · odds ratio 2.99 (95% CI 1.87 to 4.79) · I² = 17.0%"
+          },
+          "i2": 17
+        }
+      ]
+    },
+    {
+      "slug": "platelet-rich-plasma",
+      "entity": "277bc6b6-247f-4a2d-a196-34a006bb69c8",
+      "question": {
+        "fr": "Lombalgie chronique et plasma riche en plaquettes — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and platelet-rich plasma — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Le contraste à trois mois favorise la radiofréquence. À six mois, la comparaison au corticoïde favorise le plasma.",
+        "en": "The three-month contrast favours radiofrequency. The six-month contrast against corticosteroid favours plasma."
+      },
+      "limits": {
+        "fr": "Valeur positive à trois mois en faveur de la radiofréquence. Valeur négative à six mois en faveur du plasma face au corticoïde. Comparateurs différents.",
+        "en": "Positive at three months favours radiofrequency. Negative at six months favours plasma over corticosteroid. Different comparators."
+      },
+      "alerts": [
+        {
+          "fr": "Valeur positive à trois mois en faveur de la radiofréquence. Valeur négative à six mois en faveur du plasma face au corticoïde. Comparateurs différents. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Positive at three months favours radiofrequency. Negative at six months favours plasma over corticosteroid. Different comparators. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "183ab7d4d0f5d4ba",
+          "relation": "3e27f5f3-4b6a-4a31-8a83-4981de3b3f8a",
+          "revision": "f863657b-da0c-4fba-8beb-f5e5a16ca2e3",
+          "source": "e059eb54-2217-42d6-bf96-a213e293a47b",
+          "sourceRevision": "a4ffec72-e90e-4f1a-808c-4aa52d143229",
+          "pmid": "38505505",
+          "pmcid": "PMC10948334",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 82,
+          "contextKind": "row",
+          "block": "t0003",
+          "position": 6,
+          "column": null,
+          "document": "a1fff6c68db2cbe74da91a99c09b15505e6d4d281ec20b9a7aeea66e48ac3759",
+          "excerpt": "a67b94877c9debe9f961eab2b8efa5b452d98f429c1592934b8f1e4417fc44c8",
+          "direction": "contradicts",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6",
+            "en": "Table 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Radiofréquence",
+            "en": "Radiofrequency"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 1,37 (IC à 95 % de 0,73 à 2,00) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference 1.37 (95% CI 0.73 to 2.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "183ab7d4d0f5d4ba",
+          "relation": "8ed10af2-e271-432f-884c-abed72cd4184",
+          "revision": "20ed1c9a-bad9-47b6-8687-dfd7eab2b9bc",
+          "source": "e059eb54-2217-42d6-bf96-a213e293a47b",
+          "sourceRevision": "a4ffec72-e90e-4f1a-808c-4aa52d143229",
+          "pmid": "38505505",
+          "pmcid": "PMC10948334",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 85,
+          "contextKind": "row",
+          "block": "t0003",
+          "position": 10,
+          "column": null,
+          "document": "a1fff6c68db2cbe74da91a99c09b15505e6d4d281ec20b9a7aeea66e48ac3759",
+          "excerpt": "dfa6a9858fa5da9c987580e645662d9b8dda2a6c30aae0fac0c63d6344e63edb",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · ligne 10",
+            "en": "Table 3 · row 10"
+          },
+          "comparator": {
+            "fr": "Corticoïde",
+            "en": "Corticosteroid"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,45 (IC à 95 % de −1,96 à −0,94) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.45 (95% CI −1.96 to −0.94) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "radiofrequency-treatment",
+      "entity": "02cabf05-2a6f-4f1d-806b-313aeac6b929",
+      "question": {
+        "fr": "Lombalgie chronique et radiofréquence — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and radiofrequency — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Le réseau rapporte davantage de réduction de douleur avec la radiofréquence qu’avec les deux comparateurs.",
+        "en": "The network reports greater pain reduction on radiofrequency than with either comparator."
+      },
+      "limits": {
+        "fr": "Quatre essais dans le réseau. Pour la radiofréquence, les valeurs positives de la matrice indiquent une réduction plus importante sous radiofréquence. Comparaisons indirectes possibles.",
+        "en": "Four trials in this network. Positive radiofrequency matrix contrasts favour radiofrequency. Comparisons may be indirect."
+      },
+      "alerts": [
+        {
+          "fr": "Quatre essais dans le réseau. Pour la radiofréquence, les valeurs positives de la matrice indiquent une réduction plus importante sous radiofréquence. Comparaisons indirectes possibles. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Four trials in this network. Positive radiofrequency matrix contrasts favour radiofrequency. Comparisons may be indirect. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ff873edeba06bbf8",
+          "relation": "e953c058-1f84-4633-bb08-e6b8529a3376",
+          "revision": "0c23fc89-5910-422a-994d-d1986103bcfd",
+          "source": "e059eb54-2217-42d6-bf96-a213e293a47b",
+          "sourceRevision": "a4ffec72-e90e-4f1a-808c-4aa52d143229",
+          "pmid": "38505505",
+          "pmcid": "PMC10948334",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 51,
+          "contextKind": "row",
+          "block": "t0003",
+          "position": 7,
+          "column": null,
+          "document": "a1fff6c68db2cbe74da91a99c09b15505e6d4d281ec20b9a7aeea66e48ac3759",
+          "excerpt": "0cf127451e4c4e94cc8ea3128c0d8ed3062ca31a8d54d32799931c2301344769",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Corticoïde",
+            "en": "Corticosteroid"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Réduction douloureuse · différence moyenne standardisée de 1,72 (IC à 95 % de 0,94 à 2,50) · I² non vérifié pour cette estimation",
+            "en": "Pain reduction · standardised mean difference 1.72 (95% CI 0.94 to 2.50) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ff873edeba06bbf8",
+          "relation": "a3498c48-5ab9-4408-b871-eb43501cc9ee",
+          "revision": "b8599084-4205-4572-ac44-ec18be9aa246",
+          "source": "e059eb54-2217-42d6-bf96-a213e293a47b",
+          "sourceRevision": "a4ffec72-e90e-4f1a-808c-4aa52d143229",
+          "pmid": "38505505",
+          "pmcid": "PMC10948334",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 38,
+          "contextKind": "row",
+          "block": "t0003",
+          "position": 8,
+          "column": null,
+          "document": "a1fff6c68db2cbe74da91a99c09b15505e6d4d281ec20b9a7aeea66e48ac3759",
+          "excerpt": "c459aee0722c257cf2f067ef1a2cef2b58531ec0a70e790ae8b55ab2ebb5c51d",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · ligne 8",
+            "en": "Table 3 · row 8"
+          },
+          "comparator": {
+            "fr": "Lidocaïne",
+            "en": "Lidocaine"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Réduction douloureuse · différence moyenne standardisée de 1,94 (IC à 95 % de 0,97 à 2,91) · I² non vérifié pour cette estimation",
+            "en": "Pain reduction · standardised mean difference 1.94 (95% CI 0.97 to 2.91) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "corticosteroid-injections",
+      "entity": "0365bcb4-83c6-4214-a4ec-14b7f7f98028",
+      "question": {
+        "fr": "Lombalgie chronique et injections de corticoïdes — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and corticosteroid injections — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Douleur et Oswestry), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Pain and Oswestry), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Comparaisons uniquement indirectes, orientation déduite des tableaux.",
+        "en": "Indirect comparisons only, orientation inferred from tables."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons uniquement indirectes, orientation déduite des tableaux. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Indirect comparisons only, orientation inferred from tables. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bf0b25309587df67",
+          "relation": "13983530-a2f6-45d5-ace3-815bc342dc6e",
+          "revision": "d123933c-d45e-4ba3-8c14-21faa472fbca",
+          "source": "e059eb54-2217-42d6-bf96-a213e293a47b",
+          "sourceRevision": "a4ffec72-e90e-4f1a-808c-4aa52d143229",
+          "pmid": "38505505",
+          "pmcid": "PMC10948334",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 51,
+          "contextKind": "row",
+          "block": "t0003",
+          "position": 7,
+          "column": null,
+          "document": "a1fff6c68db2cbe74da91a99c09b15505e6d4d281ec20b9a7aeea66e48ac3759",
+          "excerpt": "0cf127451e4c4e94cc8ea3128c0d8ed3062ca31a8d54d32799931c2301344769",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Lidocaïne",
+            "en": "Lidocaine"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,21 (IC à 95 % de −1,08 à 0,65) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.21 (95% CI −1.08 to 0.65) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e09a0f9af7d8eb6d",
+          "relation": "480ee64a-2d65-47ce-ba4c-9a86ceac96da",
+          "revision": "abfccd8a-7df2-47b7-85ba-b35a7735cb9e",
+          "source": "e059eb54-2217-42d6-bf96-a213e293a47b",
+          "sourceRevision": "a4ffec72-e90e-4f1a-808c-4aa52d143229",
+          "pmid": "38505505",
+          "pmcid": "PMC10948334",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 32,
+          "contextKind": "row",
+          "block": "t0003",
+          "position": 16,
+          "column": null,
+          "document": "a1fff6c68db2cbe74da91a99c09b15505e6d4d281ec20b9a7aeea66e48ac3759",
+          "excerpt": "b8cd54012b2dbfad9af885567c147a6989fae68c490fb1e9f32f7eca6fabcc1d",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 3 · ligne 16",
+            "en": "Table 3 · row 16"
+          },
+          "comparator": {
+            "fr": "Lidocaïne",
+            "en": "Lidocaine"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Oswestry · différence moyenne standardisée de −0,12 (IC à 95 % de −2,66 à 2,42) · I² non vérifié pour cette estimation",
+            "en": "Oswestry · standardised mean difference −0.12 (95% CI −2.66 to 2.42) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "function",
+      "entity": "700aa649-5823-4474-be9e-1f75ae56571d",
+      "question": {
+        "fr": "Lombalgie chronique et fonction du dos — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and back function — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Acupuncture — estimation plus basse. Simulation sur points réels — estimation plus basse.",
+        "en": "Acupuncture — lower estimate. Sham at real points — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau avec un seul essai de simulation sur points réels. Le contraste entre simulations est indirect. Pas d’aveugle face à la liste d’attente.",
+        "en": "Network with one sham trial at real points. The sham comparison is indirect. No blinding against waiting list."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau avec un seul essai de simulation sur points réels. Le contraste entre simulations est indirect. Pas d’aveugle face à la liste d’attente. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network with one sham trial at real points. The sham comparison is indirect. No blinding against waiting list. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3c60b62de8c62312",
+          "relation": "4a7933de-cf5c-420b-9094-159399475cb5",
+          "revision": "d809b3dc-b8c4-4928-9a48-ed5485ac15bc",
+          "source": "54e1da43-941a-4253-b47f-1d3414cd5ceb",
+          "sourceRevision": "8d2a3b70-ddc7-442a-8b0a-a0bcfffc4abb",
+          "pmid": "37672270",
+          "pmcid": "PMC10483312",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1060,
+          "contextKind": "paragraph",
+          "block": "H3-2-ZOI230939",
+          "position": 1,
+          "column": null,
+          "document": "a3f6263e4adcbf0545aef7174492ac7251c3ad520bcfb4de87c930969c1caad0",
+          "excerpt": "092f97263544c2febe69538427cd94ca471b36a94f1cf4d0c35bd6b89c861a2e",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2023",
+          "locator": {
+            "fr": "Function · ¶ 1",
+            "en": "Function · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Liste d’attente",
+            "en": "Waiting list"
+          },
+          "timeframe": {
+            "fr": "Première mesure après traitement",
+            "en": "First post-treatment assessment"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne standardisée de −0,41 (IC à 95 % de −0,49 à −0,34) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture · standardised mean difference −0.41 (95% CI −0.49 to −0.34) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "3df70cc4ba3ed257",
+          "relation": "407b3fc4-4573-4953-81e1-d30d10cf8b5b",
+          "revision": "50c1063e-5123-413e-8b89-e51889f9a6a8",
+          "source": "54e1da43-941a-4253-b47f-1d3414cd5ceb",
+          "sourceRevision": "8d2a3b70-ddc7-442a-8b0a-a0bcfffc4abb",
+          "pmid": "37672270",
+          "pmcid": "PMC10483312",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1060,
+          "contextKind": "paragraph",
+          "block": "H3-2-ZOI230939",
+          "position": 1,
+          "column": null,
+          "document": "a3f6263e4adcbf0545aef7174492ac7251c3ad520bcfb4de87c930969c1caad0",
+          "excerpt": "092f97263544c2febe69538427cd94ca471b36a94f1cf4d0c35bd6b89c861a2e",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2023",
+          "locator": {
+            "fr": "Function · ¶ 1",
+            "en": "Function · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Liste d’attente",
+            "en": "Waiting list"
+          },
+          "timeframe": {
+            "fr": "Première mesure après traitement",
+            "en": "First post-treatment assessment"
+          },
+          "finding": {
+            "fr": "Simulation sur points réels · différence moyenne standardisée de −0,58 (IC à 95 % de −0,82 à −0,35) · I² non vérifié pour cette estimation",
+            "en": "Sham at real points · standardised mean difference −0.58 (95% CI −0.82 to −0.35) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "sham-acupuncture",
+      "entity": "67b5ead6-c027-4b6c-9400-80ef69614cc1",
+      "question": {
+        "fr": "Lombalgie chronique et Simulation sur points réels — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and Sham at real points — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur face à Liste d’attente — estimation plus basse. Douleur face à Simulation hors points habituels — estimation plus basse.",
+        "en": "Pain vs Waiting list — lower estimate. Pain vs Sham at different points — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau avec un seul essai de simulation sur points réels. Le contraste entre simulations est indirect. Pas d’aveugle face à la liste d’attente.",
+        "en": "Network with one sham trial at real points. The sham comparison is indirect. No blinding against waiting list."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau avec un seul essai de simulation sur points réels. Le contraste entre simulations est indirect. Pas d’aveugle face à la liste d’attente. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network with one sham trial at real points. The sham comparison is indirect. No blinding against waiting list. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6ee4b29144cd284f",
+          "relation": "82b1a4e7-a129-4307-9f0c-d9f3f23b65ff",
+          "revision": "8b7c4372-d587-40e3-8082-282220c6e8b6",
+          "source": "54e1da43-941a-4253-b47f-1d3414cd5ceb",
+          "sourceRevision": "8d2a3b70-ddc7-442a-8b0a-a0bcfffc4abb",
+          "pmid": "37672270",
+          "pmcid": "PMC10483312",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1292,
+          "contextKind": "paragraph",
+          "block": "H3-1-ZOI230939",
+          "position": 1,
+          "column": null,
+          "document": "a3f6263e4adcbf0545aef7174492ac7251c3ad520bcfb4de87c930969c1caad0",
+          "excerpt": "9fea31f8c9ff46d5c71106ef7a40106c5661e5594c811b5bd74b338b1d19af0e",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Liste d’attente",
+            "en": "Waiting list"
+          },
+          "timeframe": {
+            "fr": "Première mesure après traitement",
+            "en": "First post-treatment assessment"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,80 (IC à 95 % de −1,26 à −0,34) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.80 (95% CI −1.26 to −0.34) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6ee4b29144cd284f",
+          "relation": "453d81fe-c215-42c2-8bee-9a1bdad5bd2d",
+          "revision": "b04a75fd-a74c-4d06-9a16-760c4d602298",
+          "source": "54e1da43-941a-4253-b47f-1d3414cd5ceb",
+          "sourceRevision": "8d2a3b70-ddc7-442a-8b0a-a0bcfffc4abb",
+          "pmid": "37672270",
+          "pmcid": "PMC10483312",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 620,
+          "contextKind": "paragraph",
+          "block": "ab-zoi230939-10",
+          "position": 1,
+          "column": null,
+          "document": "a3f6263e4adcbf0545aef7174492ac7251c3ad520bcfb4de87c930969c1caad0",
+          "excerpt": "a166487651665fa9437aa1e29d4a45c3a1dc04ec1ff4ce33f39a1d1dd5592f36",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2023",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Simulation hors points habituels",
+            "en": "Sham at different points"
+          },
+          "timeframe": {
+            "fr": "Première mesure après traitement",
+            "en": "First post-treatment assessment"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,45 (IC à 95 % de −0,88 à −0,03) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.45 (95% CI −0.88 to −0.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "vibration-therapy",
+      "entity": "e87a0e8f-ffe8-43dc-8762-bc321675e82d",
+      "question": {
+        "fr": "Lombalgie chronique et vibrations thérapeutiques — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and vibration therapy — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Oswestry — estimation plus basse.",
+        "en": "Pain — lower estimate. Oswestry — lower estimate."
+      },
+      "limits": {
+        "fr": "Niveau de preuve faible. Les essais corps entier sont inclus dans la synthèse globale. Les échelles de douleur et d’incapacité diffèrent.",
+        "en": "Low certainty. Whole-body trials overlap the overall synthesis. Pain and disability use different scales."
+      },
+      "alerts": [
+        {
+          "fr": "Niveau de preuve faible. Les essais corps entier sont inclus dans la synthèse globale. Les échelles de douleur et d’incapacité diffèrent. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Low certainty. Whole-body trials overlap the overall synthesis. Pain and disability use different scales. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8b2fcf85e446663b",
+          "relation": "451e8028-7002-4cf2-978f-3b9078a77cef",
+          "revision": "e3af4d20-c68d-444b-b68d-177fbea1da4b",
+          "source": "ccd9dcee-5b09-4819-a06b-6ce2396ed314",
+          "sourceRevision": "cb4c0320-aaf3-4fc1-8ef6-53a588c51e22",
+          "pmid": "37752526",
+          "pmcid": "PMC10523661",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 775,
+          "contextKind": "paragraph",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "414970680aa0a39836b1e8f11a8dc437c7af5e8f26d50cc365028149aaecd2d2",
+          "excerpt": "d46084a8fbd5d9f7ed751f2b45643428d89d96e8a82f8be6efe6b19483279dfb",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain scores · ¶ 1",
+            "en": "Pain scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Interventions sans vibration",
+            "en": "Interventions without vibration"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,71 (IC à 95 % de −1,02 à −0,39) · I² = 76,0 %",
+            "en": "Pain · standardised mean difference −0.71 (95% CI −1.02 to −0.39) · I² = 76.0%"
+          },
+          "i2": 76
+        },
+        {
+          "claim": "d36a4a33bef0dcb7",
+          "relation": "914fd70a-d386-4aec-a300-58e5caa9c2ae",
+          "revision": "77a46e61-aee5-4f0a-bae1-0065f2ebc4f6",
+          "source": "ccd9dcee-5b09-4819-a06b-6ce2396ed314",
+          "sourceRevision": "cb4c0320-aaf3-4fc1-8ef6-53a588c51e22",
+          "pmid": "37752526",
+          "pmcid": "PMC10523661",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 701,
+          "contextKind": "paragraph",
+          "block": "Sec17",
+          "position": 1,
+          "column": null,
+          "document": "414970680aa0a39836b1e8f11a8dc437c7af5e8f26d50cc365028149aaecd2d2",
+          "excerpt": "4d4d226bd4a95235013500557838d54647ed84b6bc41c58d72120b2dee55721e",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "ODI scores · ¶ 1",
+            "en": "ODI scores · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Interventions sans vibration",
+            "en": "Interventions without vibration"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Oswestry · différence moyenne de −4,24 (IC à 95 % de −8,10 à −0,38) · I² = 88,0 %",
+            "en": "Oswestry · mean difference −4.24 (95% CI −8.10 to −0.38) · I² = 88.0%"
+          },
+          "i2": 88
+        }
+      ]
+    },
+    {
+      "slug": "whole-body-vibration-training",
+      "entity": "27744e54-0570-461a-9de8-41828cd4c40a",
+      "question": {
+        "fr": "Lombalgie chronique et vibrations du corps entier — quels effets observe-t-on ?",
+        "en": "Chronic low back pain and whole-body vibration — what effects were observed?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Oswestry — estimation plus basse.",
+        "en": "Pain — lower estimate. Oswestry — lower estimate."
+      },
+      "limits": {
+        "fr": "Niveau de preuve faible. Les essais corps entier sont inclus dans la synthèse globale. Les échelles de douleur et d’incapacité diffèrent.",
+        "en": "Low certainty. Whole-body trials overlap the overall synthesis. Pain and disability use different scales."
+      },
+      "alerts": [
+        {
+          "fr": "Niveau de preuve faible. Les essais corps entier sont inclus dans la synthèse globale. Les échelles de douleur et d’incapacité diffèrent.",
+          "en": "Low certainty. Whole-body trials overlap the overall synthesis. Pain and disability use different scales."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f2d317211f09271b",
+          "relation": "2ef05a81-c5bf-475d-bd28-98547ea7838d",
+          "revision": "0bd264a8-36df-4d28-90e7-b6d640ffe2a0",
+          "source": "ccd9dcee-5b09-4819-a06b-6ce2396ed314",
+          "sourceRevision": "cb4c0320-aaf3-4fc1-8ef6-53a588c51e22",
+          "pmid": "37752526",
+          "pmcid": "PMC10523661",
+          "anchorOrigin": "snapshot",
+          "block": "Sec20",
+          "position": 2,
+          "column": null,
+          "document": "414970680aa0a39836b1e8f11a8dc437c7af5e8f26d50cc365028149aaecd2d2",
+          "excerpt": "a49f78465672eb97fa4f6ec31db925027cddb3e3a1e07b4e1d6267e08c3f7034",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "Pain scores · ¶ 2",
+            "en": "Pain scores · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Interventions sans vibration",
+            "en": "Interventions without vibration"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,49 (IC à 95 % de −0,79 à −0,19) · I² = 58,0 %",
+            "en": "Pain · standardised mean difference −0.49 (95% CI −0.79 to −0.19) · I² = 58.0%"
+          },
+          "i2": 58
+        },
+        {
+          "claim": "1c645078580f7bbb",
+          "relation": "c5bcf07f-f35b-4302-aa29-128a5255c445",
+          "revision": "49c34321-dc33-4eb9-a0e6-b8f3e80532d9",
+          "source": "ccd9dcee-5b09-4819-a06b-6ce2396ed314",
+          "sourceRevision": "cb4c0320-aaf3-4fc1-8ef6-53a588c51e22",
+          "pmid": "37752526",
+          "pmcid": "PMC10523661",
+          "anchorOrigin": "snapshot",
+          "block": "Sec21",
+          "position": 2,
+          "column": null,
+          "document": "414970680aa0a39836b1e8f11a8dc437c7af5e8f26d50cc365028149aaecd2d2",
+          "excerpt": "f238a32a5a63f48500244a91c221ef5c198af07ee5fe47f80c1dbe56de5ab9a7",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2023",
+          "locator": {
+            "fr": "ODI scores · ¶ 2",
+            "en": "ODI scores · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Interventions sans vibration",
+            "en": "Interventions without vibration"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Oswestry · différence moyenne de −3,30 (IC à 95 % de −5,76 à −0,83) · I² = 36,0 %",
+            "en": "Oswestry · mean difference −3.30 (95% CI −5.76 to −0.83) · I² = 36.0%"
+          },
+          "i2": 36
+        }
+      ]
+    },
+    {
+      "slug": "dropout-rate",
+      "entity": "510bf09b-1a78-48e5-8631-ea5df49ed46c",
+      "question": {
+        "fr": "Acupuncture dans la lombalgie chronique — quels résultats sur les abandons ?",
+        "en": "Acupuncture in chronic low back pain — what happened to dropout?"
+      },
+      "answer": {
+        "fr": "Les deux comparaisons ne montrent pas d’écart net sur les abandons du traitement entre l’acupuncture seule et les traitements médicamenteux ou non médicamenteux. Les estimations sont très imprécises.",
+        "en": "Neither comparison shows a clear difference in treatment dropout between acupuncture alone and drug or non-drug therapy. Both estimates are very imprecise."
+      },
+      "limits": {
+        "fr": "Certaines comparaisons reposent sur un seul essai. Les intervalles ne permettent pas d’établir l’équivalence.",
+        "en": "Some contrasts rely on one trial. Intervals cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Certaines comparaisons reposent sur un seul essai. Les intervalles ne permettent pas d’établir l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Some contrasts rely on one trial. Intervals cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "71c56023bad218c8",
+          "relation": "b443f690-97cf-40f5-be89-32da7ebbbcd8",
+          "revision": "0fa96984-fc51-4385-9110-11be259a595b",
+          "source": "25b7d66d-2aef-42cc-8d7b-0d56aad4de98",
+          "sourceRevision": "0938bcee-af76-42c2-b54d-cd43d3f2d41b",
+          "pmid": "37637183",
+          "pmcid": "PMC10448023",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 60,
+          "contextKind": "row",
+          "block": "tbl0002",
+          "position": 4,
+          "column": null,
+          "document": "515cf271a8db6d04ca64da4222a285e05fd278c70e2bb9ad86f11e3d1a684ddb",
+          "excerpt": "845af1b19d063d52727fade27e4c345ff902b8ad7e5799b975b796e317968556",
+          "direction": "contradicts",
+          "author": "Giovanardi",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 4",
+            "en": "Table 2 · row 4"
+          },
+          "comparator": {
+            "fr": "Traitement non médicamenteux",
+            "en": "Non-drug therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Acupuncture · risque relatif de 1,56 (IC à 95 % de 0,43 à 5,61) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture · risk ratio 1.56 (95% CI 0.43 to 5.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "71c56023bad218c8",
+          "relation": "da5df635-1cc5-4195-ba41-539a2053e8c5",
+          "revision": "ad644eb5-92b0-4534-b902-61a78ac35fe7",
+          "source": "25b7d66d-2aef-42cc-8d7b-0d56aad4de98",
+          "sourceRevision": "0938bcee-af76-42c2-b54d-cd43d3f2d41b",
+          "pmid": "37637183",
+          "pmcid": "PMC10448023",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 65,
+          "contextKind": "row",
+          "block": "tbl0002",
+          "position": 11,
+          "column": null,
+          "document": "515cf271a8db6d04ca64da4222a285e05fd278c70e2bb9ad86f11e3d1a684ddb",
+          "excerpt": "ce6878162f543baed352663e4a8800853402e0d5a004e7cdff8cbcf0c31a97ed",
+          "direction": "contradicts",
+          "author": "Giovanardi",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 11",
+            "en": "Table 2 · row 11"
+          },
+          "comparator": {
+            "fr": "Traitement médicamenteux",
+            "en": "Drug therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Acupuncture · risque relatif de 1,00 (IC à 95 % de 0,07 à 14,90) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture · risk ratio 1.00 (95% CI 0.07 to 14.90) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "analgesic-use",
+      "entity": "1a8dfa05-1cde-4def-a53f-62d3112936c1",
+      "question": {
+        "fr": "Acupuncture dans la lombalgie chronique — quels résultats sur la prise d’antalgiques ?",
+        "en": "Acupuncture in chronic low back pain — what happened to analgesic use?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Acupuncture seule et Acupuncture ajoutée), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Acupuncture alone and Acupuncture added), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Certaines comparaisons reposent sur un seul essai. Les intervalles ne permettent pas d’établir l’équivalence.",
+        "en": "Some contrasts rely on one trial. Intervals cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Certaines comparaisons reposent sur un seul essai. Les intervalles ne permettent pas d’établir l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Some contrasts rely on one trial. Intervals cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "95f7a53f9541baee",
+          "relation": "fd67057a-4a79-41e8-895a-a38a6c8eadf6",
+          "revision": "1c2d8dc3-d876-4dc4-8b32-f924cffc0f7a",
+          "source": "25b7d66d-2aef-42cc-8d7b-0d56aad4de98",
+          "sourceRevision": "0938bcee-af76-42c2-b54d-cd43d3f2d41b",
+          "pmid": "37637183",
+          "pmcid": "PMC10448023",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 71,
+          "contextKind": "row",
+          "block": "tbl0002",
+          "position": 6,
+          "column": null,
+          "document": "515cf271a8db6d04ca64da4222a285e05fd278c70e2bb9ad86f11e3d1a684ddb",
+          "excerpt": "e671528d1a5b48e1f2d7cb09d30a41a176cafcc282e59d07a14f2872a469f31f",
+          "direction": "neutral",
+          "author": "Giovanardi",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6",
+            "en": "Table 2 · row 6"
+          },
+          "comparator": {
+            "fr": "Traitement non médicamenteux",
+            "en": "Non-drug therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Acupuncture seule · risque relatif de 1,08 (IC à 95 % de 0,79 à 1,46) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture alone · risk ratio 1.08 (95% CI 0.79 to 1.46) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2123ddf06e6b77ce",
+          "relation": "7103b53c-7b09-4dd7-80c9-22a6b1537f14",
+          "revision": "b1adb924-5805-4741-be09-b05c321f1368",
+          "source": "25b7d66d-2aef-42cc-8d7b-0d56aad4de98",
+          "sourceRevision": "0938bcee-af76-42c2-b54d-cd43d3f2d41b",
+          "pmid": "37637183",
+          "pmcid": "PMC10448023",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 71,
+          "contextKind": "row",
+          "block": "tbl0002",
+          "position": 21,
+          "column": null,
+          "document": "515cf271a8db6d04ca64da4222a285e05fd278c70e2bb9ad86f11e3d1a684ddb",
+          "excerpt": "90ca8dde3fadf0bc8c7fea2ee9a32dc9fe52749b4304e581ea64f61e4b9487e1",
+          "direction": "neutral",
+          "author": "Giovanardi",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 21",
+            "en": "Table 2 · row 21"
+          },
+          "comparator": {
+            "fr": "Traitement non médicamenteux",
+            "en": "Non-drug therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Acupuncture ajoutée · risque relatif de 3,00 (IC à 95 % de 0,67 à 13,51) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture added · risk ratio 3.00 (95% CI 0.67 to 13.51) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "oswestry-disability-index",
+      "entity": "d7d8725d-7793-49f4-90f1-3eca8cbb8002",
+      "question": {
+        "fr": "Lombalgie chronique — comment évolue l’indice d’Oswestry après yoga ?",
+        "en": "Chronic low back pain — how did the Oswestry index change after yoga?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Incapacité ».",
+        "en": "Neither analysis shows a clear difference for Disability."
+      },
+      "limits": {
+        "fr": "Sous-groupes par instrument de mesure. Les essais et effectifs peuvent varier entre les échéances. Ne pas additionner les résultats.",
+        "en": "Instrument subgroups. Trials and samples can vary by assessment. Do not combine time points."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes par instrument de mesure. Les essais et effectifs peuvent varier entre les échéances. Ne pas additionner les résultats. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Instrument subgroups. Trials and samples can vary by assessment. Do not combine time points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c64ed1ae134d094d",
+          "relation": "fe0011c8-2e84-4d4b-8048-378872f9bfb0",
+          "revision": "60c7a00b-e46e-47bc-831a-73308721d77c",
+          "source": "e257d993-0968-4a16-bcfb-fab7717619a8",
+          "sourceRevision": "a46c79c9-a621-4e04-82d3-30e188e740bf",
+          "pmid": "32870936",
+          "pmcid": "PMC7462307",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1851,
+          "contextKind": "paragraph",
+          "block": "sec024",
+          "position": 1,
+          "column": null,
+          "document": "35348a5e18e33a575d970403640fe28bebb2232a76934d5f83541e0273886910",
+          "excerpt": "ee7da4d1b15aed20432fa63f0d9f25ccbdb8d1fc5a7c267a20cb2b206b046fee",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2020",
+          "locator": {
+            "fr": "Yoga versus non-exercise · ¶ 1",
+            "en": "Yoga versus non-exercise · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "Non-exercise control"
+          },
+          "timeframe": {
+            "fr": "6 à 8 semaines",
+            "en": "6–8 weeks"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne de −1,57 (IC à 95 % de −4,12 à 0,97) · I² = 0 %",
+            "en": "Disability · mean difference −1.57 (95% CI −4.12 to 0.97) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "c64ed1ae134d094d",
+          "relation": "405f0409-a51f-42a6-85e0-00f34514f629",
+          "revision": "40a6448e-38fe-44a8-be45-43d0b57c7164",
+          "source": "e257d993-0968-4a16-bcfb-fab7717619a8",
+          "sourceRevision": "a46c79c9-a621-4e04-82d3-30e188e740bf",
+          "pmid": "32870936",
+          "pmcid": "PMC7462307",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1851,
+          "contextKind": "paragraph",
+          "block": "sec024",
+          "position": 1,
+          "column": null,
+          "document": "35348a5e18e33a575d970403640fe28bebb2232a76934d5f83541e0273886910",
+          "excerpt": "ee7da4d1b15aed20432fa63f0d9f25ccbdb8d1fc5a7c267a20cb2b206b046fee",
+          "direction": "neutral",
+          "author": "Zhu",
+          "year": "2020",
+          "locator": {
+            "fr": "Yoga versus non-exercise · ¶ 1",
+            "en": "Yoga versus non-exercise · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "Non-exercise control"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne de −1,97 (IC à 95 % de −5,19 à 1,25) · I² = 0 %",
+            "en": "Disability · mean difference −1.97 (95% CI −5.19 to 1.25) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "roland-morris-disability-questionnaire",
+      "entity": "4a7cf2ff-9d7d-4a63-835f-4e51ad40b171",
+      "question": {
+        "fr": "Lombalgie chronique — comment évolue le questionnaire Roland-Morris après yoga ?",
+        "en": "Chronic low back pain — how did the Roland–Morris score change after yoga?"
+      },
+      "answer": {
+        "fr": "Incapacité (4 à 6 semaines) — estimation plus basse. Incapacité (3 mois) — estimation plus basse.",
+        "en": "Disability (4–6 weeks) — lower estimate. Disability (3 months) — lower estimate."
+      },
+      "limits": {
+        "fr": "Sous-groupes par instrument de mesure. Les essais et effectifs peuvent varier entre les échéances. Ne pas additionner les résultats.",
+        "en": "Instrument subgroups. Trials and samples can vary by assessment. Do not combine time points."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes par instrument de mesure. Les essais et effectifs peuvent varier entre les échéances. Ne pas additionner les résultats. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Instrument subgroups. Trials and samples can vary by assessment. Do not combine time points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "543e14c4787d2bb0",
+          "relation": "bb70ef1a-f742-4d75-8dd3-cd7eb40aed2b",
+          "revision": "ce6cfbe0-bd59-4e7e-8b07-2bc0c80d1407",
+          "source": "e257d993-0968-4a16-bcfb-fab7717619a8",
+          "sourceRevision": "a46c79c9-a621-4e04-82d3-30e188e740bf",
+          "pmid": "32870936",
+          "pmcid": "PMC7462307",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1851,
+          "contextKind": "paragraph",
+          "block": "sec024",
+          "position": 1,
+          "column": null,
+          "document": "35348a5e18e33a575d970403640fe28bebb2232a76934d5f83541e0273886910",
+          "excerpt": "ee7da4d1b15aed20432fa63f0d9f25ccbdb8d1fc5a7c267a20cb2b206b046fee",
+          "direction": "supports",
+          "author": "Zhu",
+          "year": "2020",
+          "locator": {
+            "fr": "Yoga versus non-exercise · ¶ 1",
+            "en": "Yoga versus non-exercise · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "Non-exercise control"
+          },
+          "timeframe": {
+            "fr": "4 à 6 semaines",
+            "en": "4–6 weeks"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne de −1,64 (IC à 95 % de −2,77 à −0,51) · I² = 0 %",
+            "en": "Disability · mean difference −1.64 (95% CI −2.77 to −0.51) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "543e14c4787d2bb0",
+          "relation": "89369e68-281a-41a9-ae6d-3a5ec82baad1",
+          "revision": "e2b84896-01ee-4cab-b636-f5aa09302c6b",
+          "source": "e257d993-0968-4a16-bcfb-fab7717619a8",
+          "sourceRevision": "a46c79c9-a621-4e04-82d3-30e188e740bf",
+          "pmid": "32870936",
+          "pmcid": "PMC7462307",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1851,
+          "contextKind": "paragraph",
+          "block": "sec024",
+          "position": 1,
+          "column": null,
+          "document": "35348a5e18e33a575d970403640fe28bebb2232a76934d5f83541e0273886910",
+          "excerpt": "ee7da4d1b15aed20432fa63f0d9f25ccbdb8d1fc5a7c267a20cb2b206b046fee",
+          "direction": "supports",
+          "author": "Zhu",
+          "year": "2020",
+          "locator": {
+            "fr": "Yoga versus non-exercise · ¶ 1",
+            "en": "Yoga versus non-exercise · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "Non-exercise control"
+          },
+          "timeframe": {
+            "fr": "3 mois",
+            "en": "3 months"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne de −1,88 (IC à 95 % de −2,60 à −1,17) · I² = 26 %",
+            "en": "Disability · mean difference −1.88 (95% CI −2.60 to −1.17) · I² = 26%"
+          },
+          "i2": 26
+        }
+      ]
+    }
+  ]
+}

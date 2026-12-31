@@ -238,14 +238,16 @@ class Claim:
 
         return select_votes(source_votes(self.evidence), claim_designs(self.evidence, self.designs))
 
-    def _set_aside(self) -> set[UUID]:
-        selection = self.selection()
+    def _set_aside(self, selection: VoteSelection | None) -> set[UUID]:
         if selection is None:
             return set()
         voting = {e.relation.source_id for e in self.evidence if e.is_finding and e.weight > 0}
         return voting - set(selection.counted)
 
     def source_votes(self) -> list[tuple[float, float]]:
+        return self._source_votes(self.selection())
+
+    def _source_votes(self, selection: VoteSelection | None) -> list[tuple[float, float]]:
         """(weight, contribution) votes, with repeated identical findings of one source
         merged.
 
@@ -255,14 +257,13 @@ class Claim:
         (e.g. positive in adults, negative in children) keep their own votes, so a
         contradiction inside a study stays visible."""
         votes: dict[tuple[UUID, float], float] = {}
-        set_aside = self._set_aside()
+        set_aside = self._set_aside(selection)
         for evidence in self.evidence:
             if not evidence.is_finding or evidence.weight <= 0 or evidence.relation.source_id in set_aside:
                 continue
             key = (evidence.relation.source_id, evidence.contribution)
             votes[key] = max(votes.get(key, 0.0), evidence.weight)
         result = [(weight, contribution) for (_, contribution), weight in votes.items()]
-        selection = self.selection()
         if selection is not None and selection.pool_vote is not None:
             result.append(selection.pool_vote[:2])
         return result
@@ -271,7 +272,8 @@ class Claim:
         """Weight each relation actually carries in the score: its vote's weight shared
         among the identical findings that make the vote (0 for context statements)."""
         members: dict[tuple[UUID, float], list[ClaimEvidence]] = {}
-        set_aside = self._set_aside()
+        selection = self.selection()
+        set_aside = self._set_aside(selection)
         for evidence in self.evidence:
             if evidence.is_finding and evidence.weight > 0 and evidence.relation.source_id not in set_aside:
                 members.setdefault((evidence.relation.source_id, evidence.contribution), []).append(evidence)
@@ -280,7 +282,6 @@ class Claim:
             share = max(e.weight for e in items) / len(items)
             for evidence in items:
                 weights[evidence.relation.id] = share
-        selection = self.selection()
         for source_id, share in (selection.review_shares() if selection else {}).items():
             items = [e for e in self.evidence if e.is_finding and e.weight > 0 and e.relation.source_id == source_id]
             for evidence in items:
@@ -289,8 +290,9 @@ class Claim:
 
     def to_inference(self) -> ClaimInference:
         findings = [e for e in self.evidence if e.is_finding]
-        votes = self.source_votes()
+        # A selection belongs only to this evaluation. Evidence can change between calls.
         selection = self.selection()
+        votes = self._source_votes(selection)
         lead = selection.lead if selection else None
         lead_design = lead_year = None
         if lead and selection and self.designs is not None:
@@ -336,7 +338,7 @@ def _key_roles(relation: RelationRead) -> set[str]:
     return key_role_types(relation.kind, {role.role_type for role in relation.roles or []})
 
 
-def _claim_identity(relation: RelationRead) -> tuple[str, tuple[object, ...]] | None:
+def _claim_identity(relation: RelationRead) -> tuple[str, set[str], str, tuple[object, ...]] | None:
     keys = _key_roles(relation)
     core = sorted(
         (role.role_type, str(role.entity_id))
@@ -345,12 +347,13 @@ def _claim_identity(relation: RelationRead) -> tuple[str, tuple[object, ...]] | 
     )
     if not core:
         return None
-    identity: tuple[object, ...] = (relation.kind, tuple(core), comparator_category(relation))
+    category = comparator_category(relation)
+    identity: tuple[object, ...] = (relation.kind, tuple(core), category)
     subgroups = tuple(q for q in subgroup_qualifiers(relation) if q[0] in keys)
     if subgroups:  # appended only when present, so existing claim ids do not change
         identity = identity + (subgroups,)
     digest = hashlib.sha1(repr(identity).encode()).hexdigest()[:16]
-    return digest, identity
+    return digest, keys, category, subgroups
 
 
 def claim_evidence(relation: RelationRead, source_trust: dict[UUID, float]) -> ClaimEvidence:
@@ -382,8 +385,7 @@ def group_claims(
         identity = _claim_identity(relation)
         if identity is None:
             continue
-        claim_id, _ = identity
-        keys = _key_roles(relation)
+        claim_id, keys, category, subgroups = identity
         claim = claims.get(claim_id)
         if claim is None:
             participants = [
@@ -392,11 +394,10 @@ def group_claims(
                 if r.role_type in keys
             ]
             claim = claims[claim_id] = Claim(
-                claim_id, cast(str, relation.kind), participants, [], [], comparator_category(relation),
+                claim_id, cast(str, relation.kind), participants, [], [], category,
                 [
                     ClaimQualifier(role_type=role, key=qualifier, value=value)
-                    for role, qualifier, value in subgroup_qualifiers(relation)
-                    if role in keys
+                    for role, qualifier, value in subgroups
                 ],
                 designs,
             )

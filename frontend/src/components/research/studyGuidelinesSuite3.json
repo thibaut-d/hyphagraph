@@ -1,0 +1,42 @@
+{
+  "compilationSha256": "89681b0ee0baa19d3babb46fc70a7bab2496aeda413d46490a4e60457141715b",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "chronic-prostatitis-chronic-pelvic-pain-syndrome",
+      "source": "European Association of Urology (EAU)",
+      "edition": "2026",
+      "title": "EAU Guidelines on Chronic Pelvic Pain · Management",
+      "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+      "locator": "§ 5.4.1 · Management of primary prostate pain syndrome · Acupuncture",
+      "scope": "direct",
+      "statement": {
+        "fr": "L’EAU recommande de proposer l’acupuncture dans le syndrome douloureux prostatique primaire. Elle qualifie cette recommandation de forte.",
+        "en": "The EAU makes a strong recommendation to offer acupuncture for primary prostate pain syndrome."
+      },
+      "limits": {
+        "fr": "Cette position concerne le syndrome prostatique primaire. Elle ne s’étend pas à toutes les douleurs pelviennes et ne résout pas l’incertitude sur les événements indésirables.",
+        "en": "This position concerns primary prostate pain syndrome. It does not extend to all pelvic pain or resolve uncertainty about adverse events."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "complex-regional-pain-syndrome",
+      "source": "Canadian Stroke Best Practices · Heart & Stroke",
+      "edition": "2025 · 7",
+      "title": "Shoulder Pain and Complex Regional Pain Syndrome (CRPS) following Stroke",
+      "url": "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/2-shoulder-pain-and-complex-regional-pain-syndrome",
+      "locator": "§ 2.5 · Clinical Considerations · Budapest criteria",
+      "scope": "context",
+      "statement": {
+        "fr": "Selon les recommandations canadiennes, le diagnostic clinique de SDRC après AVC associe la douleur à un ensemble de symptômes et de signes selon les critères de Budapest.",
+        "en": "Canadian guidance describes a clinical diagnosis of poststroke CRPS based on pain together with other signs and symptoms under the Budapest criteria."
+      },
+      "limits": {
+        "fr": "Ces critères diagnostiques ne quantifient pas le risque de SDRC en présence de spasticité ou de subluxation.",
+        "en": "These diagnostic criteria do not quantify CRPS risk in people with spasticity or subluxation."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

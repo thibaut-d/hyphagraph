@@ -4,6 +4,14 @@ HyphaGraph uses this file as the canonical AI-agent entrypoint.
 
 Work toward changes that are correct, explicit, auditable, maintainable, and aligned with HyphaGraph's evidence-first architecture.
 
+Check the main worktree's `TODO.md` for current assignments. Keep technical
+evidence in the branch tracker. The 12 January ANALGESIA meeting takes
+priority alongside ongoing development. Physicians and researchers should
+be able to explore independently and trace the sources and history of every
+reading. Work may proceed in parallel. Coordinate shared environments and
+deliver significant verified changes through the integration owner using
+the [deployment procedure](docs/DEPLOY.md#day-to-day-process).
+
 Read policy:
 
 - HyphaGraph is the shared software. AlgiaGraph is a deployed instance. Identify the target, revision and data scope before applying an instance-specific decision to another environment.
@@ -81,7 +89,7 @@ databases or volumes.
 
 | Stack | Compose file | Container prefix | Database | Who accesses it |
 |-------|-------------|-----------------|----------|-----------------|
-| Demo (frozen release, real data) | `docker-compose.demo.yml` | `hyphagraph-demo-*` | `hyphagraph-demo-db-1` | Public, `algiagraph.com`, via the edge Caddy |
+| Prototype in production (versioned build, real data) | `docker-compose.demo.yml` | `hyphagraph-demo-*` | `hyphagraph-demo-db-1` | Public, `algiagraph.com`, via the edge Caddy |
 | Remote dev (live tree) | `docker-compose.remote-dev.yml` | `hyphagraph-dev-*` | `hyphagraph-dev-db-1` | `dev.algiagraph.com`, behind HTTP basic auth on the edge Caddy |
 | Local dev | `docker-compose.local.yml` | `hyphagraph-*` | `hyphagraph-db-1` (localhost only) | Developer browser on the same machine |
 | E2E | `docker-compose.e2e.yml` | `hyphagraph-e2e-*` | `hyphagraph-e2e-db` | Test runs only; ports bound to `127.0.0.1` |

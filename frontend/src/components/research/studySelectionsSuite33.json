@@ -1,0 +1,1019 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e50f4c3b3218fe318ad1eb676b17f4a843c89fcae516284433fdae624624156b",
+  "topics": [
+    {
+      "slug": "trunk-flexor-endurance",
+      "entity": "98cb22c1-5138-46e5-91ef-299a74f0a9ee",
+      "question": {
+        "fr": "Lombalgie chronique — la TENS ajoutée aux exercices modifie-t-elle l’endurance statique des fléchisseurs du tronc ?",
+        "en": "Chronic low back pain — does adding TENS to exercise change static trunk flexor endurance?"
+      },
+      "answer": {
+        "fr": "Aucun écart net aux deux échéances. Les intervalles restent compatibles avec des effets de sens opposé.",
+        "en": "No clear difference at either time. Opposite effects remain compatible with the intervals."
+      },
+      "limits": {
+        "fr": "Trois comparaisons par analyse. Les suivis concernent des échantillons qui peuvent se recouper.",
+        "en": "Three comparisons per analysis. Follow-up samples may overlap."
+      },
+      "alerts": [
+        {
+          "fr": "Trois comparaisons par analyse. Les suivis concernent des échantillons qui peuvent se recouper.",
+          "en": "Three comparisons per analysis. Follow-up samples may overlap."
+        }
+      ],
+      "results": [
+        {
+          "claim": "47486838422cc806",
+          "relation": "08032545-d65a-4190-994f-cb223cef70e4",
+          "revision": "afa962fc-a54c-4113-a545-d336f37a72b7",
+          "source": "8d4a3ca1-0d2c-48fe-a774-dd5e7644b96f",
+          "sourceRevision": "27b0a760-8cd9-49e3-b409-fcccf0c18904",
+          "pmid": "37510796",
+          "pmcid": "PMC10380811",
+          "block": "sec3dot6dot5-jcm-12-04680",
+          "position": 1,
+          "column": null,
+          "document": "5637f5acbd300b2a89b9569907c4436826589fc08b01b03333a712389bbbd0c4",
+          "excerpt": "64ec1a0fe94ce255899f463e3f632e238e0b48e5363d726e9474d782aa20676a",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2023",
+          "locator": {
+            "fr": "3.6.5. Mixed TENS versus Active Controls at Post-Intervention · ¶ 1",
+            "en": "3.6.5. Mixed TENS versus Active Controls at Post-Intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exercice seul",
+            "en": "Exercise alone"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Endurance statique · différence moyenne standardisée de −0,30 (IC à 95 % de −0,81 à 0,20) · I² = 42 %",
+            "en": "Static endurance · standardised mean difference −0.30 (95% CI −0.81 to 0.20) · I² = 42%"
+          },
+          "i2": 42
+        },
+        {
+          "claim": "47486838422cc806",
+          "relation": "7c311443-b32f-425a-9b66-21d00e9afe81",
+          "revision": "050b4c73-c0c7-4143-81c2-32f3ab3b858b",
+          "source": "8d4a3ca1-0d2c-48fe-a774-dd5e7644b96f",
+          "sourceRevision": "27b0a760-8cd9-49e3-b409-fcccf0c18904",
+          "pmid": "37510796",
+          "pmcid": "PMC10380811",
+          "block": "sec3dot6dot6-jcm-12-04680",
+          "position": 1,
+          "column": null,
+          "document": "5637f5acbd300b2a89b9569907c4436826589fc08b01b03333a712389bbbd0c4",
+          "excerpt": "cface6229d9bae7ef346abdd8b025971a37885f46a91678935e03f9d8a9b162d",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2023",
+          "locator": {
+            "fr": "3.6.6. Mixed TENS versus Active Controls at 1 Month Post-Intervention · ¶ 1",
+            "en": "3.6.6. Mixed TENS versus Active Controls at 1 Month Post-Intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exercice seul",
+            "en": "Exercise alone"
+          },
+          "timeframe": {
+            "fr": "Un mois après",
+            "en": "One month later"
+          },
+          "finding": {
+            "fr": "Endurance statique · différence moyenne standardisée de −0,30 (IC à 95 % de −0,84 à 0,23) · I² = 48 %",
+            "en": "Static endurance · standardised mean difference −0.30 (95% CI −0.84 to 0.23) · I² = 48%"
+          },
+          "i2": 48
+        }
+      ]
+    },
+    {
+      "slug": "trunk-extensor-endurance",
+      "entity": "1937825d-7765-4a66-865e-27e2be7749bc",
+      "question": {
+        "fr": "Lombalgie chronique — la TENS ajoutée aux exercices modifie-t-elle l’endurance statique des extenseurs du tronc ?",
+        "en": "Chronic low back pain — does adding TENS to exercise change static trunk extensor endurance?"
+      },
+      "answer": {
+        "fr": "Aucun écart net aux deux échéances. Les études divergent fortement.",
+        "en": "No clear difference at either time. Studies differ greatly."
+      },
+      "limits": {
+        "fr": "Trois comparaisons par analyse. Les suivis concernent des échantillons qui peuvent se recouper.",
+        "en": "Three comparisons per analysis. Follow-up samples may overlap."
+      },
+      "alerts": [
+        {
+          "fr": "Trois comparaisons par analyse. Les suivis concernent des échantillons qui peuvent se recouper.",
+          "en": "Three comparisons per analysis. Follow-up samples may overlap."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9f45b72e00a18c88",
+          "relation": "cbfc17fb-b046-468d-bfde-c8b44adce9b1",
+          "revision": "0abe608e-1aae-46b3-9b47-18859ec60368",
+          "source": "8d4a3ca1-0d2c-48fe-a774-dd5e7644b96f",
+          "sourceRevision": "27b0a760-8cd9-49e3-b409-fcccf0c18904",
+          "pmid": "37510796",
+          "pmcid": "PMC10380811",
+          "block": "sec3dot6dot5-jcm-12-04680",
+          "position": 1,
+          "column": null,
+          "document": "5637f5acbd300b2a89b9569907c4436826589fc08b01b03333a712389bbbd0c4",
+          "excerpt": "951d69d2b9cebbb747dc6068fa0a939fa695815230c549a5bfd02a9415c05560",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2023",
+          "locator": {
+            "fr": "3.6.5. Mixed TENS versus Active Controls at Post-Intervention · ¶ 1",
+            "en": "3.6.5. Mixed TENS versus Active Controls at Post-Intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exercice seul",
+            "en": "Exercise alone"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Endurance statique · différence moyenne standardisée de −1,86 (IC à 95 % de −3,77 à 0,06) · I² = 94 %",
+            "en": "Static endurance · standardised mean difference −1.86 (95% CI −3.77 to 0.06) · I² = 94%"
+          },
+          "i2": 94
+        },
+        {
+          "claim": "9f45b72e00a18c88",
+          "relation": "0c0e9185-60ba-4449-9931-f49b47941ee9",
+          "revision": "9b3d12ee-776a-4fc9-9617-cfbf178d4eae",
+          "source": "8d4a3ca1-0d2c-48fe-a774-dd5e7644b96f",
+          "sourceRevision": "27b0a760-8cd9-49e3-b409-fcccf0c18904",
+          "pmid": "37510796",
+          "pmcid": "PMC10380811",
+          "block": "sec3dot6dot6-jcm-12-04680",
+          "position": 1,
+          "column": null,
+          "document": "5637f5acbd300b2a89b9569907c4436826589fc08b01b03333a712389bbbd0c4",
+          "excerpt": "072617207e1a0bb4892b5818bf7082d8bb8541cce684d7e6ee85f3761d9cf113",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2023",
+          "locator": {
+            "fr": "3.6.6. Mixed TENS versus Active Controls at 1 Month Post-Intervention · ¶ 1",
+            "en": "3.6.6. Mixed TENS versus Active Controls at 1 Month Post-Intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exercice seul",
+            "en": "Exercise alone"
+          },
+          "timeframe": {
+            "fr": "Un mois après",
+            "en": "One month later"
+          },
+          "finding": {
+            "fr": "Endurance statique · différence moyenne standardisée de −1,84 (IC à 95 % de −3,73 à 0,04) · I² = 94 %",
+            "en": "Static endurance · standardised mean difference −1.84 (95% CI −3.73 to 0.04) · I² = 94%"
+          },
+          "i2": 94
+        }
+      ]
+    },
+    {
+      "slug": "dizziness",
+      "entity": "f6e564ea-ca20-438e-8be0-73fdb26caf65",
+      "question": {
+        "fr": "Lombalgie chronique — les gabapentinoïdes augmentent-ils les étourdissements ?",
+        "en": "Chronic low back pain — was dizziness more frequent on gabapentinoids?"
+      },
+      "answer": {
+        "fr": "Plus d’étourdissements avec chaque médicament face à son comparateur. Les deux risques relatifs ne comparent pas les médicaments entre eux.",
+        "en": "More dizziness with each drug against its own comparator. The risk ratios do not compare the drugs directly."
+      },
+      "limits": {
+        "fr": "Données de tolérance issues de petits essais. La fréquence absolue dépend du risque initial.",
+        "en": "Safety evidence from small trials. Absolute frequency depends on baseline risk."
+      },
+      "alerts": [
+        {
+          "fr": "Données de tolérance issues de petits essais. La fréquence absolue dépend du risque initial.",
+          "en": "Safety evidence from small trials. Absolute frequency depends on baseline risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fb2e4c09e6670c05",
+          "relation": "7402ae61-013b-4be1-9012-3e83302db887",
+          "revision": "950ee007-9d62-4de8-8a9a-336241712bcc",
+          "source": "90ba2a1a-9aae-4bda-b7b2-486c476797f7",
+          "sourceRevision": "3b351019-56af-499c-8ea0-ef08d339d11f",
+          "pmid": "28809936",
+          "pmcid": "PMC5557428",
+          "block": "sec029",
+          "position": 1,
+          "column": null,
+          "document": "68adeaf0cdae9f3f37153cb5ed314254ec6d53ed5e6d01867ee2aabf4e1dc708",
+          "excerpt": "559d096eec457fa786ae91b9c4e248ec9c4b6c07bd0c09d0bb92bdae3e252c1f",
+          "direction": "supports",
+          "author": "Shanthanna",
+          "year": "2017",
+          "locator": {
+            "fr": "Adverse effects · ¶ 1",
+            "en": "Adverse effects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 12 semaines",
+            "en": "6–12 weeks"
+          },
+          "finding": {
+            "fr": "Gabapentine · risque relatif de 1,99 (IC à 95 % de 1,17 à 3,37) · I² = 49 %",
+            "en": "Gabapentin · risk ratio 1.99 (95% CI 1.17 to 3.37) · I² = 49%"
+          },
+          "i2": 49
+        },
+        {
+          "claim": "c6f06f479f963d95",
+          "relation": "ec424c14-b820-42f8-8530-91a3ba685757",
+          "revision": "455f18e3-b271-4c7c-8794-151861812361",
+          "source": "90ba2a1a-9aae-4bda-b7b2-486c476797f7",
+          "sourceRevision": "3b351019-56af-499c-8ea0-ef08d339d11f",
+          "pmid": "28809936",
+          "pmcid": "PMC5557428",
+          "block": "sec029",
+          "position": 1,
+          "column": null,
+          "document": "68adeaf0cdae9f3f37153cb5ed314254ec6d53ed5e6d01867ee2aabf4e1dc708",
+          "excerpt": "2f778a787b204b2cddbb3d87df770729918165bd8d80bfcfff26048ef80a6a3b",
+          "direction": "supports",
+          "author": "Shanthanna",
+          "year": "2017",
+          "locator": {
+            "fr": "Adverse effects · ¶ 1",
+            "en": "Adverse effects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres antalgiques",
+            "en": "Other analgesics"
+          },
+          "timeframe": {
+            "fr": "4 à 14 semaines",
+            "en": "4–14 weeks"
+          },
+          "finding": {
+            "fr": "Prégabaline · risque relatif de 2,70 (IC à 95 % de 1,25 à 5,83) · I² = 0 %",
+            "en": "Pregabalin · risk ratio 2.70 (95% CI 1.25 to 5.83) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "gabapentin",
+      "entity": "cd4c9b26-765a-4dd7-9694-cd7eea3b884c",
+      "question": {
+        "fr": "Lombalgie chronique — quels troubles cognitifs ou visuels sous gabapentine ?",
+        "en": "Chronic low back pain — what cognitive or visual effects were reported on gabapentin?"
+      },
+      "answer": {
+        "fr": "Ces deux troubles sont davantage signalés sous gabapentine. L’estimation visuelle est particulièrement imprécise.",
+        "en": "Both problems were more often reported on gabapentin. The visual estimate is particularly imprecise."
+      },
+      "limits": {
+        "fr": "Données de tolérance issues de petits essais. La fréquence absolue dépend du risque initial.",
+        "en": "Safety evidence from small trials. Absolute frequency depends on baseline risk."
+      },
+      "alerts": [
+        {
+          "fr": "Données de tolérance issues de petits essais. La fréquence absolue dépend du risque initial.",
+          "en": "Safety evidence from small trials. Absolute frequency depends on baseline risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1b80110e46dbb4c7",
+          "relation": "164c8166-9946-42b1-b404-c0238de6173b",
+          "revision": "0ca5d9eb-506a-4573-b862-e56889419c8c",
+          "source": "90ba2a1a-9aae-4bda-b7b2-486c476797f7",
+          "sourceRevision": "3b351019-56af-499c-8ea0-ef08d339d11f",
+          "pmid": "28809936",
+          "pmcid": "PMC5557428",
+          "block": "sec029",
+          "position": 1,
+          "column": null,
+          "document": "68adeaf0cdae9f3f37153cb5ed314254ec6d53ed5e6d01867ee2aabf4e1dc708",
+          "excerpt": "559d096eec457fa786ae91b9c4e248ec9c4b6c07bd0c09d0bb92bdae3e252c1f",
+          "direction": "supports",
+          "author": "Shanthanna",
+          "year": "2017",
+          "locator": {
+            "fr": "Adverse effects · ¶ 1",
+            "en": "Adverse effects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 12 semaines",
+            "en": "6–12 weeks"
+          },
+          "finding": {
+            "fr": "Difficultés cognitives · risque relatif de 3,34 (IC à 95 % de 1,54 à 7,25) · I² = 0 %",
+            "en": "Difficulties with mentation · risk ratio 3.34 (95% CI 1.54 to 7.25) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "95023805666d1e4c",
+          "relation": "f8ac67c5-5b92-4d0e-9f3c-784726a642d6",
+          "revision": "b5decd5c-de42-42d1-b28c-373cd5851de3",
+          "source": "90ba2a1a-9aae-4bda-b7b2-486c476797f7",
+          "sourceRevision": "3b351019-56af-499c-8ea0-ef08d339d11f",
+          "pmid": "28809936",
+          "pmcid": "PMC5557428",
+          "block": "sec029",
+          "position": 1,
+          "column": null,
+          "document": "68adeaf0cdae9f3f37153cb5ed314254ec6d53ed5e6d01867ee2aabf4e1dc708",
+          "excerpt": "559d096eec457fa786ae91b9c4e248ec9c4b6c07bd0c09d0bb92bdae3e252c1f",
+          "direction": "supports",
+          "author": "Shanthanna",
+          "year": "2017",
+          "locator": {
+            "fr": "Adverse effects · ¶ 1",
+            "en": "Adverse effects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 12 semaines",
+            "en": "6–12 weeks"
+          },
+          "finding": {
+            "fr": "Troubles visuels · risque relatif de 5,72 (IC à 95 % de 1,94 à 16,91) · I² = 0 %",
+            "en": "Visual disturbances · risk ratio 5.72 (95% CI 1.94 to 16.91) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "cognitive-functional-therapy",
+      "entity": "693a9921-10bf-4d11-881a-98acf3f19a9d",
+      "question": {
+        "fr": "Lombalgie chronique — comment évolue la douleur avec la thérapie cognitive fonctionnelle ?",
+        "en": "Chronic low back pain — how does pain change with cognitive functional therapy?"
+      },
+      "answer": {
+        "fr": "Écart incertain à moyen terme. À long terme, la différence moyenne est proche d’un point en faveur de la thérapie.",
+        "en": "Uncertain medium-term difference. Long-term pain was around one point lower with therapy."
+      },
+      "limits": {
+        "fr": "Deux essais, très faible certitude. Le texte donne des différences moyennes mais le tableau 3 les nomme standardisées.",
+        "en": "Two trials, very low certainty. The text reports mean differences but Table 3 labels them standardised."
+      },
+      "alerts": [
+        {
+          "fr": "Deux essais, très faible certitude. Le texte donne des différences moyennes mais le tableau 3 les nomme standardisées.",
+          "en": "Two trials, very low certainty. The text reports mean differences but Table 3 labels them standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ac16a5e9ad0382a6",
+          "relation": "30cefb12-42fd-4cbe-8595-34e060badbbd",
+          "revision": "05989739-ded9-4f61-9b59-cd36761a284f",
+          "source": "bdb67519-68e8-47d1-85b6-38ab9a22a7c8",
+          "sourceRevision": "e1bf580c-f3bc-4f8f-99fb-c71c5b8d6a95",
+          "pmid": "35597961",
+          "pmcid": "PMC9123771",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "8a70ad178a19b44dd4fb5c749d782ea78516835eb42af8952ec0ef4880562053",
+          "excerpt": "180e96c1b5386504872970e3847267094c34eb6c5f6d142a124792739e312022",
+          "direction": "neutral",
+          "author": "Miki",
+          "year": "2022",
+          "locator": {
+            "fr": "The CFT versus other treatments for pain intensity for the intermediate-term · ¶ 1",
+            "en": "The CFT versus other treatments for pain intensity for the intermediate-term · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres prises en charge actives",
+            "en": "Other active treatments"
+          },
+          "timeframe": {
+            "fr": "3 à moins de 12 mois",
+            "en": "3 to under 12 months"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −1,38 (IC à 95 % de −2,78 à 0,02) · I² = 87 %",
+            "en": "Pain out of 10 · mean difference −1.38 (95% CI −2.78 to 0.02) · I² = 87%"
+          },
+          "i2": 87
+        },
+        {
+          "claim": "ac16a5e9ad0382a6",
+          "relation": "efdc4ac1-7543-4a78-893d-d3909bedb4da",
+          "revision": "da6e8fa0-cc90-401b-9047-8fca049cd47c",
+          "source": "bdb67519-68e8-47d1-85b6-38ab9a22a7c8",
+          "sourceRevision": "e1bf580c-f3bc-4f8f-99fb-c71c5b8d6a95",
+          "pmid": "35597961",
+          "pmcid": "PMC9123771",
+          "block": "Sec17",
+          "position": 1,
+          "column": null,
+          "document": "8a70ad178a19b44dd4fb5c749d782ea78516835eb42af8952ec0ef4880562053",
+          "excerpt": "a3b1828dc41bc9561c1d3a8ff1f1df029e3c6eb4f388ba1d7be18b34740568ff",
+          "direction": "neutral",
+          "author": "Miki",
+          "year": "2022",
+          "locator": {
+            "fr": "The CFT versus other treatments for pain intensity for the long-term · ¶ 1",
+            "en": "The CFT versus other treatments for pain intensity for the long-term · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres prises en charge actives",
+            "en": "Other active treatments"
+          },
+          "timeframe": {
+            "fr": "12 mois ou plus",
+            "en": "12 months or longer"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −1,01 (IC à 95 % de −1,92 à −0,10) · I² = 64 %",
+            "en": "Pain out of 10 · mean difference −1.01 (95% CI −1.92 to −0.10) · I² = 64%"
+          },
+          "i2": 64
+        }
+      ]
+    },
+    {
+      "slug": "fear-avoidance-beliefs",
+      "entity": "7faa071c-e3ff-443a-9653-918eca7e3cdb",
+      "question": {
+        "fr": "Lombalgie chronique — comment évolue le score de peur-évitement avec la thérapie cognitive fonctionnelle ?",
+        "en": "Chronic low back pain — how does fear avoidance change with cognitive functional therapy?"
+      },
+      "answer": {
+        "fr": "Scores plus faibles aux deux échéances, sous le seuil clinique discuté. La valeur p à moyen terme concorde mal avec l’intervalle.",
+        "en": "Scores were lower at both times but below the discussed clinical threshold. The medium-term p value conflicts with the interval."
+      },
+      "limits": {
+        "fr": "Deux essais, très faible certitude. Le texte donne des différences moyennes mais le tableau 3 les nomme standardisées.",
+        "en": "Two trials, very low certainty. The text reports mean differences but Table 3 labels them standardised."
+      },
+      "alerts": [
+        {
+          "fr": "Deux essais, très faible certitude. Le texte donne des différences moyennes mais le tableau 3 les nomme standardisées.",
+          "en": "Two trials, very low certainty. The text reports mean differences but Table 3 labels them standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "185243ae9e089781",
+          "relation": "dd4a28af-58b3-4a10-ae11-2c50ee22ba6e",
+          "revision": "4ab48adf-c3bf-4830-a939-93e3bae9a583",
+          "source": "bdb67519-68e8-47d1-85b6-38ab9a22a7c8",
+          "sourceRevision": "e1bf580c-f3bc-4f8f-99fb-c71c5b8d6a95",
+          "pmid": "35597961",
+          "pmcid": "PMC9123771",
+          "block": "Sec20",
+          "position": 1,
+          "column": null,
+          "document": "8a70ad178a19b44dd4fb5c749d782ea78516835eb42af8952ec0ef4880562053",
+          "excerpt": "09cc700c717a0e6f9c215fca33a4a7d20ec4a8af8e571ad189e21e0c7836f497",
+          "direction": "neutral",
+          "author": "Miki",
+          "year": "2022",
+          "locator": {
+            "fr": "The CFT versus other treatments for FABQ score for the intermediate-term · ¶ 1",
+            "en": "The CFT versus other treatments for FABQ score for the intermediate-term · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres prises en charge actives",
+            "en": "Other active treatments"
+          },
+          "timeframe": {
+            "fr": "3 à moins de 12 mois",
+            "en": "3 to under 12 months"
+          },
+          "finding": {
+            "fr": "FABQ – activité physique · différence moyenne de −3,01 (IC à 95 % de −5,14 à −0,88) · I² = 53 %",
+            "en": "FABQ – physical activity · mean difference −3.01 (95% CI −5.14 to −0.88) · I² = 53%"
+          },
+          "i2": 53
+        },
+        {
+          "claim": "185243ae9e089781",
+          "relation": "c35841eb-0a67-4b98-95fa-55cfbdb06569",
+          "revision": "56cf9e43-d83a-4e10-b768-47967931684b",
+          "source": "bdb67519-68e8-47d1-85b6-38ab9a22a7c8",
+          "sourceRevision": "e1bf580c-f3bc-4f8f-99fb-c71c5b8d6a95",
+          "pmid": "35597961",
+          "pmcid": "PMC9123771",
+          "block": "Sec21",
+          "position": 1,
+          "column": null,
+          "document": "8a70ad178a19b44dd4fb5c749d782ea78516835eb42af8952ec0ef4880562053",
+          "excerpt": "2d76d758dcb421756574299ba44fe97e97bf94cc127fb28d9ee804b70ec38054",
+          "direction": "neutral",
+          "author": "Miki",
+          "year": "2022",
+          "locator": {
+            "fr": "The CFT versus other treatments for fear of physical activity for the long-term · ¶ 1",
+            "en": "The CFT versus other treatments for fear of physical activity for the long-term · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres prises en charge actives",
+            "en": "Other active treatments"
+          },
+          "timeframe": {
+            "fr": "12 mois ou plus",
+            "en": "12 months or longer"
+          },
+          "finding": {
+            "fr": "FABQ – activité physique · différence moyenne de −3,56 (IC à 95 % de −6,43 à −0,68) · I² = 75 %",
+            "en": "FABQ – physical activity · mean difference −3.56 (95% CI −6.43 to −0.68) · I² = 75%"
+          },
+          "i2": 75
+        }
+      ]
+    },
+    {
+      "slug": "transcutaneous-electrical-nerve-stimulation",
+      "entity": "8902b389-6534-45c8-9a71-aa2c2fd300c2",
+      "question": {
+        "fr": "Lombalgie chronique — la TENS réduit-elle la douleur selon le comparateur ?",
+        "en": "Chronic low back pain — does TENS reduce pain across comparators?"
+      },
+      "answer": {
+        "fr": "Les estimations changent de signe selon le témoin. Les deux intervalles incluent zéro.",
+        "en": "Estimates change sign by comparator. Both intervals include zero."
+      },
+      "limits": {
+        "fr": "Trois essais par comparaison avec forte hétérogénéité. Certains bras de stimulation sont regroupés.",
+        "en": "Three trials per comparison with substantial heterogeneity. Some stimulation arms were pooled."
+      },
+      "alerts": [
+        {
+          "fr": "Trois essais par comparaison avec forte hétérogénéité. Certains bras de stimulation sont regroupés.",
+          "en": "Three trials per comparison with substantial heterogeneity. Some stimulation arms were pooled."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1eb2cfee5713f31e",
+          "relation": "9515aed6-8f82-4888-b447-bc0eb1966baa",
+          "revision": "9a653a2f-8083-4ebb-aa69-6c65c3a278c2",
+          "source": "13866931-92b6-4da7-8e1d-42fd65708214",
+          "sourceRevision": "045157dc-2c1c-459a-826a-d92dc017da7a",
+          "pmid": "38979440",
+          "pmcid": "PMC11228365",
+          "block": "s3d1",
+          "position": 1,
+          "column": null,
+          "document": "9c41cd0a9e19b9e2c3abe47ed882f9f793db661800258a438d1f5f3d4b301a82",
+          "excerpt": "6ab4a7d3be7430355ddc6d237aa9f83357a3403cbf7e393a52f52df92f1acecb",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2024",
+          "locator": {
+            "fr": "TENS vs. active controls at post-intervention · ¶ 1",
+            "en": "TENS vs. active controls at post-intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement actif",
+            "en": "Active therapy"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement",
+            "en": "End of treatment"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 0,43 (IC à 95 % de −0,67 à 1,53) · I² = 86 %",
+            "en": "Pain · standardised mean difference 0.43 (95% CI −0.67 to 1.53) · I² = 86%"
+          },
+          "i2": 86
+        },
+        {
+          "claim": "9af5e68659e7cf67",
+          "relation": "6d8a0723-3944-4cee-8fc1-0b3df4b98905",
+          "revision": "bb5e370f-99fb-4b18-ac1c-72dda58cf327",
+          "source": "13866931-92b6-4da7-8e1d-42fd65708214",
+          "sourceRevision": "045157dc-2c1c-459a-826a-d92dc017da7a",
+          "pmid": "38979440",
+          "pmcid": "PMC11228365",
+          "block": "s3d3",
+          "position": 1,
+          "column": null,
+          "document": "9c41cd0a9e19b9e2c3abe47ed882f9f793db661800258a438d1f5f3d4b301a82",
+          "excerpt": "ee115d9135f283c288639c484b5eb49d0124e506f5739d1ec967003532daecb3",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2024",
+          "locator": {
+            "fr": "TENS vs. passive controls at post-intervention · ¶ 1",
+            "en": "TENS vs. passive controls at post-intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "TENS simulée ou placebo",
+            "en": "Sham TENS or placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement",
+            "en": "End of treatment"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,36 (IC à 95 % de −1,21 à 0,49) · I² = 83 %",
+            "en": "Pain · standardised mean difference −0.36 (95% CI −1.21 to 0.49) · I² = 83%"
+          },
+          "i2": 83
+        }
+      ]
+    },
+    {
+      "slug": "pain-neuroscience-education",
+      "entity": "e8894bda-1af4-40c1-a123-a435f91307d0",
+      "question": {
+        "fr": "Lombalgie chronique — que rapporte l’éducation aux neurosciences de la douleur sur l’intensité douloureuse ?",
+        "en": "Chronic low back pain — what did pain neuroscience education studies report for pain intensity?"
+      },
+      "answer": {
+        "fr": "Les scores publiés sont plus faibles avec éducation. Le chevauchement des suivis empêche de lire l’estimation globale comme un effet indépendant.",
+        "en": "Published scores were lower with education. Overlapping follow-ups prevent treating the overall estimate as independent."
+      },
+      "limits": {
+        "fr": "Le regroupement répète des participants à plusieurs échéances et fragilise l’intervalle. Court terme défini comme moins de 3 mois dans les méthodes et au moins 3 mois dans les résultats.",
+        "en": "Pooling counts participants at multiple times, compromising the interval. Short term is under 3 months in methods but at least 3 months in results."
+      },
+      "alerts": [
+        {
+          "fr": "Le regroupement répète des participants à plusieurs échéances et fragilise l’intervalle. Court terme défini comme moins de 3 mois dans les méthodes et au moins 3 mois dans les résultats.",
+          "en": "Pooling counts participants at multiple times, compromising the interval. Short term is under 3 months in methods but at least 3 months in results."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eec84871e455e842",
+          "relation": "ef9beb63-1807-41ab-ad22-1508d46134b0",
+          "revision": "753e5ac4-34dc-443f-a719-15df7c257cc7",
+          "source": "7abaf2bc-fe3a-4340-b24b-ec76809d9006",
+          "sourceRevision": "a0488405-6a36-475c-b807-a70d4a50c76b",
+          "pmid": "37512079",
+          "pmcid": "PMC10383026",
+          "block": "sec3dot4-medicina-59-01268",
+          "position": 1,
+          "column": null,
+          "document": "a21ce77d344ffd77cfe7a5a98c3c8cd90b067da1635d409043f57deaed2d4fde",
+          "excerpt": "611f3b6f4997902192f6b668c2010c742aa6874d3b1840a571048c2883dc2f9f",
+          "direction": "neutral",
+          "author": "Shin",
+          "year": "2023",
+          "locator": {
+            "fr": "3.4. Total Carryover Effect of Pain Neuroscience Education on Pain Intensity · ¶ 1",
+            "en": "3.4. Total Carryover Effect of Pain Neuroscience Education on Pain Intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins sans cette éducation",
+            "en": "Care without this education"
+          },
+          "timeframe": {
+            "fr": "Court et long terme regroupés",
+            "en": "Short and long term pooled"
+          },
+          "finding": {
+            "fr": "l’intensité douloureuse · différence moyenne standardisée de −1,21 (IC à 95 % de −1,97 à −0,44) · I² = 97 %",
+            "en": "pain intensity · standardised mean difference −1.21 (95% CI −1.97 to −0.44) · I² = 97%"
+          },
+          "i2": 97
+        },
+        {
+          "claim": "eec84871e455e842",
+          "relation": "c0a14463-170e-4184-bdee-cf9ff191d47b",
+          "revision": "ee578037-4670-4544-81e1-07dc836090f1",
+          "source": "7abaf2bc-fe3a-4340-b24b-ec76809d9006",
+          "sourceRevision": "a0488405-6a36-475c-b807-a70d4a50c76b",
+          "pmid": "37512079",
+          "pmcid": "PMC10383026",
+          "block": "sec3dot4-medicina-59-01268",
+          "position": 1,
+          "column": null,
+          "document": "a21ce77d344ffd77cfe7a5a98c3c8cd90b067da1635d409043f57deaed2d4fde",
+          "excerpt": "66ce0cd84c0f93f907235b048a10d24e775ee2aad84ce03b8ae72f4e2ee914a0",
+          "direction": "supports",
+          "author": "Shin",
+          "year": "2023",
+          "locator": {
+            "fr": "3.4. Total Carryover Effect of Pain Neuroscience Education on Pain Intensity · ¶ 1",
+            "en": "3.4. Total Carryover Effect of Pain Neuroscience Education on Pain Intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins sans cette éducation",
+            "en": "Care without this education"
+          },
+          "timeframe": {
+            "fr": "Court terme selon les auteurs",
+            "en": "Short term as labelled"
+          },
+          "finding": {
+            "fr": "l’intensité douloureuse · différence moyenne standardisée de −1,55 (IC à 95 % de −2,59 à −0,50) · I² = 96 %",
+            "en": "pain intensity · standardised mean difference −1.55 (95% CI −2.59 to −0.50) · I² = 96%"
+          },
+          "i2": 96
+        }
+      ]
+    },
+    {
+      "slug": "pain-catastrophising",
+      "entity": "1f067ec4-5874-45a4-9e39-215b3406dcaf",
+      "question": {
+        "fr": "Lombalgie chronique — que rapporte l’éducation aux neurosciences de la douleur sur le catastrophisme ?",
+        "en": "Chronic low back pain — what did pain neuroscience education studies report for pain catastrophising?"
+      },
+      "answer": {
+        "fr": "Les scores publiés sont plus faibles avec éducation. Le chevauchement des suivis empêche de lire l’estimation globale comme un effet indépendant.",
+        "en": "Published scores were lower with education. Overlapping follow-ups prevent treating the overall estimate as independent."
+      },
+      "limits": {
+        "fr": "Le regroupement répète des participants à plusieurs échéances et fragilise l’intervalle. Court terme défini comme moins de 3 mois dans les méthodes et au moins 3 mois dans les résultats.",
+        "en": "Pooling counts participants at multiple times, compromising the interval. Short term is under 3 months in methods but at least 3 months in results."
+      },
+      "alerts": [
+        {
+          "fr": "Le regroupement répète des participants à plusieurs échéances et fragilise l’intervalle. Court terme défini comme moins de 3 mois dans les méthodes et au moins 3 mois dans les résultats.",
+          "en": "Pooling counts participants at multiple times, compromising the interval. Short term is under 3 months in methods but at least 3 months in results."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2e7140b8806c1031",
+          "relation": "08cd3f11-eec2-47da-893d-ac1781498a16",
+          "revision": "61224c23-cfcc-4be6-8463-9db8b101449d",
+          "source": "7abaf2bc-fe3a-4340-b24b-ec76809d9006",
+          "sourceRevision": "a0488405-6a36-475c-b807-a70d4a50c76b",
+          "pmid": "37512079",
+          "pmcid": "PMC10383026",
+          "block": "sec3dot5-medicina-59-01268",
+          "position": 1,
+          "column": null,
+          "document": "a21ce77d344ffd77cfe7a5a98c3c8cd90b067da1635d409043f57deaed2d4fde",
+          "excerpt": "c012c25cd8b69bc0334508bbb9c852ad58095f7473ca0c0a2fb8a8512f09d2ef",
+          "direction": "neutral",
+          "author": "Shin",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5. Total Carryover Effect of Pain Neuroscience Education on Pain Catastrophizing · ¶ 1",
+            "en": "3.5. Total Carryover Effect of Pain Neuroscience Education on Pain Catastrophizing · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins sans cette éducation",
+            "en": "Care without this education"
+          },
+          "timeframe": {
+            "fr": "Court et long terme regroupés",
+            "en": "Short and long term pooled"
+          },
+          "finding": {
+            "fr": "le catastrophisme · différence moyenne standardisée de −1,46 (IC à 95 % de −2,47 à −0,45) · I² = 97 %",
+            "en": "pain catastrophising · standardised mean difference −1.46 (95% CI −2.47 to −0.45) · I² = 97%"
+          },
+          "i2": 97
+        },
+        {
+          "claim": "2e7140b8806c1031",
+          "relation": "999c4920-809c-46ba-9ab6-3346be027765",
+          "revision": "45d25702-90e9-441f-a73b-054cf73a07a5",
+          "source": "7abaf2bc-fe3a-4340-b24b-ec76809d9006",
+          "sourceRevision": "a0488405-6a36-475c-b807-a70d4a50c76b",
+          "pmid": "37512079",
+          "pmcid": "PMC10383026",
+          "block": "sec3dot5-medicina-59-01268",
+          "position": 1,
+          "column": null,
+          "document": "a21ce77d344ffd77cfe7a5a98c3c8cd90b067da1635d409043f57deaed2d4fde",
+          "excerpt": "c0799a865dc25926e944f64f23f73b7f39fd2a22cb9f48b5cf74dcc0a185f2e5",
+          "direction": "supports",
+          "author": "Shin",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5. Total Carryover Effect of Pain Neuroscience Education on Pain Catastrophizing · ¶ 1",
+            "en": "3.5. Total Carryover Effect of Pain Neuroscience Education on Pain Catastrophizing · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins sans cette éducation",
+            "en": "Care without this education"
+          },
+          "timeframe": {
+            "fr": "Court terme selon les auteurs",
+            "en": "Short term as labelled"
+          },
+          "finding": {
+            "fr": "le catastrophisme · différence moyenne standardisée de −2,47 (IC à 95 % de −3,44 à −1,50) · I² = 85 %",
+            "en": "pain catastrophising · standardised mean difference −2.47 (95% CI −3.44 to −1.50) · I² = 85%"
+          },
+          "i2": 85
+        }
+      ]
+    },
+    {
+      "slug": "center-of-pressure-body-sway",
+      "entity": "8af8bc2c-8b5c-4c58-a2e7-d53bd3e49771",
+      "question": {
+        "fr": "Lombalgie chronique — que montre l’amplitude des oscillations du centre de pression debout ?",
+        "en": "Chronic low back pain — what does standing centre-of-pressure sway magnitude show?"
+      },
+      "answer": {
+        "fr": "Oscillations plus amples en moyenne les yeux fermés. La dispersion limite la généralisation.",
+        "en": "Greater mean sway with eyes closed. Variation limits generalisation."
+      },
+      "limits": {
+        "fr": "Mesure transversale. Le sous-groupe antéropostérieur recoupe l’ensemble. Les intervalles de prédiction incluent zéro.",
+        "en": "Cross-sectional measure. The anteroposterior subset overlaps the full set. Prediction intervals include zero."
+      },
+      "alerts": [
+        {
+          "fr": "Mesure transversale. Le sous-groupe antéropostérieur recoupe l’ensemble. Les intervalles de prédiction incluent zéro.",
+          "en": "Cross-sectional measure. The anteroposterior subset overlaps the full set. Prediction intervals include zero."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ed4b6f1d87e87f40",
+          "relation": "e7248393-6b7e-4229-ab50-8cfc67945f21",
+          "revision": "5966450f-44b2-4928-a174-41d36f661dbf",
+          "source": "9a9da133-ff0b-4fae-981b-98b8c17c7384",
+          "sourceRevision": "f8f6503e-450e-4515-87d3-9efdad4452ba",
+          "pmid": "37193730",
+          "pmcid": "PMC10188550",
+          "block": "Sec18",
+          "position": 1,
+          "column": null,
+          "document": "34d25c1b66157619e387f266c56c17f9ac22c3c03450383910366ce8cf10fb16",
+          "excerpt": "eb161a8e5eb242d52b78137079c572eca048526f41604f4736358e93bfb88360",
+          "direction": "neutral",
+          "author": "Park",
+          "year": "2023",
+          "locator": {
+            "fr": "Quiet standing on a firm surface with eyes closed · ¶ 1",
+            "en": "Quiet standing on a firm surface with eyes closed · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Adultes sains sans lombalgie",
+            "en": "Healthy adults without low back pain"
+          },
+          "timeframe": {
+            "fr": "Station immobile sur sol ferme, 10 à 120 s",
+            "en": "Quiet stance on firm ground, 10–120 s"
+          },
+          "finding": {
+            "fr": "Yeux fermés, ensemble · g de Hedges de 0,97 (IC à 95 % de 0,60 à 1,35) · I² = 75,66 %",
+            "en": "Eyes closed, overall · Hedges’ g 0.97 (95% CI 0.60 to 1.35) · I² = 75.66%"
+          },
+          "i2": 75.66
+        },
+        {
+          "claim": "b21528b79a6f0cc7",
+          "relation": "59e3264a-0389-4a62-a8fe-28544f48c3d8",
+          "revision": "36d9402b-4559-432b-8964-938cd1fa12a8",
+          "source": "9a9da133-ff0b-4fae-981b-98b8c17c7384",
+          "sourceRevision": "f8f6503e-450e-4515-87d3-9efdad4452ba",
+          "pmid": "37193730",
+          "pmcid": "PMC10188550",
+          "block": "Sec18",
+          "position": 1,
+          "column": null,
+          "document": "34d25c1b66157619e387f266c56c17f9ac22c3c03450383910366ce8cf10fb16",
+          "excerpt": "c37fc0206bc78033944f9cd773eb97a92b0d314219105cc1f3f55ff4e3c047ef",
+          "direction": "supports",
+          "author": "Park",
+          "year": "2023",
+          "locator": {
+            "fr": "Quiet standing on a firm surface with eyes closed · ¶ 1",
+            "en": "Quiet standing on a firm surface with eyes closed · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Adultes sains sans lombalgie",
+            "en": "Healthy adults without low back pain"
+          },
+          "timeframe": {
+            "fr": "Station immobile sur sol ferme, 10 à 120 s",
+            "en": "Quiet stance on firm ground, 10–120 s"
+          },
+          "finding": {
+            "fr": "Yeux fermés, axe antéropostérieur · g de Hedges de 0,89 (IC à 95 % de 0,40 à 1,37) · I² = 73,4 %",
+            "en": "Eyes closed, anteroposterior · Hedges’ g 0.89 (95% CI 0.40 to 1.37) · I² = 73.4%"
+          },
+          "i2": 73.4
+        }
+      ]
+    },
+    {
+      "slug": "center-of-pressure-sway-velocity",
+      "entity": "a649ef2b-dede-4f15-9f27-4356b5f7919f",
+      "question": {
+        "fr": "Lombalgie chronique — que montre la vitesse des oscillations du centre de pression debout ?",
+        "en": "Chronic low back pain — what does standing centre-of-pressure sway velocity show?"
+      },
+      "answer": {
+        "fr": "Aucune différence nette de vitesse sur sol ferme dans les deux conditions.",
+        "en": "Neither condition showed a clear velocity difference on firm ground."
+      },
+      "limits": {
+        "fr": "Faible à très faible certitude. L’intervalle yeux fermés du tableau 3 est décentré, repris tel quel.",
+        "en": "Low to very low certainty. The eyes-closed interval in Table 3 is off-centre and retained as printed."
+      },
+      "alerts": [
+        {
+          "fr": "Faible à très faible certitude. L’intervalle yeux fermés du tableau 3 est décentré, repris tel quel.",
+          "en": "Low to very low certainty. The eyes-closed interval in Table 3 is off-centre and retained as printed."
+        }
+      ],
+      "results": [
+        {
+          "claim": "28a2164a603920be",
+          "relation": "80ae45ad-d647-4a6d-a570-5bd8fda45326",
+          "revision": "8fe73f4b-9332-4e4c-b040-298cc458497f",
+          "source": "9a9da133-ff0b-4fae-981b-98b8c17c7384",
+          "sourceRevision": "f8f6503e-450e-4515-87d3-9efdad4452ba",
+          "pmid": "37193730",
+          "pmcid": "PMC10188550",
+          "block": "Tab3",
+          "position": 7,
+          "column": null,
+          "document": "34d25c1b66157619e387f266c56c17f9ac22c3c03450383910366ce8cf10fb16",
+          "excerpt": "60c05a2d31d7288d5bb4fcab57b129a09f1bcdab3a2e6850f7824bc78718ae8f",
+          "direction": "neutral",
+          "author": "Park",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Adultes sains sans lombalgie",
+            "en": "Healthy adults without low back pain"
+          },
+          "timeframe": {
+            "fr": "Station immobile sur sol ferme, 10 à 120 s",
+            "en": "Quiet stance on firm ground, 10–120 s"
+          },
+          "finding": {
+            "fr": "Yeux ouverts · g de Hedges de 0,22 (IC à 95 % de −0,04 à 0,48) · I² non vérifié pour cette estimation",
+            "en": "Eyes open · Hedges’ g 0.22 (95% CI −0.04 to 0.48) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "526a5cb83977b812",
+          "relation": "e125b422-ec3e-4eeb-91cb-f43b815ab309",
+          "revision": "c0760143-3fa3-41f9-b431-a6f6e2781fc3",
+          "source": "9a9da133-ff0b-4fae-981b-98b8c17c7384",
+          "sourceRevision": "f8f6503e-450e-4515-87d3-9efdad4452ba",
+          "pmid": "37193730",
+          "pmcid": "PMC10188550",
+          "block": "Tab3",
+          "position": 8,
+          "column": null,
+          "document": "34d25c1b66157619e387f266c56c17f9ac22c3c03450383910366ce8cf10fb16",
+          "excerpt": "f0c89bde64aeade1d0db593a82e0131700fb42e0b8a10d6deac37eb07a0beede",
+          "direction": "neutral",
+          "author": "Park",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 8",
+            "en": "Table 3 · row 8"
+          },
+          "comparator": {
+            "fr": "Adultes sains sans lombalgie",
+            "en": "Healthy adults without low back pain"
+          },
+          "timeframe": {
+            "fr": "Station immobile sur sol ferme, 10 à 120 s",
+            "en": "Quiet stance on firm ground, 10–120 s"
+          },
+          "finding": {
+            "fr": "Yeux fermés · g de Hedges de 0,10 (IC à 95 % de −0,33 à 0,63) · I² non vérifié pour cette estimation",
+            "en": "Eyes closed · Hedges’ g 0.10 (95% CI −0.33 to 0.63) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

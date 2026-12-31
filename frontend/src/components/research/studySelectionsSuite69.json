@@ -1,0 +1,908 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+  "topics": [
+    {
+      "slug": "combined-acupuncture-and-moxibustion",
+      "entity": "a2c5b50a-0a54-4df9-ab73-4196039a593d",
+      "question": {
+        "fr": "Fatigue chronique et association acupuncture-moxibustion — que rapporte la revue ?",
+        "en": "Chronic fatigue syndrome and combined acupuncture and moxibustion — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse symptomatique vs Phytothérapie chinoise — estimation plus élevée. Réponse symptomatique vs Acupuncture ou moxibustion seule — estimation plus élevée.",
+        "en": "Symptom response vs Chinese herbal medicine — higher estimate. Symptom response vs Acupuncture or moxibustion alone — higher estimate."
+      },
+      "limits": {
+        "fr": "Une réponse correspond à une baisse du score d’au moins 30 %. Les critères diagnostiques limitent la transposition.",
+        "en": "Response means at least 30% score reduction. Diagnostic criteria limit generalisation."
+      },
+      "alerts": [
+        {
+          "fr": "Une réponse correspond à une baisse du score d’au moins 30 %. Les critères diagnostiques limitent la transposition. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Response means at least 30% score reduction. Diagnostic criteria limit generalisation. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e3a8e36f7766a32a",
+          "relation": "3137b8a8-a73d-4825-a116-fb66d3e0c407",
+          "revision": "d29e5544-9c5a-464a-8c03-67055ad25ae0",
+          "source": "38c5f2d9-59ad-40a4-ac70-3eb979a32f1b",
+          "sourceRevision": "80875c33-858a-4f94-919b-f877b5053168",
+          "pmid": "28335756",
+          "pmcid": "PMC5363012",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 444,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 1,
+          "column": null,
+          "document": "6d10749d3af0b7ccd58dd7d07e37536baaca06282b36cd42ae71ab77aa8aedcc",
+          "excerpt": "d64bcc1b7b7957612199104aa4c620d70073cb5a8e79d029e8efcb24d7b5075c",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2017",
+          "locator": {
+            "fr": "CbAM versus Chinese herbal medicine · ¶ 1",
+            "en": "CbAM versus Chinese herbal medicine · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise",
+            "en": "Chinese herbal medicine"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse symptomatique vs Phytothérapie chinoise · risque relatif de 1,17 (IC à 95 % de 1,09 à 1,25) · I² non vérifié pour cette estimation",
+            "en": "Symptom response vs Chinese herbal medicine · risk ratio 1.17 (95% CI 1.09 to 1.25) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e98db975d64ae22e",
+          "relation": "d89235ba-9808-4517-a611-4820c2111dfe",
+          "revision": "bfcfe7ad-8a0d-4420-9c98-4889643827e0",
+          "source": "38c5f2d9-59ad-40a4-ac70-3eb979a32f1b",
+          "sourceRevision": "80875c33-858a-4f94-919b-f877b5053168",
+          "pmid": "28335756",
+          "pmcid": "PMC5363012",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 135,
+          "contextKind": "row",
+          "block": "Tab1",
+          "position": 1,
+          "column": null,
+          "document": "6d10749d3af0b7ccd58dd7d07e37536baaca06282b36cd42ae71ab77aa8aedcc",
+          "excerpt": "d6b0f09d7ccafe46db9af255d0161aed5e2338d283f638162afd5ccf21cc1e7f",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2017",
+          "locator": {
+            "fr": "Tableau 1 · ligne 1",
+            "en": "Table 1 · row 1"
+          },
+          "comparator": {
+            "fr": "Acupuncture ou moxibustion seule",
+            "en": "Acupuncture or moxibustion alone"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse symptomatique vs Acupuncture ou moxibustion seule · risque relatif de 1,23 (IC à 95 % de 1,12 à 1,36) · I² non vérifié pour cette estimation",
+            "en": "Symptom response vs Acupuncture or moxibustion alone · risk ratio 1.23 (95% CI 1.12 to 1.36) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "rating-of-perceived-exertion",
+      "entity": "d06b2515-3466-4acd-8565-4c1d1cd38954",
+      "question": {
+        "fr": "EM/SFC ou fibromyalgie et effort perçu — que rapporte la revue ?",
+        "en": "ME/CFS or fibromyalgia and perceived exertion — what did the review find?"
+      },
+      "answer": {
+        "fr": "L’effort perçu est plus élevé dans les deux analyses.",
+        "en": "Perceived exertion was higher in both analyses."
+      },
+      "limits": {
+        "fr": "Diagnostics regroupés et analyses qui se recoupent. Ces mesures ne déterminent aucune progression d’exercice.",
+        "en": "Pooled diagnoses and overlapping analyses. Measures do not establish exercise progression."
+      },
+      "alerts": [
+        {
+          "fr": "Diagnostics regroupés et analyses qui se recoupent. Ces mesures ne déterminent aucune progression d’exercice.",
+          "en": "Pooled diagnoses and overlapping analyses. Measures do not establish exercise progression."
+        },
+        {
+          "fr": "Diagnostics regroupés et analyses qui se recoupent. Ces mesures ne déterminent aucune progression d’exercice. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Pooled diagnoses and overlapping analyses. Measures do not establish exercise progression. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "458afcdb7677512e",
+          "relation": "345f4a38-0f7b-432e-905f-620138d26b76",
+          "revision": "5481c559-d39c-42ae-9862-64657dadf106",
+          "source": "e3811ff7-1c16-427d-b54c-45a1f43a8a23",
+          "sourceRevision": "74b49da4-2925-4366-bfcd-3ff7794aa121",
+          "pmid": "32555018",
+          "pmcid": "PMC10200687",
+          "anchorOrigin": "snapshot",
+          "block": "S28",
+          "position": 1,
+          "column": null,
+          "document": "0813d3775623375613ed521b67f4e5ae5d8de4334a7402df5c7fa4c2b77ac10a",
+          "excerpt": "5cdb24a5428a194e644d9dc4852b730c5c47592a2ab1abab6675f0997b59bd2d",
+          "direction": "supports",
+          "author": "Barhorst",
+          "year": "2020",
+          "locator": {
+            "fr": "DISCUSSION · ¶ 1",
+            "en": "DISCUSSION · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Pendant l’effort",
+            "en": "During exercise"
+          },
+          "finding": {
+            "fr": "Tous niveaux d’effort · différence moyenne standardisée de 0,85 (IC à 95 % de 0,62 à 1,08) · I² = 78,5 %",
+            "en": "All exercise levels · standardised mean difference 0.85 (95% CI 0.62 to 1.08) · I² = 78.5%"
+          },
+          "i2": 78.5
+        },
+        {
+          "claim": "5b6fce36a8d31129",
+          "relation": "51124029-b142-4926-8b6e-038e6f4a6ac4",
+          "revision": "142f6ce4-05a9-4c6e-8118-f74d309fd60f",
+          "source": "e3811ff7-1c16-427d-b54c-45a1f43a8a23",
+          "sourceRevision": "74b49da4-2925-4366-bfcd-3ff7794aa121",
+          "pmid": "32555018",
+          "pmcid": "PMC10200687",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1035,
+          "contextKind": "paragraph",
+          "block": "S27",
+          "position": 1,
+          "column": null,
+          "document": "0813d3775623375613ed521b67f4e5ae5d8de4334a7402df5c7fa4c2b77ac10a",
+          "excerpt": "413b5a1357888c02d1609590d734a13cdaab5be648a306959d1ff48d3cc8762a",
+          "direction": "supports",
+          "author": "Barhorst",
+          "year": "2020",
+          "locator": {
+            "fr": "Moderator analysis · ¶ 1",
+            "en": "Moderator analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Pendant l’effort",
+            "en": "During exercise"
+          },
+          "finding": {
+            "fr": "Effort sous-maximal · différence moyenne standardisée de 1,24 (IC à 95 % de 0,93 à 1,54) · I² non vérifié pour cette estimation",
+            "en": "Submaximal exertion · standardised mean difference 1.24 (95% CI 0.93 to 1.54) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "natural-killer-cell-cytotoxicity",
+      "entity": "eec118fc-afda-4282-be5e-daaeeaa6d3a1",
+      "question": {
+        "fr": "EM/SFC et cytotoxicité des cellules NK — que rapporte la revue ?",
+        "en": "ME/CFS and NK cell cytotoxicity — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux méthodes rapportent une cytotoxicité plus basse chez les patients.",
+        "en": "Both methods report lower cytotoxicity in patients."
+      },
+      "limits": {
+        "fr": "Le signe positif indique une cytotoxicité inférieure chez les patients. Les techniques diffèrent. Aucune valeur diagnostique individuelle.",
+        "en": "Positive values indicate lower cytotoxicity in patients. Assays differ. No individual diagnostic inference."
+      },
+      "alerts": [
+        {
+          "fr": "Le signe positif indique une cytotoxicité inférieure chez les patients. Les techniques diffèrent. Aucune valeur diagnostique individuelle. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Positive values indicate lower cytotoxicity in patients. Assays differ. No individual diagnostic inference. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0d29f948c41b1b91",
+          "relation": "48783552-4fb0-43f1-844f-00fd5e553748",
+          "revision": "352b5f8a-ef90-4570-84d5-ab972e05da1b",
+          "source": "333851b6-9c61-4e83-a54c-71bdff7ff02a",
+          "sourceRevision": "50518766-9ca8-462c-ba98-b0c6e1a2adbf",
+          "pmid": "39483457",
+          "pmcid": "PMC11524851",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 647,
+          "contextKind": "paragraph",
+          "block": "s2_3",
+          "position": 1,
+          "column": null,
+          "document": "59b591a1ccb3da540238e18bad59a1ea3375c789f3fa6a7453a9962eeedfe51e",
+          "excerpt": "458c05fc5af7352870bfbfb606d4687f139275f1a5d9def9c10b6aef0ddcba8c",
+          "direction": "supports",
+          "author": "Baraniuk",
+          "year": "2024",
+          "locator": {
+            "fr": "NK cell cytotoxicity in ME/CFS · ¶ 1",
+            "en": "NK cell cytotoxicity in ME/CFS · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Lors du prélèvement",
+            "en": "At sampling"
+          },
+          "finding": {
+            "fr": "Sang total, libération de chrome 51 · g de Hedges de 1,60 (IC à 95 % de 1,06 à 2,14) · I² non vérifié pour cette estimation",
+            "en": "Whole blood, chromium-51 release · Hedges’ g 1.60 (95% CI 1.06 to 2.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c78162e8ff1ee528",
+          "relation": "493d9a2f-7287-4a20-80cc-61b9bc397980",
+          "revision": "e01ef70b-a674-42bc-9bc2-1e25f9998437",
+          "source": "333851b6-9c61-4e83-a54c-71bdff7ff02a",
+          "sourceRevision": "50518766-9ca8-462c-ba98-b0c6e1a2adbf",
+          "pmid": "39483457",
+          "pmcid": "PMC11524851",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 647,
+          "contextKind": "paragraph",
+          "block": "s2_3",
+          "position": 1,
+          "column": null,
+          "document": "59b591a1ccb3da540238e18bad59a1ea3375c789f3fa6a7453a9962eeedfe51e",
+          "excerpt": "458c05fc5af7352870bfbfb606d4687f139275f1a5d9def9c10b6aef0ddcba8c",
+          "direction": "supports",
+          "author": "Baraniuk",
+          "year": "2024",
+          "locator": {
+            "fr": "NK cell cytotoxicity in ME/CFS · ¶ 1",
+            "en": "NK cell cytotoxicity in ME/CFS · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Lors du prélèvement",
+            "en": "At sampling"
+          },
+          "finding": {
+            "fr": "Cellules NK purifiées, annexine V · g de Hedges de 1,08 (IC à 95 % de 0,63 à 1,53) · I² non vérifié pour cette estimation",
+            "en": "Purified NK cells, annexin V · Hedges’ g 1.08 (95% CI 0.63 to 1.53) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "monoamine-oxidase-inhibitors",
+      "entity": "6162cf94-f08c-4915-9d1d-3af35e513e5d",
+      "question": {
+        "fr": "Fibromyalgie · inhibiteurs de la monoamine oxydase — que rapporte la revue ?",
+        "en": "Fibromyalgia · monoamine oxidase inhibitors — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur sur 10 — estimation plus basse. Points douloureux — écart incertain.",
+        "en": "Pain out of 10 — lower estimate. Tender points — uncertain difference."
+      },
+      "limits": {
+        "fr": "La borne des points douloureux est arrondie à zéro. Peu de recul.",
+        "en": "Tender point upper bound rounds to zero. Limited follow-up."
+      },
+      "alerts": [
+        {
+          "fr": "La borne des points douloureux est arrondie à zéro. Peu de recul. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Tender point upper bound rounds to zero. Limited follow-up. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "87393dcad8c5c063",
+          "relation": "62bcd0b2-62d4-44a9-ba0b-7e3374186675",
+          "revision": "06ca701a-394b-46c5-84f2-51b9968b6668",
+          "source": "fe9dc959-9d31-417e-8dd8-2c4ee8240983",
+          "sourceRevision": "2a2a80a3-da30-407d-af7a-73cf3030db2c",
+          "pmid": "22513976",
+          "pmcid": "PMC11729144",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1132,
+          "contextKind": "paragraph",
+          "block": "CD009807-sec-0006",
+          "position": 1,
+          "column": null,
+          "document": "6848c260b6b9999a5c658fc794996a1c29dcd1a1c7f3ecbe9df9a7f2fc32628c",
+          "excerpt": "b05071373aea732a432c5a3963f596110f9509f7a4eed630173c1da5d1d01e9d",
+          "direction": "supports",
+          "author": "Tort",
+          "year": "2012",
+          "locator": {
+            "fr": "Main results · ¶ 1",
+            "en": "Main results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 ou 12 semaines",
+            "en": "4 or 12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −1,45 (IC à 95 % de −2,71 à −0,20) · I² non vérifié pour cette estimation",
+            "en": "Pain out of 10 · mean difference −1.45 (95% CI −2.71 to −0.20) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "eaec323e91ee0251",
+          "relation": "73f4b966-5d54-4598-8228-974a46d264c1",
+          "revision": "b46c4d0b-4582-431d-9812-6a01e60cdb7c",
+          "source": "fe9dc959-9d31-417e-8dd8-2c4ee8240983",
+          "sourceRevision": "2a2a80a3-da30-407d-af7a-73cf3030db2c",
+          "pmid": "22513976",
+          "pmcid": "PMC11729144",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1132,
+          "contextKind": "paragraph",
+          "block": "CD009807-sec-0006",
+          "position": 1,
+          "column": null,
+          "document": "6848c260b6b9999a5c658fc794996a1c29dcd1a1c7f3ecbe9df9a7f2fc32628c",
+          "excerpt": "b05071373aea732a432c5a3963f596110f9509f7a4eed630173c1da5d1d01e9d",
+          "direction": "neutral",
+          "author": "Tort",
+          "year": "2012",
+          "locator": {
+            "fr": "Main results · ¶ 1",
+            "en": "Main results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 ou 12 semaines",
+            "en": "4 or 12 weeks"
+          },
+          "finding": {
+            "fr": "Points douloureux · différence moyenne standardisée de −0,36 (IC à 95 % de −0,72 à −0,00) · I² non vérifié pour cette estimation",
+            "en": "Tender points · standardised mean difference −0.36 (95% CI −0.72 to −0.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "adapted-physical-exercise",
+      "entity": "2e7bc9c4-cdf6-4e3b-8538-4992c9d880d1",
+      "question": {
+        "fr": "Lombalgie et exercice physique adapté — que rapporte la revue ?",
+        "en": "Low back pain and adapted exercise — what did the review find?"
+      },
+      "answer": {
+        "fr": "Résultats présentés pour traçabilité uniquement. La revue inclut un essai rétracté.",
+        "en": "Traceability only. The review includes a retracted trial."
+      },
+      "limits": {
+        "fr": "L’essai Monticone 2013, rétracté en 2024, figure dans la revue. Sa contribution à ces estimations reste à vérifier. Aucun recalcul. https://pubmed.ncbi.nlm.nih.gov/38393296/ Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "The review lists the Monticone 2013 trial, retracted in 2024. Its contribution to these estimates is unconfirmed. No recalculation. https://pubmed.ncbi.nlm.nih.gov/38393296/ Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "L’essai Monticone 2013, rétracté en 2024, figure dans la revue. Sa contribution à ces estimations reste à vérifier. Aucun recalcul. https://pubmed.ncbi.nlm.nih.gov/38393296/ Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The review lists the Monticone 2013 trial, retracted in 2024. Its contribution to these estimates is unconfirmed. No recalculation. https://pubmed.ncbi.nlm.nih.gov/38393296/ Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "50f618fcbbc2bdec",
+          "relation": "e1d2174b-27d7-42f4-b96d-b50f4ef273a8",
+          "revision": "6463e295-75d4-4fe2-86bb-e3019b7fd240",
+          "source": "7bc37129-4b94-4034-aa5c-71985a2f0e84",
+          "sourceRevision": "fabe23d2-a62d-4d0c-a0a4-399e6d89b96e",
+          "pmid": "38773302",
+          "pmcid": "PMC11109223",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 387,
+          "contextKind": "paragraph",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "90d5f0c627433cfc7280af9b1f1095e648473061ec702e9b350799af6be4818f",
+          "excerpt": "9e7782307ca2ed5450818b0c5e0b7b87612ced0aa858b7ada779de88313b3ac9",
+          "direction": "neutral",
+          "author": "Baroncini",
+          "year": "2024",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin du réseau",
+            "en": "Network control"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, moyenne 4,3 mois",
+            "en": "Last follow-up, mean 4.3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,61 (IC à 95 % de −5,48 à 2,27) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.61 (95% CI −5.48 to 2.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f6039d6f8ca782a9",
+          "relation": "4fb27bf1-d252-4e32-81dc-a32155c55ff0",
+          "revision": "6b71c4e9-e1df-4911-a1fa-215e8447ba10",
+          "source": "7bc37129-4b94-4034-aa5c-71985a2f0e84",
+          "sourceRevision": "fabe23d2-a62d-4d0c-a0a4-399e6d89b96e",
+          "pmid": "38773302",
+          "pmcid": "PMC11109223",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 364,
+          "contextKind": "paragraph",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "90d5f0c627433cfc7280af9b1f1095e648473061ec702e9b350799af6be4818f",
+          "excerpt": "00fc42fc4ee7487e3426dee36c69cd6e3d396c08ad262259123230b0a60b0fba",
+          "direction": "neutral",
+          "author": "Baroncini",
+          "year": "2024",
+          "locator": {
+            "fr": "RMQ · ¶ 1",
+            "en": "RMQ · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin du réseau",
+            "en": "Network control"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, moyenne 4,3 mois",
+            "en": "Last follow-up, mean 4.3 months"
+          },
+          "finding": {
+            "fr": "Incapacité Roland-Morris · différence moyenne standardisée de −4,58 (IC à 95 % de −18,78 à 9,62) · I² non vérifié pour cette estimation",
+            "en": "Roland-Morris disability · standardised mean difference −4.58 (95% CI −18.78 to 9.62) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "multidisciplinary-treatment",
+      "entity": "3037661c-fe93-4780-9980-580f90880fb5",
+      "question": {
+        "fr": "Lombalgie et prise en charge multidisciplinaire — que rapporte la revue ?",
+        "en": "Low back pain and multidisciplinary care — what did the review find?"
+      },
+      "answer": {
+        "fr": "Résultats présentés pour traçabilité uniquement. La revue inclut un essai rétracté.",
+        "en": "Traceability only. The review includes a retracted trial."
+      },
+      "limits": {
+        "fr": "L’essai Monticone 2013, rétracté en 2024, figure dans la revue. Sa contribution à ces estimations reste à vérifier. Aucun recalcul. https://pubmed.ncbi.nlm.nih.gov/38393296/ Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "The review lists the Monticone 2013 trial, retracted in 2024. Its contribution to these estimates is unconfirmed. No recalculation. https://pubmed.ncbi.nlm.nih.gov/38393296/ Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "L’essai Monticone 2013, rétracté en 2024, figure dans la revue. Sa contribution à ces estimations reste à vérifier. Aucun recalcul. https://pubmed.ncbi.nlm.nih.gov/38393296/ Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The review lists the Monticone 2013 trial, retracted in 2024. Its contribution to these estimates is unconfirmed. No recalculation. https://pubmed.ncbi.nlm.nih.gov/38393296/ Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b74d7f2bd57558e2",
+          "relation": "a06709a9-ef4d-4387-8e12-292b2deda4f8",
+          "revision": "ccf254ae-6aa6-4a0c-9943-1660c4931263",
+          "source": "7bc37129-4b94-4034-aa5c-71985a2f0e84",
+          "sourceRevision": "fabe23d2-a62d-4d0c-a0a4-399e6d89b96e",
+          "pmid": "38773302",
+          "pmcid": "PMC11109223",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 387,
+          "contextKind": "paragraph",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "90d5f0c627433cfc7280af9b1f1095e648473061ec702e9b350799af6be4818f",
+          "excerpt": "9e7782307ca2ed5450818b0c5e0b7b87612ced0aa858b7ada779de88313b3ac9",
+          "direction": "neutral",
+          "author": "Baroncini",
+          "year": "2024",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin du réseau",
+            "en": "Network control"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, moyenne 4,3 mois",
+            "en": "Last follow-up, mean 4.3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 1,30 (IC à 95 % de −2,08 à 4,67) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference 1.30 (95% CI −2.08 to 4.67) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f8c260328f978336",
+          "relation": "6b4af079-fcba-4954-a571-53f81a2ad0bd",
+          "revision": "9ace77f6-908d-4171-81d8-438ec4882b76",
+          "source": "7bc37129-4b94-4034-aa5c-71985a2f0e84",
+          "sourceRevision": "fabe23d2-a62d-4d0c-a0a4-399e6d89b96e",
+          "pmid": "38773302",
+          "pmcid": "PMC11109223",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 364,
+          "contextKind": "paragraph",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "90d5f0c627433cfc7280af9b1f1095e648473061ec702e9b350799af6be4818f",
+          "excerpt": "00fc42fc4ee7487e3426dee36c69cd6e3d396c08ad262259123230b0a60b0fba",
+          "direction": "neutral",
+          "author": "Baroncini",
+          "year": "2024",
+          "locator": {
+            "fr": "RMQ · ¶ 1",
+            "en": "RMQ · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin du réseau",
+            "en": "Network control"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, moyenne 4,3 mois",
+            "en": "Last follow-up, mean 4.3 months"
+          },
+          "finding": {
+            "fr": "Incapacité Roland-Morris · différence moyenne standardisée de 0,66 (IC à 95 % de −11,53 à 12,85) · I² non vérifié pour cette estimation",
+            "en": "Roland-Morris disability · standardised mean difference 0.66 (95% CI −11.53 to 12.85) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "omega-3-polyunsaturated-fatty-acids",
+      "entity": "1b9ff75a-f933-4e38-9793-f3f4c11bcc2a",
+      "question": {
+        "fr": "Endométriose et oméga-3 — que rapporte la revue ?",
+        "en": "Endometriosis and omega-3 fatty acids — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — écart incertain. Amélioration de l’activité sexuelle — écart incertain.",
+        "en": "Pain — uncertain difference. Sexual activity improvement — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "df7699bba89d7e51",
+          "relation": "4fbee098-bb01-4ca3-ae16-7eadc6e1512c",
+          "revision": "9cf69a60-93ab-45b5-9a33-00ba687c2922",
+          "source": "7f5f1f71-8abd-4735-abed-22e67e5c69f3",
+          "sourceRevision": "3fdeff1e-949d-4c58-9648-479d6292a328",
+          "pmid": "40273491",
+          "pmcid": "PMC12051631",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 598,
+          "contextKind": "paragraph",
+          "block": "sec0012",
+          "position": 1,
+          "column": null,
+          "document": "adc587cbaca6bcd87c0661ea32c32dc99edfa468b5341c251ff7c5b28362ea8f",
+          "excerpt": "2f4c1ec73e60faf3d5779cc44bd12c900aef21ad3343ab8f7a76a6b660c7df72",
+          "direction": "neutral",
+          "author": "Liu",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain group · ¶ 1",
+            "en": "Pain group · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou huile d’olive",
+            "en": "Placebo or olive oil"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 6 mois",
+            "en": "8 weeks to 6 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −0,387 (IC à 95 % de −1,742 à 0,967) · I² = 93,3 %",
+            "en": "Pain · mean difference −0.387 (95% CI −1.742 to 0.967) · I² = 93.3%"
+          },
+          "i2": 93.3
+        },
+        {
+          "claim": "2023789fabadeaa2",
+          "relation": "2ebbd076-8274-4725-8890-0c47965860f1",
+          "revision": "9938ef02-077d-41a6-8c9c-36ab9cde88e1",
+          "source": "7f5f1f71-8abd-4735-abed-22e67e5c69f3",
+          "sourceRevision": "3fdeff1e-949d-4c58-9648-479d6292a328",
+          "pmid": "40273491",
+          "pmcid": "PMC12051631",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 581,
+          "contextKind": "paragraph",
+          "block": "sec0013",
+          "position": 1,
+          "column": null,
+          "document": "adc587cbaca6bcd87c0661ea32c32dc99edfa468b5341c251ff7c5b28362ea8f",
+          "excerpt": "56f9b92023c4aac5815cebfd3aa899d1b3ecf384e9e10bc00b063ba776e2bd88",
+          "direction": "neutral",
+          "author": "Liu",
+          "year": "2025",
+          "locator": {
+            "fr": "Sexual activity · ¶ 1",
+            "en": "Sexual activity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou huile d’olive",
+            "en": "Placebo or olive oil"
+          },
+          "timeframe": {
+            "fr": "8 semaines à 6 mois",
+            "en": "8 weeks to 6 months"
+          },
+          "finding": {
+            "fr": "Amélioration de l’activité sexuelle · différence moyenne de 0,143 (IC à 95 % de −0,210 à 0,497) · I² = 0,0 %",
+            "en": "Sexual activity improvement · mean difference 0.143 (95% CI −0.210 to 0.497) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "low-dose-naltrexone",
+      "entity": "4bff0674-3182-4b95-a352-1727c8cab502",
+      "question": {
+        "fr": "Fibromyalgie · naltrexone à faible dose — que rapporte la revue ?",
+        "en": "Fibromyalgia · low-dose naltrexone — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Seuil de douleur mécanique — écart incertain.",
+        "en": "Pain — lower estimate. Mechanical pain threshold — uncertain difference."
+      },
+      "limits": {
+        "fr": "Le seuil expérimental et la douleur ressentie mesurent des dimensions distinctes.",
+        "en": "Experimental threshold and experienced pain measure different dimensions."
+      },
+      "alerts": [
+        {
+          "fr": "Le seuil expérimental et la douleur ressentie mesurent des dimensions distinctes. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Experimental threshold and experienced pain measure different dimensions. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f788a946103b6e2d",
+          "relation": "43f4c259-cf79-407f-80d3-f65351c61497",
+          "revision": "6c629190-ae1e-4953-9df9-6a025836409d",
+          "source": "7ddf11e1-063c-4ba7-816c-4d4ba6967711",
+          "sourceRevision": "f460c70d-ae66-44be-99a6-7b5260a5a72f",
+          "pmid": "40337423",
+          "pmcid": "PMC12055162",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 330,
+          "contextKind": "paragraph",
+          "block": "sec26",
+          "position": 1,
+          "column": null,
+          "document": "1979a588242205e82db7033541eafd533a754db0a07e14ecd07039a6022c73c3",
+          "excerpt": "40bd9f89c4fe7ee0be79bed818d04a8adb689d901cd4cdc6c5936729f9553b5d",
+          "direction": "supports",
+          "author": "Nazir",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain severity · ¶ 1",
+            "en": "Pain severity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,61 (IC à 95 % de −1,14 à −0,08) · I² = 67,0 %",
+            "en": "Pain · standardised mean difference −0.61 (95% CI −1.14 to −0.08) · I² = 67.0%"
+          },
+          "i2": 67
+        },
+        {
+          "claim": "1b50459256a97d91",
+          "relation": "86b4ec3c-30da-4b72-a8eb-dd662a6d5411",
+          "revision": "05b2ab3b-b29f-44ab-a129-7a4bbe445f1d",
+          "source": "7ddf11e1-063c-4ba7-816c-4d4ba6967711",
+          "sourceRevision": "f460c70d-ae66-44be-99a6-7b5260a5a72f",
+          "pmid": "40337423",
+          "pmcid": "PMC12055162",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 370,
+          "contextKind": "paragraph",
+          "block": "sec28",
+          "position": 1,
+          "column": null,
+          "document": "1979a588242205e82db7033541eafd533a754db0a07e14ecd07039a6022c73c3",
+          "excerpt": "730370f154eed6257dc5060de5e6ee9d97db0cc5353cd0f962950a8692b97884",
+          "direction": "neutral",
+          "author": "Nazir",
+          "year": "2025",
+          "locator": {
+            "fr": "Mechanical pain threshold · ¶ 1",
+            "en": "Mechanical pain threshold · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Seuil de douleur mécanique · différence moyenne standardisée de 0,24 (IC à 95 % de −0,09 à 0,56) · I² = 0,0 %",
+            "en": "Mechanical pain threshold · standardised mean difference 0.24 (95% CI −0.09 to 0.56) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "balneotherapy",
+      "entity": "c975d096-1682-4480-9d9a-f751a96d7803",
+      "question": {
+        "fr": "Fibromyalgie · balnéothérapie — que rapporte la revue ?",
+        "en": "Fibromyalgia · balneotherapy — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur (Fin du traitement) — estimation plus basse. Douleur (3 mois après le traitement) — estimation plus basse.",
+        "en": "Pain (Treatment end) — lower estimate. Pain (3 months after treatment) — lower estimate."
+      },
+      "limits": {
+        "fr": "Les deux évaluations peuvent concerner les mêmes participants. Elles ne sont pas indépendantes.",
+        "en": "The assessments may involve the same participants and are not independent."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux évaluations peuvent concerner les mêmes participants. Elles ne sont pas indépendantes. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The assessments may involve the same participants and are not independent. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c482af17c0bf837e",
+          "relation": "414a2262-c49e-48a8-9010-9ff561515039",
+          "revision": "782f6896-e3ec-48a5-8312-6681e795d9e3",
+          "source": "95deeb60-fb39-4e2c-bc82-ac8e5d779d19",
+          "sourceRevision": "8eab0523-649e-4a81-bf1b-bab266afd745",
+          "pmid": "39008110",
+          "pmcid": "PMC11493822",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 789,
+          "contextKind": "paragraph",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "da7cf0a88c76fb5e04b93246e65208de6e1470c0b7a3fd744060ed7121173114",
+          "excerpt": "3ac28334239dd3a47120f4efe2957aeeddcf53076742884f4b6c36fc23845a18",
+          "direction": "supports",
+          "author": "García-López",
+          "year": "2024",
+          "locator": {
+            "fr": "Pain intensity · ¶ 1",
+            "en": "Pain intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Groupe témoin de chaque essai",
+            "en": "Trial-specific controls"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Douleur (Fin du traitement) · différence moyenne standardisée de −1,67 (IC à 95 % de −2,18 à −1,16) · I² non vérifié pour cette estimation",
+            "en": "Pain (Treatment end) · standardised mean difference −1.67 (95% CI −2.18 to −1.16) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c482af17c0bf837e",
+          "relation": "895c7f29-e528-4863-a7a1-8bdf9122939e",
+          "revision": "c97abf0c-dd47-4de1-8fa4-2c99e035747a",
+          "source": "95deeb60-fb39-4e2c-bc82-ac8e5d779d19",
+          "sourceRevision": "8eab0523-649e-4a81-bf1b-bab266afd745",
+          "pmid": "39008110",
+          "pmcid": "PMC11493822",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 789,
+          "contextKind": "paragraph",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "da7cf0a88c76fb5e04b93246e65208de6e1470c0b7a3fd744060ed7121173114",
+          "excerpt": "3ac28334239dd3a47120f4efe2957aeeddcf53076742884f4b6c36fc23845a18",
+          "direction": "supports",
+          "author": "García-López",
+          "year": "2024",
+          "locator": {
+            "fr": "Pain intensity · ¶ 1",
+            "en": "Pain intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Groupe témoin de chaque essai",
+            "en": "Trial-specific controls"
+          },
+          "timeframe": {
+            "fr": "3 mois après le traitement",
+            "en": "3 months after treatment"
+          },
+          "finding": {
+            "fr": "Douleur (3 mois après le traitement) · différence moyenne standardisée de −0,86 (IC à 95 % de −1,41 à −0,3) · I² non vérifié pour cette estimation",
+            "en": "Pain (3 months after treatment) · standardised mean difference −0.86 (95% CI −1.41 to −0.3) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

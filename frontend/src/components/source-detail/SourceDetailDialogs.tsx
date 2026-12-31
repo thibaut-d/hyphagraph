@@ -11,6 +11,7 @@ import {
 
 import { UrlExtractionDialog } from "../UrlExtractionDialog";
 import type { RelationRead } from "../../types/relation";
+import { sourceRelationKind } from "./sourceRelationKind";
 import type { SourceRead } from "../../types/source";
 
 interface SourceDetailDialogsProps {
@@ -89,7 +90,7 @@ export function SourceDetailDialogs({
           </DialogContentText>
           {relationToDelete && (
             <Typography variant="body2" sx={{ mt: 2, fontWeight: 600 }}>
-              {relationToDelete.kind} ({relationToDelete.direction})
+              {sourceRelationKind(relationToDelete.kind, t)} ({relationToDelete.direction})
             </Typography>
           )}
         </DialogContent>

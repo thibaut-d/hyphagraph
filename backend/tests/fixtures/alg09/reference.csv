@@ -1,0 +1,31 @@
+pmcid,table,row,column,sd_column,arm,visit,mean,sd,qualification
+PMC8432086,jcm-10-03765-t001,20,4,5,control,baseline,7.15,2.06,table
+PMC8432086,jcm-10-03765-t001,21,4,5,physiotherapy,baseline,7.19,2.1,table
+PMC8432086,jcm-10-03765-t001,22,4,5,acupuncture,baseline,7.12,2.04,table
+PMC8432086,jcm-10-03765-t002,8,4,4,control,baseline,7.15,2.06,table
+PMC8432086,jcm-10-03765-t002,8,5,5,control,week 6,7.18,2.37,table
+PMC8432086,jcm-10-03765-t002,8,6,6,control,week 13,7.18,2.14,table
+PMC8432086,jcm-10-03765-t002,9,4,4,physiotherapy,baseline,7.19,2.10,table
+PMC8432086,jcm-10-03765-t002,9,5,5,physiotherapy,week 6,6.69,2.40,table
+PMC8432086,jcm-10-03765-t002,9,6,6,physiotherapy,week 13,6.64,2.37,table
+PMC8432086,jcm-10-03765-t002,10,4,4,acupuncture,baseline,7.12,2.04,table
+PMC8432086,jcm-10-03765-t002,10,5,5,acupuncture,week 6,6.53,2.00,table
+PMC8432086,jcm-10-03765-t002,10,6,6,acupuncture,week 13,6.62,2.15,table
+PMC7146219,nutrients-12-00821-t001,4,2,2,Migratens,baseline,7.7,1.7,methods
+PMC7146219,nutrients-12-00821-t001,4,3,3,acupuncture,baseline,8.5,1.4,methods
+PMC2852376,T2,5,2,2,group A,baseline,74.2,8.4,table
+PMC2852376,T2,5,3,3,group B,baseline,77.9,10.1,table
+PMC12239255,Tab2,4,4,4,waiting list,post,4.82,1.71,mixed
+PMC12257676,Tab1,13,2,2,acupuncture,baseline,5.30,1.45,table
+PMC12257676,Tab1,13,3,3,tDCS,baseline,5.50,1.10,table
+PMC12257676,Tab1,13,4,4,combined,baseline,5.30,1.22,table
+PMC9351930,T2,7,2,2,thread embedding,baseline,5.20,1.30,unspecified
+PMC9351930,T2,7,3,3,acupuncture,baseline,5.18,0.86,unspecified
+PMC9351930,T3,3,3,3,thread embedding,baseline,5.21,1.30,table
+PMC9351930,T3,3,4,4,thread embedding,week 3,4.96,1.29,table
+PMC9351930,T3,3,5,5,thread embedding,week 6,4.58,1.62,table
+PMC9351930,T3,3,6,6,thread embedding,week 10,3.77,1.54,table
+PMC9351930,T3,4,3,3,acupuncture,baseline,5.18,0.86,table
+PMC9351930,T3,4,4,4,acupuncture,week 3,4.80,0.89,table
+PMC9351930,T3,4,5,5,acupuncture,week 6,3.96,1.05,table
+PMC9351930,T3,4,6,6,acupuncture,week 10,3.60,1.14,table

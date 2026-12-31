@@ -1,0 +1,743 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "043657599eb980f12a02e384fe025eb3a5875b9fe772bf865a2c0971264b4d83",
+  "topics": [
+    {
+      "slug": "oral-sinomenine-preparation-plus-conventional-pharmacotherapy",
+      "entity": "7f83edaf-0558-4cd1-a3be-587dcc98f17c",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — quel effet de la sinoménine orale sur la CRP et le BASDAI en complément ?",
+        "en": "Ankylosing spondylitis — how did oral sinomenine affect CRP and BASDAI as add-on therapy?"
+      },
+      "answer": {
+        "fr": "En complément, les deux moyennes baissent. Les deux essais sur le BASDAI divergent fortement.",
+        "en": "Both means fell with add-on therapy. The two BASDAI trials differed substantially."
+      },
+      "limits": {
+        "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+        "en": "Very poor trial methods. Comparisons involve different regimens."
+      },
+      "alerts": [
+        {
+          "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+          "en": "Very poor trial methods. Comparisons involve different regimens."
+        }
+      ],
+      "results": [
+        {
+          "claim": "771cfbef84c10664",
+          "relation": "e48cd0a8-6854-4ce9-9cdc-7ff3afd01e04",
+          "revision": "68bec320-3f11-4323-9acb-77b2a9ab50a7",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.4.2",
+          "position": 2,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "47c92aaa1a9a1f78e90b50a4eaeb183ac49457cfc229dfe97b96d3274a3fcf24",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.4.2. Laboratory Measures · ¶ 2",
+            "en": "3.4.2. Laboratory Measures · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "1 à 18 mois",
+            "en": "1 to 18 months"
+          },
+          "finding": {
+            "fr": "CRP (mg/L) · différence moyenne pondérée de −1,84 (IC à 95 % de −3,24 à −0,45) · I² non vérifié pour cette estimation",
+            "en": "CRP (mg/L) · weighted mean difference −1.84 (95% CI −3.24 to −0.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e942e091aca86918",
+          "relation": "95db9039-c507-441e-bdea-d9ecc8aed6e5",
+          "revision": "be1920ce-cb37-4834-8b6f-0b27a398734a",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.4.1",
+          "position": 1,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "5fc562e2f2211ffca62bcada9ecbc66d9bbfce36385787ca387545287eb3fbc6",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.4.1. Clinical Symptom Measures · ¶ 1",
+            "en": "3.4.1. Clinical Symptom Measures · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "1 à 18 mois",
+            "en": "1 to 18 months"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne pondérée de −1,84 (IC à 95 % de −3,31 à −0,37) · I² = 95 %",
+            "en": "BASDAI · weighted mean difference −1.84 (95% CI −3.31 to −0.37) · I² = 95%"
+          },
+          "i2": 95
+        }
+      ]
+    },
+    {
+      "slug": "morning-stiffness-duration",
+      "entity": "1fcb63ee-d948-4cfa-9c1c-6c60fe36643f",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — quel effet de la sinoménine orale sur la durée de raideur matinale (min) ?",
+        "en": "Ankylosing spondylitis — how did oral sinomenine affect morning stiffness duration (min)?"
+      },
+      "answer": {
+        "fr": "Durée plus courte dans les deux comparaisons.",
+        "en": "Shorter duration in both comparisons."
+      },
+      "limits": {
+        "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+        "en": "Very poor trial methods. Comparisons involve different regimens."
+      },
+      "alerts": [
+        {
+          "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+          "en": "Very poor trial methods. Comparisons involve different regimens."
+        }
+      ],
+      "results": [
+        {
+          "claim": "beae5586ccef4d01",
+          "relation": "7b858656-898e-4b93-bf4e-17fecd52aca2",
+          "revision": "ce09268b-29e4-4457-bfe2-9f0bb3ca5105",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.4.1",
+          "position": 3,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "8b19e2ea6a93885688b7bb36d49d3e2cf4f6729ffa3a6cd9f2474e0766de6ee0",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.4.1. Clinical Symptom Measures · ¶ 3",
+            "en": "3.4.1. Clinical Symptom Measures · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "1 à 18 mois",
+            "en": "1 to 18 months"
+          },
+          "finding": {
+            "fr": "En complément · différence moyenne pondérée de −13,46 (IC à 95 % de −16,12 à −10,79) · I² non vérifié pour cette estimation",
+            "en": "Add-on · weighted mean difference −13.46 (95% CI −16.12 to −10.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d8dd3ab0975cfc78",
+          "relation": "25e8caef-2181-40bd-83d9-852de79d65f9",
+          "revision": "6c5e4544-1056-42aa-b51e-947ae662cadb",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.5.1",
+          "position": 1,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "589fac932e5b2336c9b9e685c1bec14a7df2e98d80d2b1d5a4cc413325e7b5a8",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.5.1. Clinical Symptom Measures · ¶ 1",
+            "en": "3.5.1. Clinical Symptom Measures · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sulfasalazine",
+            "en": "Sulfasalazine"
+          },
+          "timeframe": {
+            "fr": "2 à 3 mois",
+            "en": "2 to 3 months"
+          },
+          "finding": {
+            "fr": "Seule · différence moyenne pondérée de −31,89 (IC à 95 % de −34,91 à −28,87) · I² non vérifié pour cette estimation",
+            "en": "Monotherapy · weighted mean difference −31.89 (95% CI −34.91 to −28.87) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "schober-test",
+      "entity": "4f63de88-3078-4cc4-a442-9b0381e2d47f",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — quel effet de la sinoménine orale sur le test de Schober (cm) ?",
+        "en": "Ankylosing spondylitis — how did oral sinomenine affect Schober test (cm)?"
+      },
+      "answer": {
+        "fr": "Flexion lombaire plus ample en complément. Écart incertain face à la sulfasalazine.",
+        "en": "Greater lumbar flexion as add-on therapy. Unclear difference versus sulfasalazine."
+      },
+      "limits": {
+        "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+        "en": "Very poor trial methods. Comparisons involve different regimens."
+      },
+      "alerts": [
+        {
+          "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+          "en": "Very poor trial methods. Comparisons involve different regimens."
+        }
+      ],
+      "results": [
+        {
+          "claim": "616210b7e91ea2a1",
+          "relation": "3b8c9ef1-fa78-48b3-9d2c-323a21fe3279",
+          "revision": "258039de-992e-4166-8595-0583a8c9d19f",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.4.1",
+          "position": 4,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "c59ed894a3d91fe977fc2270aceefa56374fec298e168abe8f9cdaa86939b5e0",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.4.1. Clinical Symptom Measures · ¶ 4",
+            "en": "3.4.1. Clinical Symptom Measures · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "1 à 18 mois",
+            "en": "1 to 18 months"
+          },
+          "finding": {
+            "fr": "En complément · différence moyenne pondérée de 1,26 (IC à 95 % de 0,72 à 1,80) · I² = 56 %",
+            "en": "Add-on · weighted mean difference 1.26 (95% CI 0.72 to 1.80) · I² = 56%"
+          },
+          "i2": 56
+        },
+        {
+          "claim": "60a193e11f20b85a",
+          "relation": "3916e691-fb98-4d72-b132-515e7ccca2ab",
+          "revision": "c6416776-320e-4b78-90ce-2aeacaef7861",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.5.1",
+          "position": 2,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "ea072d9fae1564ac1fd4e7d692bb4b249fe8a70971e720030ea4dbac8fd4ec83",
+          "direction": "neutral",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.5.1. Clinical Symptom Measures · ¶ 2",
+            "en": "3.5.1. Clinical Symptom Measures · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sulfasalazine",
+            "en": "Sulfasalazine"
+          },
+          "timeframe": {
+            "fr": "2 à 3 mois",
+            "en": "2 to 3 months"
+          },
+          "finding": {
+            "fr": "Seule · différence moyenne pondérée de 0,24 (IC à 95 % de −0,22 à 0,70) · I² non vérifié pour cette estimation",
+            "en": "Monotherapy · weighted mean difference 0.24 (95% CI −0.22 to 0.70) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "occiput-to-wall-distance",
+      "entity": "b4c681aa-e355-4275-81b8-053e673249bc",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — quel effet de la sinoménine orale sur la distance occiput-mur (cm) ?",
+        "en": "Ankylosing spondylitis — how did oral sinomenine affect occiput-to-wall distance (cm)?"
+      },
+      "answer": {
+        "fr": "Distance plus courte en complément. Résultat incertain en monothérapie.",
+        "en": "Shorter distance as add-on therapy. Uncertain result as monotherapy."
+      },
+      "limits": {
+        "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+        "en": "Very poor trial methods. Comparisons involve different regimens."
+      },
+      "alerts": [
+        {
+          "fr": "Essais de très faible qualité méthodologique. Les comparaisons portent sur des protocoles distincts.",
+          "en": "Very poor trial methods. Comparisons involve different regimens."
+        }
+      ],
+      "results": [
+        {
+          "claim": "51b69b6b8387da16",
+          "relation": "5e5e6c79-56dc-4683-a584-ddb752040480",
+          "revision": "eaa75ed9-cb3a-45ee-ba8a-644ac330128c",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.4.1",
+          "position": 6,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "98c68a7849f02d2ae7c35276efa84ef8e0d35e341799df94e5af4d6c89a663f4",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.4.1. Clinical Symptom Measures · ¶ 6",
+            "en": "3.4.1. Clinical Symptom Measures · ¶ 6"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "1 à 18 mois",
+            "en": "1 to 18 months"
+          },
+          "finding": {
+            "fr": "En complément · différence moyenne pondérée de −0,55 (IC à 95 % de −0,96 à −0,14) · I² non vérifié pour cette estimation",
+            "en": "Add-on · weighted mean difference −0.55 (95% CI −0.96 to −0.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b10e046a7a9219ae",
+          "relation": "7ecf0293-9b52-4394-be22-36b013aff7af",
+          "revision": "01381b0d-4139-4b11-83bc-83d887389e3c",
+          "source": "e64fb94c-f065-4fa8-8cdf-c9c517b52d87",
+          "sourceRevision": "fe17c7fa-8634-4d75-ae55-040ae57ddf5e",
+          "pmid": "32508948",
+          "pmcid": "PMC7245668",
+          "block": "sec3.5.1",
+          "position": 4,
+          "column": null,
+          "document": "ecf7cbe7afc414f4579a82d05765e8fe757a7b5de9ed61bebd21ff6744daf688",
+          "excerpt": "c3a44cc44ad0254f2c7a3439b61770172db4832f07c080b2467e095d491a1f25",
+          "direction": "neutral",
+          "author": "Lin",
+          "year": "2020",
+          "locator": {
+            "fr": "3.5.1. Clinical Symptom Measures · ¶ 4",
+            "en": "3.5.1. Clinical Symptom Measures · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Sulfasalazine",
+            "en": "Sulfasalazine"
+          },
+          "timeframe": {
+            "fr": "2 à 3 mois",
+            "en": "2 to 3 months"
+          },
+          "finding": {
+            "fr": "Seule · différence moyenne pondérée de −1,55 (IC à 95 % de −4,35 à 1,25) · I² = 98 %",
+            "en": "Monotherapy · weighted mean difference −1.55 (95% CI −4.35 to 1.25) · I² = 98%"
+          },
+          "i2": 98
+        }
+      ]
+    },
+    {
+      "slug": "iguratimod",
+      "entity": "79c720c3-f829-4ec2-989e-b86b3841e2fa",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — que rapporte la revue sur l’iguratimod et les marqueurs inflammatoires ?",
+        "en": "Ankylosing spondylitis — what does the review report for iguratimod and inflammatory markers?"
+      },
+      "answer": {
+        "fr": "CRP et vitesse de sédimentation plus basses avec les schémas incluant l’iguratimod. Les ensembles d’essais diffèrent.",
+        "en": "CRP and ESR were lower on regimens including iguratimod. Trial sets differ."
+      },
+      "limits": {
+        "fr": "Schémas variables et forte hétérogénéité. Les unités biologiques ne sont pas toujours précisées. Les sous-groupes par durée ne décrivent pas une trajectoire individuelle.",
+        "en": "Regimens vary and heterogeneity is high. Laboratory units are not always specified. Duration subgroups do not track individual change."
+      },
+      "alerts": [
+        {
+          "fr": "Schémas variables et forte hétérogénéité. Les unités biologiques ne sont pas toujours précisées. Les sous-groupes par durée ne décrivent pas une trajectoire individuelle.",
+          "en": "Regimens vary and heterogeneity is high. Laboratory units are not always specified. Duration subgroups do not track individual change."
+        }
+      ],
+      "results": [
+        {
+          "claim": "720ef76beb44b3e9",
+          "relation": "d26e4b17-b0f0-4f3c-a56c-04f007484198",
+          "revision": "4faaa41c-6b56-41e8-b22e-97cfe4a4220f",
+          "source": "8e70d9f4-f6ca-4726-b878-a8ed289fc559",
+          "sourceRevision": "2fc0eee4-fdda-4671-98ba-13867b170afb",
+          "pmid": "36936924",
+          "pmcid": "PMC10020631",
+          "block": "s3_4_2",
+          "position": 1,
+          "column": null,
+          "document": "141571c6d968d114cfaa01b4c952e06da13a233786ef3c6e98e993439fe4859f",
+          "excerpt": "7f7b1465a0161be7f647bbe46d9c8779b00c08799e7df2c49fb9584964e1a43b",
+          "direction": "supports",
+          "author": "Long",
+          "year": "2023",
+          "locator": {
+            "fr": "The results of CRP · ¶ 1",
+            "en": "The results of CRP · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "12 à 24 semaines",
+            "en": "12–24 weeks"
+          },
+          "finding": {
+            "fr": "CRP · différence moyenne pondérée de −10,11 (IC à 95 % de −14,55 à −5,66) · I² = 99 %",
+            "en": "CRP · weighted mean difference −10.11 (95% CI −14.55 to −5.66) · I² = 99%"
+          },
+          "i2": 99
+        },
+        {
+          "claim": "87d5b8779e88ece6",
+          "relation": "be74369e-e742-4aa8-8a78-b212e9216e76",
+          "revision": "64346450-1923-4700-8b2d-6339fb6abf73",
+          "source": "8e70d9f4-f6ca-4726-b878-a8ed289fc559",
+          "sourceRevision": "2fc0eee4-fdda-4671-98ba-13867b170afb",
+          "pmid": "36936924",
+          "pmcid": "PMC10020631",
+          "block": "s3_4_1",
+          "position": 1,
+          "column": null,
+          "document": "141571c6d968d114cfaa01b4c952e06da13a233786ef3c6e98e993439fe4859f",
+          "excerpt": "97b4a8f713319169bc7347fed19eeb269481f9d7d6e103dcd8f99908874ffdb4",
+          "direction": "supports",
+          "author": "Long",
+          "year": "2023",
+          "locator": {
+            "fr": "The results of ESR · ¶ 1",
+            "en": "The results of ESR · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "12 à 24 semaines",
+            "en": "12–24 weeks"
+          },
+          "finding": {
+            "fr": "Vitesse de sédimentation · différence moyenne pondérée de −10,01 (IC à 95 % de −14,72 à −5,29) · I² = 90 %",
+            "en": "ESR · weighted mean difference −10.01 (95% CI −14.72 to −5.29) · I² = 90%"
+          },
+          "i2": 90
+        }
+      ]
+    },
+    {
+      "slug": "tnf-alpha",
+      "entity": "2206ad45-23ee-4a37-a837-abe1b5a66447",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — que rapporte la revue sur le TNF-α sous iguratimod ?",
+        "en": "Ankylosing spondylitis — what does the review report for TNF-α on iguratimod?"
+      },
+      "answer": {
+        "fr": "Le TNF-α sérique est plus bas dans l’ensemble et dans le sous-groupe à 12 semaines.",
+        "en": "Serum TNF-α was lower overall and in the 12-week subset."
+      },
+      "limits": {
+        "fr": "Schémas variables et forte hétérogénéité. Les unités biologiques ne sont pas toujours précisées. Les sous-groupes par durée ne décrivent pas une trajectoire individuelle.",
+        "en": "Regimens vary and heterogeneity is high. Laboratory units are not always specified. Duration subgroups do not track individual change."
+      },
+      "alerts": [
+        {
+          "fr": "Schémas variables et forte hétérogénéité. Les unités biologiques ne sont pas toujours précisées. Les sous-groupes par durée ne décrivent pas une trajectoire individuelle.",
+          "en": "Regimens vary and heterogeneity is high. Laboratory units are not always specified. Duration subgroups do not track individual change."
+        }
+      ],
+      "results": [
+        {
+          "claim": "859c96990ef63895",
+          "relation": "475720b3-196e-4835-b58d-b0919c800e2e",
+          "revision": "08811782-23a3-4e86-9ad1-cd2a3d31fb64",
+          "source": "8e70d9f4-f6ca-4726-b878-a8ed289fc559",
+          "sourceRevision": "2fc0eee4-fdda-4671-98ba-13867b170afb",
+          "pmid": "36936924",
+          "pmcid": "PMC10020631",
+          "block": "s3_4_3",
+          "position": 1,
+          "column": null,
+          "document": "141571c6d968d114cfaa01b4c952e06da13a233786ef3c6e98e993439fe4859f",
+          "excerpt": "0d6a0c83dbc8390fbaa7390beea5d1d746049dc25f8438c8f0a2dbec9fbc418d",
+          "direction": "supports",
+          "author": "Long",
+          "year": "2023",
+          "locator": {
+            "fr": "The results of TNF-α · ¶ 1",
+            "en": "The results of TNF-α · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "12 à 24 semaines",
+            "en": "12–24 weeks"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne pondérée de −6,21 (IC à 95 % de −7,96 à −4,47) · I² = 94 %",
+            "en": "Overall · weighted mean difference −6.21 (95% CI −7.96 to −4.47) · I² = 94%"
+          },
+          "i2": 94
+        },
+        {
+          "claim": "859c96990ef63895",
+          "relation": "764aa29b-d959-4e98-b86a-6e2f3c30a60e",
+          "revision": "669ee61d-8cb3-4cb5-995d-44682c4381d4",
+          "source": "8e70d9f4-f6ca-4726-b878-a8ed289fc559",
+          "sourceRevision": "2fc0eee4-fdda-4671-98ba-13867b170afb",
+          "pmid": "36936924",
+          "pmcid": "PMC10020631",
+          "block": "T3",
+          "position": 9,
+          "column": null,
+          "document": "141571c6d968d114cfaa01b4c952e06da13a233786ef3c6e98e993439fe4859f",
+          "excerpt": "9e2decba197e0cc9fbbf8b3ec5b731c336d6c29aaacdafc496cca995eb33b316",
+          "direction": "supports",
+          "author": "Long",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9",
+            "en": "Table 3 · row 9"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne de −5,29 (IC à 95 % de −7,93 à −2,64) · I² = 96,66 %",
+            "en": "Subgroup · mean difference −5.29 (95% CI −7.93 to −2.64) · I² = 96.66%"
+          },
+          "i2": 96.66
+        }
+      ]
+    },
+    {
+      "slug": "visual-analog-scale",
+      "entity": "23480bd3-2a28-4327-90b3-7441dacc951c",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — que rapporte la revue sur le score visuel analogique sous iguratimod ?",
+        "en": "Ankylosing spondylitis — what does the review report for visual analogue score on iguratimod?"
+      },
+      "answer": {
+        "fr": "Scores plus bas aux deux échéances. Les essais à 12 semaines divergent fortement.",
+        "en": "Lower scores at both time points. The 12-week trials differ substantially."
+      },
+      "limits": {
+        "fr": "Schémas variables et forte hétérogénéité. Les unités biologiques ne sont pas toujours précisées. Les sous-groupes par durée ne décrivent pas une trajectoire individuelle.",
+        "en": "Regimens vary and heterogeneity is high. Laboratory units are not always specified. Duration subgroups do not track individual change."
+      },
+      "alerts": [
+        {
+          "fr": "Schémas variables et forte hétérogénéité. Les unités biologiques ne sont pas toujours précisées. Les sous-groupes par durée ne décrivent pas une trajectoire individuelle.",
+          "en": "Regimens vary and heterogeneity is high. Laboratory units are not always specified. Duration subgroups do not track individual change."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4fca2c7dba94241e",
+          "relation": "aa2abdbb-b11f-45cb-975a-944e7e577a95",
+          "revision": "24e818b6-a292-4f8c-8334-59645f3aa7ba",
+          "source": "8e70d9f4-f6ca-4726-b878-a8ed289fc559",
+          "sourceRevision": "2fc0eee4-fdda-4671-98ba-13867b170afb",
+          "pmid": "36936924",
+          "pmcid": "PMC10020631",
+          "block": "T3",
+          "position": 3,
+          "column": null,
+          "document": "141571c6d968d114cfaa01b4c952e06da13a233786ef3c6e98e993439fe4859f",
+          "excerpt": "2bc5d23d4c028bafb6be8698fef22fdb1f90ae72c4d671de314ae1895308b974",
+          "direction": "supports",
+          "author": "Long",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3",
+            "en": "Table 3 · row 3"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "EVA · différence moyenne de −2,01 (IC à 95 % de −3,82 à −0,20) · I² = 98,84 %",
+            "en": "VAS · mean difference −2.01 (95% CI −3.82 to −0.20) · I² = 98.84%"
+          },
+          "i2": 98.84
+        },
+        {
+          "claim": "4fca2c7dba94241e",
+          "relation": "f10314ab-c15d-4d60-86a4-c2994667463b",
+          "revision": "70fd4a4d-99f6-4ff1-8a46-5bc433baeb20",
+          "source": "8e70d9f4-f6ca-4726-b878-a8ed289fc559",
+          "sourceRevision": "2fc0eee4-fdda-4671-98ba-13867b170afb",
+          "pmid": "36936924",
+          "pmcid": "PMC10020631",
+          "block": "T3",
+          "position": 4,
+          "column": null,
+          "document": "141571c6d968d114cfaa01b4c952e06da13a233786ef3c6e98e993439fe4859f",
+          "excerpt": "f008c44c0280db8a504ec0e29011bda64611f7886cc2cb02b8ccb384b99eb1b5",
+          "direction": "supports",
+          "author": "Long",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4",
+            "en": "Table 3 · row 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "EVA · différence moyenne de −1,91 (IC à 95 % de −2,17 à −1,64) · I² = 0 %",
+            "en": "VAS · mean difference −1.91 (95% CI −2.17 to −1.64) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "cox-2-inhibitors",
+      "entity": "ef5caa66-7728-4b85-8c51-9d74c8629e01",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — quels événements cardiovasculaires sous inhibiteurs de COX-2 ?",
+        "en": "Ankylosing spondylitis — which cardiovascular events were reported on COX-2 inhibitors?"
+      },
+      "answer": {
+        "fr": "Moins d’insuffisance cardiaque observée dans une étude. Résultat indéterminé sur le critère composite dans une autre. Aucune protection démontrée.",
+        "en": "Less heart failure observed in one study. The composite was inconclusive in another. No protection established."
+      },
+      "limits": {
+        "fr": "Une seule étude observationnelle par critère. Estimations non regroupées, faible certitude. Le résultat composite est très imprécis et les valeurs par sous-type sont à relire.",
+        "en": "One observational study per outcome. Unpooled low-certainty estimates. The composite is very imprecise and subtype values need review."
+      },
+      "alerts": [
+        {
+          "fr": "Une seule étude observationnelle par critère. Estimations non regroupées, faible certitude. Le résultat composite est très imprécis et les valeurs par sous-type sont à relire.",
+          "en": "One observational study per outcome. Unpooled low-certainty estimates. The composite is very imprecise and subtype values need review."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c443d0aa733b8cd9",
+          "relation": "cdc80920-92aa-40d1-ab9e-8538d79a480d",
+          "revision": "14431c8b-f687-4dfb-8191-41ba9969416a",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "aa45984b98b4cb70922fcb9b3b58bd11d18ac07e3249b2123d5531c5c3de31a0",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Other Cardiac Outcomes · ¶ 1",
+            "en": "Other Cardiac Outcomes · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Insuffisance cardiaque · risque relatif de 0,27 (IC à 95 % de 0,10 à 0,60) · I² non vérifié pour cette estimation",
+            "en": "Heart failure · risk ratio 0.27 (95% CI 0.10 to 0.60) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4cea2ad63453c524",
+          "relation": "52f70cb8-3e49-45ab-9307-734cbc88ab5f",
+          "revision": "74c100d5-10d1-4a3b-8d3c-da404666a33f",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "bb6ee07989dc546223ebc7b3515d65d5199772ce676da4d061a03bc9b77eca46",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Other Cardiac Outcomes · ¶ 1",
+            "en": "Other Cardiac Outcomes · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Événements majeurs (MACE) · risque relatif de 1,43 (IC à 95 % de 0,08 à 25,09) · I² non vérifié pour cette estimation",
+            "en": "Major events (MACE) · risk ratio 1.43 (95% CI 0.08 to 25.09) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

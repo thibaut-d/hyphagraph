@@ -1,0 +1,1104 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+  "topics": [
+    {
+      "slug": "insomnia",
+      "entity": "aed09700-508f-4340-9970-2aa2258c70a6",
+      "question": {
+        "fr": "Fibromyalgie · traitements et insomnie par cadre de soins — que rapporte la revue ?",
+        "en": "Fibromyalgia · treatments and insomnia by care setting — what did the review find?"
+      },
+      "answer": {
+        "fr": "Soins primaires — estimation plus élevée. Soins spécialisés — écart incertain.",
+        "en": "Primary care — higher estimate. Specialist care — uncertain difference."
+      },
+      "limits": {
+        "fr": "Une valeur positive favorise le traitement. Les cadres de soins ne sont pas comparés directement.",
+        "en": "Positive values favour treatment. Care settings are not directly compared."
+      },
+      "alerts": [
+        {
+          "fr": "Une valeur positive favorise le traitement. Les cadres de soins ne sont pas comparés directement. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Positive values favour treatment. Care settings are not directly compared. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f017c7bb849e1e73",
+          "relation": "d1554518-a1c1-49b7-bd2f-96109281dd62",
+          "revision": "00f69f57-86d8-401f-b090-7f73389658d2",
+          "source": "20abf646-48ab-438f-9aff-2d97eeffbcfa",
+          "sourceRevision": "0ee54884-ee5f-410c-9be7-da09b9151a9f",
+          "pmid": "18627602",
+          "pmcid": "PMC2575627",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 123,
+          "contextKind": "row",
+          "block": "T7",
+          "position": 3,
+          "column": null,
+          "document": "0e534a477f270e7fddb872744adbfa5ff31602bb09fd2021f3b37cd9721c81cb",
+          "excerpt": "f4a1a19bee5b680a2118d1c14c2db53d4ea3ffac16822f8e626f06dc43c3e7e0",
+          "direction": "supports",
+          "author": "Garcia-Campayo",
+          "year": "2008",
+          "locator": {
+            "fr": "Tableau 7 · ligne 3",
+            "en": "Table 7 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Au moins 8 semaines",
+            "en": "At least 8 weeks"
+          },
+          "finding": {
+            "fr": "Soins primaires · différence moyenne standardisée de 0,57 (IC à 95 % de 0,15 à 0,99) · I² non vérifié pour cette estimation",
+            "en": "Primary care · standardised mean difference 0.57 (95% CI 0.15 to 0.99) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a061cb048719d81a",
+          "relation": "908a8d2e-87bd-4e49-a25b-0921bc167375",
+          "revision": "e3496402-cc22-48db-966a-2b3af010abc0",
+          "source": "20abf646-48ab-438f-9aff-2d97eeffbcfa",
+          "sourceRevision": "0ee54884-ee5f-410c-9be7-da09b9151a9f",
+          "pmid": "18627602",
+          "pmcid": "PMC2575627",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 140,
+          "contextKind": "row",
+          "block": "T7",
+          "position": 4,
+          "column": null,
+          "document": "0e534a477f270e7fddb872744adbfa5ff31602bb09fd2021f3b37cd9721c81cb",
+          "excerpt": "c404686304d6045893fc8d2bc2cde21974a2dc85e4bfaf604e19913ce68fb095",
+          "direction": "neutral",
+          "author": "Garcia-Campayo",
+          "year": "2008",
+          "locator": {
+            "fr": "Tableau 7 · ligne 4",
+            "en": "Table 7 · row 4"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Au moins 8 semaines",
+            "en": "At least 8 weeks"
+          },
+          "finding": {
+            "fr": "Soins spécialisés · différence moyenne standardisée de −0,18 (IC à 95 % de −0,62 à 0,27) · I² non vérifié pour cette estimation",
+            "en": "Specialist care · standardised mean difference −0.18 (95% CI −0.62 to 0.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "anxiety-depression-symptoms",
+      "entity": "7ca2f267-224f-4c7f-a703-2aceaa42a0dd",
+      "question": {
+        "fr": "Fibromyalgie, traitements et symptômes anxiodépressifs — que rapporte la revue ?",
+        "en": "Fibromyalgia treatments and anxiety or depression symptoms — what did the review find?"
+      },
+      "answer": {
+        "fr": "Soins primaires — estimation plus élevée. Soins spécialisés — estimation plus élevée.",
+        "en": "Primary care — higher estimate. Specialist care — higher estimate."
+      },
+      "limits": {
+        "fr": "Traitements variés. Les scores ne permettent pas de diagnostiquer une dépression.",
+        "en": "Treatments varied. Scores cannot diagnose depression."
+      },
+      "alerts": [
+        {
+          "fr": "Traitements variés. Les scores ne permettent pas de diagnostiquer une dépression. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Treatments varied. Scores cannot diagnose depression. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4e832c5b79f29ab1",
+          "relation": "eb6f4a05-8d34-42e9-a4d4-84774bd1c643",
+          "revision": "5a4f72b4-826e-47df-b623-d91800ffa8f5",
+          "source": "20abf646-48ab-438f-9aff-2d97eeffbcfa",
+          "sourceRevision": "0ee54884-ee5f-410c-9be7-da09b9151a9f",
+          "pmid": "18627602",
+          "pmcid": "PMC2575627",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 123,
+          "contextKind": "row",
+          "block": "T7",
+          "position": 3,
+          "column": null,
+          "document": "0e534a477f270e7fddb872744adbfa5ff31602bb09fd2021f3b37cd9721c81cb",
+          "excerpt": "f4a1a19bee5b680a2118d1c14c2db53d4ea3ffac16822f8e626f06dc43c3e7e0",
+          "direction": "supports",
+          "author": "Garcia-Campayo",
+          "year": "2008",
+          "locator": {
+            "fr": "Tableau 7 · ligne 3",
+            "en": "Table 7 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Au moins 8 semaines",
+            "en": "At least 8 weeks"
+          },
+          "finding": {
+            "fr": "Soins primaires · différence moyenne standardisée de 0,59 (IC à 95 % de 0,10 à 1,08) · I² non vérifié pour cette estimation",
+            "en": "Primary care · standardised mean difference 0.59 (95% CI 0.10 to 1.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "3e124c71b77e730c",
+          "relation": "3709777a-9f40-44ed-afef-c4ca594483f6",
+          "revision": "b358d2cd-09ec-482a-afcd-14599ba848e0",
+          "source": "20abf646-48ab-438f-9aff-2d97eeffbcfa",
+          "sourceRevision": "0ee54884-ee5f-410c-9be7-da09b9151a9f",
+          "pmid": "18627602",
+          "pmcid": "PMC2575627",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 140,
+          "contextKind": "row",
+          "block": "T7",
+          "position": 4,
+          "column": null,
+          "document": "0e534a477f270e7fddb872744adbfa5ff31602bb09fd2021f3b37cd9721c81cb",
+          "excerpt": "c404686304d6045893fc8d2bc2cde21974a2dc85e4bfaf604e19913ce68fb095",
+          "direction": "supports",
+          "author": "Garcia-Campayo",
+          "year": "2008",
+          "locator": {
+            "fr": "Tableau 7 · ligne 4",
+            "en": "Table 7 · row 4"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Au moins 8 semaines",
+            "en": "At least 8 weeks"
+          },
+          "finding": {
+            "fr": "Soins spécialisés · différence moyenne standardisée de 0,40 (IC à 95 % de 0,12 à 0,67) · I² non vérifié pour cette estimation",
+            "en": "Specialist care · standardised mean difference 0.40 (95% CI 0.12 to 0.67) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "suicidal-ideation",
+      "entity": "a936b8fe-6386-4f5c-80a5-61b61546a7b7",
+      "question": {
+        "fr": "Fibromyalgie et idées suicidaires dans les études observationnelles — que rapporte la revue ?",
+        "en": "Fibromyalgia and suicidal ideation in observational studies — what did the review find?"
+      },
+      "answer": {
+        "fr": "Après ajustement sur les troubles psychiatriques, l’association reste incertaine.",
+        "en": "After adjustment for psychiatric conditions the association remains uncertain."
+      },
+      "limits": {
+        "fr": "Forte imprécision et biais de publication possible. Aucune prédiction individuelle. La HAS traite ici du repérage de la dépression.",
+        "en": "Marked imprecision and possible publication bias. No individual prediction. The HAS passage concerns depression screening."
+      },
+      "alerts": [
+        {
+          "fr": "Forte imprécision et biais de publication possible. Aucune prédiction individuelle. La HAS traite ici du repérage de la dépression. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Marked imprecision and possible publication bias. No individual prediction. The HAS passage concerns depression screening. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cf24062df3cdcb76",
+          "relation": "845f3985-8be4-48e8-b39e-137bd27c13f4",
+          "revision": "a47076ab-908b-4ff5-b79c-c8090accdbc4",
+          "source": "22327f54-4cf7-4e0e-beef-7d0c68335a3d",
+          "sourceRevision": "0f78da27-533a-40a0-90d0-269a82adba16",
+          "pmid": "34867495",
+          "pmcid": "PMC8640182",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 78,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 4,
+          "column": null,
+          "document": "a550218be683c7091e73468c51aa40d4b610a529fa4fca7f8b9dd329724e96e9",
+          "excerpt": "70c01742b7ee3346b3a638f935c343d8e3d123b71c3ffe146d25c428ac565863",
+          "direction": "supports",
+          "author": "Adawi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4",
+            "en": "Table 3 · row 4"
+          },
+          "comparator": {
+            "fr": "Témoins sans fibromyalgie",
+            "en": "Controls without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Sans ajustement psychiatrique · odds ratio de 9,12 (IC à 95 % de 1,42 à 58,77) · I² non vérifié pour cette estimation",
+            "en": "Without psychiatric adjustment · odds ratio 9.12 (95% CI 1.42 to 58.77) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7e7c9aec1d6d04fd",
+          "relation": "e3112539-d6d1-4b92-b8f8-e096b67d83b6",
+          "revision": "9fa89729-ef1f-4aeb-b367-b1892bbc858f",
+          "source": "22327f54-4cf7-4e0e-beef-7d0c68335a3d",
+          "sourceRevision": "0f78da27-533a-40a0-90d0-269a82adba16",
+          "pmid": "34867495",
+          "pmcid": "PMC8640182",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 64,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 5,
+          "column": null,
+          "document": "a550218be683c7091e73468c51aa40d4b610a529fa4fca7f8b9dd329724e96e9",
+          "excerpt": "6ea74707c2f4c45daf838694f34e4a06411c0da2fd7765623cc5371f0005b6e1",
+          "direction": "neutral",
+          "author": "Adawi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 5",
+            "en": "Table 3 · row 5"
+          },
+          "comparator": {
+            "fr": "Témoins sans fibromyalgie",
+            "en": "Controls without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Avec ajustement psychiatrique · odds ratio ajusté de 7,60 (IC à 95 % de 0,72 à 80,17) · I² non vérifié pour cette estimation",
+            "en": "With psychiatric adjustment · adjusted odds ratio 7.60 (95% CI 0.72 to 80.17) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "suicide-attempt",
+      "entity": "001a9f52-fed0-4358-879e-30fd3bdd2784",
+      "question": {
+        "fr": "Fibromyalgie et tentatives de suicide dans une enquête — que rapporte la revue ?",
+        "en": "Fibromyalgia and suicide attempts in a survey — what did the review find?"
+      },
+      "answer": {
+        "fr": "L’association observée avant ajustement devient incertaine après prise en compte des troubles psychiatriques.",
+        "en": "The association becomes uncertain after accounting for psychiatric conditions."
+      },
+      "limits": {
+        "fr": "Une seule étude. Aucune prédiction individuelle. Le contexte HAS porte sur la dépression.",
+        "en": "Single study. No individual prediction. HAS context concerns depression."
+      },
+      "alerts": [
+        {
+          "fr": "Une seule étude. Aucune prédiction individuelle. Le contexte HAS porte sur la dépression. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Single study. No individual prediction. HAS context concerns depression. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c61035f05e8da71b",
+          "relation": "e3a449e0-38d6-437b-9456-89b963d49a56",
+          "revision": "476a5021-0518-40e1-9f27-2cf6c0384ff5",
+          "source": "22327f54-4cf7-4e0e-beef-7d0c68335a3d",
+          "sourceRevision": "0f78da27-533a-40a0-90d0-269a82adba16",
+          "pmid": "34867495",
+          "pmcid": "PMC8640182",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 27,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 7,
+          "column": null,
+          "document": "a550218be683c7091e73468c51aa40d4b610a529fa4fca7f8b9dd329724e96e9",
+          "excerpt": "9393106fb9cf793fafe565fa3a6ad483ea4027e5b440094d3f3918ac7e58557b",
+          "direction": "supports",
+          "author": "Adawi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Témoins sans fibromyalgie",
+            "en": "Controls without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Sans ajustement psychiatrique · odds ratio de 3,12 (IC à 95 % de 1,37 à 7,12) · I² non vérifié pour cette estimation",
+            "en": "Without psychiatric adjustment · odds ratio 3.12 (95% CI 1.37 to 7.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2f2c7698fa175858",
+          "relation": "0c8b4488-0891-4ec7-8e34-1ea117bfb758",
+          "revision": "de4c66d9-3e64-437b-8bbb-cac86c7524b7",
+          "source": "22327f54-4cf7-4e0e-beef-7d0c68335a3d",
+          "sourceRevision": "0f78da27-533a-40a0-90d0-269a82adba16",
+          "pmid": "34867495",
+          "pmcid": "PMC8640182",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 8,
+          "column": null,
+          "document": "a550218be683c7091e73468c51aa40d4b610a529fa4fca7f8b9dd329724e96e9",
+          "excerpt": "8b080e873e7e6b475537a592c9e6e5bde6e40d77c5f2d62e53a748e761a46a32",
+          "direction": "neutral",
+          "author": "Adawi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 8",
+            "en": "Table 3 · row 8"
+          },
+          "comparator": {
+            "fr": "Témoins sans fibromyalgie",
+            "en": "Controls without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Avec ajustement psychiatrique · odds ratio ajusté de 1,27 (IC à 95 % de 0,54 à 3,01) · I² non vérifié pour cette estimation",
+            "en": "With psychiatric adjustment · adjusted odds ratio 1.27 (95% CI 0.54 to 3.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "suicide-risk",
+      "entity": "c0cffb7b-d48f-4b99-b497-82fda8672b02",
+      "question": {
+        "fr": "Fibromyalgie, risque suicidaire au questionnaire et décès par suicide — que rapporte la revue ?",
+        "en": "Fibromyalgia, questionnaire-rated suicide risk and death by suicide — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les associations sont positives mais les scores et les décès sont deux critères distincts.",
+        "en": "Associations are positive but scores and deaths are distinct outcomes."
+      },
+      "limits": {
+        "fr": "Deux études cas-témoins pour les scores, une cohorte pour les décès. Pas d’ajustement psychiatrique ni de prédiction individuelle. Le contexte HAS concerne la dépression.",
+        "en": "Two case-control studies for scores and one cohort for deaths. No psychiatric adjustment or individual prediction. HAS context concerns depression."
+      },
+      "alerts": [
+        {
+          "fr": "Deux études cas-témoins pour les scores, une cohorte pour les décès. Pas d’ajustement psychiatrique ni de prédiction individuelle. Le contexte HAS concerne la dépression. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Two case-control studies for scores and one cohort for deaths. No psychiatric adjustment or individual prediction. HAS context concerns depression. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "759c7f69f6f8bc8b",
+          "relation": "e2bfca9c-d84b-4000-a513-2ec0f0673019",
+          "revision": "3ab60eae-b783-4556-926b-02f024f5df15",
+          "source": "22327f54-4cf7-4e0e-beef-7d0c68335a3d",
+          "sourceRevision": "0f78da27-533a-40a0-90d0-269a82adba16",
+          "pmid": "34867495",
+          "pmcid": "PMC8640182",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 97,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 9,
+          "column": null,
+          "document": "a550218be683c7091e73468c51aa40d4b610a529fa4fca7f8b9dd329724e96e9",
+          "excerpt": "5920db13f7b62921cf248bae7c5e0c5e4b51ce747eb4ec704cf0abdf06cb2ef8",
+          "direction": "supports",
+          "author": "Adawi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9",
+            "en": "Table 3 · row 9"
+          },
+          "comparator": {
+            "fr": "Témoins sans fibromyalgie",
+            "en": "Controls without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "Questionnaire",
+            "en": "Questionnaire"
+          },
+          "finding": {
+            "fr": "Risque élevé au questionnaire · odds ratio de 36,77 (IC à 95 % de 15,55 à 96,94) · I² non vérifié pour cette estimation",
+            "en": "High questionnaire-rated risk · odds ratio 36.77 (95% CI 15.55 to 96.94) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "76faad7c1259e4e7",
+          "relation": "33892896-d3ff-4a4a-936e-8725e2fd5183",
+          "revision": "a992bbe9-273a-44e2-9783-4dbb9ecc07aa",
+          "source": "22327f54-4cf7-4e0e-beef-7d0c68335a3d",
+          "sourceRevision": "0f78da27-533a-40a0-90d0-269a82adba16",
+          "pmid": "34867495",
+          "pmcid": "PMC8640182",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 27,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 10,
+          "column": null,
+          "document": "a550218be683c7091e73468c51aa40d4b610a529fa4fca7f8b9dd329724e96e9",
+          "excerpt": "535d20f1ee7619f92e8c1e4e054703d27455106d6756bd60718f50fb1e583532",
+          "direction": "supports",
+          "author": "Adawi",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 10",
+            "en": "Table 3 · row 10"
+          },
+          "comparator": {
+            "fr": "Témoins sans fibromyalgie",
+            "en": "Controls without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "Suivi de cohorte",
+            "en": "Cohort follow-up"
+          },
+          "finding": {
+            "fr": "Décès par suicide · hazard ratio de 1,45 (IC à 95 % de 1,16 à 1,81) · I² non vérifié pour cette estimation",
+            "en": "Death by suicide · hazard ratio 1.45 (95% CI 1.16 to 1.81) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "treatment-non-completion",
+      "entity": "6cc079bb-835f-43d0-a554-a3af89246917",
+      "question": {
+        "fr": "EM/SFC et séances de TCC non terminées — que rapporte la revue ?",
+        "en": "ME/CFS and incomplete CBT sessions — what did the review find?"
+      },
+      "answer": {
+        "fr": "La proportion estimée de non-achèvement est de 22 %. La comparaison avec les témoins est très imprécise.",
+        "en": "Estimated non-completion was 22%. The comparison with controls is very imprecise."
+      },
+      "limits": {
+        "fr": "Forte hétérogénéité. Le modèle fixe donne une autre proportion. Les obligations diffèrent selon les groupes.",
+        "en": "High heterogeneity. The fixed-effect model gives another proportion. Requirements differ between groups."
+      },
+      "alerts": [
+        {
+          "fr": "Forte hétérogénéité. Le modèle fixe donne une autre proportion. Les obligations diffèrent selon les groupes.",
+          "en": "High heterogeneity. The fixed-effect model gives another proportion. Requirements differ between groups."
+        },
+        {
+          "fr": "Forte hétérogénéité. Le modèle fixe donne une autre proportion. Les obligations diffèrent selon les groupes. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "High heterogeneity. The fixed-effect model gives another proportion. Requirements differ between groups. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "17b687b1a59193fa",
+          "relation": "5b9c96b4-3079-4d2e-ada8-2b4a1dac5332",
+          "revision": "9f84c505-5b23-46a5-9a68-ebb145fef071",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "anchorOrigin": "snapshot",
+          "block": "Sec14",
+          "position": 1,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "18cbffb059882fa04576ee40c5a4db40856f5db2dff2fe323afdefd9cc5c4d5d",
+          "direction": "supports",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Acceptance of CBT · ¶ 1",
+            "en": "Acceptance of CBT · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Pendant la thérapie",
+            "en": "During therapy"
+          },
+          "finding": {
+            "fr": "Non-achèvement parmi les participants ayant commencé · proportion de 0,22 (IC à 95 % de 0,03 à 0,71) · I² = 95,4 %",
+            "en": "Non-completion among starters · proportion 0.22 (95% CI 0.03 to 0.71) · I² = 95.4%"
+          },
+          "i2": 95.4
+        },
+        {
+          "claim": "9bc702e638481c43",
+          "relation": "7a9c1448-475f-4e82-9e2e-6ca37b58bc52",
+          "revision": "617f11e4-9a64-481b-b600-17369874cd03",
+          "source": "9dafc013-3b65-4922-979f-064dc1a6c5a0",
+          "sourceRevision": "dc1f0836-39c8-46dc-8df7-f5f9b73162af",
+          "pmid": "38228869",
+          "pmcid": "PMC11588766",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 424,
+          "contextKind": "paragraph",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "8c01bacbff4e8d93fc1845d95d9dee829cc285c61f66f5e2d8da7dc1f09d67fc",
+          "excerpt": "bb1027e772ac7d268ebc3fc3274e8e83f4d4ac0d8dd487e0e93255f52067e21e",
+          "direction": "contradicts",
+          "author": "Maas genannt Bermpohl",
+          "year": "2024",
+          "locator": {
+            "fr": "Relative Risks · ¶ 1",
+            "en": "Relative Risks · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Attente ou témoin non spécifique",
+            "en": "Waitlist or nonspecific control"
+          },
+          "timeframe": {
+            "fr": "Pendant la thérapie",
+            "en": "During therapy"
+          },
+          "finding": {
+            "fr": "Non-achèvement relatif · risque relatif de 3,87 (IC à 95 % de 0,30 à 49,63) · I² = 89,2 %",
+            "en": "Relative non-completion · risk ratio 3.87 (95% CI 0.30 to 49.63) · I² = 89.2%"
+          },
+          "i2": 89.2
+        }
+      ]
+    },
+    {
+      "slug": "maximal-strength",
+      "entity": "53c8cc59-31e4-4498-9fbe-bad93c8a6e2b",
+      "question": {
+        "fr": "Fibromyalgie · renforcement musculaire et force maximale chez les femmes — que rapporte la revue ?",
+        "en": "Fibromyalgia · resistance training and maximum strength in women — what did the review find?"
+      },
+      "answer": {
+        "fr": "Extension bilatérale des jambes (kg) — estimation plus élevée. Extension du genou non dominant (pieds-livres) — écart incertain.",
+        "en": "Bilateral leg extension (kg) — higher estimate. Nondominant knee extension (foot-pounds) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Tests, unités et comparateurs distincts.",
+        "en": "Tests, units and comparators differ."
+      },
+      "alerts": [
+        {
+          "fr": "Tests, unités et comparateurs distincts. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Tests, units and comparators differ. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "49613e5fc21d6ea2",
+          "relation": "e0de88ae-8ff5-441b-a583-ffdc21a3e95b",
+          "revision": "cd65bdda-4da1-4b6e-b92f-fb1d3db9f762",
+          "source": "0b94ea9e-73c6-40eb-971f-bf2573ff3c96",
+          "sourceRevision": "f5e45890-e0cc-45ae-9561-4b7f29a558fb",
+          "pmid": "24362925",
+          "pmcid": "PMC6544808",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 589,
+          "contextKind": "paragraph",
+          "block": "CD010884-sec-0006",
+          "position": 2,
+          "column": null,
+          "document": "e6e30175bf315b8ee30fa93883ca192d05aa13e149142f0ba213309a45984fa1",
+          "excerpt": "0f8d1847914b1dcfda9b8edf0fcaea4025e99e67876e25258c85b1c1e13bc8b7",
+          "direction": "supports",
+          "author": "Busch",
+          "year": "2013",
+          "locator": {
+            "fr": "Main results · ¶ 2",
+            "en": "Main results · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Soins usuels ou sans exercice",
+            "en": "Usual care or no exercise"
+          },
+          "timeframe": {
+            "fr": "16 à 21 semaines",
+            "en": "16–21 weeks"
+          },
+          "finding": {
+            "fr": "Extension bilatérale des jambes (kg) · différence moyenne de 27,32 (IC à 95 % de 18,28 à 36,36) · I² non vérifié pour cette estimation",
+            "en": "Bilateral leg extension (kg) · mean difference 27.32 (95% CI 18.28 to 36.36) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "49613e5fc21d6ea2",
+          "relation": "d7ea55a9-568a-4eee-a81e-e83c774544c0",
+          "revision": "c01c1987-0585-4c59-b547-43f1c38fe9d8",
+          "source": "0b94ea9e-73c6-40eb-971f-bf2573ff3c96",
+          "sourceRevision": "f5e45890-e0cc-45ae-9561-4b7f29a558fb",
+          "pmid": "24362925",
+          "pmcid": "PMC6544808",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1009,
+          "contextKind": "paragraph",
+          "block": "CD010884-sec-0006",
+          "position": 4,
+          "column": null,
+          "document": "e6e30175bf315b8ee30fa93883ca192d05aa13e149142f0ba213309a45984fa1",
+          "excerpt": "0667757fb318be231f485d7fadcdfa84b761fdede0da94b4109902a8f149c392",
+          "direction": "neutral",
+          "author": "Busch",
+          "year": "2013",
+          "locator": {
+            "fr": "Main results · ¶ 4",
+            "en": "Main results · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Étirements",
+            "en": "Stretching"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Extension du genou non dominant (pieds-livres) · différence moyenne de 4,77 (IC à 95 % de −2,40 à 11,94) · I² non vérifié pour cette estimation",
+            "en": "Nondominant knee extension (foot-pounds) · mean difference 4.77 (95% CI −2.40 to 11.94) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "physical-fitness",
+      "entity": "58df20ad-a439-4c1c-bfe4-3eaab5e316b5",
+      "question": {
+        "fr": "Fibromyalgie · capacité physique et exercice aérobie — que rapporte la revue ?",
+        "en": "Fibromyalgia · physical fitness and aerobic exercise — what did the review find?"
+      },
+      "answer": {
+        "fr": "Exercice aérobie — estimation plus élevée. Intensité modérée — écart incertain.",
+        "en": "Aerobic exercise — higher estimate. Moderate intensity — uncertain difference."
+      },
+      "limits": {
+        "fr": "Deux essais seulement pour la comparaison d’intensité.",
+        "en": "Only two trials compared intensity."
+      },
+      "alerts": [
+        {
+          "fr": "Deux essais seulement pour la comparaison d’intensité.",
+          "en": "Only two trials compared intensity."
+        },
+        {
+          "fr": "Deux essais seulement pour la comparaison d’intensité. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Only two trials compared intensity. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "52eef2f6e369bc13",
+          "relation": "5cf50fc3-8fcc-4104-8d95-cb60bf1ad000",
+          "revision": "0b6d834b-4477-448a-add4-c68a670ce415",
+          "source": "557304ea-e538-4ddc-a3b6-a84c9c6e4906",
+          "sourceRevision": "e3db398b-27a9-4922-b321-722bc56ecf06",
+          "pmid": "20459730",
+          "pmcid": "PMC2911859",
+          "anchorOrigin": "snapshot",
+          "block": "T2",
+          "position": 14,
+          "column": null,
+          "document": "612dc218360547ae1c5d2cb3110b3f3c68b326d10e5252ac1dd2f7cfd03f56b4",
+          "excerpt": "32fd7fa079fa1453a6196e3ac863abaa06e28f4a725c4f8a5b8a641292a02f58",
+          "direction": "supports",
+          "author": "Häuser",
+          "year": "2010",
+          "locator": {
+            "fr": "Tableau 2 · ligne 14",
+            "en": "Table 2 · row 14"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi",
+            "en": "Last follow-up"
+          },
+          "finding": {
+            "fr": "Exercice aérobie · différence moyenne standardisée de 0,65 (IC à 95 % de 0,35 à 0,96) · I² non vérifié pour cette estimation",
+            "en": "Aerobic exercise · standardised mean difference 0.65 (95% CI 0.35 to 0.96) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "13e226d208f142bb",
+          "relation": "23a7299f-5b78-4877-ae7a-d40a9cfca5b4",
+          "revision": "a2176945-71f0-4a96-8a0a-315a0bfc6382",
+          "source": "557304ea-e538-4ddc-a3b6-a84c9c6e4906",
+          "sourceRevision": "e3db398b-27a9-4922-b321-722bc56ecf06",
+          "pmid": "20459730",
+          "pmcid": "PMC2911859",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 4,
+          "column": null,
+          "document": "612dc218360547ae1c5d2cb3110b3f3c68b326d10e5252ac1dd2f7cfd03f56b4",
+          "excerpt": "675f54109e7da7f0adac8b3e8c9004d52b4f4c5cddf5b06637d394dac5c60ba9",
+          "direction": "neutral",
+          "author": "Häuser",
+          "year": "2010",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4",
+            "en": "Table 3 · row 4"
+          },
+          "comparator": {
+            "fr": "Faible intensité",
+            "en": "Low intensity"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Intensité modérée · différence moyenne standardisée de 0,25 (IC à 95 % de −0,26 à 0,75) · I² non vérifié pour cette estimation",
+            "en": "Moderate intensity · standardised mean difference 0.25 (95% CI −0.26 to 0.75) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "obstructive-sleep-apnea-hypopnea-syndrome",
+      "entity": "6cd64eb8-704c-4407-a72f-cafb5f900931",
+      "question": {
+        "fr": "Fibromyalgie · fréquence parmi les patients avec apnées obstructives du sommeil — que rapporte la revue ?",
+        "en": "Fibromyalgia · frequency in obstructive sleep apnoea — what did the review find?"
+      },
+      "answer": {
+        "fr": "La proportion de fibromyalgie est estimée à 3 % chez les hommes et 23 % chez les femmes dans ces sous-groupes.",
+        "en": "Estimated fibromyalgia prevalence was 3% in men and 23% in women in these subgroups."
+      },
+      "limits": {
+        "fr": "La revue parle d’incidence mais rapporte des proportions sans durée. Aucun test direct entre sexes.",
+        "en": "The review says incidence but reports proportions without a time denominator. No direct test between sexes."
+      },
+      "alerts": [
+        {
+          "fr": "La revue parle d’incidence mais rapporte des proportions sans durée. Aucun test direct entre sexes. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The review says incidence but reports proportions without a time denominator. No direct test between sexes. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c5c9dd7fe8f73c33",
+          "relation": "311a66b3-c743-4b81-9aa4-d3a7d27ae415",
+          "revision": "6bc9e2d0-5161-4aaa-a026-69ccb5048329",
+          "source": "e01032b4-6242-4df3-a720-2060560932b9",
+          "sourceRevision": "a3ca8325-568b-4c82-924c-d798c352c2ed",
+          "pmid": "38831795",
+          "pmcid": "PMC11144865",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 3,
+          "column": null,
+          "document": "5014cb6c66937011ea310bab1bae9e3d04b71f683c13fb52ee0a5dbed051e390",
+          "excerpt": "c56f3580bc847f86a05e9f239712f6200d333acf05cb925efd959ff71f870730",
+          "direction": "supports",
+          "author": "He",
+          "year": "2024",
+          "locator": {
+            "fr": "TABLE 2 · ligne 3",
+            "en": "TABLE 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Hommes · proportion de 0,03 (IC à 95 % de 0,01 à 0,04) · I² non vérifié pour cette estimation",
+            "en": "Men · proportion 0.03 (95% CI 0.01 to 0.04) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a23ea9f8b3364fb8",
+          "relation": "9ba154c8-e750-45c2-b96b-b9384ace033b",
+          "revision": "9981da0f-8853-4e2d-9773-bcb7f053259f",
+          "source": "e01032b4-6242-4df3-a720-2060560932b9",
+          "sourceRevision": "a3ca8325-568b-4c82-924c-d798c352c2ed",
+          "pmid": "38831795",
+          "pmcid": "PMC11144865",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 54,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 4,
+          "column": null,
+          "document": "5014cb6c66937011ea310bab1bae9e3d04b71f683c13fb52ee0a5dbed051e390",
+          "excerpt": "17e691931344affde739f34578ee9a4c688feb86cb9dad024b1b56173a25344c",
+          "direction": "supports",
+          "author": "He",
+          "year": "2024",
+          "locator": {
+            "fr": "TABLE 2 · ligne 4",
+            "en": "TABLE 2 · row 4"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Femmes · proportion de 0,23 (IC à 95 % de 0,11 à 0,36) · I² non vérifié pour cette estimation",
+            "en": "Women · proportion 0.23 (95% CI 0.11 to 0.36) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "six-minute-walk-test",
+      "entity": "a2d73292-261d-4788-a590-66a301f734ea",
+      "question": {
+        "fr": "Fibromyalgie · distance au test de marche de six minutes — que rapporte la revue ?",
+        "en": "Fibromyalgia · six-minute walking distance — what did the review find?"
+      },
+      "answer": {
+        "fr": "Aérobie (m) — estimation plus élevée. Aérobie et renforcement (m) — écart incertain.",
+        "en": "Aerobic (m) — higher estimate. Aerobic plus resistance (m) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Intensité modérée. Les deux programmes ne sont pas comparés directement.",
+        "en": "Moderate intensity. No direct comparison between these two programmes."
+      },
+      "alerts": [
+        {
+          "fr": "Intensité modérée. Les deux programmes ne sont pas comparés directement.",
+          "en": "Moderate intensity. No direct comparison between these two programmes."
+        },
+        {
+          "fr": "Intensité modérée. Les deux programmes ne sont pas comparés directement. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Moderate intensity. No direct comparison between these two programmes. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ad57ddff8f646923",
+          "relation": "d3632a83-8c5b-4df0-ac87-616efe19f8cf",
+          "revision": "206e62eb-083d-4c7c-9fdf-feb03a0aa5b3",
+          "source": "66810105-cef0-43ac-ae1d-63ab697d7b3b",
+          "sourceRevision": "c8621dcc-77ee-462d-954f-f7801556bfb8",
+          "pmid": "36248603",
+          "pmcid": "PMC9554347",
+          "anchorOrigin": "snapshot",
+          "block": "sec21",
+          "position": 1,
+          "column": null,
+          "document": "d17ff793dbdb90e48abd01580a157a82babf3127379c1f3f202f4704b3977f7d",
+          "excerpt": "d77e9a96c34b84407dfbdb0096485032ff69f8d54c3dea3b54af5bfbf22c156b",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "6WMT · ¶ 1",
+            "en": "6WMT · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "No exercise"
+          },
+          "timeframe": {
+            "fr": "Après moins de 24 semaines",
+            "en": "After less than 24 weeks"
+          },
+          "finding": {
+            "fr": "Aérobie (m) · différence moyenne de 28,79 (IC à 95 % de 6,90 à 50,68) · I² non vérifié pour cette estimation",
+            "en": "Aerobic (m) · mean difference 28.79 (95% CI 6.90 to 50.68) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1b277a1bcc247011",
+          "relation": "055cebf2-125d-4e79-81b8-2cce378dcafe",
+          "revision": "c888c8d4-96e1-48a3-89a9-3062e133f754",
+          "source": "66810105-cef0-43ac-ae1d-63ab697d7b3b",
+          "sourceRevision": "c8621dcc-77ee-462d-954f-f7801556bfb8",
+          "pmid": "36248603",
+          "pmcid": "PMC9554347",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 40,
+          "contextKind": "row",
+          "block": "T5",
+          "position": 5,
+          "column": null,
+          "document": "d17ff793dbdb90e48abd01580a157a82babf3127379c1f3f202f4704b3977f7d",
+          "excerpt": "97f0e58835c256fbb57ba20c614fba437d4b4b55bf67dd14d4dd6cb43fe05878",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 5 · ligne 5",
+            "en": "Table 5 · row 5"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "No exercise"
+          },
+          "timeframe": {
+            "fr": "Après moins de 24 semaines",
+            "en": "After less than 24 weeks"
+          },
+          "finding": {
+            "fr": "Aérobie et renforcement (m) · différence moyenne de 20,50 (IC à 95 % de −0,24 à 41,24) · I² non vérifié pour cette estimation",
+            "en": "Aerobic plus resistance (m) · mean difference 20.50 (95% CI −0.24 to 41.24) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "spouse-of-fibromyalgia-patient",
+      "entity": "057ad67d-07e1-4db2-9d16-604c3635b503",
+      "question": {
+        "fr": "Symptômes dépressifs et anxieux chez les conjoints de personnes fibromyalgiques — que rapporte la revue ?",
+        "en": "Depression and anxiety symptoms in partners of people with fibromyalgia — what did the review find?"
+      },
+      "answer": {
+        "fr": "Dépression — estimation plus élevée. Anxiété — écart incertain.",
+        "en": "Depression — higher estimate. Anxiety — uncertain difference."
+      },
+      "limits": {
+        "fr": "Scores observationnels des proches. Le repère HAS vise les patients, sans évaluer leurs conjoints.",
+        "en": "Observational scores in partners. The HAS passage concerns patients and does not assess their partners."
+      },
+      "alerts": [
+        {
+          "fr": "Scores observationnels des proches. Le repère HAS vise les patients, sans évaluer leurs conjoints.",
+          "en": "Observational scores in partners. The HAS passage concerns patients and does not assess their partners."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e8b0418cc01f6db6",
+          "relation": "94ef7c0c-d850-4993-8266-7548b7a5148e",
+          "revision": "7bf637c0-7e3a-40c1-b857-d4dda21c86cf",
+          "source": "85844a38-52e2-409a-abe9-5818e0f80daa",
+          "sourceRevision": "bc5255aa-2be1-4558-bb5f-44c541c20b82",
+          "pmid": "39346498",
+          "pmcid": "PMC11427266",
+          "anchorOrigin": "snapshot",
+          "block": "sec14",
+          "position": 1,
+          "column": null,
+          "document": "b6a3ced4e051cf4f87c0c08bcd57300228b8c51979e0c518bb771bee1bb3aac0",
+          "excerpt": "ff15e30f080d45f009662b17e816c163d6b7b9c4a5965abca9daa0166ea17de3",
+          "direction": "supports",
+          "author": "Treister-Goltzman",
+          "year": "2024",
+          "locator": {
+            "fr": "Studies on mood states of spouses of FM patients · ¶ 1",
+            "en": "Studies on mood states of spouses of FM patients · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Conjoints de personnes sans fibromyalgie",
+            "en": "Partners of people without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Dépression · différence moyenne standardisée de 0,68 (IC à 95 % de 0,33 à 1,03) · I² non vérifié pour cette estimation",
+            "en": "Depression · standardised mean difference 0.68 (95% CI 0.33 to 1.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9ea61c5bc3e71fa7",
+          "relation": "2ad699af-63e8-4d3d-93be-61fac5a38f0d",
+          "revision": "f965c504-4614-43c0-90f3-52c7ca3d4610",
+          "source": "85844a38-52e2-409a-abe9-5818e0f80daa",
+          "sourceRevision": "bc5255aa-2be1-4558-bb5f-44c541c20b82",
+          "pmid": "39346498",
+          "pmcid": "PMC11427266",
+          "anchorOrigin": "snapshot",
+          "block": "sec14",
+          "position": 1,
+          "column": null,
+          "document": "b6a3ced4e051cf4f87c0c08bcd57300228b8c51979e0c518bb771bee1bb3aac0",
+          "excerpt": "5996e124712c743655a017ad9dd64cb01e21100385a006d2a30a438e45519a25",
+          "direction": "neutral",
+          "author": "Treister-Goltzman",
+          "year": "2024",
+          "locator": {
+            "fr": "Studies on mood states of spouses of FM patients · ¶ 1",
+            "en": "Studies on mood states of spouses of FM patients · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Conjoints de personnes sans fibromyalgie",
+            "en": "Partners of people without fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Anxiété · différence moyenne standardisée de 0,56 (IC à 95 % de −0,02 à 1,14) · I² non vérifié pour cette estimation",
+            "en": "Anxiety · standardised mean difference 0.56 (95% CI −0.02 to 1.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

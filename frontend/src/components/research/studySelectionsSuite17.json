@@ -1,0 +1,1023 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "00a05d949c2b6f4198aa6ac82499c6b50a45847e74d0904e304b5a4cdad4e432",
+  "topics": [
+    {
+      "slug": "moxibustion",
+      "entity": "e737ee3b-ba02-4731-ac48-42483c79ed70",
+      "question": {
+        "fr": "Moxibustion — quels effets dans le syndrome de fatigue chronique ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Moxibustion?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère des scores de fatigue globale et mentale plus bas qu’avec les soins conventionnels. La portée clinique des écarts est incertaine.",
+        "en": "The network suggests lower overall and mental fatigue scores than conventional care. Clinical importance remains uncertain."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+          "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b5609163dc0ae3d4",
+          "relation": "3ac9d5c2-199b-49c5-bd30-69d15d881e4f",
+          "revision": "771c19d8-369f-4176-8721-d489a817fb49",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 9,
+          "column": 4,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "19dd64acefe1937d1881fd4dc63c832430aa661a495a984f07a0ac8a61bcb17f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9 · colonne 4",
+            "en": "Table 2 · row 9 · column 4"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue globale · différence moyenne standardisée de −1,84 (IC à 95 % de −2,25 à −1,44) · I² non rapporté pour cette estimation",
+            "en": "Overall fatigue · standardised mean difference −1.84 (95% CI −2.25 to −1.44) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0d69be5dfd9978f6",
+          "relation": "7adff69a-0a82-4a39-9e15-75a299ff8c45",
+          "revision": "80b6e49c-1263-4395-ad34-91ebb25c2921",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 9,
+          "column": 4,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "9d20f90175fe8387f8e091402dfec6050e3d7e27f579bcb9edb810186eb61043",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9 · colonne 4",
+            "en": "Table 3 · row 9 · column 4"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue mentale · différence moyenne standardisée de −1,73 (IC à 95 % de −3,36 à −0,11) · I² non rapporté pour cette estimation",
+            "en": "Mental fatigue · standardised mean difference −1.73 (95% CI −3.36 to −0.11) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "massage-therapy",
+      "entity": "4e408bcc-d858-491f-9547-169bee2d09b7",
+      "question": {
+        "fr": "Massage — quels effets dans le syndrome de fatigue chronique ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Massage?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère des scores de fatigue globale et mentale plus bas qu’avec les soins conventionnels. La portée clinique des écarts est incertaine.",
+        "en": "The network suggests lower overall and mental fatigue scores than conventional care. Clinical importance remains uncertain."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+          "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "344944f814ef0f9f",
+          "relation": "61459435-baf6-4ccf-bb5d-eca79a6c1e6b",
+          "revision": "dc2c3bcd-a62b-496c-b361-8cd5ca71c994",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 9,
+          "column": 5,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "19dd64acefe1937d1881fd4dc63c832430aa661a495a984f07a0ac8a61bcb17f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9 · colonne 5",
+            "en": "Table 2 · row 9 · column 5"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue globale · différence moyenne standardisée de −1,14 (IC à 95 % de −1,48 à −0,80) · I² non rapporté pour cette estimation",
+            "en": "Overall fatigue · standardised mean difference −1.14 (95% CI −1.48 to −0.80) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fe3acc248e0a4c44",
+          "relation": "2a7f55ef-902e-4c8d-a7cb-b377b0169e8d",
+          "revision": "f5cad097-150e-4d26-8e33-9f6b7d4481aa",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 9,
+          "column": 5,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "9d20f90175fe8387f8e091402dfec6050e3d7e27f579bcb9edb810186eb61043",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9 · colonne 5",
+            "en": "Table 3 · row 9 · column 5"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue mentale · différence moyenne standardisée de −2,05 (IC à 95 % de −3,07 à −1,02) · I² non rapporté pour cette estimation",
+            "en": "Mental fatigue · standardised mean difference −2.05 (95% CI −3.07 to −1.02) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "cupping-therapy",
+      "entity": "a93b5f7d-0db0-45d4-96ed-629136bffcd2",
+      "question": {
+        "fr": "Ventouses — quels effets dans le syndrome de fatigue chronique ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Cupping?"
+      },
+      "answer": {
+        "fr": "La fatigue globale semble moindre. Le résultat concernant la fatigue mentale reste incertain.",
+        "en": "Overall fatigue appears lower. The mental fatigue result is uncertain."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+          "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d3921a761eed88b1",
+          "relation": "d03ba3ca-b6c3-4824-9225-fbe1d16b2480",
+          "revision": "0f1c34d8-25dc-4fa2-9f56-b43fa13150af",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 9,
+          "column": 6,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "19dd64acefe1937d1881fd4dc63c832430aa661a495a984f07a0ac8a61bcb17f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9 · colonne 6",
+            "en": "Table 2 · row 9 · column 6"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue globale · différence moyenne standardisée de −0,90 (IC à 95 % de −1,76 à −0,03) · I² non rapporté pour cette estimation",
+            "en": "Overall fatigue · standardised mean difference −0.90 (95% CI −1.76 to −0.03) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6171546d5f66fa53",
+          "relation": "e330d8b9-0974-4386-bdb0-b89aaa9b704e",
+          "revision": "2482bcf3-3332-4505-9e71-81d5e645add8",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 9,
+          "column": 6,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "9d20f90175fe8387f8e091402dfec6050e3d7e27f579bcb9edb810186eb61043",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9 · colonne 6",
+            "en": "Table 3 · row 9 · column 6"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue mentale · différence moyenne standardisée de −0,35 (IC à 95 % de −1,76 à 1,06) · I² non rapporté pour cette estimation",
+            "en": "Mental fatigue · standardised mean difference −0.35 (95% CI −1.76 to 1.06) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "gua-sha",
+      "entity": "4e3813e8-b29a-4ade-a3a3-4d4a86c0fd58",
+      "question": {
+        "fr": "Gua sha — quels effets dans le syndrome de fatigue chronique ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Gua sha?"
+      },
+      "answer": {
+        "fr": "La fatigue globale semble moindre. Le résultat concernant le sommeil reste incertain. Les deux mesures utilisent des unités différentes.",
+        "en": "Overall fatigue appears lower. Sleep results are uncertain. The two measures use different units."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+          "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+        },
+        {
+          "fr": "Sommeil en différence moyenne selon le tableau 3 et les méthodes. Le résumé utilise aussi une autre unité pour le sommeil. La revue utilise le terme scraping pour le gua sha.",
+          "en": "Sleep uses mean differences per Table 3 and methods. The abstract also uses a different metric for sleep."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6be80069da8093fa",
+          "relation": "90b6f028-06bf-4567-a7c6-a22cf49cf301",
+          "revision": "11e39296-876d-4f82-813e-0fed3bad5a1a",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 9,
+          "column": 7,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "19dd64acefe1937d1881fd4dc63c832430aa661a495a984f07a0ac8a61bcb17f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9 · colonne 7",
+            "en": "Table 2 · row 9 · column 7"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue globale · différence moyenne standardisée de −0,80 (IC à 95 % de −1,41 à −0,19) · I² non rapporté pour cette estimation",
+            "en": "Overall fatigue · standardised mean difference −0.80 (95% CI −1.41 to −0.19) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4a8414ab8cf3e78b",
+          "relation": "4e2b6145-95b2-4aeb-b8a5-9a834f0189e6",
+          "revision": "f2dcf0f6-8d86-4fff-8630-981152fddfba",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 6,
+          "column": 10,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "0d82cf2b1e64909a0bcbc7ddaf29535a21b7155df43ea6792294f0a730a08709",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6 · colonne 10",
+            "en": "Table 3 · row 6 · column 10"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Sommeil · différence moyenne de 1,47 (IC à 95 % de −0,93 à 3,87) · I² non rapporté pour cette estimation",
+            "en": "Sleep · mean difference 1.47 (95% CI −0.93 to 3.87) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "qigong",
+      "entity": "d225cb6d-fa46-4816-87b7-47f0848e1615",
+      "question": {
+        "fr": "Qigong — quels effets dans le syndrome de fatigue chronique ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Qigong?"
+      },
+      "answer": {
+        "fr": "La fatigue globale semble moindre. Le résultat concernant la fatigue mentale reste incertain.",
+        "en": "Overall fatigue appears lower. The mental fatigue result is uncertain."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+          "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "aa62a5b8f1b29cd4",
+          "relation": "37f6dc30-cff6-430e-bcd3-76b55068543d",
+          "revision": "7b728154-88ad-4887-9264-efc8f72fdcd0",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 9,
+          "column": 8,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "19dd64acefe1937d1881fd4dc63c832430aa661a495a984f07a0ac8a61bcb17f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9 · colonne 8",
+            "en": "Table 2 · row 9 · column 8"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue globale · différence moyenne standardisée de −0,87 (IC à 95 % de −1,33 à −0,41) · I² non rapporté pour cette estimation",
+            "en": "Overall fatigue · standardised mean difference −0.87 (95% CI −1.33 to −0.41) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b6b87a83080773cf",
+          "relation": "c2d76704-5d26-4f4d-9ae7-fd551d9ab1cf",
+          "revision": "6afdba31-9aec-4052-910d-626569b9f6ba",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 9,
+          "column": 8,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "9d20f90175fe8387f8e091402dfec6050e3d7e27f579bcb9edb810186eb61043",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9 · colonne 8",
+            "en": "Table 3 · row 9 · column 8"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue mentale · différence moyenne standardisée de −0,57 (IC à 95 % de −1,36 à 0,22) · I² non rapporté pour cette estimation",
+            "en": "Mental fatigue · standardised mean difference −0.57 (95% CI −1.36 to 0.22) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "acupoint-application",
+      "entity": "35b42ab8-9d81-4939-abd0-c4a0182cfc67",
+      "question": {
+        "fr": "Applications sur les points d’acupuncture — quels effets dans le syndrome de fatigue chronique ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Acupoint application?"
+      },
+      "answer": {
+        "fr": "La fatigue globale semble moindre. Le résultat concernant la fatigue mentale reste incertain.",
+        "en": "Overall fatigue appears lower. The mental fatigue result is uncertain."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+          "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ecf3b6527b577c1c",
+          "relation": "b6c3ef70-7499-4fcd-b2b7-91da3f07899b",
+          "revision": "f348f4a6-87e9-4c29-b78f-8cbee966350f",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 9,
+          "column": 9,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "19dd64acefe1937d1881fd4dc63c832430aa661a495a984f07a0ac8a61bcb17f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9 · colonne 9",
+            "en": "Table 2 · row 9 · column 9"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue globale · différence moyenne standardisée de −1,23 (IC à 95 % de −2,16 à −0,29) · I² non rapporté pour cette estimation",
+            "en": "Overall fatigue · standardised mean difference −1.23 (95% CI −2.16 to −0.29) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "69d793649e83ac47",
+          "relation": "bd8f9990-7b5a-492e-9bc4-a2fc858bceef",
+          "revision": "0fcb5220-5d83-4e33-933a-0cf5089cbb50",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 9,
+          "column": 9,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "9d20f90175fe8387f8e091402dfec6050e3d7e27f579bcb9edb810186eb61043",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9 · colonne 9",
+            "en": "Table 3 · row 9 · column 9"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Fatigue mentale · différence moyenne standardisée de −1,27 (IC à 95 % de −2,90 à 0,35) · I² non rapporté pour cette estimation",
+            "en": "Mental fatigue · standardised mean difference −1.27 (95% CI −2.90 to 0.35) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "physical-fatigue",
+      "entity": "68c3776c-87e7-4624-bc1c-5f4a5efa232f",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quels résultats pour Fatigue physique ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Physical fatigue?"
+      },
+      "answer": {
+        "fr": "Les deux estimations du réseau favorisent les interventions pour la fatigue physique. Le tableau soustrait ici le score traité au score témoin.",
+        "en": "Both network estimates favour the interventions for physical fatigue. The table here subtracts treated scores from control scores."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+          "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "28918a1bf4284a85",
+          "relation": "5e7befe5-438e-486f-a00e-b12824a2ba7b",
+          "revision": "f6a19b3b-a230-4caf-b7fc-b2ca45f59f73",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 2,
+          "column": 10,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "3809ff7744c2d7c6035d49330087238c79287775c1823312ef92e0df5fb75cd8",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2 · colonne 10",
+            "en": "Table 2 · row 2 · column 10"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne standardisée de 1,63 (IC à 95 % de 1,32 à 1,95) · I² non rapporté pour cette estimation",
+            "en": "Acupuncture · standardised mean difference 1.63 (95% CI 1.32 to 1.95) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a2fe47d83dd2d352",
+          "relation": "3b273780-5581-40dc-ab30-865e65cb3a1d",
+          "revision": "2d392954-b70a-4169-93d2-732c984d488d",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab2",
+          "position": 3,
+          "column": 10,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "4ea0ebc5de573738cf21bc205eb7e72c4c73f7dfbab5f295bd18474292f07d6f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3 · colonne 10",
+            "en": "Table 2 · row 3 · column 10"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Moxibustion · différence moyenne standardisée de 2,13 (IC à 95 % de 1,52 à 2,74) · I² non rapporté pour cette estimation",
+            "en": "Moxibustion · standardised mean difference 2.13 (95% CI 1.52 to 2.74) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "sleep-quality",
+      "entity": "8322d6f5-41b1-48a8-94c7-7c40d57fd802",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quels résultats pour Qualité du sommeil ?",
+        "en": "Chronic fatigue syndrome — what are the findings for Sleep quality?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère un meilleur sommeil avec le massage. Le résultat est incertain pour le qigong. Les valeurs positives favorisent ici l’intervention.",
+        "en": "The network suggests better sleep with massage. The result for qigong is uncertain. Positive estimates here favour the intervention."
+      },
+      "limits": {
+        "fr": "Cette revue utilise les critères CDC de 1994. Les témoins sont variés et le réseau ne permet pas de prédire une réponse individuelle.",
+        "en": "This review uses the 1994 CDC criteria. Controls vary and the network cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Sommeil en différence moyenne selon le tableau 3 et les méthodes. Le résumé utilise aussi une autre unité pour le sommeil.",
+          "en": "Sleep uses mean differences per Table 3 and methods. The abstract also uses a different metric for sleep."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0f36e9d3e767524c",
+          "relation": "3235e584-65c4-44ae-a737-eb2fd07a33e1",
+          "revision": "90090fa3-74b9-43fc-90c5-999a029c9692",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 4,
+          "column": 10,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "1aaf84546be445131695d2e3c34b1a7833ec014f36ac5322e52ef3b83768dd82",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 4 · colonne 10",
+            "en": "Table 3 · row 4 · column 10"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Massage · différence moyenne de 4,38 (IC à 95 % de 2,60 à 6,16) · I² non rapporté pour cette estimation",
+            "en": "Massage · mean difference 4.38 (95% CI 2.60 to 6.16) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4a191d4d10c92a73",
+          "relation": "7f2a73d5-6941-4554-9827-43a8e1bbb194",
+          "revision": "286e46e1-fe7e-45b1-a322-2b2e25006b11",
+          "source": "3ce32109-2a30-4249-b701-9b042850ea75",
+          "sourceRevision": "0cccf127-b63e-4cf2-a63f-2af4d13f41f4",
+          "pmid": "41994440",
+          "pmcid": "PMC13079024",
+          "block": "tab3",
+          "position": 7,
+          "column": 10,
+          "document": "d26a344e2d7833084416cffbff33680c3a9eefe87fdf1fab9414aa7227711226",
+          "excerpt": "1f0d825514351e3bd92a7ee2ba531995cfe5311285a42b4161ccf8adfdded1f5",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7 · colonne 10",
+            "en": "Table 3 · row 7 · column 10"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels, conseils ou attente selon les essais",
+            "en": "Conventional care, advice or waiting list depending on trial"
+          },
+          "timeframe": {
+            "fr": "Durées variables, généralement 2 à 17 semaines",
+            "en": "Durations varied, mostly 2 to 17 weeks"
+          },
+          "finding": {
+            "fr": "Qigong · différence moyenne de 1,10 (IC à 95 % de −1,27 à 3,47) · I² non rapporté pour cette estimation",
+            "en": "Qigong · mean difference 1.10 (95% CI −1.27 to 3.47) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "peak-oxygen-uptake",
+      "entity": "d51efaba-6bb0-4f5a-95e8-e679a036e11d",
+      "question": {
+        "fr": "EM/SFC — quel écart avec les témoins sur deux tests successifs pour le critère « Consommation maximale d’oxygène mesurée (VO₂ de pointe) » ?",
+        "en": "ME/CFS — how does peak oxygen uptake differ from controls on two successive tests?"
+      },
+      "answer": {
+        "fr": "La valeur moyenne est plus basse chez les participants avec EM/SFC aux deux tests. L’écart numérique est plus marqué le deuxième jour.",
+        "en": "Mean values were lower in participants with ME/CFS on both tests. The numerical gap was larger on day two."
+      },
+      "limits": {
+        "fr": "Petits échantillons. Ces écarts entre groupes ne valident ni un seuil diagnostique ni la prescription de tests répétés.",
+        "en": "Small samples. Group differences establish neither a diagnostic threshold nor an indication for repeated testing."
+      },
+      "alerts": [
+        {
+          "fr": "Petits échantillons. Ces écarts entre groupes ne valident ni un seuil diagnostique ni la prescription de tests répétés.",
+          "en": "Small samples. Group differences establish neither a diagnostic threshold nor an indication for repeated testing."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eecdbb4c3797f796",
+          "relation": "1443f0f1-de08-418e-9cba-d7489d4c0d73",
+          "revision": "a907c370-f4a2-4c93-967e-d4ba75536774",
+          "source": "ecd20dc4-f016-48f4-ba56-70636e5121fa",
+          "sourceRevision": "08128b28-ed58-4b7a-acd2-9a4d5370e64c",
+          "pmid": "33327624",
+          "pmcid": "PMC7765094",
+          "block": "jcm-09-04040-t004",
+          "position": 11,
+          "column": 8,
+          "document": "03374a3f7db063dd7fece86ae4c0957665755234e05a9d1cc3244a0f6daf57ea",
+          "excerpt": "fa994ff07f369b96d02786c1190401157e60ffc99cd60ecb6f0f7ca17551134b",
+          "direction": "supports",
+          "author": "Lim",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 11 · colonne 8",
+            "en": "Table 4 · row 11 · column 8"
+          },
+          "comparator": {
+            "fr": "Témoins sédentaires ou en bonne santé",
+            "en": "Sedentary or healthy controls"
+          },
+          "timeframe": {
+            "fr": "Premier jour",
+            "en": "Day one"
+          },
+          "finding": {
+            "fr": "mL/kg/min · différence moyenne de −4,8 (IC à 95 % de −7,3 à −2,2) · I² = 22 %",
+            "en": "mL/kg/min · mean difference −4.8 (95% CI −7.3 to −2.2) · I² = 22%"
+          },
+          "i2": 22
+        },
+        {
+          "claim": "3debfcf4a00ee36b",
+          "relation": "eda1d157-a3f5-42b4-9c3f-8063f4c45418",
+          "revision": "076bc1b1-d429-4d06-8824-dc467d300be2",
+          "source": "ecd20dc4-f016-48f4-ba56-70636e5121fa",
+          "sourceRevision": "08128b28-ed58-4b7a-acd2-9a4d5370e64c",
+          "pmid": "33327624",
+          "pmcid": "PMC7765094",
+          "block": "jcm-09-04040-t004",
+          "position": 12,
+          "column": 8,
+          "document": "03374a3f7db063dd7fece86ae4c0957665755234e05a9d1cc3244a0f6daf57ea",
+          "excerpt": "16bcbaf5889a26adb93061eedf567a30a070b295f20b22ee2cb7bcc1b1e8ea2c",
+          "direction": "supports",
+          "author": "Lim",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 12 · colonne 8",
+            "en": "Table 4 · row 12 · column 8"
+          },
+          "comparator": {
+            "fr": "Témoins sédentaires ou en bonne santé",
+            "en": "Sedentary or healthy controls"
+          },
+          "timeframe": {
+            "fr": "Deuxième jour, 24 h après",
+            "en": "Day two, 24 hours later"
+          },
+          "finding": {
+            "fr": "mL/kg/min · différence moyenne de −6,3 (IC à 95 % de −9,8 à −2,9) · I² = 53 %",
+            "en": "mL/kg/min · mean difference −6.3 (95% CI −9.8 to −2.9) · I² = 53%"
+          },
+          "i2": 53
+        }
+      ]
+    },
+    {
+      "slug": "oxygen-uptake-at-ventilatory-threshold",
+      "entity": "7476a1d7-d3cb-43dd-ad02-ff9efe861f1c",
+      "question": {
+        "fr": "EM/SFC — quel écart avec les témoins sur deux tests successifs pour le critère « Consommation d’oxygène au seuil ventilatoire » ?",
+        "en": "ME/CFS — how does oxygen uptake at ventilatory threshold differ from controls on two successive tests?"
+      },
+      "answer": {
+        "fr": "La valeur moyenne est plus basse chez les participants avec EM/SFC aux deux tests. L’écart numérique est plus marqué le deuxième jour.",
+        "en": "Mean values were lower in participants with ME/CFS on both tests. The numerical gap was larger on day two."
+      },
+      "limits": {
+        "fr": "Petits échantillons. Ces écarts entre groupes ne valident ni un seuil diagnostique ni la prescription de tests répétés.",
+        "en": "Small samples. Group differences establish neither a diagnostic threshold nor an indication for repeated testing."
+      },
+      "alerts": [
+        {
+          "fr": "Petits échantillons. Ces écarts entre groupes ne valident ni un seuil diagnostique ni la prescription de tests répétés.",
+          "en": "Small samples. Group differences establish neither a diagnostic threshold nor an indication for repeated testing."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2401c1e37f50e975",
+          "relation": "5f8809f8-b463-40ac-947d-2166310f720f",
+          "revision": "a96bfa05-3080-4af9-80cf-b79beefab080",
+          "source": "ecd20dc4-f016-48f4-ba56-70636e5121fa",
+          "sourceRevision": "08128b28-ed58-4b7a-acd2-9a4d5370e64c",
+          "pmid": "33327624",
+          "pmcid": "PMC7765094",
+          "block": "jcm-09-04040-t004",
+          "position": 11,
+          "column": 9,
+          "document": "03374a3f7db063dd7fece86ae4c0957665755234e05a9d1cc3244a0f6daf57ea",
+          "excerpt": "fa994ff07f369b96d02786c1190401157e60ffc99cd60ecb6f0f7ca17551134b",
+          "direction": "supports",
+          "author": "Lim",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 11 · colonne 9",
+            "en": "Table 4 · row 11 · column 9"
+          },
+          "comparator": {
+            "fr": "Témoins sédentaires ou en bonne santé",
+            "en": "Sedentary or healthy controls"
+          },
+          "timeframe": {
+            "fr": "Premier jour",
+            "en": "Day one"
+          },
+          "finding": {
+            "fr": "mL/kg/min · différence moyenne de −1,8 (IC à 95 % de −3,1 à −0,5) · I² = 7 %",
+            "en": "mL/kg/min · mean difference −1.8 (95% CI −3.1 to −0.5) · I² = 7%"
+          },
+          "i2": 7
+        },
+        {
+          "claim": "39531182c2f09bcf",
+          "relation": "8b7ea015-89a8-42c6-8992-01695dc5ae0c",
+          "revision": "18e347a5-f317-4697-bc5c-fe93d3fa2449",
+          "source": "ecd20dc4-f016-48f4-ba56-70636e5121fa",
+          "sourceRevision": "08128b28-ed58-4b7a-acd2-9a4d5370e64c",
+          "pmid": "33327624",
+          "pmcid": "PMC7765094",
+          "block": "jcm-09-04040-t004",
+          "position": 12,
+          "column": 9,
+          "document": "03374a3f7db063dd7fece86ae4c0957665755234e05a9d1cc3244a0f6daf57ea",
+          "excerpt": "16bcbaf5889a26adb93061eedf567a30a070b295f20b22ee2cb7bcc1b1e8ea2c",
+          "direction": "supports",
+          "author": "Lim",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 12 · colonne 9",
+            "en": "Table 4 · row 12 · column 9"
+          },
+          "comparator": {
+            "fr": "Témoins sédentaires ou en bonne santé",
+            "en": "Sedentary or healthy controls"
+          },
+          "timeframe": {
+            "fr": "Deuxième jour, 24 h après",
+            "en": "Day two, 24 hours later"
+          },
+          "finding": {
+            "fr": "mL/kg/min · différence moyenne de −3,8 (IC à 95 % de −6,5 à −1,1) · I² = 72 %",
+            "en": "mL/kg/min · mean difference −3.8 (95% CI −6.5 to −1.1) · I² = 72%"
+          },
+          "i2": 72
+        }
+      ]
+    },
+    {
+      "slug": "workload-at-ventilatory-threshold",
+      "entity": "74b5f6f8-44c7-47ed-bfcd-daa42dbe8c33",
+      "question": {
+        "fr": "EM/SFC — quel écart avec les témoins sur deux tests successifs pour le critère « Puissance au seuil ventilatoire » ?",
+        "en": "ME/CFS — how does workload at ventilatory threshold differ from controls on two successive tests?"
+      },
+      "answer": {
+        "fr": "La valeur moyenne est plus basse chez les participants avec EM/SFC aux deux tests. L’écart numérique est plus marqué le deuxième jour.",
+        "en": "Mean values were lower in participants with ME/CFS on both tests. The numerical gap was larger on day two."
+      },
+      "limits": {
+        "fr": "Petits échantillons. Ces écarts entre groupes ne valident ni un seuil diagnostique ni la prescription de tests répétés.",
+        "en": "Small samples. Group differences establish neither a diagnostic threshold nor an indication for repeated testing."
+      },
+      "alerts": [
+        {
+          "fr": "Petits échantillons. Ces écarts entre groupes ne valident ni un seuil diagnostique ni la prescription de tests répétés.",
+          "en": "Small samples. Group differences establish neither a diagnostic threshold nor an indication for repeated testing."
+        }
+      ],
+      "results": [
+        {
+          "claim": "51a5cfa2dd448e5a",
+          "relation": "c1521c1b-9531-43a9-aafd-6e40438ef7ce",
+          "revision": "8e786c77-fbae-447b-9b17-fdfecbda5807",
+          "source": "ecd20dc4-f016-48f4-ba56-70636e5121fa",
+          "sourceRevision": "08128b28-ed58-4b7a-acd2-9a4d5370e64c",
+          "pmid": "33327624",
+          "pmcid": "PMC7765094",
+          "block": "jcm-09-04040-t004",
+          "position": 11,
+          "column": 11,
+          "document": "03374a3f7db063dd7fece86ae4c0957665755234e05a9d1cc3244a0f6daf57ea",
+          "excerpt": "fa994ff07f369b96d02786c1190401157e60ffc99cd60ecb6f0f7ca17551134b",
+          "direction": "supports",
+          "author": "Lim",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 11 · colonne 11",
+            "en": "Table 4 · row 11 · column 11"
+          },
+          "comparator": {
+            "fr": "Témoins sédentaires ou en bonne santé",
+            "en": "Sedentary or healthy controls"
+          },
+          "timeframe": {
+            "fr": "Premier jour",
+            "en": "Day one"
+          },
+          "finding": {
+            "fr": "W · différence moyenne de −10,8 (IC à 95 % de −19,1 à −2,5) · I² = 0 %",
+            "en": "W · mean difference −10.8 (95% CI −19.1 to −2.5) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "46a1a9536d2c2e4a",
+          "relation": "51314409-2b28-495b-9ec7-783091e9da0a",
+          "revision": "b0cb411a-b704-4f06-ae3f-6d160d0e454d",
+          "source": "ecd20dc4-f016-48f4-ba56-70636e5121fa",
+          "sourceRevision": "08128b28-ed58-4b7a-acd2-9a4d5370e64c",
+          "pmid": "33327624",
+          "pmcid": "PMC7765094",
+          "block": "jcm-09-04040-t004",
+          "position": 12,
+          "column": 11,
+          "document": "03374a3f7db063dd7fece86ae4c0957665755234e05a9d1cc3244a0f6daf57ea",
+          "excerpt": "16bcbaf5889a26adb93061eedf567a30a070b295f20b22ee2cb7bcc1b1e8ea2c",
+          "direction": "supports",
+          "author": "Lim",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 12 · colonne 11",
+            "en": "Table 4 · row 12 · column 11"
+          },
+          "comparator": {
+            "fr": "Témoins sédentaires ou en bonne santé",
+            "en": "Sedentary or healthy controls"
+          },
+          "timeframe": {
+            "fr": "Deuxième jour, 24 h après",
+            "en": "Day two, 24 hours later"
+          },
+          "finding": {
+            "fr": "W · différence moyenne de −33,0 (IC à 95 % de −46,4 à −19,6) · I² = 50 %",
+            "en": "W · mean difference −33.0 (95% CI −46.4 to −19.6) · I² = 50%"
+          },
+          "i2": 50
+        }
+      ]
+    }
+  ]
+}

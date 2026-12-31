@@ -1,0 +1,132 @@
+{
+  "compilationSha256": "4f7dfe0f066d494bc67eb5787ef08e547117d9b9db66bf9cdca36a420ca1dd06",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "well-being",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+      "locator": "p. 30 · R.106",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS relève des résultats contradictoires sur la douleur dans la fibromyalgie. La qualité et la description insuffisantes des études ne lui permettent pas de recommander l’acupuncture.",
+        "en": "HAS reports conflicting findings on fibromyalgia pain. The quality and reporting of the studies are insufficient for HAS to recommend acupuncture."
+      },
+      "limits": {
+        "fr": "La HAS se prononce sur la douleur. Le critère de cette question est le bien-être. Les deux critères ne sont pas interchangeables.",
+        "en": "HAS discusses pain. This question measures well-being. These outcomes are not interchangeable."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mental-health",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+      "locator": "p. 16 · R.31",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS recommande une activité physique progressive et adaptée à la tolérance. Elle évoque un effet protecteur possible sur le stress, l’anxiété, le sommeil et les troubles de l’humeur.",
+        "en": "HAS recommends gradual physical activity tailored to tolerance. It notes a possible protective effect on stress, anxiety, sleep and mood disorders."
+      },
+      "limits": {
+        "fr": "La HAS ne compare pas les programmes selon leur conformité aux critères américains de l’ACSM.",
+        "en": "HAS does not compare programmes by adherence to US ACSM criteria."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "health-status",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+      "locator": "p. 16 · R.31",
+      "scope": "direct",
+      "statement": {
+        "fr": "Pour la fibromyalgie de l’adulte, la HAS recommande une activité physique progressive, choisie et bien tolérée. Elle décrit des bénéfices sur les capacités fonctionnelles, la fatigue et les activités quotidiennes.",
+        "en": "For adults with fibromyalgia, HAS recommends gradual, well-tolerated physical activity chosen by the person. It describes benefits for function, fatigue and everyday activities."
+      },
+      "limits": {
+        "fr": "La HAS ne chiffre pas le score global de santé et ne distingue pas les programmes selon les critères de l’ACSM.",
+        "en": "HAS does not quantify the overall health score or distinguish programmes according to ACSM criteria."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "balance",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+      "locator": "p. 17 · R.35 · encadré 2",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS indique qu’un programme d’activité physique adaptée peut inclure des exercices d’équilibre et de souplesse, avec une progression selon la tolérance.",
+        "en": "HAS indicates that an adapted physical activity programme may include balance and flexibility exercises with progression according to tolerance."
+      },
+      "limits": {
+        "fr": "La HAS ne décrit pas les résultats des tests posturaux yeux ouverts ou fermés.",
+        "en": "HAS does not describe the results of postural tests with eyes open or closed."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "active-therapy-based-training",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+      "locator": "p. 17 · R.35 · encadré 2",
+      "scope": "direct",
+      "statement": {
+        "fr": "La HAS indique qu’un programme d’activité physique adaptée peut inclure des exercices d’équilibre et de souplesse, avec une progression selon la tolérance.",
+        "en": "HAS indicates that an adapted physical activity programme may include balance and flexibility exercises with progression according to tolerance."
+      },
+      "limits": {
+        "fr": "La HAS mentionne le travail de l’équilibre sans privilégier une technique ni quantifier l’appui unipodal ou l’équilibre dynamique.",
+        "en": "HAS mentions balance training without favouring a particular technique or quantifying single-leg stance or dynamic balance."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "center-of-pressure-anteroposterior-sway",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+      "locator": "p. 17 · R.35 · encadré 2",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS indique qu’un programme d’activité physique adaptée peut inclure des exercices d’équilibre et de souplesse, avec une progression selon la tolérance.",
+        "en": "HAS indicates that an adapted physical activity programme may include balance and flexibility exercises with progression according to tolerance."
+      },
+      "limits": {
+        "fr": "La HAS ne décrit pas les résultats des tests posturaux yeux ouverts ou fermés.",
+        "en": "HAS does not describe the results of postural tests with eyes open or closed."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "center-of-pressure-mediolateral-sway",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+      "locator": "p. 17 · R.35 · encadré 2",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS indique qu’un programme d’activité physique adaptée peut inclure des exercices d’équilibre et de souplesse, avec une progression selon la tolérance.",
+        "en": "HAS indicates that an adapted physical activity programme may include balance and flexibility exercises with progression according to tolerance."
+      },
+      "limits": {
+        "fr": "La HAS ne décrit pas les résultats des tests posturaux yeux ouverts ou fermés.",
+        "en": "HAS does not describe the results of postural tests with eyes open or closed."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

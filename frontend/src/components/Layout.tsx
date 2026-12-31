@@ -8,6 +8,7 @@ import { Navbar } from "./layout/Navbar";
 import { PageSlots } from "./layout/PageSlots";
 import { MobileSearchDialog } from "./layout/MobileSearchDialog";
 import { BugReportDialog } from "./BugReportDialog";
+import { ReadingNotice } from "./research/ReadingNotice";
 import { useAuthContext } from "../auth/AuthContext";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { getEntityFilterOptions } from "../api/entities";
@@ -21,6 +22,10 @@ import type { UICategoryOption } from "../api/entities";
  */
 export function Layout() {
   const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const physician = location.pathname === "/" && params.get("mode") === "physician"
+    && !params.has("prepare") && !params.has("review");
+  const noticeInReader = physician && (params.has("published") || !!params.get("topic"));
   const { t } = useTranslation();
   const { user } = useAuthContext();
   const handlePageError = usePageErrorHandler();
@@ -143,6 +148,7 @@ export function Layout() {
             maxWidth: 1440,
           }}
         >
+          {!noticeInReader && <ReadingNotice example={physician} />}
           {inWorkbench ? (
             <PageSlots.Provider value={{ navigation, search }}>
               <Outlet />

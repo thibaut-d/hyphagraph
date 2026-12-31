@@ -77,8 +77,8 @@ export function SynthesisRelationsSection({
           return (
             <Accordion key={summary.kind}>
               <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 2, width: "100%" }}>
-                  <Typography variant="subtitle1" sx={{ flexGrow: 1 }}>
+                <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: { xs: 1, sm: 2 }, width: "100%" }}>
+                  <Typography variant="subtitle1" sx={{ flexGrow: 1, overflowWrap: "anywhere" }}>
                     {summary.kind}
                   </Typography>
                   <Chip
@@ -97,7 +97,10 @@ export function SynthesisRelationsSection({
                     variant={summary.contradicting_count > 0 ? "filled" : "outlined"}
                   />
                   <Chip
-                    label={`${Math.round(kindConfidence * 100)}% confidence`}
+                    label={t("inference.confidence_chip", {
+                      defaultValue: "{{value}}% confidence",
+                      value: Math.round(kindConfidence * 100),
+                    })}
                     size="small"
                     color={kindConfidence > 0.7 ? "success" : kindConfidence > 0.4 ? "warning" : "error"}
                   />

@@ -1,38 +1,12 @@
 from logging.config import fileConfig
+
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
-
 from app.config import settings
-from app.models.base import Base
-
-# Import ALL models so Alembic sees them
-# Base tables
-from app.models.entity import Entity
-from app.models.source import Source
-from app.models.relation import Relation
-from app.models.user import User
-
-# Revision tables
-from app.models.entity_revision import EntityRevision
-from app.models.source_revision import SourceRevision
-from app.models.relation_revision import RelationRevision
-
-# Supporting tables
-from app.models.ui_category import UiCategory
-from app.models.entity_term import EntityTerm
-from app.models.attribute import Attribute
-from app.models.relation_role_revision import RelationRoleRevision
-from app.models.inference_cache import InferenceCache
-from app.models.refresh_token import RefreshToken
-from app.models.audit_log import AuditLog
-from app.models.relation_type import RelationType
-from app.models.staged_extraction import StagedExtraction
-from app.models.bug_report import BugReport
-from app.models.entity_merge_record import EntityMergeRecord
-
+from app.models import Base
 
 config = context.config
 

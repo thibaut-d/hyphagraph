@@ -1,0 +1,1107 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "c3985512c403973060f6d3370b21726b68b2728ff76a82ee5fd27962a4f007b8",
+  "topics": [
+    {
+      "slug": "amitriptyline",
+      "entity": "dfb4e38f-3a76-4ebf-8d33-82e87568c7dd",
+      "question": {
+        "fr": "Prévention de la migraine et amitriptyline — quels résultats ?",
+        "en": "Migraine prevention and amitriptyline — what were the findings?"
+      },
+      "answer": {
+        "fr": "Fréquence migraineuse — écart incertain. Événements indésirables — fréquence supérieure.",
+        "en": "Migraine frequency — uncertain difference. Adverse events — higher frequency."
+      },
+      "limits": {
+        "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges.",
+        "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "342ef19bcabc23c0",
+          "relation": "82f5dc9e-3c53-49c7-b6fa-8f47c19b1cb3",
+          "revision": "0019fe79-22b5-4583-a197-ef7c1ad88c50",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 338,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 16,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "6627af97806f254487d8e4b6fcb0258445c154e471aa768e15a1b1aeb9418462",
+          "direction": "neutral",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 16",
+            "en": "TABLE 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −0,33 (IC à 95 % de −0,80 à 0,14) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −0.33 (95% CI −0.80 to 0.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9b2d6b93c7e3edf6",
+          "relation": "c119f0ec-3dd2-4098-a6b6-ce15855edf9d",
+          "revision": "798ed0e7-2209-4a8c-abcb-7d1ddf6ad053",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 598,
+          "contextKind": "paragraph",
+          "block": "sec3.7",
+          "position": 1,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "edc2d47384cac1ce8a3c688b9a694f85affc3d7d572b253a28e59155af1b0452",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "Secondary outcome: frequency of any adverse event · ¶ 1",
+            "en": "Secondary outcome: frequency of any adverse event · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 4,35 (IC à 95 % de 2,16 à 8,76) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 4.35 (95% CI 2.16 to 8.76) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "high-dose-epa-dha-supplementation",
+      "entity": "238e52cc-43d9-4d20-86a4-8ca76f41bdd3",
+      "question": {
+        "fr": "Prévention de la migraine et EPA/DHA à forte dose — quels résultats ?",
+        "en": "Migraine prevention and high-dose EPA/DHA — what were the findings?"
+      },
+      "answer": {
+        "fr": "Fréquence migraineuse face à Placebo — estimation plus basse. Fréquence migraineuse face à Topiramate — estimation plus basse.",
+        "en": "Migraine frequency vs Placebo — lower estimate. Migraine frequency vs Topiramate — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. La catégorie forte dose repose sur peu de données.",
+        "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. The high-dose category has limited supporting data."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. La catégorie forte dose repose sur peu de données. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. The high-dose category has limited supporting data. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "911dfea171fcc3a2",
+          "relation": "0942a28d-750f-4e8c-8877-f5def787e671",
+          "revision": "6717c1a7-f50c-4ca4-a0ae-ade558f7a0d0",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 338,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 16,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "6627af97806f254487d8e4b6fcb0258445c154e471aa768e15a1b1aeb9418462",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 16",
+            "en": "TABLE 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −1,36 (IC à 95 % de −2,32 à −0,39) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −1.36 (95% CI −2.32 to −0.39) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "771cc0e6bf104b7e",
+          "relation": "c39abd60-3755-478d-bd9e-9af0879d8d9d",
+          "revision": "78b19a38-df00-4d14-85ca-69a95a4d7574",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 302,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 11,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "c7c716ca84483221ef34174dc24dfda9422e130846a51b80e6b8505694b2d6a7",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 11",
+            "en": "TABLE 2 · row 11"
+          },
+          "comparator": {
+            "fr": "Topiramate",
+            "en": "Topiramate"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −1,01 (IC à 95 % de −2,00 à −0,03) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −1.01 (95% CI −2.00 to −0.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "valproate",
+      "entity": "f337bd1b-b819-4792-9f5b-40ad0268a46d",
+      "question": {
+        "fr": "Prévention de la migraine et valproate — quels résultats ?",
+        "en": "Migraine prevention and valproate — what were the findings?"
+      },
+      "answer": {
+        "fr": "Fréquence migraineuse face à Placebo — estimation plus basse. Fréquence migraineuse face à Topiramate — estimation plus basse.",
+        "en": "Migraine frequency vs Placebo — lower estimate. Migraine frequency vs Topiramate — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges.",
+        "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1812a73fa12896c0",
+          "relation": "bfd5baa3-74bb-414b-9667-599c1ce62669",
+          "revision": "1541a4a8-cc35-4a0b-b390-49136f2ff0cc",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 338,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 16,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "6627af97806f254487d8e4b6fcb0258445c154e471aa768e15a1b1aeb9418462",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 16",
+            "en": "TABLE 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −0,82 (IC à 95 % de −1,17 à −0,46) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −0.82 (95% CI −1.17 to −0.46) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d8976c02926f8c62",
+          "relation": "244398cc-1187-4b0f-a821-b230abc55157",
+          "revision": "c910a8aa-978f-4e76-a868-521481cf612d",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 302,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 11,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "c7c716ca84483221ef34174dc24dfda9422e130846a51b80e6b8505694b2d6a7",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 11",
+            "en": "TABLE 2 · row 11"
+          },
+          "comparator": {
+            "fr": "Topiramate",
+            "en": "Topiramate"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −0,47 (IC à 95 % de −0,89 à −0,06) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −0.47 (95% CI −0.89 to −0.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "low-dose-epa-dha-plus-amitriptyline",
+      "entity": "ad96e60d-e093-47d9-96a6-b8f2cbe84d86",
+      "question": {
+        "fr": "Prévention de la migraine et EPA/DHA à faible dose avec amitriptyline — quels résultats ?",
+        "en": "Migraine prevention and low-dose EPA/DHA with amitriptyline — what were the findings?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Fréquence migraineuse et Arrêts toutes causes), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Migraine frequency and All-cause dropout), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges.",
+        "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ee99d3fc22360cbf",
+          "relation": "da0126d5-95e8-4da6-b06f-ff353ca30f85",
+          "revision": "93b97c4b-092b-4834-b580-1d9c941c0701",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 338,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 16,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "6627af97806f254487d8e4b6fcb0258445c154e471aa768e15a1b1aeb9418462",
+          "direction": "neutral",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 16",
+            "en": "TABLE 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −0,88 (IC à 95 % de −1,85 à 0,10) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −0.88 (95% CI −1.85 to 0.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0eee12c8bf8bbfac",
+          "relation": "f259cfdc-fc94-4511-9c86-7bc8fb24f169",
+          "revision": "bc8e32b2-79bd-459a-bb19-e221a6119dc0",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 273,
+          "contextKind": "row",
+          "block": "tbl3",
+          "position": 6,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "5b3b5365d2ff6e340109144fb5bba980c29a79f3143a940263b4e447adaf3854",
+          "direction": "contradicts",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 3 · ligne 6",
+            "en": "TABLE 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Arrêts toutes causes · rapport de cotes de 0,43 (IC à 95 % de 0,09 à 2,02) · I² non vérifié pour cette estimation",
+            "en": "All-cause dropout · odds ratio 0.43 (95% CI 0.09 to 2.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "venlafaxine",
+      "entity": "3948ddac-3df4-4a86-9b78-e706ac3cfc55",
+      "question": {
+        "fr": "Prévention de la migraine et venlafaxine — quels résultats ?",
+        "en": "Migraine prevention and venlafaxine — what were the findings?"
+      },
+      "answer": {
+        "fr": "Fréquence migraineuse — écart incertain. Événements indésirables — fréquence supérieure.",
+        "en": "Migraine frequency — uncertain difference. Adverse events — higher frequency."
+      },
+      "limits": {
+        "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges.",
+        "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "dabf49754c49f942",
+          "relation": "eef0028a-1b65-4664-ae2d-90fede45f9db",
+          "revision": "449ea365-5aa3-4607-9d5c-b1d5e5e4662d",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 338,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 16,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "6627af97806f254487d8e4b6fcb0258445c154e471aa768e15a1b1aeb9418462",
+          "direction": "neutral",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 16",
+            "en": "TABLE 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −0,75 (IC à 95 % de −1,63 à 0,14) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −0.75 (95% CI −1.63 to 0.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2dd89569bfba1741",
+          "relation": "98b45dd4-42cb-46de-a73b-30b4eb0e13d3",
+          "revision": "27af34ea-f735-44d4-b044-e83c49618f9e",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 598,
+          "contextKind": "paragraph",
+          "block": "sec3.7",
+          "position": 1,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "edc2d47384cac1ce8a3c688b9a694f85affc3d7d572b253a28e59155af1b0452",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "Secondary outcome: frequency of any adverse event · ¶ 1",
+            "en": "Secondary outcome: frequency of any adverse event · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 36,00 (IC à 95 % de 3,27 à 396,39) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 36.00 (95% CI 3.27 to 396.39) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "topiramate-plus-propranolol",
+      "entity": "ca260281-7aca-4a14-8bad-82716c18e3fe",
+      "question": {
+        "fr": "Prévention de la migraine et topiramate et propranolol — quels résultats ?",
+        "en": "Migraine prevention and topiramate and propranolol — what were the findings?"
+      },
+      "answer": {
+        "fr": "Fréquence migraineuse — écart incertain. Événements indésirables — fréquence supérieure.",
+        "en": "Migraine frequency — uncertain difference. Adverse events — higher frequency."
+      },
+      "limits": {
+        "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges.",
+        "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "df01f07c6f92da0c",
+          "relation": "17304be3-959c-4587-b1b8-6ef79015a1e0",
+          "revision": "59ba6fe0-6183-4649-9c47-c5a1ac2622a9",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 338,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 16,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "6627af97806f254487d8e4b6fcb0258445c154e471aa768e15a1b1aeb9418462",
+          "direction": "neutral",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 16",
+            "en": "TABLE 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de −0,36 (IC à 95 % de −1,14 à 0,42) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference −0.36 (95% CI −1.14 to 0.42) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "721262744f53779c",
+          "relation": "88720448-3713-42c2-a167-d081ea835fcc",
+          "revision": "41537f14-3ee1-43d4-9f99-9428f7c555be",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 598,
+          "contextKind": "paragraph",
+          "block": "sec3.7",
+          "position": 1,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "edc2d47384cac1ce8a3c688b9a694f85affc3d7d572b253a28e59155af1b0452",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "Secondary outcome: frequency of any adverse event · ¶ 1",
+            "en": "Secondary outcome: frequency of any adverse event · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 4,25 (IC à 95 % de 1,24 à 14,54) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 4.25 (95% CI 1.24 to 14.54) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "medium-dose-epa-dha-supplementation",
+      "entity": "304fccd0-48ec-44ee-b7eb-1ddf6d9775a1",
+      "question": {
+        "fr": "Prévention de la migraine et EPA/DHA à dose intermédiaire — quels résultats ?",
+        "en": "Migraine prevention and medium-dose EPA/DHA — what were the findings?"
+      },
+      "answer": {
+        "fr": "Fréquence migraineuse — écart incertain. Intensité des crises — estimation plus basse.",
+        "en": "Migraine frequency — uncertain difference. Attack intensity — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges.",
+        "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau incluant adultes et enfants. Le texte compte les jours et le tableau évoque les crises. Les événements ne prouvent pas une causalité et certains intervalles sont très larges. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network including adults and children. Text counts days while the table refers to attacks. Events do not establish causation and some intervals are very wide. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1d74c3e9dc4f9df8",
+          "relation": "0b9914f8-c450-43a4-b9b2-6bb34b8e8047",
+          "revision": "a484c718-5623-4887-85ed-a2c583328278",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 338,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 16,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "6627af97806f254487d8e4b6fcb0258445c154e471aa768e15a1b1aeb9418462",
+          "direction": "neutral",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "TABLE 2 · ligne 16",
+            "en": "TABLE 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Fréquence migraineuse · différence moyenne standardisée de 0,00 (IC à 95 % de −0,99 à 0,99) · I² non vérifié pour cette estimation",
+            "en": "Migraine frequency · standardised mean difference 0.00 (95% CI −0.99 to 0.99) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d134d3067f70c5d4",
+          "relation": "7b33641d-b63c-40b3-b6f5-1bf92d9464ed",
+          "revision": "3fa11f98-ac18-401e-9baa-5378c662b1a1",
+          "source": "34ccd5a9-9ae0-4af9-ba9c-d81c9f237c7a",
+          "sourceRevision": "7e2ce12a-735f-4760-9340-a2aa66eb806b",
+          "pmid": "38110000",
+          "pmcid": "PMC10808921",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 626,
+          "contextKind": "paragraph",
+          "block": "sec3.6",
+          "position": 1,
+          "column": null,
+          "document": "7b8be1b572ae6ddd2641155cb7136f55af1e002952ca982e31217246943114a3",
+          "excerpt": "0784b4eaeeaded228bb79890bf9b61a3ee66ee227fd0c4a5c8e40c2daa456d78",
+          "direction": "supports",
+          "author": "Tseng",
+          "year": "2023",
+          "locator": {
+            "fr": "Secondary outcome: changes in severity of migraine attack · ¶ 1",
+            "en": "Secondary outcome: changes in severity of migraine attack · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "4 à 26 semaines",
+            "en": "4–26 weeks"
+          },
+          "finding": {
+            "fr": "Intensité des crises · différence moyenne standardisée de −1,28 (IC à 95 % de −2,23 à −0,33) · I² non vérifié pour cette estimation",
+            "en": "Attack intensity · standardised mean difference −1.28 (95% CI −2.23 to −0.33) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "fremanezumab",
+      "entity": "546c8dee-1bb0-484e-bd6c-acd3cf9bce1a",
+      "question": {
+        "fr": "Migraine chronique et frémanézumab — comment évoluent les scores ou la fréquence ?",
+        "en": "Chronic migraine and fremanezumab — what changes in scores or frequency were reported?"
+      },
+      "answer": {
+        "fr": "HIT-6 (675/225/225 mg) — estimation plus basse. Jours de migraine (675/225/225 mg) — écart incertain.",
+        "en": "HIT-6 (675/225/225 mg) — lower estimate. Migraine days (675/225/225 mg) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe. Pour les jours de migraine, la conclusion du résumé et le corps du texte divergent.",
+        "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction. For migraine days, the abstract and main text disagree."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe. Pour les jours de migraine, la conclusion du résumé et le corps du texte divergent. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction. For migraine days, the abstract and main text disagree. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1fa20294adbec8a2",
+          "relation": "bf2f4e0c-17c4-4f51-8f92-cd6a56f86584",
+          "revision": "6e12da16-b1c2-466a-90e1-20875ac7ea88",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 583,
+          "contextKind": "paragraph",
+          "block": "s4-6",
+          "position": 1,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "2dbed7b6532ee945f23b76612f2e818c80f691852440c00a78678e663e745c1d",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "HIT-6 · ¶ 1",
+            "en": "HIT-6 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "HIT-6 (675/225/225 mg) · écart publié, unité à vérifier de −4,90 (IC à 95 % de −6,15 à −3,65) · I² global du réseau = 88,4 %",
+            "en": "HIT-6 (675/225/225 mg) · reported difference, unit to check −4.90 (95% CI −6.15 to −3.65) · global network I² = 88.4%"
+          },
+          "i2": 88.4
+        },
+        {
+          "claim": "90054cc3b3b84cb6",
+          "relation": "361db3a9-3e5c-48c7-b61b-52618a6ac96a",
+          "revision": "17ca471a-df29-4695-a27a-2b06e4e2f824",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 144,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 5,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "183e50bc246549c01a3a1d80d48eb7eb91b6d6b6478ffd1ce469f806620e8544",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "TABLE 2 · ligne 5",
+            "en": "TABLE 2 · row 5"
+          },
+          "comparator": {
+            "fr": "Toxine botulique A",
+            "en": "Botulinum toxin A"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Jours de migraine (675/225/225 mg) · écart publié, unité à vérifier de −0,36 (IC à 95 % de −0,99 à 0,27) · I² global du réseau = 88,4 %",
+            "en": "Migraine days (675/225/225 mg) · reported difference, unit to check −0.36 (95% CI −0.99 to 0.27) · global network I² = 88.4%"
+          },
+          "i2": 88.4
+        }
+      ]
+    },
+    {
+      "slug": "eptinezumab",
+      "entity": "e9bb9f12-24a0-43b4-b067-78a18ca22603",
+      "question": {
+        "fr": "Migraine chronique et eptinézumab — comment évoluent les scores ou la fréquence ?",
+        "en": "Chronic migraine and eptinezumab — what changes in scores or frequency were reported?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Jours de céphalée, 100 mg et Jours de céphalée, 300 mg), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Headache days, 100 mg and Headache days, 300 mg), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe.",
+        "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1df6e4702badc8fd",
+          "relation": "6177263c-0058-4c9b-a164-2519bf72bc8b",
+          "revision": "a7844352-588f-46c6-a476-2c64330c4771",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 140,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 2,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "4fa26122bdef828690305fcd89297d3154db45884733f5cb94266e0bf5a556d7",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "TABLE 2 · ligne 2",
+            "en": "TABLE 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Toxine botulique A",
+            "en": "Botulinum toxin A"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Jours de céphalée, 100 mg · écart publié, unité à vérifier de 0,28 (IC à 95 % de −0,38 à 0,94) · I² non vérifié pour cette estimation",
+            "en": "Headache days, 100 mg · reported difference, unit to check 0.28 (95% CI −0.38 to 0.94) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "dc561f8121cf0b93",
+          "relation": "cdd2355c-fde2-4cd2-92bd-96307355a7d4",
+          "revision": "5f788c83-38e1-4901-81e8-acd702ff68bd",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 132,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 3,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "3a191024ec22ce38da6f31671b5e2e2ae539df6d0425d10d84b2f7b0a6808450",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "TABLE 2 · ligne 3",
+            "en": "TABLE 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Toxine botulique A",
+            "en": "Botulinum toxin A"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Jours de céphalée, 300 mg · écart publié, unité à vérifier de 0,17 (IC à 95 % de −0,49 à 0,83) · I² non vérifié pour cette estimation",
+            "en": "Headache days, 300 mg · reported difference, unit to check 0.17 (95% CI −0.49 to 0.83) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "headache-hours",
+      "entity": "a7ebeb19-a8a0-4356-bc47-7cd3459c20b6",
+      "question": {
+        "fr": "Migraine chronique et heures de céphalée — comment évoluent les scores ou la fréquence ?",
+        "en": "Chronic migraine and headache hours — what changes in scores or frequency were reported?"
+      },
+      "answer": {
+        "fr": "Le texte rapporte une baisse plus importante des heures de céphalée avec le galcanézumab 120 mg qu’avec le placebo et, indirectement, la toxine botulique. L’unité reste incertaine.",
+        "en": "The text reports a larger reduction in headache hours with galcanezumab 120 mg than with placebo and, indirectly, botulinum toxin. Units remain uncertain."
+      },
+      "limits": {
+        "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe. Pour le placebo, la borne supérieure est négative dans le texte, sans espace après « to ».",
+        "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction. Against placebo, the upper bound is negative and printed directly after “to”."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe. Pour le placebo, la borne supérieure est négative dans le texte, sans espace après « to ». Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction. Against placebo, the upper bound is negative and printed directly after “to”. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "57bf89304a0ff5f3",
+          "relation": "5b396dc6-6929-4346-aa3d-00b31a5d7854",
+          "revision": "66852516-33eb-41a6-9225-334f026f9235",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 495,
+          "contextKind": "paragraph",
+          "block": "s4-4",
+          "position": 1,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "7dbbd7607160fd0e108fabaa6729c9e730dce4b15e188bef162a5ed1cc48a431",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "Headache Hours · ¶ 1",
+            "en": "Headache Hours · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Galcanezumab 120 mg · écart publié, unité à vérifier de −5,23 (IC à 95 % de −5,53 à −4,93) · I² global du réseau = 4,1 %",
+            "en": "Galcanezumab 120 mg · reported difference, unit to check −5.23 (95% CI −5.53 to −4.93) · global network I² = 4.1%"
+          },
+          "i2": 4.1
+        },
+        {
+          "claim": "8cd40cff6a6d8a5f",
+          "relation": "167d98c4-fc7e-4cd7-860f-5a610c835a9e",
+          "revision": "663922d8-47e4-42d4-b8bd-6f49032f093f",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 58,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 8,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "5b1a38221898b06e29f9c04478ed619b1d8da10f40891320cde4c25d8444b8fa",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "TABLE 2 · ligne 8",
+            "en": "TABLE 2 · row 8"
+          },
+          "comparator": {
+            "fr": "Toxine botulique A",
+            "en": "Botulinum toxin A"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Galcanezumab 120 mg · écart publié, unité à vérifier de −4,48 (IC à 95 % de −4,80 à −4,17) · I² global du réseau = 4,1 %",
+            "en": "Galcanezumab 120 mg · reported difference, unit to check −4.48 (95% CI −4.80 to −4.17) · global network I² = 4.1%"
+          },
+          "i2": 4.1
+        }
+      ]
+    },
+    {
+      "slug": "migraine-disability-assessment",
+      "entity": "a9532ee3-e72a-4fbc-9960-b7cdb2f9a2a6",
+      "question": {
+        "fr": "Migraine chronique et score MIDAS — comment évoluent les scores ou la fréquence ?",
+        "en": "Chronic migraine and MIDAS score — what changes in scores or frequency were reported?"
+      },
+      "answer": {
+        "fr": "Galcanezumab 120 mg face à Placebo — estimation plus basse. Galcanezumab 120 mg face à Toxine botulique A — estimation plus basse.",
+        "en": "Galcanezumab 120 mg vs Placebo — lower estimate. Galcanezumab 120 mg vs Botulinum toxin A — lower estimate."
+      },
+      "limits": {
+        "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe.",
+        "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons à la toxine indirectes. Les auteurs utilisent le terme DMS, mais certaines amplitudes évoquent des points bruts. Le texte et la légende divergent sur le signe. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Indirect toxin comparisons. Authors use SMD but some sizes resemble raw points. The text and caption disagree on direction. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1ce4988a6d6bef93",
+          "relation": "d7769084-37c1-4b36-9a13-2882e6e3ab19",
+          "revision": "7a367e1b-28fc-4d62-b2ec-ef308239ef48",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 512,
+          "contextKind": "paragraph",
+          "block": "s4-7",
+          "position": 1,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "9d20185669cffb00835c21e1581ea0717f069fb16d36e0115407a9a1c8a38dbb",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "MIDAS · ¶ 1",
+            "en": "MIDAS · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Galcanezumab 120 mg · écart publié, unité à vérifier de −2,33 (IC à 95 % de −2,52 à −2,15) · I² global du réseau = 0 %",
+            "en": "Galcanezumab 120 mg · reported difference, unit to check −2.33 (95% CI −2.52 to −2.15) · global network I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "a3729817d66c30d0",
+          "relation": "f932106f-99dd-4341-b5c6-39014b370f94",
+          "revision": "b707e4f6-892e-4d27-a4fc-5b2e5817303f",
+          "source": "504f877f-b01d-4b2a-b22e-18765fae724b",
+          "sourceRevision": "683437e7-dac5-4c7d-8d26-da7c1ce5ba90",
+          "pmid": "34093199",
+          "pmcid": "PMC8170150",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 58,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 21,
+          "column": null,
+          "document": "65e995d517792a5219a717edd4631a542daf26222eb923272941bad9c3883d9c",
+          "excerpt": "7316dfe7b94f200ee381974928e4b7b16f2ce968bc9ac05382afc1f8ba0d29ba",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2021",
+          "locator": {
+            "fr": "TABLE 2 · ligne 21",
+            "en": "TABLE 2 · row 21"
+          },
+          "comparator": {
+            "fr": "Toxine botulique A",
+            "en": "Botulinum toxin A"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Galcanezumab 120 mg · écart publié, unité à vérifier de −1,88 (IC à 95 % de −2,20 à −1,56) · I² global du réseau = 0 %",
+            "en": "Galcanezumab 120 mg · reported difference, unit to check −1.88 (95% CI −2.20 to −1.56) · global network I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Guidelines, recommendations and tools",
+  "back": "Back to physician view",
+  "hint": "AI index separate from the research summary. Check the original document for exact wording.",
+  "search": "Search the documents",
+  "example": "Organisation, topic or reference, e.g. R.17",
+  "count": "Statements",
+  "documents": "Documents",
+  "scope": "Scope",
+  "index": "AI indexing",
+  "internal": "Source in AlgiaGraph",
+  "page": "Original document · page",
+  "original": "Original document",
+  "passage": "Original passage",
+  "invalid": "Passage link unverified. Check the source in AlgiaGraph.",
+  "more": "Show more statements",
+  "noMatch": "No statements match your search.",
+  "unavailable": "Some references no longer match the available documents. Their statements have been hidden.",
+  "other": "Institutional document",
+  "all": "All types",
+  "type": "Document type",
+  "indexLanguage": "Indexed summaries are in French and have not received human validation.",
+  "countries": {
+    "FR": "France",
+    "US": "United States",
+    "INT": "International",
+    "GB": "United Kingdom",
+    "GB-SCT": "Scotland"
+  },
+  "kinds": {
+    "guideline": "Clinical guideline",
+    "patient_guidance": "Patient information",
+    "assessment_tool": "Assessment tool",
+    "task_force_report": "Task force report",
+    "safety_communication": "Safety alert",
+    "committee_opinion": "Committee opinion",
+    "position_statement": "Position statement",
+    "appraisal": "Appraisal"
+  }
+}

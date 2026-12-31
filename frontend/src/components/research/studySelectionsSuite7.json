@@ -1,0 +1,195 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "358679a2188a09a5fe9a0b4f0a6c4cd5e9e9e9ca999ed473ad60b891dcbacaa0",
+  "topics": [
+    {
+      "slug": "disability",
+      "entity": "826a49aa-bf0f-4d54-bce1-e81dab95d52e",
+      "question": {
+        "fr": "Dans la lombalgie chronique, la neurostimulation électrique transcutanée (TENS) réduit-elle davantage les limitations du quotidien que les autres traitements actifs ?",
+        "en": "In chronic low back pain, does transcutaneous electrical nerve stimulation (TENS) reduce disability more than other active treatments?"
+      },
+      "answer": {
+        "fr": "En fin de traitement, la revue ne montre pas d’avantage net de la TENS sur les limitations fonctionnelles, qu’elle soit utilisée seule ou associée à des exercices ou à la cryothérapie.",
+        "en": "At treatment end, the review found no clear advantage for TENS in reducing disability, whether used alone or with exercise or cryotherapy."
+      },
+      "limits": {
+        "fr": "Les deux analyses de la même revue utilisent des échelles et des comparateurs différents. Les résultats varient beaucoup entre essais. Les deux intervalles de confiance incluent zéro.",
+        "en": "The two analyses in the same review used different scales and comparators. Results varied substantially across trials. Both confidence intervals include zero."
+      },
+      "alerts": [
+        {
+          "fr": "Certains chiffres par groupe diffèrent entre les tableaux et les graphiques. Les estimations publiées sont à interpréter avec prudence.",
+          "en": "Some group data differ between tables and plots. The published estimates warrant caution."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5234bc6f088fedeb",
+          "relation": "471deb75-1e77-4674-9011-89e7b4e5d7af",
+          "revision": "d31ea665-1513-4c7c-968f-861d06c78ffe",
+          "source": "13866931-92b6-4da7-8e1d-42fd65708214",
+          "sourceRevision": "045157dc-2c1c-459a-826a-d92dc017da7a",
+          "pmid": "38979440",
+          "pmcid": "PMC11228365",
+          "block": "s3e1",
+          "position": 1,
+          "column": null,
+          "document": "9c41cd0a9e19b9e2c3abe47ed882f9f793db661800258a438d1f5f3d4b301a82",
+          "excerpt": "f4422a9e8bf79ac332db74b5dd78a217805072423a3891b7c0f0f6c7068c61c8",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2024",
+          "locator": {
+            "fr": "§ 3.5.1 · figure 6",
+            "en": "§ 3.5.1 · Figure 6"
+          },
+          "comparator": {
+            "fr": "Cryothérapie, exercices ou neuromodulation percutanée",
+            "en": "Cryotherapy, exercise or percutaneous neuromodulation"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement, programmes de 2 à 4 semaines",
+            "en": "Treatment end, programmes lasting 2 to 4 weeks"
+          },
+          "finding": {
+            "fr": "TENS seule · différence moyenne standardisée de 0,60 (IC à 95 % de −0,57 à 1,76) · I² = 87 %",
+            "en": "TENS alone · standardised mean difference 0.60 (95% CI −0.57 to 1.76) · I² = 87%"
+          },
+          "i2": 87
+        },
+        {
+          "claim": "88925daa6dce048e",
+          "relation": "55858a97-6ae9-4ce6-9a21-0f928a66b6e3",
+          "revision": "ae858521-9441-4c43-98d7-60e15af3be7f",
+          "source": "13866931-92b6-4da7-8e1d-42fd65708214",
+          "sourceRevision": "045157dc-2c1c-459a-826a-d92dc017da7a",
+          "pmid": "38979440",
+          "pmcid": "PMC11228365",
+          "block": "s3e5",
+          "position": 1,
+          "column": null,
+          "document": "9c41cd0a9e19b9e2c3abe47ed882f9f793db661800258a438d1f5f3d4b301a82",
+          "excerpt": "150e3b73730db1de9448290d2dfe4f8572b6dfbe1e51d8f305def98db6eac18b",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2024",
+          "locator": {
+            "fr": "§ 3.5.5 · figure 7",
+            "en": "§ 3.5.5 · Figure 7"
+          },
+          "comparator": {
+            "fr": "Traitements actifs, dont exercices seuls ou avec électroacupuncture",
+            "en": "Active treatments including exercise alone or with electroacupuncture"
+          },
+          "timeframe": {
+            "fr": "Fin du programme de 4 semaines",
+            "en": "End of the 4-week programme"
+          },
+          "finding": {
+            "fr": "TENS associée · différence moyenne standardisée de 0,24 (IC à 95 % de −0,37 à 0,84) · I² = 73 %",
+            "en": "TENS with another treatment · standardised mean difference 0.24 (95% CI −0.37 to 0.84) · I² = 73%"
+          },
+          "i2": 73
+        }
+      ]
+    },
+    {
+      "slug": "maximum-mouth-opening",
+      "entity": "910c5db0-b34f-4c30-b882-28b3e7bf9e11",
+      "question": {
+        "fr": "En cas de trouble temporomandibulaire, les gouttières augmentent-elles l’ouverture maximale de la bouche ?",
+        "en": "In temporomandibular disorders, do splints increase maximum mouth opening?"
+      },
+      "answer": {
+        "fr": "Dans la revue, le gain moyen d’ouverture dépasse de 5,39 mm celui des témoins. Quand l’ouverture initiale dépassait déjà 45 mm, une seule comparaison était disponible et la différence reste incertaine.",
+        "en": "The review found an average gain in opening 5.39 mm greater than in controls. When initial opening already exceeded 45 mm, only one comparison was available and the difference remains uncertain."
+      },
+      "limits": {
+        "fr": "La seconde estimation fait partie de la première. Elle ne permet pas de fixer un seuil de traitement à 45 mm. L’ouverture de la bouche et le soulagement de la douleur sont deux critères distincts.",
+        "en": "The second estimate is part of the first. It cannot establish a treatment threshold at 45 mm. Mouth opening and pain relief are separate outcomes."
+      },
+      "alerts": [
+        {
+          "fr": "Deux des cinq comparaisons partagent les mêmes témoins. Les auteurs ont aussi estimé des écarts-types manquants, ce qui rend la précision du résultat incertaine.",
+          "en": "Two of the five comparisons share controls. The authors also estimated missing standard deviations, making the precision uncertain."
+        },
+        {
+          "fr": "Ce sous-groupe repose sur une seule comparaison incluse dans le total.",
+          "en": "This subgroup relies on one comparison included in the overall estimate."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a135789903077584",
+          "relation": "c04080f3-b850-4d71-9a5a-d9e1edf0d2c6",
+          "revision": "5d6715da-bdc3-4a37-91a8-6e65ec36cb8c",
+          "source": "7c620638-7361-42be-9632-6cc687a6c1e7",
+          "sourceRevision": "47c7497a-2501-43f0-bc9d-cbd8b0d37152",
+          "pmid": "27823980",
+          "pmcid": "PMC5356643",
+          "block": "s2_4_1",
+          "position": 1,
+          "column": null,
+          "document": "cb5e8d28508138fed5902dc8312ea9a828db3f12845b0fc4401f5244b59f926e",
+          "excerpt": "cfa98f25234508877c6569265694c496f4cabf5f8c7446debace460dc9b41d86",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2016",
+          "locator": {
+            "fr": "Figure 2 · ensemble des comparaisons",
+            "en": "Figure 2 · overall"
+          },
+          "comparator": {
+            "fr": "Témoins variables, dont dispositif témoin, autosoins ou absence de gouttière",
+            "en": "Various controls including a control appliance, self-care or no splint"
+          },
+          "timeframe": {
+            "fr": "Suivis variables, sans échéance commune",
+            "en": "Variable follow-up, no common time point"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne de gain de 5,39 mm (IC à 95 % de 3,96 à 6,81) · I² = 48,9 %",
+            "en": "Overall · mean difference in gain 5.39 mm (95% CI 3.96 to 6.81) · I² = 48.9%"
+          },
+          "i2": 48.9
+        },
+        {
+          "claim": "a135789903077584",
+          "relation": "c4b71cbb-e378-4745-aaff-54858da6f009",
+          "revision": "a0988348-bcdb-4cd5-b209-5b9659c6bd0d",
+          "source": "7c620638-7361-42be-9632-6cc687a6c1e7",
+          "sourceRevision": "47c7497a-2501-43f0-bc9d-cbd8b0d37152",
+          "pmid": "27823980",
+          "pmcid": "PMC5356643",
+          "block": "s2_4_1",
+          "position": 1,
+          "column": null,
+          "document": "cb5e8d28508138fed5902dc8312ea9a828db3f12845b0fc4401f5244b59f926e",
+          "excerpt": "dc10eeeb1eee12e203ed271e624368e60e9c9c640f489380ef0ffdd0b9f76ad3",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2016",
+          "locator": {
+            "fr": "Figure 2 · ouverture initiale > 45 mm, Conti 2012",
+            "en": "Figure 2 · baseline opening > 45 mm, Conti 2012"
+          },
+          "comparator": {
+            "fr": "Conseils et autosoins",
+            "en": "Counselling and self-care"
+          },
+          "timeframe": {
+            "fr": "Suivi jusqu’à 3 mois selon le tableau 2",
+            "en": "Follow-up up to 3 months according to Table 2"
+          },
+          "finding": {
+            "fr": "Ouverture initiale > 45 mm · différence moyenne de gain de 1,57 mm (IC à 95 % de −2,22 à 5,36) · I² non applicable (une comparaison)",
+            "en": "Baseline opening > 45 mm · mean difference in gain 1.57 mm (95% CI −2.22 to 5.36) · I² not applicable (one comparison)"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

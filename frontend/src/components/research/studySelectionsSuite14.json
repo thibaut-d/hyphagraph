@@ -1,0 +1,1203 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "12c7da0a46fd58851c69540dd0d91f646226e98f1f15a3ef32fcde8b38e3e58b",
+  "topics": [
+    {
+      "slug": "hypertensive-disorders-of-pregnancy",
+      "entity": "495bb75a-8962-4212-9f38-8d342192d2f6",
+      "question": {
+        "fr": "Hypertension gestationnelle ou prééclampsie — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Gestational hypertension or pre-eclampsia — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne met pas en évidence d’association nette, quel que soit le mode de conception.",
+        "en": "Both intervals include 1. The review found no clear association for either mode of conception."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "52b70f90d9426fbd",
+          "relation": "e0b1c200-1b5d-48ef-9634-179247b2d9f6",
+          "revision": "996be162-9462-43fe-b090-1e1e5fb55235",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 5,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "362866a1c9fcc32794faec75c27aaca2414d112c0a72e3433fbd7902b985dea3",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 5 · colonne 7",
+            "en": "Table II · row 5 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 1,12 (IC à 95 % de 0,90 à 1,39) · I² = 33 %",
+            "en": "Spontaneous conception · odds ratio 1.12 (95% CI 0.90 to 1.39) · I² = 33%"
+          },
+          "i2": 33
+        },
+        {
+          "claim": "52b70f90d9426fbd",
+          "relation": "a7166815-78fd-4dbd-acd5-6fde0a1fa271",
+          "revision": "18c99fb8-0ccd-4f58-8e1a-cd5eed76222b",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 6,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "b8d0d2dccf79b0064326e34de457052f39a30acaf526240e54e54d4bbf22e72f",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 6 · colonne 7",
+            "en": "Table II · row 6 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 0,79 (IC à 95 % de 0,56 à 1,11) · I² = 52 %",
+            "en": "Assisted reproduction · odds ratio 0.79 (95% CI 0.56 to 1.11) · I² = 52%"
+          },
+          "i2": 52
+        }
+      ]
+    },
+    {
+      "slug": "preeclampsia",
+      "entity": "bedbf0df-d1e7-4318-816e-f65b2e6c6fdc",
+      "question": {
+        "fr": "Prééclampsie — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Pre-eclampsia — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne met pas en évidence d’association nette, quel que soit le mode de conception.",
+        "en": "Both intervals include 1. The review found no clear association for either mode of conception."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c1cabb6245705589",
+          "relation": "63f20021-9f8a-41cb-b8c5-ef23b191a2ea",
+          "revision": "fbdf3ad5-b664-4b7a-a7a0-3fecee03a5fe",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 2,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "3dfa17b38ddf24d53542424c7cbe1d6f854a905d830ed2d00e017aabf5392f95",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 2 · colonne 7",
+            "en": "Table II · row 2 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 1,21 (IC à 95 % de 0,94 à 1,56) · I² = 51 %",
+            "en": "Spontaneous conception · odds ratio 1.21 (95% CI 0.94 to 1.56) · I² = 51%"
+          },
+          "i2": 51
+        },
+        {
+          "claim": "c1cabb6245705589",
+          "relation": "195e094c-7b47-4853-a34b-fa2acffc4dcd",
+          "revision": "257b2f73-918c-468a-82b9-79ea4f73faa4",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 3,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "935b34bbbc88c4ecf48208390461abf8f3bdf921b5509c46f8a5665e25f46298",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 3 · colonne 7",
+            "en": "Table II · row 3 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 0,89 (IC à 95 % de 0,48 à 1,67) · I² = 59 %",
+            "en": "Assisted reproduction · odds ratio 0.89 (95% CI 0.48 to 1.67) · I² = 59%"
+          },
+          "i2": 59
+        }
+      ]
+    },
+    {
+      "slug": "small-for-gestational-age",
+      "entity": "cc174784-b1ab-4866-83c9-f0b1b701765b",
+      "question": {
+        "fr": "Petit poids pour l’âge gestationnel (< 10ᵉ percentile) — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Small for gestational age (<10th percentile) — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne met pas en évidence d’association nette, quel que soit le mode de conception.",
+        "en": "Both intervals include 1. The review found no clear association for either mode of conception."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "79fa7e9bebb2fe47",
+          "relation": "c2c6b340-29eb-4cdd-b987-47d3943d360d",
+          "revision": "82a9d50c-5c73-41d3-9bea-de3256e03ac8",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 6,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "c4fe35f053141e32208f4de31712bc8423e55dc86766edb87ce2b4a241be5340",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 6 · colonne 7",
+            "en": "Table III · row 6 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 1,13 (IC à 95 % de 0,92 à 1,40) · I² = 0 %",
+            "en": "Spontaneous conception · odds ratio 1.13 (95% CI 0.92 to 1.40) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "79fa7e9bebb2fe47",
+          "relation": "c1653dd4-c1e2-416c-8122-2985c3747f45",
+          "revision": "e195c535-bc98-4e50-bb40-e8bf09e4896d",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 7,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "ef3bc3cef85c95a29459553e4e606663f3cfc640ac64f02c5cb83d97bc4b21d9",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 7 · colonne 7",
+            "en": "Table III · row 7 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 1,04 (IC à 95 % de 0,83 à 1,30) · I² = 12 %",
+            "en": "Assisted reproduction · odds ratio 1.04 (95% CI 0.83 to 1.30) · I² = 12%"
+          },
+          "i2": 12
+        }
+      ]
+    },
+    {
+      "slug": "preterm-birth",
+      "entity": "a30c59cc-e958-4073-b8ea-482b9379cc88",
+      "question": {
+        "fr": "Naissance prématurée — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Preterm birth — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Cette issue est plus fréquente en présence d’endométriose dans les deux groupes de conception. L’ampleur exacte de l’association reste incertaine.",
+        "en": "This outcome was more frequent with endometriosis in both conception groups. The size of the association remains uncertain."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "377dc5877f8ebe67",
+          "relation": "86ab2633-b09d-40a8-8fd5-6dfd644cfbb4",
+          "revision": "1a8dec39-08b7-49e5-ab2b-1cc6c3a571a8",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 2,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "75016bafd13d6b349002723ffdbe2110d5cc0a5bcb755858b77f52e45fa1c185",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 2 · colonne 7",
+            "en": "Table III · row 2 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 1,70 (IC à 95 % de 1,38 à 2,10) · I² = 57 %",
+            "en": "Spontaneous conception · odds ratio 1.70 (95% CI 1.38 to 2.10) · I² = 57%"
+          },
+          "i2": 57
+        },
+        {
+          "claim": "377dc5877f8ebe67",
+          "relation": "76c10516-a985-4e74-8bf1-104263c13db1",
+          "revision": "5d453a2f-9c96-4d3a-975d-285deac4ad6e",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 3,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "cce981b20320c5258f053746ecd6fe762fe64589cd7e3dc6d1c8e6eb318d0537",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 3 · colonne 7",
+            "en": "Table III · row 3 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 1,27 (IC à 95 % de 1,04 à 1,55) · I² = 41 %",
+            "en": "Assisted reproduction · odds ratio 1.27 (95% CI 1.04 to 1.55) · I² = 41%"
+          },
+          "i2": 41
+        }
+      ]
+    },
+    {
+      "slug": "placenta-previa",
+      "entity": "be267456-ca4d-4458-8e74-14db792d7418",
+      "question": {
+        "fr": "Placenta prævia — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Placenta praevia — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Cette issue est plus fréquente en présence d’endométriose dans les deux groupes de conception. L’ampleur exacte de l’association reste incertaine.",
+        "en": "This outcome was more frequent with endometriosis in both conception groups. The size of the association remains uncertain."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f6ce5236644d95d9",
+          "relation": "c8350358-94d2-450e-83a9-031ca4e80924",
+          "revision": "bba9a3b5-331f-48cc-8f6c-11ea7345d923",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 12,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "ed2028ef5c715630275ac0f3be7f115236bbc4d79747f7f08508e3fa45d68067",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 12 · colonne 7",
+            "en": "Table II · row 12 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 6,83 (IC à 95 % de 2,10 à 22,24) · I² = 49 %",
+            "en": "Spontaneous conception · odds ratio 6.83 (95% CI 2.10 to 22.24) · I² = 49%"
+          },
+          "i2": 49
+        },
+        {
+          "claim": "f6ce5236644d95d9",
+          "relation": "6ba9b013-49de-45e2-b533-78a345750c81",
+          "revision": "d8a2e8aa-b13b-4168-8f5a-9168828d55d0",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 13,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "99c2dacff40b523073068074097b11651f2f31f73222a4e937bba6fe6c886f5c",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 13 · colonne 7",
+            "en": "Table II · row 13 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 3,33 (IC à 95 % de 1,52 à 7,30) · I² = 70 %",
+            "en": "Assisted reproduction · odds ratio 3.33 (95% CI 1.52 to 7.30) · I² = 70%"
+          },
+          "i2": 70
+        }
+      ]
+    },
+    {
+      "slug": "placental-abruption",
+      "entity": "061fe033-6341-4c07-99e6-5eadf11fe2ec",
+      "question": {
+        "fr": "Décollement placentaire — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Placental abruption — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne met pas en évidence d’association nette, quel que soit le mode de conception.",
+        "en": "Both intervals include 1. The review found no clear association for either mode of conception."
+      },
+      "limits": {
+        "fr": "Deux et trois études seulement. Les estimations divergent et les intervalles sont trop larges pour conclure à un effet du mode de conception.",
+        "en": "Only two and three studies respectively. Estimates diverge and the intervals are too wide to infer an effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Deux et trois études seulement. Les estimations divergent et les intervalles sont trop larges pour conclure à un effet du mode de conception.",
+          "en": "Only two and three studies respectively. Estimates diverge and the intervals are too wide to infer an effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3da5f685b782c883",
+          "relation": "e8a59dbd-d73b-4d02-b429-f86848d1e950",
+          "revision": "6f230736-879d-4213-84c2-e70a01a9e4ff",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 18,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "a70c2d95777d119f39a2df6a25107770e598a6c116d50b880072e33b4252acbb",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 18 · colonne 7",
+            "en": "Table II · row 18 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 2,53 (IC à 95 % de 0,08 à 79,34) · I² = 71 %",
+            "en": "Spontaneous conception · odds ratio 2.53 (95% CI 0.08 to 79.34) · I² = 71%"
+          },
+          "i2": 71
+        },
+        {
+          "claim": "3da5f685b782c883",
+          "relation": "aec18938-8e42-4856-a33a-64e9ff89864c",
+          "revision": "850ef5ff-c16e-44c7-96fd-8b613610b0ab",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 19,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "5e3ddc97de008ae8afdcc7fa3cd1d43ea39ffda5260696c14d8395fc25a8b7b0",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 19 · colonne 7",
+            "en": "Table II · row 19 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 0,35 (IC à 95 % de 0,09 à 1,32) · I² = 0 %",
+            "en": "Assisted reproduction · odds ratio 0.35 (95% CI 0.09 to 1.32) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "cesarean-section",
+      "entity": "3e53c9d1-9935-415f-9c84-c1b1135f2d40",
+      "question": {
+        "fr": "Césarienne — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Caesarean delivery — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "La revue relève une fréquence plus élevée en cas d’endométriose après conception spontanée. Après procréation assistée, l’association reste incertaine.",
+        "en": "The review found a higher frequency with endometriosis after spontaneous conception. The association after assisted reproduction remains uncertain."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "15a19e6a1ec7983b",
+          "relation": "26ee179c-c572-47ae-acc7-020763ad7cc3",
+          "revision": "a7ac1c47-5e1f-4d95-a3a2-f165636b04eb",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 26,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "2a5fa59722026d257cd447582261afcacf89014291f9bd025034ad1d3c5376c3",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 26 · colonne 7",
+            "en": "Table II · row 26 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 1,76 (IC à 95 % de 1,51 à 2,06) · I² = 39 %",
+            "en": "Spontaneous conception · odds ratio 1.76 (95% CI 1.51 to 2.06) · I² = 39%"
+          },
+          "i2": 39
+        },
+        {
+          "claim": "15a19e6a1ec7983b",
+          "relation": "c2606b41-ba6a-4372-9644-427f151442e5",
+          "revision": "ae7ea59a-8db5-4669-83c4-a7d1c938d559",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 27,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "c07f6b4baa2bed87eb653b82c3d625d46865b5878d0f355d6a94ad17fbab7ac4",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 27 · colonne 7",
+            "en": "Table II · row 27 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 1,24 (IC à 95 % de 0,89 à 1,71) · I² = 78 %",
+            "en": "Assisted reproduction · odds ratio 1.24 (95% CI 0.89 to 1.71) · I² = 78%"
+          },
+          "i2": 78
+        }
+      ]
+    },
+    {
+      "slug": "stillbirth",
+      "entity": "01771489-f2ba-4e82-81f0-14cf2813164e",
+      "question": {
+        "fr": "Mortinaissance — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Stillbirth — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "La fréquence est plus élevée avec endométriose dans l’analyse globale. Le sous-groupe de procréation assistée, inclus dans ce total, reste imprécis.",
+        "en": "Frequency was higher with endometriosis overall. The assisted reproduction subgroup is part of this total and remains imprecise."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7edda8c60fb26f79",
+          "relation": "7f11b658-e59e-4a9b-a01d-54240e6e793b",
+          "revision": "7689e01b-d114-4bd8-b708-a7ef12eb7247",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 17,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "e4a0607aa042984bbe07321a37694decdc9fdd311b47008a1f11e17075eb110f",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 17 · colonne 7",
+            "en": "Table III · row 17 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Issue de grossesse",
+            "en": "Pregnancy outcome"
+          },
+          "finding": {
+            "fr": "Tous modes de conception · rapport de cotes de 1,29 (IC à 95 % de 1,10 à 1,52) · I² = 5 %",
+            "en": "Combined conception modes · odds ratio 1.29 (95% CI 1.10 to 1.52) · I² = 5%"
+          },
+          "i2": 5
+        },
+        {
+          "claim": "7edda8c60fb26f79",
+          "relation": "40c6beb4-4e39-4e12-a212-483b5d1c8c1c",
+          "revision": "75128bcb-9dba-45d6-bb8d-f132464ac6e1",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 18,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "397a7ec2904ae25c6df0651d2ba58c9e30ce8f24b4325eb50c4b78940c0f7301",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 18 · colonne 7",
+            "en": "Table III · row 18 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Issue de grossesse",
+            "en": "Pregnancy outcome"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 7,16 (IC à 95 % de 0,74 à 69,57) · I² = 0 %",
+            "en": "Assisted reproduction · odds ratio 7.16 (95% CI 0.74 to 69.57) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "gestational-diabetes",
+      "entity": "73e8221d-6f29-4356-abe9-4c84157335c0",
+      "question": {
+        "fr": "Diabète gestationnel — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Gestational diabetes — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne met pas en évidence d’association nette, quel que soit le mode de conception.",
+        "en": "Both intervals include 1. The review found no clear association for either mode of conception."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3654e3b8584c85d3",
+          "relation": "ff54f4d6-b20f-489c-92b1-bdb7d1a81b14",
+          "revision": "f18090a5-cbbe-48e4-9aa0-d38a354e93f7",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 8,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "935f23592f64844f0b04f1fd76eb60021bf2753c492471160a6b5a7c155ef9ef",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 8 · colonne 7",
+            "en": "Table II · row 8 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 1,30 (IC à 95 % de 0,85 à 1,98) · I² = 0 %",
+            "en": "Spontaneous conception · odds ratio 1.30 (95% CI 0.85 to 1.98) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "3654e3b8584c85d3",
+          "relation": "d79a1edd-7c80-4e1d-aebd-a90cf755930d",
+          "revision": "f9e36e24-352e-4b04-9b56-eb9de42fe962",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 9,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "f2fd92d1d5c6e66e6c3ba8f8fc1d155f23dc0ba5617884e273a2a0f7e21955a2",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 9 · colonne 7",
+            "en": "Table II · row 9 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Pendant la grossesse",
+            "en": "During pregnancy"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 1,08 (IC à 95 % de 0,73 à 1,60) · I² = 34 %",
+            "en": "Assisted reproduction · odds ratio 1.08 (95% CI 0.73 to 1.60) · I² = 34%"
+          },
+          "i2": 34
+        }
+      ]
+    },
+    {
+      "slug": "postpartum-hemorrhage",
+      "entity": "b790536f-2475-4150-ba05-1c54769ca66a",
+      "question": {
+        "fr": "Hémorragie du post-partum — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Postpartum haemorrhage — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. La revue ne met pas en évidence d’association nette, quel que soit le mode de conception.",
+        "en": "Both intervals include 1. The review found no clear association for either mode of conception."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c36c8a7803e2d77e",
+          "relation": "e4154880-652a-40d7-bf36-bdfbe6ee66d9",
+          "revision": "0b711340-4851-4013-afd3-26dcf6bd7d37",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 29,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "64dfdfa3d02bb146e729449302b7e3ddafdfdfba32c7a33c7ec7a903380b7774",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 29 · colonne 7",
+            "en": "Table II · row 29 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Après l’accouchement",
+            "en": "After delivery"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 0,85 (IC à 95 % de 0,70 à 1,04) · I² = 0 %",
+            "en": "Spontaneous conception · odds ratio 0.85 (95% CI 0.70 to 1.04) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "c36c8a7803e2d77e",
+          "relation": "92a83cf2-c7ba-4a3b-9612-aba9274d9b2d",
+          "revision": "6a7339ea-2e7d-4708-a928-28d0ef851c34",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB3",
+          "position": 30,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "e75d1f242fddcc6a31835cfb6da12d82dcfb33ffc208679938be24fa5e815b39",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau II · ligne 30 · colonne 7",
+            "en": "Table II · row 30 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Après l’accouchement",
+            "en": "After delivery"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 1,21 (IC à 95 % de 0,86 à 1,71) · I² = 0 %",
+            "en": "Assisted reproduction · odds ratio 1.21 (95% CI 0.86 to 1.71) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "low-birth-weight",
+      "entity": "59b180fd-bdf9-4a2c-9195-6025c3671dcc",
+      "question": {
+        "fr": "Poids de naissance inférieur à 2 500 g — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Birth weight below 2,500 g — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "La revue relève une fréquence plus élevée en cas d’endométriose après conception spontanée. Après procréation assistée, l’association reste incertaine.",
+        "en": "The review found a higher frequency with endometriosis after spontaneous conception. The association after assisted reproduction remains uncertain."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f8242b127dfa337d",
+          "relation": "cec0472c-9b31-4533-a957-c44387f80ce3",
+          "revision": "c386ff68-4d8b-42f6-ade7-2da818e3793c",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 9,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "0c7224ab7e2f2796fe3a03cce89f6f09ff132053df265c178af16817897c530a",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 9 · colonne 7",
+            "en": "Table III · row 9 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Conception spontanée · rapport de cotes de 1,52 (IC à 95 % de 1,13 à 2,05) · I² = 0 %",
+            "en": "Spontaneous conception · odds ratio 1.52 (95% CI 1.13 to 2.05) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "f8242b127dfa337d",
+          "relation": "0921b41a-7c1f-4e31-8ba4-42efc673e7b0",
+          "revision": "9bd757d9-7d95-4ab5-bbb6-870182e75b8a",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 10,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "66cdaa64a35c134532e82e9154347ebbef5f4ca652e0bef10a70a1b0e7c8735b",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 10 · colonne 7",
+            "en": "Table III · row 10 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À la naissance",
+            "en": "At birth"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 0,87 (IC à 95 % de 0,59 à 1,27) · I² = 41 %",
+            "en": "Assisted reproduction · odds ratio 0.87 (95% CI 0.59 to 1.27) · I² = 41%"
+          },
+          "i2": 41
+        }
+      ]
+    },
+    {
+      "slug": "low-apgar-score",
+      "entity": "4c97b55d-fb7d-4d95-8288-92980f54fcc4",
+      "question": {
+        "fr": "Score d’Apgar inférieur à 7 — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Apgar score below 7 — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "Aucune association nette avec un score inférieur à 7 ne ressort à une ou cinq minutes. Les deux analyses portent sur des ensembles d’études différents.",
+        "en": "No clear association with a score below 7 emerged at one or five minutes. Different sets of studies contributed."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3c8bbe84b8428366",
+          "relation": "510de50e-5f72-49ac-a77b-13ab61f02c5c",
+          "revision": "20646179-46cb-43c2-a683-d7d60091cf97",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 11,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "657710257b4dd686cb1fba09473cad1380bf39f9de8a1d4b10586b2ae786e08a",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 11 · colonne 7",
+            "en": "Table III · row 11 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À 1 minute",
+            "en": "At 1 minute"
+          },
+          "finding": {
+            "fr": "Tous modes de conception · rapport de cotes de 0,75 (IC à 95 % de 0,34 à 1,68) · I² = 0 %",
+            "en": "Combined conception modes · odds ratio 0.75 (95% CI 0.34 to 1.68) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "daa0b053ed48a9a4",
+          "relation": "6047146e-fe77-4c44-8ae6-5f979ef654f1",
+          "revision": "05350c0c-e57c-4cef-8e60-0b3109147099",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 12,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "e0a4acdcf3608fa398c69178688f944d7a0139ddcc2e6c32cbea680b925ad3a7",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 12 · colonne 7",
+            "en": "Table III · row 12 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "À 5 minutes",
+            "en": "At 5 minutes"
+          },
+          "finding": {
+            "fr": "Tous modes de conception · rapport de cotes de 0,65 (IC à 95 % de 0,20 à 2,11) · I² = 0 %",
+            "en": "Combined conception modes · odds ratio 0.65 (95% CI 0.20 to 2.11) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "nicu-admission",
+      "entity": "aae4cb6e-bd2f-412b-83b1-85519d384bb9",
+      "question": {
+        "fr": "Admission en soins intensifs néonatals — quelle association avec l’endométriose pendant la grossesse ?",
+        "en": "Neonatal intensive care admission — what association is seen with endometriosis in pregnancy?"
+      },
+      "answer": {
+        "fr": "La fréquence est plus élevée avec endométriose dans l’analyse globale. Le sous-groupe de procréation assistée, inclus dans ce total, reste imprécis.",
+        "en": "Frequency was higher with endometriosis overall. The assisted reproduction subgroup is part of this total and remains imprecise."
+      },
+      "limits": {
+        "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+        "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles. Le rapport de cotes ne mesure pas un risque absolu ni l’effet causal du mode de conception.",
+          "en": "Observational studies. Odds ratios give neither absolute risk nor the causal effect of conception mode."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d580e25da974e87c",
+          "relation": "96623eee-1def-45a0-86c4-164ef6415195",
+          "revision": "c6b13b88-7625-4d82-8ab7-870d6d05c55c",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 14,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "a2ac62df12b117ab421a272677c93fa8199c7bf43ba61bbbe48c3920c802ffb7",
+          "direction": "supports",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 14 · colonne 7",
+            "en": "Table III · row 14 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Période néonatale",
+            "en": "Neonatal period"
+          },
+          "finding": {
+            "fr": "Tous modes de conception · rapport de cotes de 1,39 (IC à 95 % de 1,08 à 1,78) · I² = 23 %",
+            "en": "Combined conception modes · odds ratio 1.39 (95% CI 1.08 to 1.78) · I² = 23%"
+          },
+          "i2": 23
+        },
+        {
+          "claim": "d580e25da974e87c",
+          "relation": "a8897f7d-d7bd-45de-bd14-383773139209",
+          "revision": "f2bd2c91-1628-4de3-824b-037253e3940d",
+          "source": "f8edd443-3009-4a9b-aac4-c23032339629",
+          "sourceRevision": "1d5bbbcc-8e21-4450-9ed7-a8592f984952",
+          "pmid": "30239732",
+          "pmcid": "PMC6145420",
+          "block": "dey269TB4",
+          "position": 16,
+          "column": 7,
+          "document": "db4d4a88908ea87b5e0c3a98905580aa26ee7b61402310600205977722f0962f",
+          "excerpt": "529daee5b66d06f5c6a425ae6edbdc3b4774be7f7c66d23f67d1afc2bf8e3369",
+          "direction": "neutral",
+          "author": "Lalani",
+          "year": "2018",
+          "locator": {
+            "fr": "Tableau III · ligne 16 · colonne 7",
+            "en": "Table III · row 16 · column 7"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose dans le même groupe de conception",
+            "en": "Pregnancies without endometriosis in the same conception group"
+          },
+          "timeframe": {
+            "fr": "Période néonatale",
+            "en": "Neonatal period"
+          },
+          "finding": {
+            "fr": "Procréation assistée · rapport de cotes de 1,58 (IC à 95 % de 0,91 à 2,75) · I² = 24 %",
+            "en": "Assisted reproduction · odds ratio 1.58 (95% CI 0.91 to 2.75) · I² = 24%"
+          },
+          "i2": 24
+        }
+      ]
+    }
+  ]
+}

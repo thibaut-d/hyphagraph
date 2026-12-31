@@ -1,0 +1,1201 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "cb0cf17c54f3e974256d823294bc6d43808df203dca2722930c7354ebadaac24",
+  "topics": [
+    {
+      "slug": "spondyloarthritis-disease-activity",
+      "entity": "459ba4b1-94d7-4a28-80e5-9abe2e35b550",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et activité de la maladie (BASDAI) — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and disease activity (BASDAI) — what does the network show?"
+      },
+      "answer": {
+        "fr": "Simulation d’hippothérapie — estimation plus basse. Yoga — estimation plus basse.",
+        "en": "Simulated hippotherapy — lower estimate. Yoga — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres.",
+        "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6523370e752faac8",
+          "relation": "676e56a4-eab1-4772-aaf8-270bac8c89fc",
+          "revision": "781ef244-e048-4f50-a16f-73e18158d5ab",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2649,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-2",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "b42801ddc655e45dcb9155b01a4b0e8244344aeec00e9b3a1803660bb654e716",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASDAI · ¶ 1",
+            "en": "BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Simulation d’hippothérapie · différence moyenne standardisée de −1,15 (IC à 95 % de −2,14 à −0,16) · I² non vérifié pour cette estimation",
+            "en": "Simulated hippotherapy · standardised mean difference −1.15 (95% CI −2.14 to −0.16) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "3aacc7cdb8897ccd",
+          "relation": "9c487c93-3537-4ff0-a333-4a541229847a",
+          "revision": "4ef07a30-e2fb-4584-beb6-2735416b5997",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2649,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-2",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "b42801ddc655e45dcb9155b01a4b0e8244344aeec00e9b3a1803660bb654e716",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASDAI · ¶ 1",
+            "en": "BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne standardisée de −0,78 (IC à 95 % de −1,30 à −0,27) · I² non vérifié pour cette estimation",
+            "en": "Yoga · standardised mean difference −0.78 (95% CI −1.30 to −0.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "physical-function",
+      "entity": "3ccc7417-10e4-49ca-b0a2-b0ebc1de2ab7",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et fonction (BASFI) — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and function (BASFI) — what does the network show?"
+      },
+      "answer": {
+        "fr": "Pilates — estimation plus basse. Yoga — estimation plus basse.",
+        "en": "Pilates — lower estimate. Yoga — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres.",
+        "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b1acb9d544c19d9e",
+          "relation": "1df641b8-fc77-43d5-8597-a78306b20c55",
+          "revision": "30702590-62f2-4bab-ae18-46b870706a96",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3300,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-1",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "0a63e32257a8f5dc2dfd8be9e3076b2f9613304ee0f1e0312b936870875bd70b",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASFI · ¶ 1",
+            "en": "BASFI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Pilates · différence moyenne standardisée de −0,51 (IC à 95 % de −0,93 à −0,10) · I² non vérifié pour cette estimation",
+            "en": "Pilates · standardised mean difference −0.51 (95% CI −0.93 to −0.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "28bc4ab344bd9fc8",
+          "relation": "09b6b7f5-d2ee-4f10-b5a0-c5fcea2157b9",
+          "revision": "fc4d9f39-0ec4-4332-b3c3-1a7c21604776",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3300,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-1",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "0a63e32257a8f5dc2dfd8be9e3076b2f9613304ee0f1e0312b936870875bd70b",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASFI · ¶ 1",
+            "en": "BASFI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne standardisée de −0,49 (IC à 95 % de −0,88 à −0,10) · I² non vérifié pour cette estimation",
+            "en": "Yoga · standardised mean difference −0.49 (95% CI −0.88 to −0.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "spinal-mobility",
+      "entity": "115bfcea-4066-4b4b-82c6-417f7cdf7d68",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et mobilité rachidienne (BASMI) — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and spinal mobility (BASMI) — what does the network show?"
+      },
+      "answer": {
+        "fr": "Qi gong — estimation plus basse. Aérobie — estimation plus basse.",
+        "en": "Qi gong — lower estimate. Aerobic exercise — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres.",
+        "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2b201537490f3a0e",
+          "relation": "07b84bfd-8c1c-488f-ace9-5ddaf452f3fa",
+          "revision": "47f0decd-bd93-47f1-acf1-cec3c264ec30",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2758,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-3",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "3fcc7743813748ae4931c1bbf829e6c91a23f5c40e5df505a682891b819d5082",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASMI · ¶ 1",
+            "en": "BASMI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Qi gong · différence moyenne standardisée de −1,35 (IC à 95 % de −2,43 à −0,27) · I² non vérifié pour cette estimation",
+            "en": "Qi gong · standardised mean difference −1.35 (95% CI −2.43 to −0.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4ddbdefadcbf2faf",
+          "relation": "ddb9f665-95af-469e-85ae-f13c93bcfbe8",
+          "revision": "985267a7-b1a0-4506-a8ad-0babc1164a0e",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2758,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-3",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "3fcc7743813748ae4931c1bbf829e6c91a23f5c40e5df505a682891b819d5082",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASMI · ¶ 1",
+            "en": "BASMI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Aérobie · différence moyenne standardisée de −0,96 (IC à 95 % de −1,91 à −0,02) · I² non vérifié pour cette estimation",
+            "en": "Aerobic exercise · standardised mean difference −0.96 (95% CI −1.91 to −0.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "aerobic-exercise-plus-pilates",
+      "entity": "2a717475-613c-4ec1-9750-24fff608019b",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et aérobie et Pilates — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and aerobic exercise plus Pilates — what does the network show?"
+      },
+      "answer": {
+        "fr": "Les deux indices sont plus bas sous exercice que sous soins conventionnels. La taille des écarts est exprimée en unités standardisées.",
+        "en": "Both scores were lower with exercise than conventional care. Differences use standardised units."
+      },
+      "limits": {
+        "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres.",
+        "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f2b6f7be31029568",
+          "relation": "10352115-27b2-4c22-aaad-a6e4aa7fba17",
+          "revision": "d929a4df-5a21-4955-9468-81d706f1c047",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2649,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-2",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "b42801ddc655e45dcb9155b01a4b0e8244344aeec00e9b3a1803660bb654e716",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASDAI · ¶ 1",
+            "en": "BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne standardisée de −1,51 (IC à 95 % de −2,20 à −0,83) · I² non vérifié pour cette estimation",
+            "en": "BASDAI · standardised mean difference −1.51 (95% CI −2.20 to −0.83) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a0efc1d907172fce",
+          "relation": "19882a13-734a-412b-b2ba-4628c8264895",
+          "revision": "94ae00a7-90e9-42dd-8c5f-86365584773c",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2758,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-3",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "3fcc7743813748ae4931c1bbf829e6c91a23f5c40e5df505a682891b819d5082",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASMI · ¶ 1",
+            "en": "BASMI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASMI · différence moyenne standardisée de −3,33 (IC à 95 % de −4,69 à −1,96) · I² non vérifié pour cette estimation",
+            "en": "BASMI · standardised mean difference −3.33 (95% CI −4.69 to −1.96) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "aerobic-exercise-plus-physical-therapy",
+      "entity": "31d82994-f265-45aa-bfaa-d74c1028e4c9",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et aérobie et kinésithérapie — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and aerobic exercise plus physical therapy — what does the network show?"
+      },
+      "answer": {
+        "fr": "Les deux indices sont plus bas sous exercice que sous soins conventionnels. La taille des écarts est exprimée en unités standardisées.",
+        "en": "Both scores were lower with exercise than conventional care. Differences use standardised units."
+      },
+      "limits": {
+        "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres.",
+        "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c9ec33bbf7f76a3b",
+          "relation": "34b302bf-1404-4bca-aa31-32bb1a3ae1a5",
+          "revision": "5d54131e-3400-4f1c-859d-0f1ace3d53f1",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3300,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-1",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "0a63e32257a8f5dc2dfd8be9e3076b2f9613304ee0f1e0312b936870875bd70b",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASFI · ¶ 1",
+            "en": "BASFI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASFI · différence moyenne standardisée de −0,60 (IC à 95 % de −1,07 à −0,13) · I² non vérifié pour cette estimation",
+            "en": "BASFI · standardised mean difference −0.60 (95% CI −1.07 to −0.13) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "adf44eb14f6002f6",
+          "relation": "6c81f482-1d61-4ca7-9d8f-6b18dcd31f22",
+          "revision": "2fa4ab69-7bb3-4c90-9632-05501a4cac6b",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2649,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-2",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "b42801ddc655e45dcb9155b01a4b0e8244344aeec00e9b3a1803660bb654e716",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASDAI · ¶ 1",
+            "en": "BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne standardisée de −0,58 (IC à 95 % de −1,08 à −0,09) · I² non vérifié pour cette estimation",
+            "en": "BASDAI · standardised mean difference −0.58 (95% CI −1.08 to −0.09) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "aerobic-exercise-plus-stretching",
+      "entity": "fc3b7bad-b79b-411a-9456-5d02c294c8f0",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et aérobie supervisée et étirements — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and supervised aerobic exercise plus stretching — what does the network show?"
+      },
+      "answer": {
+        "fr": "Les deux indices sont plus bas sous exercice que sous soins conventionnels. La taille des écarts est exprimée en unités standardisées.",
+        "en": "Both scores were lower with exercise than conventional care. Differences use standardised units."
+      },
+      "limits": {
+        "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres. Les deux résultats portent sur des exercices supervisés.",
+        "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes. Both results concern supervised exercise."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau d’exercices avec comparaisons indirectes. Une baisse des indices BAS est favorable, une hausse de l’ampliation thoracique aussi. Ne pas classer les programmes sur ces seuls chiffres. Les deux résultats portent sur des exercices supervisés. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Exercise network including indirect comparisons. Lower BAS indices and greater chest expansion are favourable. These data alone cannot rank programmes. Both results concern supervised exercise. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "98908e05784f6977",
+          "relation": "a1bbeb59-9492-418d-82bd-7283bae2014e",
+          "revision": "702c1536-5bd0-4794-b241-43e7d63bc963",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3300,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-1",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "0a63e32257a8f5dc2dfd8be9e3076b2f9613304ee0f1e0312b936870875bd70b",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASFI · ¶ 1",
+            "en": "BASFI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASFI · différence moyenne standardisée de −0,45 (IC à 95 % de −0,82 à −0,08) · I² non vérifié pour cette estimation",
+            "en": "BASFI · standardised mean difference −0.45 (95% CI −0.82 to −0.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0bcbea1a4c177e59",
+          "relation": "08a1e3e4-8268-4052-b68a-e9ba6af6fa07",
+          "revision": "519e3458-3a83-47fc-90c2-6fc1984af506",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2649,
+          "contextKind": "paragraph",
+          "block": "s3-3-1-2",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "b42801ddc655e45dcb9155b01a4b0e8244344aeec00e9b3a1803660bb654e716",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "BASDAI · ¶ 1",
+            "en": "BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne standardisée de −0,68 (IC à 95 % de −1,14 à −0,22) · I² non vérifié pour cette estimation",
+            "en": "BASDAI · standardised mean difference −0.68 (95% CI −1.14 to −0.22) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "aquatic-aerobic-exercise",
+      "entity": "cbbe4c59-2071-4c93-a94b-05a1012f738f",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et aérobie aquatique — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and aquatic aerobic exercise — what does the network show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (BASDAI et BASMI), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (BASDAI and BASMI), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration.",
+        "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "398bfced66f8444e",
+          "relation": "f5442f46-e8f4-40b5-a5df-fb64883128d7",
+          "revision": "c18d9ce6-2734-4e08-9a5c-592f48931b61",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1571,
+          "contextKind": "paragraph",
+          "block": "sec15",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "b90361054ba70f654a1ba3aee355f25b94c0d4894704cd2624973f06cad575ff",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: BASDAI · ¶ 1",
+            "en": "Main outcome: BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne de −1,13 (IC à 95 % de −2,34 à 0,08) · I² non vérifié pour cette estimation",
+            "en": "BASDAI · mean difference −1.13 (95% CI −2.34 to 0.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "dd6a0ba0ae9370f9",
+          "relation": "de237c77-2dec-4947-93a8-d47856f59a7c",
+          "revision": "f2d24844-ff01-4ec6-a7ba-fbc6c0fcc234",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1117,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "4aeac243360738eb2cf886a48e7a94fd2518d09e01eb9624a50717efbe73d8ef",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: BASMI · ¶ 1",
+            "en": "Main outcome: BASMI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASMI · différence moyenne de −0,88 (IC à 95 % de −2,05 à 0,29) · I² non vérifié pour cette estimation",
+            "en": "BASMI · mean difference −0.88 (95% CI −2.05 to 0.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "china-health-campaign-exercise",
+      "entity": "5d9cfe43-88a5-49c6-9acc-e2387bd951ae",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et exercices traditionnels chinois — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and Chinese health exercises — what does the network show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (BASDAI et BASFI), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (BASDAI and BASFI), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration.",
+        "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "208cd05e12a9633a",
+          "relation": "497f995f-4613-4ce2-8278-0fa5d14d2bec",
+          "revision": "567c0981-358e-499c-8b14-147259367fad",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1571,
+          "contextKind": "paragraph",
+          "block": "sec15",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "b90361054ba70f654a1ba3aee355f25b94c0d4894704cd2624973f06cad575ff",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: BASDAI · ¶ 1",
+            "en": "Main outcome: BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne de −0,55 (IC à 95 % de −1,45 à 0,35) · I² non vérifié pour cette estimation",
+            "en": "BASDAI · mean difference −0.55 (95% CI −1.45 to 0.35) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8f70914c4a8cf6db",
+          "relation": "d935410e-30e4-498d-84e4-dab3dfe99445",
+          "revision": "c3b2529e-8573-49b2-b4f5-64982adfb395",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1619,
+          "contextKind": "paragraph",
+          "block": "sec16",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "6c07d36229de6b07ed2bd444a2659b09256b39572e5b31fd132e614d0b6f371c",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: BASFI · ¶ 1",
+            "en": "Main outcome: BASFI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASFI · différence moyenne de −0,15 (IC à 95 % de −0,68 à 0,38) · I² non vérifié pour cette estimation",
+            "en": "BASFI · mean difference −0.15 (95% CI −0.68 to 0.38) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "muscle-exercise",
+      "entity": "0094d704-e54e-4ae2-b0ef-e410daad430a",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et travail musculaire — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and muscle exercise — what does the network show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (BASDAI et BASMI), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (BASDAI and BASMI), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration.",
+        "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5d499723ff314c36",
+          "relation": "f20ed766-3e70-4804-8a02-646491b696a0",
+          "revision": "23da33a8-b444-4773-8e45-dabfad5887c8",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1571,
+          "contextKind": "paragraph",
+          "block": "sec15",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "b90361054ba70f654a1ba3aee355f25b94c0d4894704cd2624973f06cad575ff",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: BASDAI · ¶ 1",
+            "en": "Main outcome: BASDAI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne de −0,73 (IC à 95 % de −1,49 à 0,03) · I² non vérifié pour cette estimation",
+            "en": "BASDAI · mean difference −0.73 (95% CI −1.49 to 0.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f2d1bf481b73e13a",
+          "relation": "60761ac1-13bb-4c26-87e0-04b61739bb02",
+          "revision": "412ac1db-3bdf-448a-8071-00ad646b30b5",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1117,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "4aeac243360738eb2cf886a48e7a94fd2518d09e01eb9624a50717efbe73d8ef",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: BASMI · ¶ 1",
+            "en": "Main outcome: BASMI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASMI · différence moyenne de −0,77 (IC à 95 % de −1,66 à 0,11) · I² non vérifié pour cette estimation",
+            "en": "BASMI · mean difference −0.77 (95% CI −1.66 to 0.11) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "land-based-stretching-exercise",
+      "entity": "2a948166-82a2-4c13-9484-a3470e68e151",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et étirements au sol — que montre le réseau ?",
+        "en": "Ankylosing spondylitis and land-based stretching — what does the network show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (BASMI et ASQoL), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (BASMI and ASQoL), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration.",
+        "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau comprend sept études non randomisées sur 48. Les indices reflètent des dimensions différentes et diminuent en cas d’amélioration. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Seven of 48 studies were non-randomised. Indices assess different dimensions and decrease with improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d1fc8c71c85286df",
+          "relation": "dd02c7c8-29bf-436d-b17a-aa064a9e54ab",
+          "revision": "65547a7b-b987-43fd-90cc-9eafdf844089",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1117,
+          "contextKind": "paragraph",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "4aeac243360738eb2cf886a48e7a94fd2518d09e01eb9624a50717efbe73d8ef",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: BASMI · ¶ 1",
+            "en": "Main outcome: BASMI · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "BASMI · différence moyenne de −0,04 (IC à 95 % de −0,54 à 0,45) · I² non vérifié pour cette estimation",
+            "en": "BASMI · mean difference −0.04 (95% CI −0.54 to 0.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b93080dcd7874795",
+          "relation": "92acbc81-5657-4ad4-b3c5-cd0048346346",
+          "revision": "3ae63a6b-1987-4fb2-9c8e-3d46cd37a6ec",
+          "source": "295aee2a-e2be-49b9-b2bb-ce1131fdd5cf",
+          "sourceRevision": "589e4abd-9e46-4766-9841-57179a4eb68a",
+          "pmid": "41321953",
+          "pmcid": "PMC12662062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1061,
+          "contextKind": "paragraph",
+          "block": "sec18",
+          "position": 1,
+          "column": null,
+          "document": "54199f6aefd497f1362a60723d347a4505ff3cb1f9de47390af416e65e6a5b93",
+          "excerpt": "87713dff988ee923f68f8be7905ae626ffcf0f218f19f9c0c46941fbc6b13df6",
+          "direction": "neutral",
+          "author": "Kong",
+          "year": "2025",
+          "locator": {
+            "fr": "Main outcome: ASQoL · ¶ 1",
+            "en": "Main outcome: ASQoL · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins conventionnels sans exercice",
+            "en": "Conventional care without exercise"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "ASQoL · différence moyenne de −0,63 (IC à 95 % de −1,86 à 0,61) · I² non vérifié pour cette estimation",
+            "en": "ASQoL · mean difference −0.63 (95% CI −1.86 to 0.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "combined-exercise",
+      "entity": "95854e0e-02b2-4fe6-a2af-7247d07c6128",
+      "question": {
+        "fr": "Spondyloarthrite axiale et exercice combiné supervisé — quels résultats face aux soins usuels ?",
+        "en": "Axial spondyloarthritis and supervised combined exercise — how did outcomes compare with usual care?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. CRP — écart incertain.",
+        "en": "Pain — lower estimate. CRP — uncertain difference."
+      },
+      "limits": {
+        "fr": "La douleur vient des essais directs. Pour l’exercice aquatique, le BASDAI paraît favorable en comparaison directe mais reste incertain dans le réseau. Unité de CRP non précisée.",
+        "en": "Pain comes from direct trials. For aquatic exercise BASDAI favours exercise directly but is uncertain in the network. CRP unit unspecified."
+      },
+      "alerts": [
+        {
+          "fr": "La douleur vient des essais directs. Pour l’exercice aquatique, le BASDAI paraît favorable en comparaison directe mais reste incertain dans le réseau. Unité de CRP non précisée. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Pain comes from direct trials. For aquatic exercise BASDAI favours exercise directly but is uncertain in the network. CRP unit unspecified. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "dd57cec6066d8409",
+          "relation": "08dc65ce-5c9e-4393-810c-14074fa7bff5",
+          "revision": "cf5184e2-d392-4288-b8e6-2722f6f52b40",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 667,
+          "contextKind": "paragraph",
+          "block": "section19-1759720X251329696",
+          "position": 3,
+          "column": null,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "6f5a5fcc44962364bd07a5b5186f4b36eac58d8ed8524cfa54642a55fc557bae",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Disease activity · ¶ 3",
+            "en": "Disease activity · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "8 jours à 48 semaines dans la revue",
+            "en": "8 days to 48 weeks across review"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne pondérée de −1,07 (IC à 95 % de −1,53 à −0,61) · I² non vérifié pour cette estimation",
+            "en": "Pain · weighted mean difference −1.07 (95% CI −1.53 to −0.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "72536d9d4ada9407",
+          "relation": "82a1d14e-92d0-4656-adc0-976888e4dab9",
+          "revision": "b2994e83-f6c2-4fea-8cae-b7fe0d55a886",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 140,
+          "contextKind": "row",
+          "block": "table1-1759720X251329696",
+          "position": 2,
+          "column": null,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "e29d3dc35fbb84fc6c751d8b7bfd676c7fbebe66c8ee7293b1e73cf165d96ba1",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 2",
+            "en": "Table 1 · row 2"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "8 jours à 48 semaines dans la revue",
+            "en": "8 days to 48 weeks across review"
+          },
+          "finding": {
+            "fr": "CRP · différence moyenne de 1,41 (IC à 95 % de −1,86 à 4,87) · I² non vérifié pour cette estimation",
+            "en": "CRP · mean difference 1.41 (95% CI −1.86 to 4.87) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "aquatic-exercise",
+      "entity": "332d1214-8051-478b-9be4-dc0fba4b5069",
+      "question": {
+        "fr": "Spondyloarthrite axiale et exercice aquatique — quels résultats face aux soins usuels ?",
+        "en": "Axial spondyloarthritis and aquatic exercise — how did outcomes compare with usual care?"
+      },
+      "answer": {
+        "fr": "Douleur — écart incertain. BASDAI — estimation plus basse.",
+        "en": "Pain — uncertain difference. BASDAI — lower estimate."
+      },
+      "limits": {
+        "fr": "La douleur vient des essais directs. Pour l’exercice aquatique, le BASDAI paraît favorable en comparaison directe mais reste incertain dans le réseau. Unité de CRP non précisée.",
+        "en": "Pain comes from direct trials. For aquatic exercise BASDAI favours exercise directly but is uncertain in the network. CRP unit unspecified."
+      },
+      "alerts": [
+        {
+          "fr": "La douleur vient des essais directs. Pour l’exercice aquatique, le BASDAI paraît favorable en comparaison directe mais reste incertain dans le réseau. Unité de CRP non précisée.",
+          "en": "Pain comes from direct trials. For aquatic exercise BASDAI favours exercise directly but is uncertain in the network. CRP unit unspecified."
+        }
+      ],
+      "results": [
+        {
+          "claim": "79f81e9f156d0f44",
+          "relation": "dbf2a48d-f295-49c6-a354-6345014024dc",
+          "revision": "713e27c3-55e4-463c-9fc9-236c5ef0c5d9",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "anchorOrigin": "snapshot",
+          "block": "section19-1759720X251329696",
+          "position": 3,
+          "column": null,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "ba419008faa6ab4bb4aef5e06cc9c3d609bd085774d89b2752a64cc8623e627d",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Disease activity · ¶ 3",
+            "en": "Disease activity · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "8 jours à 48 semaines dans la revue",
+            "en": "8 days to 48 weeks across review"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne pondérée de −0,47 (IC à 95 % de −1,35 à 0,41) · I² non vérifié pour cette estimation",
+            "en": "Pain · weighted mean difference −0.47 (95% CI −1.35 to 0.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c1ffa530cbcc3f1d",
+          "relation": "905579f3-8985-49e8-ac7a-c99e13d5f881",
+          "revision": "82ef7aca-558a-48a8-805b-51b3ad5aa3c6",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "anchorOrigin": "snapshot",
+          "block": "section19-1759720X251329696",
+          "position": 2,
+          "column": null,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "07f7c763f12f2b902b2f458fa3bec85bc973bd4c5a0dc3c0f19a5ae29b862d4b",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Disease activity · ¶ 2",
+            "en": "Disease activity · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "8 jours à 48 semaines dans la revue",
+            "en": "8 days to 48 weeks across review"
+          },
+          "finding": {
+            "fr": "BASDAI · différence moyenne de −1,40 (IC à 95 % de −2,20 à −0,59) · I² non vérifié pour cette estimation",
+            "en": "BASDAI · mean difference −1.40 (95% CI −2.20 to −0.59) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

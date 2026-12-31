@@ -6,8 +6,23 @@ import {
   EntityAISynthesisRequest,
   InferenceDetailRead,
   InferenceRead,
+  TopicGraphRead,
 } from "../types/inference";
 import { appendOptionalJson, buildQueryString, createSearchParams } from "./queryString";
+
+export function getTopicGraph(entity: string): Promise<TopicGraphRead> {
+  return apiFetch(`/inferences/entity/${entity}/graph`);
+}
+
+export function getGraphEvidence(graph: TopicGraphRead, claims: string[], signal: AbortSignal) {
+  const params = new URLSearchParams({ snapshot: graph.snapshot });
+  for (const id of claims) params.append("claim", id);
+  return apiFetch<{
+    entity_id: string;
+    snapshot: string;
+    rows: TopicGraphRead["study_rows"];
+  }>(`/inferences/entity/${graph.entity_id}/graph/evidence?${params}`, { signal });
+}
 
 export type ScopeFilterValue = string | number | boolean;
 

@@ -4,6 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.repositories.relation_repo import RelationSelection
 from app.schemas.common_types import ScopeFilter
 from app.schemas.explanation import (
     ConfidenceFactor,
@@ -17,6 +18,7 @@ from app.services.inference.claims import Claim, ClaimEvidence, statement_kind
 from app.services.inference.read_models import attach_display_names
 from app.services.inference_service import InferenceService
 from app.services.source_service import SourceService
+from app.utils.errors import SourceNotFoundException
 
 
 class ExplanationService:
@@ -42,12 +44,16 @@ class ExplanationService:
         entity_id: UUID,
         claim_id: str,
         scope_filter: Optional[ScopeFilter] = None,
+        *,
+        selection: RelationSelection | None = None,
     ) -> ExplanationRead:
         """
         Raises:
             ValueError: If the entity takes part in no claim with this id
         """
-        claim = await self.inference_service.get_claim(entity_id, claim_id, scope_filter)
+        claim = await self.inference_service.get_claim(
+            entity_id, claim_id, scope_filter, selection=selection
+        )
         if claim is None:
             raise ValueError(f"Claim '{claim_id}' not found for this entity")
 
@@ -190,15 +196,16 @@ class ExplanationService:
         """Every relation behind the claim with its source and its share of the score."""
         weights = claim.effective_weights()
         total_weight = sum(weights.values())
-        sources = {}
+        # Resolve all current, confirmed sources once. Preserve evidence order and
+        # the same error as get() if a source disappeared or is no longer public.
+        ids = {e.relation.source_id for e in claim.evidence}
+        sources = {source.id: source for source in await self.source_service.get_many(ids)}
         chain: List[SourceContribution] = []
         for evidence in claim.evidence:
             relation = evidence.relation
-            if relation.source_id not in sources:
-                sources[relation.source_id] = await self.source_service.get(relation.source_id)
-            source = sources[relation.source_id]
-            if not source:
-                continue
+            source = sources.get(relation.source_id)
+            if source is None:
+                raise SourceNotFoundException(source_id=str(relation.source_id))
             chain.append(
                 SourceContribution(
                     source_id=source.id,

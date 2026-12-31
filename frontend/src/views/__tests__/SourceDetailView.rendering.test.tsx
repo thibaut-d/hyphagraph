@@ -5,7 +5,9 @@ import {
   getSource,
   listRelationsBySource,
   mockRelations,
+  mockNavigate,
   mockSource,
+  session,
   renderSourceDetailViewAt,
   renderSourceDetailView,
 } from "./SourceDetailView.test-support";
@@ -13,12 +15,30 @@ import {
 describe("SourceDetailView rendering", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    session.signedIn = true;
   });
 
   describe("Source display", () => {
     beforeEach(() => {
-      (getSource as any).mockResolvedValue(mockSource);
-      (listRelationsBySource as any).mockResolvedValue(mockRelations);
+      getSource.mockResolvedValue(mockSource);
+      listRelationsBySource.mockResolvedValue(mockRelations);
+    });
+
+    it("keeps the document readable without curation controls for guests", async () => {
+      session.signedIn = false;
+      renderSourceDetailView(mockSource.id);
+      expect(await screen.findByRole("heading", { name: mockSource.title! })).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Edit" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
+      expect(screen.queryByTitle("Delete")).not.toBeInTheDocument();
+      expect(screen.queryByText("publicationDraft.start")).toBeNull();
+      expect(screen.queryByRole("link", { name: "Jump to extraction" })).not.toBeInTheDocument();
+    });
+
+    it("opens a private preparation for the displayed source without generating yet", async () => {
+      renderSourceDetailView(mockSource.id);
+      fireEvent.click(await screen.findByText("publicationDraft.start"));
+      expect(mockNavigate).toHaveBeenCalledWith("/?prepare=&publication=" + mockSource.id);
     });
 
     it("displays source title", async () => {
@@ -51,7 +71,7 @@ describe("SourceDetailView rendering", () => {
 
       await waitFor(() => {
         expect(screen.getByText("Evidence weight: 85%")).toBeInTheDocument();
-        expect(screen.getAllByText("Quality: 85%").length).toBeGreaterThanOrEqual(1);
+        expect(screen.queryByText("Quality: 85%")).not.toBeInTheDocument();
       });
     });
 
@@ -68,15 +88,15 @@ describe("SourceDetailView rendering", () => {
       renderSourceDetailView(mockSource.id);
 
       await waitFor(() => {
-        expect(screen.getByText("Verification summary")).toBeInTheDocument();
+        expect(screen.getByText("Recorded in the graph")).toBeInTheDocument();
         expect(screen.getByText("Document summary")).toBeInTheDocument();
         expect(
           screen.getByText("This study reports that aspirin reduced platelet aggregation in the observed cohort."),
         ).toBeInTheDocument();
       });
 
-      const verificationSummary = screen.getByText("Verification summary");
-      const evidenceSection = screen.getByRole("heading", { name: "Source-backed statements" });
+      const verificationSummary = screen.getByText("Recorded in the graph");
+      const evidenceSection = screen.getByRole("heading", { name: "Publication and extractions" });
       const extractionSection = screen.getByRole("heading", { name: "Knowledge Extraction" });
 
       expect(
@@ -90,8 +110,8 @@ describe("SourceDetailView rendering", () => {
 
   describe("Relations display", () => {
     beforeEach(() => {
-      (getSource as any).mockResolvedValue(mockSource);
-      (listRelationsBySource as any).mockResolvedValue(mockRelations);
+      getSource.mockResolvedValue(mockSource);
+      listRelationsBySource.mockResolvedValue(mockRelations);
     });
 
     it("displays the relations section and relation rows", async () => {
@@ -106,14 +126,23 @@ describe("SourceDetailView rendering", () => {
       });
     });
 
-    it("renders a dedicated recorded statements layer with relation evidence links", async () => {
+    it("does not turn a note into a source quotation or an extracted assertion", async () => {
       renderSourceDetailView(mockSource.id);
+      expect(await screen.findByText("2 linked relations, 0 with an extracted assertion.")).toBeInTheDocument();
+      expect(screen.queryByText("Extracted assertions")).not.toBeInTheDocument();
+      expect(screen.queryByText('"Aspirin inhibits cyclooxygenase in platelets."')).not.toBeInTheDocument();
+    });
 
-      await waitFor(() => {
-        expect(screen.getByText("Recorded statements")).toBeInTheDocument();
-        expect(screen.getByText('"Aspirin inhibits cyclooxygenase in platelets."')).toBeInTheDocument();
-      });
-
+    it("counts only recorded assertions on the right source and links each to its relation", async () => {
+      listRelationsBySource.mockResolvedValue([
+        { ...mockRelations[0], evidence_context: { assertion_text: "  " } },
+        { ...mockRelations[1], evidence_context: { assertion_text: "Result A" } },
+        { ...mockRelations[0], source_id: "another-source", evidence_context: { assertion_text: "Result B" } },
+      ]);
+      renderSourceDetailView(mockSource.id);
+      expect(await screen.findByText("2 linked relations, 1 with an extracted assertion.")).toBeInTheDocument();
+      expect(screen.getByText("Result A")).toBeInTheDocument();
+      expect(screen.queryByText("Result B")).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Open relation evidence" })).toHaveAttribute(
         "href",
         "/relations/rel-2",
@@ -127,8 +156,8 @@ describe("SourceDetailView rendering", () => {
         // Two per-relation icon buttons, plus labelled buttons in the page header
         expect(screen.getAllByTitle(/edit/i).length).toBeGreaterThanOrEqual(2);
         expect(screen.getAllByTitle(/delete/i).length).toBeGreaterThanOrEqual(2);
-        expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", expect.stringMatching(/\/edit$/));
-        expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
+        expect(screen.getByText("Edit", { selector: "a" })).toHaveAttribute("href", `/sources/${mockSource.id}/edit`);
+        expect(screen.getByText("Delete", { selector: "button" })).toBeInTheDocument();
       });
 
       const effectGroup = await screen.findByRole("button", { name: /effect 1 1 neutral/i });
@@ -141,19 +170,23 @@ describe("SourceDetailView rendering", () => {
         fireEvent.click(mechanismGroup);
       }
 
-      expect(await screen.findByRole("link", { name: "aspirin" })).toHaveAttribute(
+      expect(await screen.findByRole("link", { name: "Aspirin" })).toHaveAttribute(
         "href",
         "/entities/aspirin",
       );
-      expect(screen.getByRole("link", { name: "platelets" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Platelets" })).toHaveAttribute(
         "href",
         "/entities/platelets",
       );
-      expect(screen.getAllByText("(Drug)")).toHaveLength(2);
+      expect(screen.getAllByText("Drug")).toHaveLength(2);
     });
 
     it("highlights and anchors the requested relation from evidence navigation", async () => {
-      window.HTMLElement.prototype.scrollIntoView = vi.fn();
+      const positions: string[] = [];
+      window.HTMLElement.prototype.scrollIntoView = vi.fn(function (this: HTMLElement) {
+        const group = this.closest(".MuiAccordion-root");
+        positions.push(group?.querySelector("[aria-expanded]")?.getAttribute("aria-expanded") ?? "missing");
+      });
 
       renderSourceDetailViewAt(`/sources/${mockSource.id}?relation=rel-2#relation-rel-2`);
 
@@ -163,19 +196,23 @@ describe("SourceDetailView rendering", () => {
 
       const highlightedRow = document.getElementById("relation-rel-2");
       expect(highlightedRow).toHaveAttribute("data-highlighted", "true");
-      expect(screen.getByText("Requested from evidence trace")).toBeInTheDocument();
+      expect(screen.getByText("Your selection")).toBeInTheDocument();
       expect(screen.getByText("Aspirin inhibits cyclooxygenase in platelets.")).toBeInTheDocument();
 
       await waitFor(() => {
-        expect(window.HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+        expect(window.HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({
+          behavior: "instant",
+          block: "center",
+        });
       });
+      expect(positions).toEqual(["true"]);
     });
   });
 
   describe("Empty relations", () => {
     beforeEach(() => {
-      (getSource as any).mockResolvedValue(mockSource);
-      (listRelationsBySource as any).mockResolvedValue([]);
+      getSource.mockResolvedValue(mockSource);
+      listRelationsBySource.mockResolvedValue([]);
     });
 
     it("displays no relations message when empty", async () => {

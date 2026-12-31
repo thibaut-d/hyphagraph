@@ -1,0 +1,1972 @@
+[
+  {
+    "sha256": "5fbba8473b3799364d43f556d34b734c83a3428c9eba7d55ee366f72e1e8f3b1",
+    "identifiers": {
+      "pmcid": "PMC11020276",
+      "pmcid-ver": "PMC11020276.1",
+      "pmcaid": "11020276",
+      "pmcaiid": "11020276",
+      "pmid": "38273431",
+      "doi": "10.1093/joccuh/uiad016",
+      "publisher-id": "uiad016"
+    },
+    "tables": [
+      {
+        "id": "TB1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "TB2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "0d653c69a7d7cf831335dd9d7e7972a88900a6e878b641d65c93ee3712c58d2c",
+    "identifiers": {
+      "pmcid": "PMC6165767",
+      "pmcid-ver": "PMC6165767.1",
+      "pmcaid": "6165767",
+      "pmcaiid": "6165767",
+      "pmid": "30310308",
+      "doi": "10.2147/JPR.S161951",
+      "publisher-id": "jpr-11-2039"
+    },
+    "tables": [
+      {
+        "id": "ts1-jpr-11-2039",
+        "cells": [],
+        "excluded": [],
+        "status": "no explicit header"
+      },
+      {
+        "id": "t1-jpr-11-2039",
+        "cells": [
+          {
+            "row": 13,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS",
+            "header": "MSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "71.8",
+            "spread": "12.1",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "Baseline",
+                "location": "t1-jpr-11-2039:caption",
+                "quote": "Baseline characteristics",
+                "label": "Baseline"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "MSAT plus mCAT",
+                "location": "p14",
+                "quote": "MSAT plus mCAT group",
+                "label": "MSAT plus mCAT"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "unit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "MSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 13,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS",
+            "header": "CAT plus mMSAT, n=41",
+            "footnotes": [],
+            "value": "70.9",
+            "spread": "14.0",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "Baseline",
+                "location": "t1-jpr-11-2039:caption",
+                "quote": "Baseline characteristics",
+                "label": "Baseline"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "CAT plus mMSAT",
+                "location": "p14",
+                "quote": "CAT plus mMSAT group",
+                "label": "CAT plus mMSAT"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "unit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "CAT plus mMSAT",
+              "n": 41,
+              "members": [
+                "CAT plus mMSAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 13,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "Pain intensity VAS",
+            "header": "MSAT plus CAT, n=41",
+            "footnotes": [],
+            "value": "70.4",
+            "spread": "13.4",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "Baseline",
+                "location": "t1-jpr-11-2039:caption",
+                "quote": "Baseline characteristics",
+                "label": "Baseline"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "MSAT plus CAT",
+                "location": "p14",
+                "quote": "MSAT plus CAT group",
+                "label": "MSAT plus CAT"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "unit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus CAT",
+              "n": 41,
+              "members": [
+                "MSAT plus CAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 13,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS",
+            "header": "mMSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "71.6",
+            "spread": "12.0",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "Baseline",
+                "location": "t1-jpr-11-2039:caption",
+                "quote": "Baseline characteristics",
+                "label": "Baseline"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "mMSAT plus mCAT",
+                "location": "p14",
+                "quote": "mMSAT plus mCAT group",
+                "label": "mMSAT plus mCAT"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "unit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "mMSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "mMSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 13,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "Pain intensity VAS",
+            "header": "All randomized, n=164",
+            "footnotes": [],
+            "value": "71.2",
+            "spread": "1.3",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "Baseline",
+                "location": "t1-jpr-11-2039:caption",
+                "quote": "Baseline characteristics",
+                "label": "Baseline"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "cohort",
+              "label": "All randomized",
+              "n": 164,
+              "members": [
+                "CAT plus mMSAT",
+                "MSAT plus CAT",
+                "MSAT plus mCAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Baseline characteristics of randomized participants"
+      },
+      {
+        "id": "t2-jpr-11-2039",
+        "cells": [
+          {
+            "row": 3,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / Week 0",
+            "header": "MSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "71.8",
+            "spread": "12.1",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "MSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false,
+            "possible_repeat_of": [
+              "t1-jpr-11-2039",
+              13,
+              2
+            ]
+          },
+          {
+            "row": 3,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / Week 0",
+            "header": "CAT plus mMSAT, n=41",
+            "footnotes": [],
+            "value": "70.9",
+            "spread": "14.0",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "CAT plus mMSAT",
+              "n": 41,
+              "members": [
+                "CAT plus mMSAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false,
+            "possible_repeat_of": [
+              "t1-jpr-11-2039",
+              13,
+              3
+            ]
+          },
+          {
+            "row": 3,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "Pain intensity VAS / Week 0",
+            "header": "MSAT plus CAT, n=41",
+            "footnotes": [],
+            "value": "70.4",
+            "spread": "13.4",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus CAT",
+              "n": 41,
+              "members": [
+                "MSAT plus CAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false,
+            "possible_repeat_of": [
+              "t1-jpr-11-2039",
+              13,
+              4
+            ]
+          },
+          {
+            "row": 3,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / Week 0",
+            "header": "mMSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "71.6",
+            "spread": "12.0",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "mMSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "mMSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false,
+            "possible_repeat_of": [
+              "t1-jpr-11-2039",
+              13,
+              5
+            ]
+          },
+          {
+            "row": 4,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / Week 6",
+            "header": "MSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "33.4",
+            "spread": "19.2",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "MSAT plus mCAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / Week 6",
+            "header": "CAT plus mMSAT, n=41",
+            "footnotes": [],
+            "value": "41.5",
+            "spread": "24.4",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "CAT plus mMSAT",
+              "n": 41,
+              "members": [
+                "CAT plus mMSAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "Pain intensity VAS / Week 6",
+            "header": "MSAT plus CAT, n=41",
+            "footnotes": [],
+            "value": "35.3",
+            "spread": "25.7",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus CAT",
+              "n": 41,
+              "members": [
+                "MSAT plus CAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / Week 6",
+            "header": "mMSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "34.4",
+            "spread": "24.0",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "mMSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / Week 10",
+            "header": "MSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "27.1",
+            "spread": "21.4",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "MSAT plus mCAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / Week 10",
+            "header": "CAT plus mMSAT, n=41",
+            "footnotes": [],
+            "value": "39.3",
+            "spread": "22.8",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "CAT plus mMSAT",
+              "n": 41,
+              "members": [
+                "CAT plus mMSAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "Pain intensity VAS / Week 10",
+            "header": "MSAT plus CAT, n=41",
+            "footnotes": [],
+            "value": "28.7",
+            "spread": "24.8",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus CAT",
+              "n": 41,
+              "members": [
+                "MSAT plus CAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / Week 10",
+            "header": "mMSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "33.0",
+            "spread": "33.7",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "mMSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / Week 18",
+            "header": "MSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "22.5",
+            "spread": "23.5",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "MSAT plus mCAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / Week 18",
+            "header": "CAT plus mMSAT, n=41",
+            "footnotes": [],
+            "value": "28.1",
+            "spread": "24.7",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "CAT plus mMSAT",
+              "n": 41,
+              "members": [
+                "CAT plus mMSAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "Pain intensity VAS / Week 18",
+            "header": "MSAT plus CAT, n=41",
+            "footnotes": [],
+            "value": "36.7",
+            "spread": "25.0",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "MSAT plus CAT",
+              "n": 41,
+              "members": [
+                "MSAT plus CAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / Week 18",
+            "header": "mMSAT plus mCAT, n=41",
+            "footnotes": [],
+            "value": "33.3",
+            "spread": "24.8",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "randomized_arm",
+              "label": "mMSAT plus mCAT",
+              "n": 41,
+              "members": [
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Interaction effects for the outcome measures"
+      },
+      {
+        "id": "t3-jpr-11-2039",
+        "cells": [
+          {
+            "row": 3,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / 0 weeks",
+            "header": "MSAT, n=82",
+            "footnotes": [],
+            "value": "71.1",
+            "spread": "12.8",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "MSAT",
+              "n": 82,
+              "members": [
+                "MSAT plus CAT",
+                "MSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / 0 weeks",
+            "header": "mMSAT, n=82",
+            "footnotes": [],
+            "value": "71.2",
+            "spread": "12.9",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mMSAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / 0 weeks",
+            "header": "CAT, n=82",
+            "footnotes": [],
+            "value": "70.6",
+            "spread": "13.6",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "CAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "MSAT plus CAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 3,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "Pain intensity VAS / 0 weeks",
+            "header": "mCAT, n=82",
+            "footnotes": [],
+            "value": "71.7",
+            "spread": "12.0",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mCAT",
+              "n": 82,
+              "members": [
+                "MSAT plus mCAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / 6 weeks",
+            "header": "MSAT, n=82",
+            "footnotes": [],
+            "value": "34.4",
+            "spread": "22.5",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "MSAT",
+              "n": 82,
+              "members": [
+                "MSAT plus CAT",
+                "MSAT plus mCAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / 6 weeks",
+            "header": "mMSAT, n=82",
+            "footnotes": [],
+            "value": "37.9",
+            "spread": "24.4",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mMSAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / 6 weeks",
+            "header": "CAT, n=82",
+            "footnotes": [],
+            "value": "38.4",
+            "spread": "25.1",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "CAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "MSAT plus CAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "Pain intensity VAS / 6 weeks",
+            "header": "mCAT, n=82",
+            "footnotes": [],
+            "value": "33.9",
+            "spread": "21.5",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mCAT",
+              "n": 82,
+              "members": [
+                "MSAT plus mCAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 6"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / 10 weeks",
+            "header": "MSAT, n=82",
+            "footnotes": [],
+            "value": "27.9",
+            "spread": "23.0",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "MSAT",
+              "n": 82,
+              "members": [
+                "MSAT plus CAT",
+                "MSAT plus mCAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / 10 weeks",
+            "header": "mMSAT, n=82",
+            "footnotes": [],
+            "value": "36.1",
+            "spread": "23.4",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mMSAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / 10 weeks",
+            "header": "CAT, n=82",
+            "footnotes": [],
+            "value": "34.0",
+            "spread": "24.3",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "CAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "MSAT plus CAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 5,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "Pain intensity VAS / 10 weeks",
+            "header": "mCAT, n=82",
+            "footnotes": [],
+            "value": "30.1",
+            "spread": "22.6",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mCAT",
+              "n": 82,
+              "members": [
+                "MSAT plus mCAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 10"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Pain intensity VAS / 18 weeks",
+            "header": "MSAT, n=82",
+            "footnotes": [],
+            "value": "25.3",
+            "spread": "24.1",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "MSAT",
+              "n": 82,
+              "members": [
+                "MSAT plus CAT",
+                "MSAT plus mCAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Pain intensity VAS / 18 weeks",
+            "header": "mMSAT, n=82",
+            "footnotes": [],
+            "value": "35.0",
+            "spread": "25.0",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mMSAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 5,
+            "sd_column": 5,
+            "stub": "Pain intensity VAS / 18 weeks",
+            "header": "CAT, n=82",
+            "footnotes": [],
+            "value": "29.6",
+            "spread": "25.2",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "CAT",
+              "n": 82,
+              "members": [
+                "CAT plus mMSAT",
+                "MSAT plus CAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 6,
+            "column": 6,
+            "sd_column": 6,
+            "stub": "Pain intensity VAS / 18 weeks",
+            "header": "mCAT, n=82",
+            "footnotes": [],
+            "value": "30.7",
+            "spread": "24.7",
+            "status": "held",
+            "flags": [
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "unit",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "direct",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "marginal",
+              "label": "mCAT",
+              "n": 82,
+              "members": [
+                "MSAT plus mCAT",
+                "mMSAT plus mCAT"
+              ],
+              "visit": "week 18"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Treatment effectiveness for outcome measures by main treatment effects"
+      },
+      {
+        "id": "t4-jpr-11-2039",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t5-jpr-11-2039",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {
+      "t1-jpr-11-2039": {
+        "MSAT plus mCAT": 41,
+        "CAT plus mMSAT": 41,
+        "MSAT plus CAT": 41,
+        "mMSAT plus mCAT": 41
+      }
+    }
+  },
+  {
+    "sha256": "9dfec9add6905e894dca218274052e3b0f0a019059373c2a97cf39e086503c1e",
+    "identifiers": {
+      "pmcid": "PMC6954538",
+      "pmcid-ver": "PMC6954538.1",
+      "pmcaid": "6954538",
+      "pmcaiid": "6954538",
+      "pmid": "31938571",
+      "doi": "10.1186/s40945-019-0071-6",
+      "publisher-id": "71"
+    },
+    "tables": [
+      {
+        "id": "Tab1",
+        "cells": [
+          {
+            "row": 29,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "Average VAS i (0\u201310), point \u00b1 SD",
+            "header": "IFC a group (n = 20)",
+            "footnotes": [],
+            "value": "5.25",
+            "spread": "0.63",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "visit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "explicit cited scale",
+            "sources": [
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "Baseline",
+                "location": "Tab1:caption",
+                "quote": "Baseline participants",
+                "label": "Baseline"
+              },
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p25",
+                "quote": "pain intensity at a 5-week period compared to the baseline [27] measured using a 10 cm VAS",
+                "label": "pain intensity"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "arm"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "IFC a group",
+              "n": 20,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 29,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "Average VAS i (0\u201310), point \u00b1 SD",
+            "header": "Acupuncture group (n = 20)",
+            "footnotes": [],
+            "value": "6.90",
+            "spread": "2.67",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "visit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "explicit cited scale",
+            "sources": [
+              {
+                "field": "visit",
+                "axis": "caption",
+                "token": "Baseline",
+                "location": "Tab1:caption",
+                "quote": "Baseline participants",
+                "label": "Baseline"
+              },
+              {
+                "field": "arm",
+                "axis": "header",
+                "token": "Acupuncture group",
+                "location": "p67",
+                "quote": "electrical acupuncture group",
+                "label": "electrical acupuncture"
+              },
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p25",
+                "quote": "pain intensity at a 5-week period compared to the baseline [27] measured using a 10 cm VAS",
+                "label": "pain intensity"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [],
+            "disposition": "ready for review",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "Acupuncture group",
+              "n": 20,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Baseline participants\u2019 demographic and clinical characteristics"
+      },
+      {
+        "id": "Tab2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab3",
+        "cells": [
+          {
+            "row": 3,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS b / Before",
+            "header": "IFC a group (n = 20)",
+            "footnotes": [],
+            "value": "5.25",
+            "spread": "0.63",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "explicit cited scale",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p25",
+                "quote": "pain intensity at a 5-week period compared to the baseline [27] measured using a 10 cm VAS",
+                "label": "pain intensity"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "IFC a group",
+              "n": 20,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false,
+            "possible_repeat_of": [
+              "Tab1",
+              29,
+              2
+            ]
+          },
+          {
+            "row": 3,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS b / Before",
+            "header": "Acupuncture group (n = 20)",
+            "footnotes": [],
+            "value": "6.90",
+            "spread": "2.67",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "explicit cited scale",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p25",
+                "quote": "pain intensity at a 5-week period compared to the baseline [27] measured using a 10 cm VAS",
+                "label": "pain intensity"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "Acupuncture group",
+              "n": 20,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false,
+            "possible_repeat_of": [
+              "Tab1",
+              29,
+              3
+            ]
+          },
+          {
+            "row": 4,
+            "column": 2,
+            "sd_column": 2,
+            "stub": "VAS b / After",
+            "header": "IFC a group (n = 20)",
+            "footnotes": [],
+            "value": "3.65",
+            "spread": "0.54",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "explicit cited scale",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p25",
+                "quote": "pain intensity at a 5-week period compared to the baseline [27] measured using a 10 cm VAS",
+                "label": "pain intensity"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "IFC a group",
+              "n": 20,
+              "members": [],
+              "visit": "after"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 4,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS b / After",
+            "header": "Acupuncture group (n = 20)",
+            "footnotes": [],
+            "value": "4.35",
+            "spread": "0.70",
+            "status": "candidate",
+            "flags": [],
+            "reader_context_required": [
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "held",
+            "pain_link": "explicit cited scale",
+            "sources": [
+              {
+                "field": "outcome",
+                "axis": "stub",
+                "token": "VAS",
+                "location": "p25",
+                "quote": "pain intensity at a 5-week period compared to the baseline [27] measured using a 10 cm VAS",
+                "label": "pain intensity"
+              }
+            ],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "reported_group",
+              "label": "Acupuncture group",
+              "n": 20,
+              "members": [],
+              "visit": "after"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [
+          [
+            29,
+            2,
+            "contrast or change"
+          ],
+          [
+            29,
+            3,
+            "contrast or change"
+          ],
+          [
+            30,
+            2,
+            "contrast or change"
+          ],
+          [
+            30,
+            3,
+            "contrast or change"
+          ]
+        ],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "VAS score, active and passive range of motion before and after intervention and the mean changes between groups"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  }
+]

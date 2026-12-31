@@ -1,0 +1,195 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "89681b0ee0baa19d3babb46fc70a7bab2496aeda413d46490a4e60457141715b",
+  "topics": [
+    {
+      "slug": "chronic-prostatitis-chronic-pelvic-pain-syndrome",
+      "entity": "afad8506-eda8-49eb-9378-b9f85f70dba8",
+      "question": {
+        "fr": "Chez les hommes souffrant de douleurs pelviennes chroniques, que montre l’acupuncture face à une procédure simulée ?",
+        "en": "In men with chronic pelvic pain syndrome, how does acupuncture compare with sham acupuncture?"
+      },
+      "answer": {
+        "fr": "Dans cette revue, davantage d’hommes sous acupuncture ont obtenu une baisse d’au moins 6 points du score global de symptômes NIH-CPSI. Pour les événements indésirables, la différence reste incertaine.",
+        "en": "In this review, more men receiving acupuncture achieved a drop of at least 6 points on the total NIH-CPSI symptom score. The difference in adverse events remains uncertain."
+      },
+      "limits": {
+        "fr": "La réponse globale inclut la douleur, les symptômes urinaires et la qualité de vie. Elle varie entre essais. Les deux analyses portent chacune sur cinq essais de la même revue, avec des effectifs différents.",
+        "en": "The overall response includes pain, urinary symptoms and quality of life. It varied across trials. Each analysis included five trials from the same review, with different participant counts."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau 2 présente des fréquences absolues incohérentes avec les rapports de cotes. La fiche conserve les rapports vérifiés dans la figure 3.",
+          "en": "Absolute frequencies in Table 2 are inconsistent with the odds ratios. The figures shown here are the odds ratios verified in Figure 3."
+        },
+        {
+          "fr": "Le graphe code une contradiction. L’intervalle reste compatible avec une hausse ou une baisse des événements indésirables.",
+          "en": "The graph marks a contradiction. The interval remains compatible with either more or fewer adverse events."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5724766d97410cfa",
+          "relation": "3baf98be-0f7d-476f-9cd0-8b082fdd51ac",
+          "revision": "bf026918-af41-424c-903d-aa81995de26a",
+          "source": "6d72658e-f210-40a3-a24f-2359a9a623bb",
+          "sourceRevision": "2ab4b49a-5ac8-406d-8db9-0b19adb4a71f",
+          "pmid": "36506258",
+          "pmcid": "PMC9732484",
+          "block": "s0075",
+          "position": 1,
+          "column": null,
+          "document": "c1ba58058238538117fbc5c3acd49643481e9f59a92a6bcc423bcecedcbe14e9",
+          "excerpt": "5aa9bb7a2657e7794d960217ef4a73cf43f5228412f708eaac0f4b36ec6986b5",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "§ 3.6 · figure 3A, acupuncture simulée",
+            "en": "§ 3.6 · Figure 3A, sham subgroup"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Après traitement, durées variables",
+            "en": "After treatment, duration varied"
+          },
+          "finding": {
+            "fr": "Réponse globale · rapport de cotes de 5,15 (IC à 95 % de 2,21 à 12,01) · I² = 62,31 %",
+            "en": "Overall response · odds ratio 5.15 (95% CI 2.21 to 12.01) · I² = 62.31%"
+          },
+          "i2": 62.31
+        },
+        {
+          "claim": "dc3a1b2f86ad8087",
+          "relation": "f75d155c-8c83-42cf-a45c-58c229975b43",
+          "revision": "af03858f-8943-4411-a992-f372d8199fea",
+          "source": "6d72658e-f210-40a3-a24f-2359a9a623bb",
+          "sourceRevision": "2ab4b49a-5ac8-406d-8db9-0b19adb4a71f",
+          "pmid": "36506258",
+          "pmcid": "PMC9732484",
+          "block": "s0085",
+          "position": 1,
+          "column": null,
+          "document": "c1ba58058238538117fbc5c3acd49643481e9f59a92a6bcc423bcecedcbe14e9",
+          "excerpt": "d29502dd5673e99a63d52a7cd4c5386307de115c0da37faebbc916a6af4dc22b",
+          "direction": "contradicts",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "§ 3.8 · figure 3C",
+            "en": "§ 3.8 · Figure 3C"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Pendant les essais, durées variables",
+            "en": "During trials of varying duration"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 1,60 (IC à 95 % de 0,90 à 2,84) · I² = 0 %",
+            "en": "Adverse events · odds ratio 1.60 (95% CI 0.90 to 2.84) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "complex-regional-pain-syndrome",
+      "entity": "708b1c77-411e-4b19-b282-e9d441e44d8e",
+      "question": {
+        "fr": "Après un AVC, la subluxation de l’épaule et la spasticité sont-elles associées au syndrome douloureux régional complexe (SDRC) ?",
+        "en": "After stroke, are shoulder subluxation and spasticity associated with complex regional pain syndrome (CRPS)?"
+      },
+      "answer": {
+        "fr": "Dans la même revue, la subluxation de l’épaule et la spasticité étaient chacune plus fréquentes chez les personnes présentant un SDRC après un AVC que chez celles sans SDRC.",
+        "en": "In the same review, shoulder subluxation and spasticity were each more common in stroke survivors with CRPS than in those without CRPS."
+      },
+      "limits": {
+        "fr": "Les critères diagnostiques variaient. La sévérité de la paralysie partielle peut contribuer au lien observé pour l’épaule. Ces associations ne permettent pas de prédire le risque individuel.",
+        "en": "Diagnostic criteria varied. The severity of muscle weakness may contribute to the association with shoulder subluxation. These associations do not predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Ces études observationnelles ne démontrent ni cause ni ordre d’apparition. Aucun de ces signes ne suffit à diagnostiquer un SDRC.",
+          "en": "These observational studies cannot establish cause or timing. Neither sign alone is diagnostic of CRPS."
+        }
+      ],
+      "results": [
+        {
+          "claim": "44395d965636b88b",
+          "relation": "8a940d00-e6ac-461c-90a1-37521fbf3a52",
+          "revision": "4e158bf6-4924-4829-87ee-b46fa68f4c9d",
+          "source": "a1fcdc08-e535-42a8-9a73-9caf798acc3c",
+          "sourceRevision": "974ae801-68e4-46d1-aec3-33e48db0ddeb",
+          "pmid": "34833449",
+          "pmcid": "PMC8622266",
+          "block": "sec3dot3dot1-medicina-57-01232",
+          "position": 1,
+          "column": null,
+          "document": "e32af30ebcb7253f90a69302e4cc05a8db58224537221fe667d36d9bc0f2cee6",
+          "excerpt": "1f7ca526d1efc89e354479837842d45c88695858d49ea716426d10ffd622e344",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "§ 3.3.1 · figure 3",
+            "en": "§ 3.3.1 · Figure 3"
+          },
+          "comparator": {
+            "fr": "Après AVC, personnes avec SDRC comparées à celles sans SDRC",
+            "en": "Stroke survivors with versus without CRPS"
+          },
+          "timeframe": {
+            "fr": "Après l’AVC, sans échéance commune",
+            "en": "After stroke, no common time point"
+          },
+          "finding": {
+            "fr": "Subluxation de l’épaule · rapport de cotes de 6,29 (IC à 95 % de 3,116 à 12,696) · I² = 74,3 %",
+            "en": "Shoulder subluxation · odds ratio 6.29 (95% CI 3.116 to 12.696) · I² = 74.3%"
+          },
+          "i2": 74.3
+        },
+        {
+          "claim": "073ffca867cb70e5",
+          "relation": "bebf8898-be6c-4829-ac91-2dab85e87097",
+          "revision": "68cdf95c-89b5-4de2-a07b-99f665c6a556",
+          "source": "a1fcdc08-e535-42a8-9a73-9caf798acc3c",
+          "sourceRevision": "974ae801-68e4-46d1-aec3-33e48db0ddeb",
+          "pmid": "34833449",
+          "pmcid": "PMC8622266",
+          "block": "sec3dot3dot2-medicina-57-01232",
+          "position": 1,
+          "column": null,
+          "document": "e32af30ebcb7253f90a69302e4cc05a8db58224537221fe667d36d9bc0f2cee6",
+          "excerpt": "fd7c268c3bbef2f9307a83f8f8362ed22c9f803184902e39daf7f82dbfc6ad86",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2021",
+          "locator": {
+            "fr": "§ 3.3.2 · figure 5",
+            "en": "§ 3.3.2 · Figure 5"
+          },
+          "comparator": {
+            "fr": "Après AVC, personnes avec SDRC comparées à celles sans SDRC",
+            "en": "Stroke survivors with versus without CRPS"
+          },
+          "timeframe": {
+            "fr": "Après l’AVC, sans échéance commune",
+            "en": "After stroke, no common time point"
+          },
+          "finding": {
+            "fr": "Présence de spasticité · rapport de cotes de 1,505 (IC à 95 % de 1,073 à 2,111) · I² = 0 %",
+            "en": "Presence of spasticity · odds ratio 1.505 (95% CI 1.073 to 2.111) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
+import { Link as RouterLink, useNavigate, useLocation, useParams } from "react-router-dom";
+import { useAuthContext } from "../auth/AuthContext";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -21,7 +22,9 @@ import {
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import EditIcon from "@mui/icons-material/Edit";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { readingTrail, roleKeys, selectionPath } from "../components/research/readingTrail";
+import { ExtractedFinding } from "../components/research/ExtractedFinding";
+import { participantName } from "../utils/claimPresentation";
 
 import { getRelation } from "../api/relations";
 import { deleteRelation } from "../api/relations";
@@ -31,7 +34,8 @@ import type { SourceRead } from "../types/source";
 import { useAsyncResource } from "../hooks/useAsyncResource";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { useNotification } from "../notifications/NotificationContext";
-import { DirectionBadge, PageHeader } from "../components/ui";
+import { PageHeader, SectionCard } from "../components/ui";
+import { FindingDirection } from "../components/research/OriginalPassage";
 
 interface RelationDetailData {
   relation: RelationRead;
@@ -54,8 +58,10 @@ function formatNotes(notes: string | Record<string, string> | null | undefined) 
 
 export function RelationDetailView() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useAuthContext();
+  const { state } = useLocation();
   const handlePageError = usePageErrorHandler();
   const { showError } = useNotification();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -67,7 +73,9 @@ export function RelationDetailView() {
     }
 
     const relation = await getRelation(id);
+    if (relation.id !== id) throw new Error("Relation ID mismatch");
     const source = relation.source_id ? await getSource(relation.source_id) : null;
+    if (source && source.id !== relation.source_id) throw new Error("Source ID mismatch");
     return { relation, source };
   }, [id]);
 
@@ -96,8 +104,14 @@ export function RelationDetailView() {
 
   const { relation, source } = data;
   const notesText = formatNotes(relation.notes);
+  const trail = readingTrail(state, relation.source_id);
+  const sourceState = trail ? { reading: { ...trail, focusId: relation.id } } : undefined;
+  const label = (role: RelationRead["roles"][number]) => {
+    const member = trail?.members.find((item) => item.entity_id === role.entity_id);
+    return member ? participantName(member, i18n?.language) : role.entity_slug || role.entity_id;
+  };
   const participantSummary = relation.roles
-    .map((role) => role.entity_slug || role.entity_id)
+    .map(label)
     .join(" • ");
   const llmProvenanceVisible = Boolean(relation.created_with_llm || relation.llm_review_status);
 
@@ -115,7 +129,7 @@ export function RelationDetailView() {
   };
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={2} sx={{ mx: "auto", maxWidth: 1050, overflowWrap: "anywhere" }}>
       <PageHeader
         overline={
           <Breadcrumbs aria-label={t("relation.breadcrumb", "Relation breadcrumb")} sx={{ fontSize: "0.875rem" }}>
@@ -125,7 +139,7 @@ export function RelationDetailView() {
             {source ? (
               <Link
                 component={RouterLink}
-                to={`/sources/${source.id}`}
+                to={`/sources/${source.id}`} state={sourceState}
                 underline="hover"
                 color="inherit"
                 title={source.title ?? undefined}
@@ -143,21 +157,15 @@ export function RelationDetailView() {
             </Typography>
           </Breadcrumbs>
         }
-        title={relation.kind || t("relation.untitled", "Untitled relation")}
+        title={t("research.relationRecord", "Extraction details")}
         subtitle={
           <Stack spacing={1} component="span" sx={{ display: "flex" }}>
             <Typography component="span" variant="body1" color="text.primary" fontWeight={500}>
               {participantSummary || t("relation.no_participants", "No linked participants")}
             </Typography>
-            <span>
-              {t(
-                "relation.detail_description",
-                "Document-grounded relation with explicit roles, direction, and source traceability."
-              )}
-            </span>
             <Box component="span" sx={{ display: "flex", gap: 2, flexWrap: "wrap", alignItems: "center" }}>
               {relation.direction ? (
-                <DirectionBadge direction={relation.direction} />
+                <FindingDirection relation={relation} />
               ) : (
                 <span>{t("relation.no_direction", "No direction")}</span>
               )}
@@ -166,60 +174,64 @@ export function RelationDetailView() {
                 variant="outlined"
                 size="small"
               />
-              <Chip
-                label={`${t("relation.confidence", "Confidence")}: ${Math.round((relation.confidence ?? 0) * 100)}%`}
-                variant="outlined"
-                size="small"
-              />
-              <Chip
-                label={`${t("relation.status", "Status")}: ${relation.status}`}
-                variant="outlined"
-                size="small"
-              />
             </Box>
           </Stack>
         }
         actions={
           <>
-            <Button
-              startIcon={<ArrowBackIcon />}
-              onClick={() => navigate(`/sources/${relation.source_id}`)}
-              variant="outlined"
-              size="small"
-            >
-              {t("common.back", "Back to source")}
-            </Button>
+            {trail && (
+              <Button
+                startIcon={<ArrowBackIcon />}
+                onClick={() => navigate(selectionPath(trail), { replace: true })}
+                variant="outlined"
+                size="small"
+              >
+                {t("research.resume")}
+              </Button>
+            )}
             <Button
               component={RouterLink}
-              to={`/sources/${relation.source_id}`}
-              endIcon={<OpenInNewIcon />}
+              to={`/sources/${relation.source_id}`} state={sourceState}
               variant="outlined"
               size="small"
             >
               {t("relation.view_source", "View source")}
             </Button>
-            <Button
-              component={RouterLink}
-              to={`/relations/${relation.id}/edit`}
-              startIcon={<EditIcon />}
-              variant="contained"
-              size="small"
-            >
-              {t("common.edit", "Edit")}
-            </Button>
-            <Button
-              color="error"
-              variant="outlined"
-              size="small"
-              onClick={() => setDeleteDialogOpen(true)}
-            >
-              {t("common.delete", "Delete")}
-            </Button>
+            {user && (
+              <>
+                <Button
+                  component={RouterLink}
+                  to={`/relations/${relation.id}/edit`}
+                  startIcon={<EditIcon />}
+                  variant="contained"
+                  size="small"
+                >
+                  {t("common.edit", "Edit")}
+                </Button>
+                <Button
+                  color="error"
+                  variant="outlined"
+                  size="small"
+                  onClick={() => setDeleteDialogOpen(true)}
+                >
+                  {t("common.delete", "Delete")}
+                </Button>
+              </>
+            )}
           </>
         }
       />
 
-      <Paper sx={{ p: 3 }}>
+      <SectionCard>
+        <ExtractedFinding relation={relation} url={source?.url} expanded />
+        {source && (
+          <Link component={RouterLink} to={`/sources/${source.id}`} state={sourceState}
+            sx={{ display: "block", mt: 1.5 }} fontWeight={700}>
+            {source.title} {source.year}
+          </Link>
+        )}
+      </SectionCard>
+      <Paper sx={{ p: { xs: 2, sm: 3 } }}>
         <Stack spacing={2}>
           <Typography variant="h5">
             {t("relation.roles", "Roles")}
@@ -230,7 +242,7 @@ export function RelationDetailView() {
               {t("relation.no_roles", "No roles were recorded for this relation.")}
             </Alert>
           ) : (
-            <Stack spacing={1.5}>
+            <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(145px,100%),1fr))", gap: 1 }}>
               {relation.roles.map((role) => (
                 <Paper key={role.id} variant="outlined" sx={{ p: 2 }}>
                   <Stack
@@ -240,14 +252,14 @@ export function RelationDetailView() {
                   >
                     <Box>
                       <Typography variant="subtitle2" color="text.secondary">
-                        {role.role_type}
+                        {roleKeys[role.role_type] ? t("research." + roleKeys[role.role_type]) : role.role_type}
                       </Typography>
                       <Link
                         component={RouterLink}
                         to={`/entities/${role.entity_slug || role.entity_id}`}
                         underline="hover"
                       >
-                        {role.entity_slug || role.entity_id}
+                        {label(role)}
                       </Link>
                     </Box>
                     <Stack direction="row" spacing={1} flexWrap="wrap">
@@ -276,44 +288,12 @@ export function RelationDetailView() {
                   </Stack>
                 </Paper>
               ))}
-            </Stack>
+            </Box>
           )}
         </Stack>
       </Paper>
 
-      <Paper sx={{ p: 3 }}>
-        <Stack spacing={2}>
-          <Typography variant="h5">
-            {t("relation.source_context", "Source context")}
-          </Typography>
-          <Divider />
-          {source ? (
-            <Stack spacing={1}>
-              <Link component={RouterLink} to={`/sources/${source.id}`} variant="h6" underline="hover">
-                {source.title}
-              </Link>
-              <Typography variant="body2" color="text.secondary">
-                {[
-                  source.kind,
-                  source.year ? String(source.year) : null,
-                  source.authors?.length ? source.authors.slice(0, 3).join(", ") : null,
-                ]
-                  .filter(Boolean)
-                  .join(" • ")}
-              </Typography>
-              {source.summary?.en && (
-                <Typography variant="body2">
-                  {source.summary.en}
-                </Typography>
-              )}
-            </Stack>
-          ) : (
-            <Alert severity="info">
-              {t("relation.source_missing", "Source details are unavailable for this relation.")}
-            </Alert>
-          )}
-        </Stack>
-      </Paper>
+      {!source && <Alert severity="info">{t("relation.source_missing")}</Alert>}
 
       {(notesText || relation.scope || relation.evidence_context || relation.created_at || relation.updated_at || llmProvenanceVisible) && (
         <Paper sx={{ p: 3 }}>
@@ -322,6 +302,15 @@ export function RelationDetailView() {
               {t("relation.audit_details", "Audit details")}
             </Typography>
             <Divider />
+            <Typography variant="body2" color="text.secondary">
+              {t("relation.detail_description", "Status and confidence describe the recorded relation.")}
+            </Typography>
+            <Stack direction="row" gap={1} useFlexGap flexWrap="wrap">
+              <Chip size="small" variant="outlined" label={t("relation.status", "Status") + " · " + relation.status} />
+              {relation.confidence != null && (
+                <Chip size="small" variant="outlined" label={t("relation.confidence", "Confidence") + " · " + Math.round(relation.confidence * 100) + "%"} />
+              )}
+            </Stack>
             {llmProvenanceVisible && (
               <Box>
                 <Typography variant="subtitle2" color="text.secondary" gutterBottom>
@@ -359,6 +348,8 @@ export function RelationDetailView() {
                 </Typography>
               </Box>
             )}
+            {(relation.scope || relation.evidence_context) && <details>
+              <summary style={{ cursor: "pointer" }}>{t("research.raw")}</summary>
             {relation.scope && (
               <Box>
                 <Typography variant="subtitle2" color="text.secondary" gutterBottom>
@@ -379,6 +370,7 @@ export function RelationDetailView() {
                 </Typography>
               </Box>
             )}
+            </details>}
             <Typography variant="body2" color="text.secondary">
               {t("common.created", "Created")}: {new Date(relation.created_at).toLocaleString()}
             </Typography>
@@ -396,7 +388,7 @@ export function RelationDetailView() {
       )}
 
       <Dialog
-        open={deleteDialogOpen}
+        open={Boolean(user) && deleteDialogOpen}
         onClose={() => !isDeleting && setDeleteDialogOpen(false)}
       >
         <DialogTitle>{t("relation.delete_confirm_title", "Delete Relation")}</DialogTitle>

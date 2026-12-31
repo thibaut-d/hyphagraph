@@ -5,7 +5,8 @@ Goal: keep **one repository** that can run:
 - on a dev server (`dev.mydomain.com`)
 - for self-hosted production (`mydomain.com`)
 
-This document prioritizes your current need: **deploying the dev version on your OVH VPS**.
+The public prototype on [algiagraph.com](https://algiagraph.com) is where
+Thibaut evaluates each verified change. Development remains separate.
 
 ---
 
@@ -15,7 +16,7 @@ The VPS runs **two HyphaGraph environments** behind one edge Caddy:
 
 | | Demo — `algiagraph.com` | Dev — `dev.algiagraph.com` |
 |---|---|---|
-| Code | Frozen release built from a git commit (`docker-compose.demo.yml`) | `/srv/hyphagraph` working tree, live reload (`docker-compose.remote-dev.yml`) |
+| Code | Versioned build from a git commit (`docker-compose.demo.yml`) | `/srv/hyphagraph` working tree, live reload (`docker-compose.remote-dev.yml`) |
 | Database | **The real data.** Build the knowledge base here. | Own copy, refreshed on demand |
 | Audience | Public (CV, visitors) | You only (`noindex`) |
 
@@ -40,20 +41,30 @@ this to check dev in a browser: they must not type the basic-auth password.
 
 ### Day-to-day process
 
-1. Develop and test on **dev** (`dev.algiagraph.com`). Run `make dev-refresh-db` to work on a
-   fresh copy of the real data (e.g. before testing a migration).
-2. Commit. Only committed code can be published.
-3. `make demo-release` — publishes the current commit:
-   backs up the demo database, builds the images (the site stays up), restarts the demo
-   (migrations run at startup), smoke-tests `algiagraph.com`, and **rolls back automatically**
-   (code and database) if the new version is unhealthy. Refuses to run while an extraction job is
-   running on the demo (`FORCE=1` to override). Creates a local git tag `demo-YYYYMMDD-HHMMSS`.
-   Then warms the reading cache in the background (`scripts/warm-readings.sh`, ~30 s, log in
-   `$DEMO_HOME/state/warm-readings.log`) so the first visitors do not wait for readings to be
-   computed; run it by hand after a batch of graph changes, which empties the cache.
-4. Something wrong after publishing? `make demo-rollback` puts the previous release back. If the
-   release migrated the database, it asks before restoring the pre-release backup (changes made
-   since that release are lost; a safety backup is taken first).
+Develop in parallel on separate branches and coordinate deployments through
+Integration. Thibaut evaluates each significant change on the public prototype.
+Deliver verified changes as they are integrated, including during rehearsals.
+Keep meeting materials separate. Documentation and tests alone stay local.
+
+1. Test the changed workflow on an isolated copy or protected dev. Provide
+   the exact commit, data impact, evidence and links. Preserve other sessions'
+   active environments.
+2. Check the active tag, commit ancestry, database revision, disk space and
+   job state. Verify the job query directly because the script treats a failed
+   query as zero jobs. Only one public deployment runs at a time.
+3. For schema changes, rehearse from the public revision and protect writes
+   and jobs until verification. Take a new backup, verify a recovery in
+   isolation and compare the retained data. Keep public and dev data separate.
+4. Use `bash scripts/demo.sh release <verified-commit-sha>`. The script
+   builds images, takes a backup, starts the services and probes two URLs.
+   A failed start can trigger automatic recovery. Inspect the active version
+   and data before any further operation.
+5. Check the actual public workflows, private access and retained data. Restore
+   normal writes and jobs. Record the tag, commit, time and links in the branch
+   tracker and shared handoff. Coordinate the main tracker with its owner.
+
+The deployment script warms the reading cache. For later recovery, check
+all writes since the backup before accepting a database restore.
 
 Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make edge-reload`.
 

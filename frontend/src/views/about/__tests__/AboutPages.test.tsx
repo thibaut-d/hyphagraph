@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AboutLayout } from "../AboutLayout";
 import { AboutWhyView } from "../AboutWhyView";
 import { AboutHowView } from "../AboutHowView";
+import { AboutPhysicianView } from "../AboutPhysicianView";
 import { AboutReadingView } from "../AboutReadingView";
 import { AboutProjectView } from "../AboutProjectView";
 import { AboutPatientsView } from "../AboutPatientsView";
@@ -23,6 +24,7 @@ function renderAt(path: string) {
         children: [
           { index: true, element: <AboutWhyView /> },
           { path: "how-it-works", element: <AboutHowView /> },
+          { path: "physician", element: <AboutPhysicianView /> },
           { path: "reading", element: <AboutReadingView /> },
           { path: "project", element: <AboutProjectView /> },
           { path: "patients", element: <AboutPatientsView /> },
@@ -45,7 +47,7 @@ describe("About section frame", () => {
   it("lists the pages as tabs and selects the current one", () => {
     renderAt("/about/how-it-works");
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why", "How it works", "Reading a page", "Scores", "Data", "The project", "For patients"]);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why", "How it works", "Physician space", "Reading a page", "Scores", "Data", "The project", "For patients"]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
   });
 
@@ -61,6 +63,17 @@ describe("About section frame", () => {
     renderAt("/about");
     expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/about/how-it-works");
   });
+});
+
+it("links the physician guide to current public examples and signed-in preparation", () => {
+  renderAt("/about/physician");
+  expect(screen.getByRole("tab", { name: "Physician space" })).toHaveAttribute("aria-selected", "true");
+  for (const entry of ["diagnosis", "treatment", "referral", "followup"]) {
+    expect(screen.getByRole("link", { name: "care." + entry })).toHaveAttribute("href", "/?mode=physician&care=" + entry);
+  }
+  expect(screen.getByRole("note")).toHaveTextContent("care.warning");
+  expect(screen.getByRole("link", { name: "about.physician.open" })).toHaveAttribute("href", "/?prepare=");
+  expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/about/reading");
 });
 
 describe("About — how it works", () => {

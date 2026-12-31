@@ -46,6 +46,7 @@ import { BatchCreateRelationsView } from "../views/BatchCreateRelationsView";
 import { AboutLayout } from "../views/about/AboutLayout";
 import { AboutWhyView } from "../views/about/AboutWhyView";
 import { AboutHowView } from "../views/about/AboutHowView";
+import { AboutPhysicianView } from "../views/about/AboutPhysicianView";
 import { AboutReadingView } from "../views/about/AboutReadingView";
 import { AboutScoresView } from "../views/about/AboutScoresView";
 import { AboutDataView } from "../views/about/AboutDataView";
@@ -100,6 +101,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <AboutWhyView /> },
           { path: "how-it-works", element: <AboutHowView /> },
+          { path: "physician", element: <AboutPhysicianView /> },
           { path: "reading", element: <AboutReadingView /> },
           { path: "scores", element: <AboutScoresView /> },
           { path: "data", element: <AboutDataView /> },

@@ -1,0 +1,297 @@
+[
+  {
+    "id": "fibromyalgia-daily-life",
+    "area": "fibromyalgia",
+    "fr": "Comment mesurer la gêne au quotidien ?",
+    "en": "How do studies measure the impact on daily life?",
+    "slugs": [
+      "exercise-therapy",
+      "pain-interference",
+      "fibromyalgia-impact-questionnaire",
+      "health-related-quality-of-life"
+    ]
+  },
+  {
+    "id": "fibromyalgia-exercise",
+    "area": "fibromyalgia",
+    "fr": "Quels types d’exercice ont été étudiés ?",
+    "en": "What types of exercise have been studied?",
+    "slugs": [
+      "maximal-strength",
+      "physical-fitness",
+      "resistance-exercise",
+      "aerobic-plus-resistance-exercise",
+      "sensorimotor-exercise"
+    ]
+  },
+  {
+    "id": "fibromyalgia-pain",
+    "area": "fibromyalgia",
+    "fr": "Quelles approches sans médicament étudie-t-on pour la douleur ?",
+    "en": "Which non-drug approaches have been studied for pain?",
+    "slugs": [
+      "fibromyalgia",
+      "pain",
+      "biofeedback"
+    ]
+  },
+  {
+    "id": "fibromyalgia-sleep-mood",
+    "area": "fibromyalgia",
+    "fr": "Que sait-on du sommeil et de l’humeur ?",
+    "en": "What do studies tell us about sleep and mood?",
+    "slugs": [
+      "insomnia",
+      "anxiety-depression-symptoms",
+      "mental-health",
+      "depression"
+    ]
+  },
+  {
+    "id": "migraine-frequency",
+    "area": "migraine",
+    "fr": "Comment suit-on le nombre de jours de migraine ?",
+    "en": "How do studies track migraine days?",
+    "slugs": [
+      "atogepant",
+      "erenumab",
+      "migraine-treatment-response",
+      "chronic-migraine"
+    ]
+  },
+  {
+    "id": "migraine-daily-life",
+    "area": "migraine",
+    "fr": "Comment mesure-t-on la gêne liée à la migraine chronique ?",
+    "en": "How do studies measure the impact of chronic migraine?",
+    "slugs": [
+      "migraine-specific-quality-of-life-preventive-role",
+      "migraine-specific-quality-of-life-emotional-function",
+      "migraine-disability-assessment"
+    ]
+  },
+  {
+    "id": "migraine-side-effects",
+    "area": "migraine",
+    "fr": "Quels effets indésirables sont suivis en prévention ?",
+    "en": "Which side effects do prevention studies track?",
+    "slugs": [
+      "migraine",
+      "fatigue",
+      "galcanezumab"
+    ]
+  },
+  {
+    "id": "migraine-under-18",
+    "area": "migraine",
+    "fr": "Avant 18 ans, quels traitements de la crise ont été étudiés ?",
+    "en": "Which treatments for migraine attacks were studied in under-18s?",
+    "slugs": [
+      "paracetamol",
+      "sumatriptan",
+      "rizatriptan",
+      "pain-freedom-at-2-hours"
+    ]
+  },
+  {
+    "id": "back-pain-movement",
+    "area": "back-pain",
+    "fr": "Quels exercices ont été étudiés pour le mal de dos ?",
+    "en": "Which exercises have been studied for low back pain?",
+    "slugs": [
+      "chronic-non-specific-low-back-pain",
+      "yoga",
+      "motor-control-exercise",
+      "core-stability-exercise"
+    ]
+  },
+  {
+    "id": "back-pain-fear",
+    "area": "back-pain",
+    "fr": "Comment mesure-t-on la peur de bouger ?",
+    "en": "How do studies measure fear of movement?",
+    "slugs": [
+      "kinesiophobia",
+      "fear-avoidance-beliefs"
+    ]
+  },
+  {
+    "id": "back-pain-rehab",
+    "area": "back-pain",
+    "fr": "Quels programmes de réadaptation ont été étudiés ?",
+    "en": "Which rehabilitation programmes have been studied?",
+    "slugs": [
+      "multidisciplinary-biopsychosocial-rehabilitation",
+      "mbr-work-conditioning",
+      "mbr-behavioral",
+      "mbr-education"
+    ]
+  },
+  {
+    "id": "back-pain-retractions",
+    "area": "back-pain",
+    "fr": "Quelles revues incluent un essai rétracté ?",
+    "en": "Which reviews include a retracted trial?",
+    "slugs": [
+      "chronic-low-back-pain",
+      "adapted-physical-exercise",
+      "multidisciplinary-treatment",
+      "active-physical-therapy",
+      "mbr-behavioral",
+      "mbr-education",
+      "mbr-work-conditioning"
+    ]
+  },
+  {
+    "id": "endometriosis-pain",
+    "area": "endometriosis",
+    "fr": "Quels types de douleur les études distinguent-elles ?",
+    "en": "Which types of pain do studies distinguish?",
+    "slugs": [
+      "endometriosis",
+      "dysmenorrhea",
+      "dyspareunia",
+      "acupuncture",
+      "melatonin"
+    ]
+  },
+  {
+    "id": "endometriosis-surgery",
+    "area": "endometriosis",
+    "fr": "Que suit-on après une chirurgie conservatrice ?",
+    "en": "What do studies track after conservative surgery?",
+    "slugs": [
+      "endometriosis-recurrence",
+      "pregnancy-rate",
+      "hormonal-suppression"
+    ]
+  },
+  {
+    "id": "endometriosis-fertility",
+    "area": "endometriosis",
+    "fr": "Quels résultats suit-on en procréation assistée ?",
+    "en": "Which outcomes do assisted reproduction studies track?",
+    "slugs": [
+      "fertilization-rate",
+      "implantation-rate",
+      "clinical-pregnancy",
+      "live-birth"
+    ]
+  },
+  {
+    "id": "bowel-diet",
+    "area": "bowel",
+    "fr": "Quels symptômes suit-on après un changement alimentaire ?",
+    "en": "Which symptoms do studies track after a change in diet?",
+    "slugs": [
+      "bloating",
+      "low-fodmap-diet",
+      "stool-frequency",
+      "stool-consistency"
+    ]
+  },
+  {
+    "id": "bowel-probiotics",
+    "area": "bowel",
+    "fr": "Que sait-on des probiotiques et du mal de ventre ?",
+    "en": "What do studies say about probiotics and abdominal pain?",
+    "slugs": [
+      "irritable-bowel-syndrome",
+      "abdominal-pain"
+    ]
+  },
+  {
+    "id": "arthritis-mobility",
+    "area": "arthritis",
+    "fr": "Comment suit-on la mobilité et l’activité de la maladie ?",
+    "en": "How do studies track mobility and disease activity?",
+    "slugs": [
+      "basmi",
+      "basdai",
+      "axial-spondyloarthritis",
+      "ankylosing-spondylitis",
+      "spinal-mobility"
+    ]
+  },
+  {
+    "id": "arthritis-work",
+    "area": "arthritis",
+    "fr": "Comment mesurer la gêne au travail et au quotidien ?",
+    "en": "How do studies measure the impact on work and daily life?",
+    "slugs": [
+      "absenteeism",
+      "presenteeism",
+      "activity-impairment",
+      "asqol"
+    ]
+  },
+  {
+    "id": "jaw-splints",
+    "area": "jaw",
+    "fr": "Que sait-on des gouttières pour la douleur et la mobilité ?",
+    "en": "What do studies say about splints, pain and jaw movement?",
+    "slugs": [
+      "temporomandibular-disorder",
+      "occlusal-splints",
+      "maximum-mouth-opening",
+      "stabilisation-splint"
+    ]
+  },
+  {
+    "id": "jaw-movement",
+    "area": "jaw",
+    "fr": "Comment évalue-t-on la gêne pour bouger la mâchoire ?",
+    "en": "How do studies assess difficulty moving the jaw?",
+    "slugs": [
+      "pain-on-movement",
+      "jaw-function",
+      "fricton-disability-index",
+      "lateral-jaw-excursion"
+    ]
+  },
+  {
+    "id": "pelvic-symptoms",
+    "area": "pelvic",
+    "fr": "Chez les hommes, que mesure-t-on en plus de la douleur ?",
+    "en": "In men, what do studies measure besides pain?",
+    "slugs": [
+      "nih-cpsi-quality-of-life-subscore",
+      "nih-cpsi-urinary-subscore",
+      "international-prostate-symptom-score"
+    ]
+  },
+  {
+    "id": "pelvic-treatments",
+    "area": "pelvic",
+    "fr": "Quels traitements ont été étudiés chez les hommes ?",
+    "en": "Which treatments have been studied in men?",
+    "slugs": [
+      "chronic-prostatitis-chronic-pelvic-pain-syndrome",
+      "antibiotics",
+      "alpha-blocker",
+      "combined-alpha-blocker-antibiotic-or-nsaid-therapy"
+    ]
+  },
+  {
+    "id": "fatigue-types",
+    "area": "fatigue",
+    "fr": "Comment mesure-t-on la fatigue physique et mentale ?",
+    "en": "How do studies measure physical and mental fatigue?",
+    "slugs": [
+      "chalder-physical-fatigue-score",
+      "chalder-mental-fatigue-score",
+      "physical-fatigue"
+    ]
+  },
+  {
+    "id": "fatigue-effort",
+    "area": "fatigue",
+    "fr": "Comment mesure-t-on l’effort ressenti et la capacité physique ?",
+    "en": "How do studies measure perceived effort and physical capacity?",
+    "slugs": [
+      "rating-of-perceived-exertion",
+      "peak-oxygen-uptake",
+      "workload-at-ventilatory-threshold"
+    ]
+  }
+]

@@ -1,0 +1,830 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-30",
+  "topics": [
+    {
+      "slug": "chronic-noncancer-pain",
+      "entity": "7ca78bdc-8238-4942-9c08-fe18b7769b62",
+      "question": {
+        "fr": "Dans eDOL, que signifie un profil stable sur six mois si seulement 40,8 % des participants ont répondu au sixième mois ?",
+        "en": "In eDOL, what does a stable six-month trajectory mean when only 40.8% responded at month six?"
+      },
+      "answer": {
+        "fr": "Sur 1 477 adultes suivis en centre douleur pour une douleur chronique hors cancer, le modèle classe 1 266 personnes (85,7 %) dans le profil stable sur six mois. Au sixième mois, 602 (40,8 %) ont fourni des mesures. Les deux proportions portent sur les 1 477 participants analysés.",
+        "en": "Of 1,477 adults attending pain clinics for chronic noncancer pain, the model assigned 1,266 (85.7%) to a stable six-month trajectory. At month six, 602 (40.8%) provided assessments. Both percentages refer to all 1,477 participants analysed."
+      },
+      "limits": {
+        "fr": "Les classes reposent sur les mesures disponibles du confort physique, du sommeil et de l’humeur. Il manque des réponses et on ignore combien des 602 répondants appartenaient au profil stable. Sans groupe témoin, on ne peut pas attribuer cette évolution à l’application.",
+        "en": "The model used available ratings of bodily comfort, sleep and mood. Responses were missing and the two figures do not show how many of the 602 respondents were in the stable group. Without a control group, the course cannot be attributed to the app."
+      },
+      "alerts": [],
+      "results": [
+        {
+          "claim": "99bc77afd5bf6504",
+          "relation": "50adebb6-2307-4a29-99c9-63b18c80c7b7",
+          "revision": "cfc8c7c3-b7bb-4702-903e-250d7df06252",
+          "source": "f046efc7-27a6-4b3d-aea8-5c835e63dee0",
+          "sourceRevision": "82188447-45c7-4855-a6da-455d35c055f7",
+          "pmid": "42550506",
+          "pmcid": "PMC13439428",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1001/jamanetworkopen.2026.27217",
+          "start": 376,
+          "block": "H2-9-ZOI260752",
+          "position": 2,
+          "column": null,
+          "document": "5b199af64d88f2c8384491d7e6fe5f7e90ca61729e1fe1b356225e0b0fab75be",
+          "excerpt": "0fc690039b403d795d40681f97c78a733032a41b7e904247ec0440ce5245db8e",
+          "direction": "supports",
+          "label": {
+            "fr": "Profil stable estimé",
+            "en": "Modelled stable trajectory"
+          },
+          "author": "Kerckhove",
+          "year": "2026",
+          "locator": {
+            "fr": "Regroupement des trajectoires · § 2",
+            "en": "Longitudinal Clustering of Trajectories · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Les 1 477 participants analysés, sans groupe témoin",
+            "en": "All 1,477 participants analysed, no control group"
+          },
+          "timeframe": {
+            "fr": "Sur six mois",
+            "en": "Over six months"
+          },
+          "finding": {
+            "fr": "Profil stable selon le modèle chez 1 266 des 1 477 participants, soit 85,7 % (IC à 95 % de 83,9 à 87,5 %).",
+            "en": "The model assigned 1,266 of 1,477 participants to the stable group, 85.7% (95% CI 83.9–87.5%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "d375857127da3648",
+          "relation": "0dc9fee8-919e-4b39-85e4-b0ca2bf1c781",
+          "revision": "59d7fc1d-6d02-4307-9e97-7ce8638b6176",
+          "source": "f046efc7-27a6-4b3d-aea8-5c835e63dee0",
+          "sourceRevision": "82188447-45c7-4855-a6da-455d35c055f7",
+          "pmid": "42550506",
+          "pmcid": "PMC13439428",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1001/jamanetworkopen.2026.27217",
+          "start": 112,
+          "block": "H2-6-ZOI260752",
+          "position": 1,
+          "column": null,
+          "document": "5b199af64d88f2c8384491d7e6fe5f7e90ca61729e1fe1b356225e0b0fab75be",
+          "excerpt": "dec23852cdf93068a6c264f7db023fab42bdf6382c2f1644f9acc7a23afc1574",
+          "direction": "supports",
+          "label": {
+            "fr": "Réponses disponibles au sixième mois",
+            "en": "Assessments at month six"
+          },
+          "author": "Kerckhove",
+          "year": "2026",
+          "locator": {
+            "fr": "Perte de suivi et biais lié aux données manquantes · § 1",
+            "en": "Attrition and Missing Data Bias · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Les 1 477 participants analysés, toutes classes confondues",
+            "en": "All 1,477 participants analysed, across trajectory classes"
+          },
+          "timeframe": {
+            "fr": "Au sixième mois",
+            "en": "At month six"
+          },
+          "finding": {
+            "fr": "Mesures renseignées par 602 des 1 477 participants, soit 40,8 % (IC à 95 % de 38,3 à 43,3 %).",
+            "en": "Assessments provided by 602 of 1,477 participants, 40.8% (95% CI 38.3–43.3%)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "opioid-misuse",
+      "entity": "637591c4-cfc5-4550-93b3-5fc8f678fb2f",
+      "question": {
+        "fr": "Chez les adultes sous opioïdes pour une douleur liée au cancer, les versions à huit et à quatre questions du POMI mesurent-elles un ensemble cohérent ?",
+        "en": "In adults taking opioids for cancer pain, how consistent are the items of the eight- and four-item versions of the POMI?"
+      },
+      "answer": {
+        "fr": "Les mêmes 138 adultes ont répondu au questionnaire initial. Le coefficient de cohérence interne KR-20 est de 0,22 pour les huit questions originales et de 0,31 pour les quatre questions de POMI-Oncol. Les deux restent sous le seuil de 0,70 retenu par les auteurs.",
+        "en": "The same 138 adults completed the initial assessment. Internal consistency (KR-20) was 0.22 for the eight original items and 0.31 for the four POMI-Oncol items. Both were below the authors’ threshold of 0.70."
+      },
+      "limits": {
+        "fr": "Ces adultes en traitement anticancéreux recevaient des opioïdes quotidiens depuis au moins un mois. Les auteurs ont conçu POMI-Oncol après analyse des réponses. Sa capacité à mieux repérer le mésusage reste à vérifier dans un autre groupe.",
+        "en": "These adults on active cancer treatment had been taking opioids daily for at least one month. The authors developed POMI-Oncol after examining the responses. Whether it improves detection of misuse needs testing in another sample."
+      },
+      "alerts": [],
+      "results": [
+        {
+          "claim": "f05469fb5e107f6a",
+          "relation": "fd7a36d7-b706-48df-8934-e47d1d89286e",
+          "revision": "c61622ed-10df-4691-bc71-3d20c3b557f4",
+          "source": "9dfdc910-03cf-429c-bdf9-2da8906853fd",
+          "sourceRevision": "8eb368f0-ff84-4d28-acb2-85f3ba5c3754",
+          "pmid": "41044384",
+          "pmcid": "PMC12494673",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s00520-025-09942-4",
+          "start": 0,
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "248e68c809f04e01736fa3a0e418fa1b6159432f5ed3ec64c858c794c759e48d",
+          "excerpt": "4fe0e8887d1fa0f7647ebfcfabb47c215fdfdc681487caf1ae9b68a96b464b36",
+          "direction": "contradicts",
+          "label": {
+            "fr": "POMI original à huit questions",
+            "en": "Original eight-item POMI"
+          },
+          "author": "Guastella",
+          "year": "2025",
+          "locator": {
+            "fr": "Cohérence interne · § 1",
+            "en": "Internal consistency · ¶ 1"
+          },
+          "comparator": {
+            "fr": "138 adultes sous opioïdes pour douleur liée au cancer",
+            "en": "138 adults taking opioids for cancer pain"
+          },
+          "timeframe": {
+            "fr": "Premier questionnaire",
+            "en": "Initial questionnaire"
+          },
+          "finding": {
+            "fr": "Cohérence interne des huit questions originales, KR-20 de 0,22.",
+            "en": "Internal consistency of the eight original items, KR-20 of 0.22."
+          },
+          "i2": null
+        },
+        {
+          "claim": "c9fc954c98b80216",
+          "relation": "478eabdd-46d5-43d1-a188-ef9c61f021aa",
+          "revision": "de292c1c-fd52-4888-9b28-eaf4cf204e05",
+          "source": "9dfdc910-03cf-429c-bdf9-2da8906853fd",
+          "sourceRevision": "8eb368f0-ff84-4d28-acb2-85f3ba5c3754",
+          "pmid": "41044384",
+          "pmcid": "PMC12494673",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s00520-025-09942-4",
+          "start": 190,
+          "block": "Sec16",
+          "position": 2,
+          "column": null,
+          "document": "248e68c809f04e01736fa3a0e418fa1b6159432f5ed3ec64c858c794c759e48d",
+          "excerpt": "e228ba43d4803634b4a2b4160827daf16d43d3bce70d34b641cbe600b068eca3",
+          "direction": "contradicts",
+          "label": {
+            "fr": "POMI-Oncol à quatre questions",
+            "en": "Four-item POMI-Oncol"
+          },
+          "author": "Guastella",
+          "year": "2025",
+          "locator": {
+            "fr": "Cohérence interne · § 2",
+            "en": "Internal consistency · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Même groupe, combinaison exploratoire",
+            "en": "Same participants, exploratory combination"
+          },
+          "timeframe": {
+            "fr": "Analyse a posteriori des réponses initiales",
+            "en": "Post hoc analysis of initial responses"
+          },
+          "finding": {
+            "fr": "Cohérence interne des quatre questions de POMI-Oncol, KR-20 de 0,31.",
+            "en": "Internal consistency of the four POMI-Oncol items, KR-20 of 0.31."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "prescription-opioid-misuse-index",
+      "entity": "e7652153-e47a-48f6-8bb6-bfcbaa064384",
+      "question": {
+        "fr": "En médecine générale, le POMI à six questions atteint-il les critères de fiabilité de l’étude ?",
+        "en": "Does the six-item POMI meet the study’s reliability criteria in primary care?"
+      },
+      "answer": {
+        "fr": "Non. Chez 160 patients suivis par 69 généralistes en France, la cohérence interne est de 0,44. La concordance du score répété après deux à quatre semaines est de 0,57. Les auteurs avaient fixé le seuil à 0,70 pour chaque mesure.",
+        "en": "No. Among 160 patients of 69 French GPs, internal consistency was 0.44. Agreement between scores obtained two to four weeks apart was 0.57. The authors set a threshold of 0.70 for each measure."
+      },
+      "limits": {
+        "fr": "Le graphe classe le second test comme transversal, mais les auteurs ont répété la mesure après deux à quatre semaines. Chez ces patients sans cancer actif prenant un opioïde au quotidien, les deux coefficients ne mesurent pas la précision diagnostique.",
+        "en": "The graph labels the retest as cross-sectional, but the authors repeated the assessment two to four weeks later. In these patients without active cancer taking opioids daily, neither coefficient measures diagnostic accuracy."
+      },
+      "alerts": [
+        {
+          "fr": "Au second test, le résumé rapporte 145 personnes, les résultats et la discussion 140. La concordance publiée reste de 0,57. Le graphe classe quatre résultats de cette seule publication en un appui et trois oppositions.",
+          "en": "The abstract reports 145 people at retest, while the results and discussion report 140. The reported concordance remains 0.57. The graph classifies four findings from this single paper as one supporting and three opposing."
+        }
+      ],
+      "results": [
+        {
+          "claim": "40b1e9d1e8239b87",
+          "relation": "a50f405a-211c-4351-b619-b2d45ede999c",
+          "revision": "f33bc6ae-dace-43d0-99cb-dee65671b374",
+          "source": "d9467aef-4bc4-40b3-a421-97b7993f541d",
+          "sourceRevision": "10ebfe86-81e4-4841-aa3f-1198a6fb3a17",
+          "pmid": "36429565",
+          "pmcid": "PMC9690529",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3390/ijerph192214845",
+          "start": 74,
+          "block": "sec4dot2-ijerph-19-14845",
+          "position": 1,
+          "column": null,
+          "document": "d8ec5afbb2b49ea7dc79745f6b77e8a2716dcf863ef98a5d165301015f3e153d",
+          "excerpt": "8ea615d25bd72369d597ccf4fe18e23105e437e7732a3c200f728b5530a27c5c",
+          "direction": "contradicts",
+          "label": {
+            "fr": "Cohérence des six questions",
+            "en": "Consistency across six items"
+          },
+          "author": "Laporte",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats § 4.2 · premier paragraphe",
+            "en": "Results § 4.2 · first paragraph"
+          },
+          "comparator": {
+            "fr": "160 patients en médecine générale",
+            "en": "160 patients in primary care"
+          },
+          "timeframe": {
+            "fr": "Premier questionnaire",
+            "en": "Initial questionnaire"
+          },
+          "finding": {
+            "fr": "Cohérence interne du POMI à six questions, coefficient de Kuder–Richardson de 0,44.",
+            "en": "Internal consistency of the six-item POMI, Kuder–Richardson coefficient of 0.44."
+          },
+          "i2": null
+        },
+        {
+          "claim": "40b1e9d1e8239b87",
+          "relation": "d6c6510b-83d8-4e5a-89ec-533cfbf63d8e",
+          "revision": "e2a386c7-7678-483c-be5f-7bf5faaca63e",
+          "source": "d9467aef-4bc4-40b3-a421-97b7993f541d",
+          "sourceRevision": "10ebfe86-81e4-4841-aa3f-1198a6fb3a17",
+          "pmid": "36429565",
+          "pmcid": "PMC9690529",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3390/ijerph192214845",
+          "start": 82,
+          "block": "sec4dot3-ijerph-19-14845",
+          "position": 1,
+          "column": null,
+          "document": "d8ec5afbb2b49ea7dc79745f6b77e8a2716dcf863ef98a5d165301015f3e153d",
+          "excerpt": "92dfa01576d2d5af4ca529410e93a28ed5359f679715e0368e071d0f447add34",
+          "direction": "contradicts",
+          "label": {
+            "fr": "Concordance des deux scores",
+            "en": "Agreement between the two scores"
+          },
+          "author": "Laporte",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats § 4.3 · premier paragraphe",
+            "en": "Results § 4.3 · first paragraph"
+          },
+          "comparator": {
+            "fr": "Participants au second test, 140 dans les résultats, 145 dans le résumé",
+            "en": "Retest participants, 140 in the results, 145 in the abstract"
+          },
+          "timeframe": {
+            "fr": "Deux à quatre semaines après le premier test",
+            "en": "Two to four weeks after the first test"
+          },
+          "finding": {
+            "fr": "Concordance du score total, coefficient de Lin de 0,57 (IC à 95 % de 0,46 à 0,68).",
+            "en": "Agreement of total scores, Lin’s concordance coefficient of 0.57 (95% CI 0.46–0.68)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "opioid-discontinuation",
+      "entity": "b39ee13b-d5e8-45f1-9c5c-e970e61dc2cc",
+      "question": {
+        "fr": "Dans l’étude pilote de Bertin, combien de patients ont arrêté les opioïdes à chacune des deux étapes ?",
+        "en": "In Bertin’s pilot study, how many patients stopped opioids at each step?"
+      },
+      "answer": {
+        "fr": "Sur 20 personnes sous opioïdes depuis plus de six mois pour une douleur chronique hors cancer, 6 (30 %) ont arrêté après réduction progressive. Parmi les 14 autres, 11 ont commencé un relais par buprénorphine. Sept de ces 11 (63,6 %) ont ensuite arrêté tous les opioïdes, buprénorphine comprise. Une analyse d’urine vérifiait l’arrêt en fin de réduction.",
+        "en": "Of 20 participants who had taken opioid analgesics for chronic noncancer pain for more than six months, 6 (30%) stopped after tapering. Of the remaining 14, 11 switched to buprenorphine. Seven of those 11 (63.6%) subsequently stopped all opioids, including buprenorphine. A urine test checked discontinuation at the end of tapering."
+      },
+      "limits": {
+        "fr": "Le protocole visait la dépendance physique et excluait le trouble de l’usage d’opioïdes. Ces deux étapes successives dans un petit groupe sans randomisation ne démontrent ni la supériorité du relais ni le maintien de l’arrêt à long terme.",
+        "en": "The protocol targeted physical dependence and excluded opioid use disorder. These sequential steps in a small group without randomisation establish neither superiority of switching nor sustained discontinuation over the long term."
+      },
+      "alerts": [
+        {
+          "fr": "Pour le même rapport des cotes de 4,08, l’intervalle publié inclut 1 dans le texte (0,90 à 21,23) et l’exclut au tableau 2 (1,02 à 17,56). Les deux indiquent p = 0,076. Les proportions concordent. Aucune conclusion de supériorité.",
+          "en": "For the same odds ratio of 4.08, the reported interval includes 1 in the text (0.90 to 21.23) and excludes it in Table 2 (1.02 to 17.56). Both report p = 0.076. The proportions agree. Superiority is not established."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9f3bd63c228824ff",
+          "relation": "3f4174e9-7309-4f9f-941d-77803cda0afa",
+          "revision": "02544764-74f5-4c35-b27a-62b8abd7da5d",
+          "source": "c5bfd634-3e79-4c3f-8f4d-a0ab4dfdf7f1",
+          "sourceRevision": "56da82ee-fa8d-4f9f-9410-ff8f9229b8a5",
+          "pmid": "41042438",
+          "pmcid": "PMC12634938",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s40122-025-00781-z",
+          "start": 0,
+          "block": "Tab2",
+          "position": 1,
+          "column": 3,
+          "document": "a4b2a073de80d5f984d5f555f4146a3a239e17bdd8fc343a879202163b06b623",
+          "excerpt": "d6fa9171611cafaa0b01078d523aeb1c7b213a2c1631d72f2ac7dc1a7b8bc785",
+          "direction": "neutral",
+          "label": {
+            "fr": "Arrêt après réduction initiale",
+            "en": "Stopping after the initial taper"
+          },
+          "author": "Bertin",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne Total · soins usuels",
+            "en": "Table 2 · Total row · Standard care"
+          },
+          "comparator": {
+            "fr": "Ensemble des 20 participants",
+            "en": "All 20 participants"
+          },
+          "timeframe": {
+            "fr": "Fin de la réduction initiale prévue sur neuf mois",
+            "en": "End of the initial taper planned over nine months"
+          },
+          "finding": {
+            "fr": "Arrêt complet chez 6 des 20 participants (30 %).",
+            "en": "Complete discontinuation in 6 of 20 participants (30%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "1c3608af70287895",
+          "relation": "5e5716ea-d7ab-4ad6-b51e-9a75c9ff6010",
+          "revision": "75134189-7c71-458d-937a-7493ce8d7a6f",
+          "source": "c5bfd634-3e79-4c3f-8f4d-a0ab4dfdf7f1",
+          "sourceRevision": "56da82ee-fa8d-4f9f-9410-ff8f9229b8a5",
+          "pmid": "41042438",
+          "pmcid": "PMC12634938",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s40122-025-00781-z",
+          "start": 0,
+          "block": "Tab2",
+          "position": 1,
+          "column": 4,
+          "document": "a4b2a073de80d5f984d5f555f4146a3a239e17bdd8fc343a879202163b06b623",
+          "excerpt": "7d5d9ca753f37569a4c2ef09be5b68db7cb693a5593d2c7cf60f195a5626f2c9",
+          "direction": "neutral",
+          "label": {
+            "fr": "Arrêt après le relais par buprénorphine",
+            "en": "Stopping after switching to buprenorphine"
+          },
+          "author": "Bertin",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne Total · buprénorphine",
+            "en": "Table 2 · Total row · Buprenorphine"
+          },
+          "comparator": {
+            "fr": "11 participants sur les 14 en échec initial",
+            "en": "11 of the 14 who did not stop initially"
+          },
+          "timeframe": {
+            "fr": "Fin de la réduction de buprénorphine, au plus neuf mois",
+            "en": "End of the buprenorphine taper, up to nine months"
+          },
+          "finding": {
+            "fr": "Arrêt de tous les opioïdes chez 7 des 11 participants passés au relais (63,6 %).",
+            "en": "All opioids stopped in 7 of the 11 participants who switched (63.6%)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "opioid-agonist-treatment",
+      "entity": "fc28c0a7-fc3d-43f3-a9e3-b8fb3ed83137",
+      "question": {
+        "fr": "Quelle est la fréquence de la douleur chronique chez les adultes sous traitement agoniste pour un trouble de l’usage d’opioïdes ?",
+        "en": "How common is chronic pain among adults receiving opioid agonist treatment for opioid use disorder?"
+      },
+      "answer": {
+        "fr": "Une méta-analyse de 23 études estime la prévalence à 45,3 %. Dans une enquête auprès de 509 adultes traités par méthadone ou buprénorphine dans 19 centres français d’addictologie, 33,2 % rapportaient une douleur depuis au moins trois mois.",
+        "en": "A meta-analysis of 23 studies estimated a prevalence of 45.3%. In a survey of 509 adults taking methadone or buprenorphine at 19 French addiction centres, 33.2% reported pain lasting at least three months."
+      },
+      "limits": {
+        "fr": "Les définitions et les lieux de soins varient. Un chevauchement des populations reste possible. L’écart ne mesure ni un effet du pays ni une différence entre traitements.",
+        "en": "Definitions and care settings vary. The populations may overlap. The difference does not measure a country effect or compare treatments."
+      },
+      "alerts": [],
+      "results": [
+        {
+          "claim": "990cb6e419fd16b6",
+          "relation": "19cf4e81-f901-48af-8776-fb7fa630523e",
+          "revision": "4d7e744a-c6b9-4da7-9d95-843e33c7a6a3",
+          "source": "093ef2c8-e4fd-4f55-a818-451f0257c850",
+          "sourceRevision": "3a356072-7b8e-405e-a392-426c4510b39d",
+          "pmid": "36220483",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jpain.2022.08.008",
+          "start": 757,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "69c735a14003855b874f4a377ca529ac7719f526bcc93bb657e61b992df62b77",
+          "excerpt": "f09c6dbaad2a0e119a29e1fc701a5da7baa6ea157db8b15b550b7c12a0586ddb",
+          "direction": "supports",
+          "label": {
+            "fr": "Prévalence combinée",
+            "en": "Pooled prevalence"
+          },
+          "author": "Delorme",
+          "year": "2023",
+          "locator": {
+            "fr": "Résumé · 23 études",
+            "en": "Abstract · 23 studies"
+          },
+          "comparator": {
+            "fr": "Adultes sous traitement de substitution, sans comparateur",
+            "en": "Adults on opioid substitution treatment, no comparator"
+          },
+          "timeframe": {
+            "fr": "Publications recherchées de 2000 à 2020",
+            "en": "Literature searched from 2000 to 2020"
+          },
+          "finding": {
+            "fr": "Prévalence estimée de la douleur chronique de 45,3 % (IC à 95 % de 38,7 à 52,1 %).",
+            "en": "Estimated chronic pain prevalence of 45.3% (95% CI 38.7–52.1%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "17374dd210fac87a",
+          "relation": "97adb287-0fbd-4b59-bf32-2563e8a954cb",
+          "revision": "8837e0ae-0180-46a4-aeb6-caff6924e717",
+          "source": "7621e2b9-0091-4f1b-9011-5866e7ff9ce4",
+          "sourceRevision": "2e57bd3b-ac39-48dc-a5fe-1e6099d0887e",
+          "pmid": "33981257",
+          "pmcid": "PMC8107279",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3389/fpsyt.2021.641430",
+          "start": 0,
+          "block": "T2",
+          "position": 1,
+          "column": 2,
+          "document": "38fc5aabb0e17bb13695826b784dfb63c36e729e4da8332ec89cf0afef4ee1c1",
+          "excerpt": "fa1cd5ea0d01e85e9acde456b449d414f8fe35700a3567ac0f0b85500c779855",
+          "direction": "supports",
+          "label": {
+            "fr": "Enquête en centres français",
+            "en": "Survey in French addiction centres"
+          },
+          "author": "Delorme",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · douleur chronique · ensemble des patients",
+            "en": "Table 2 · Chronic pain · all patients receiving opioid agonist treatment"
+          },
+          "comparator": {
+            "fr": "509 adultes, méthadone et buprénorphine confondues",
+            "en": "509 adults, methadone and buprenorphine combined"
+          },
+          "timeframe": {
+            "fr": "Mai à juillet 2016, douleur depuis au moins trois mois",
+            "en": "May–July 2016, pain lasting at least three months"
+          },
+          "finding": {
+            "fr": "Douleur chronique déclarée par 33,2 % des participants (IC à 95 % de 29,1 à 37,3 %).",
+            "en": "Chronic pain reported by 33.2% of participants (95% CI 29.1–37.3%)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pomi-5f",
+      "entity": "1eb243c8-cfd4-46b0-9299-a1192a463851",
+      "question": {
+        "fr": "En centre douleur, que montrent la cohérence interne et le second test du POMI-5F ?",
+        "en": "In pain clinics, what do internal consistency and repeat testing show for the POMI-5F?"
+      },
+      "answer": {
+        "fr": "Cette étude longitudinale multicentrique a analysé 154 adultes sous opioïdes pour une douleur chronique hors cancer. Les cinq questions avaient une cohérence interne de 0,71. La reproductibilité du score entre le test en centre douleur et le second test à domicile deux à quatre semaines plus tard était de 0,65.",
+        "en": "This multicentre longitudinal study analysed 154 adults taking opioids for chronic noncancer pain. Internal consistency across the five items was 0.71. Score reproducibility between the pain clinic assessment and the home assessment two to four weeks later was 0.65."
+      },
+      "limits": {
+        "fr": "Ces deux mesures proviennent de la même étude. Le résumé ne précise pas combien de personnes ont répété le test. Les deux coefficients ne mesurent pas la précision diagnostique.",
+        "en": "Both measures come from the same study. The abstract does not specify how many people repeated the test. Neither coefficient measures diagnostic accuracy."
+      },
+      "alerts": [
+        {
+          "fr": "Le résumé décrit une étude longitudinale dans plusieurs centres, avec un second test à domicile après deux à quatre semaines. Les deux résultats sont classés à tort comme transversaux dans les métadonnées du graphe.",
+          "en": "The abstract describes a multicentre longitudinal study with a home retest two to four weeks later. The graph metadata incorrectly classify both results as cross-sectional."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a010a1d65da5a627",
+          "relation": "d74d538e-9a20-4dae-82c2-bebc149845b6",
+          "revision": "4e653289-8a01-4552-8771-4de72da29a3f",
+          "source": "00ff801c-66ec-419f-8e87-f31f373b496b",
+          "sourceRevision": "caddf47b-639b-491b-a7ba-b057b2600c56",
+          "pmid": "35229249",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s12630-022-02210-7",
+          "start": 180,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "04f315c681b24e66471db24e3c4d602b4e4afe781f60eaf957d4af2977de8903",
+          "excerpt": "e84913da132a1cc3b9618a43ab766a0cc029006cc4adfeda9762137b4a80baea",
+          "direction": "supports",
+          "label": {
+            "fr": "Cohérence des cinq questions",
+            "en": "Consistency across five items"
+          },
+          "author": "Delage",
+          "year": "2022",
+          "locator": {
+            "fr": "Résumé · résultats · alpha de Cronbach",
+            "en": "Abstract · Results · Cronbach’s alpha"
+          },
+          "comparator": {
+            "fr": "Version française à cinq questions en centre douleur",
+            "en": "French five-item version in pain clinics"
+          },
+          "timeframe": {
+            "fr": "Évaluation des cinq questions, moment du calcul de l’alpha non précisé dans le résumé",
+            "en": "Five-item assessment, time point for alpha not specified in the abstract"
+          },
+          "finding": {
+            "fr": "Cohérence interne du POMI-5F, alpha de Cronbach de 0,71.",
+            "en": "Internal consistency of the POMI-5F, Cronbach’s alpha of 0.71."
+          },
+          "i2": null
+        },
+        {
+          "claim": "a010a1d65da5a627",
+          "relation": "a819ffb3-66ab-41ab-8015-c3f64d39cd42",
+          "revision": "bf5753b8-2e1f-4474-aff1-c0d35ec841d1",
+          "source": "00ff801c-66ec-419f-8e87-f31f373b496b",
+          "sourceRevision": "caddf47b-639b-491b-a7ba-b057b2600c56",
+          "pmid": "35229249",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s12630-022-02210-7",
+          "start": 255,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "04f315c681b24e66471db24e3c4d602b4e4afe781f60eaf957d4af2977de8903",
+          "excerpt": "5c778fdd030123c79349f8970d9583f78291728f53eec8fe63a3ff512cb0f40d",
+          "direction": "supports",
+          "label": {
+            "fr": "Reproductibilité du score",
+            "en": "Score reproducibility"
+          },
+          "author": "Delage",
+          "year": "2022",
+          "locator": {
+            "fr": "Résumé · résultats · test et second test",
+            "en": "Abstract · Results · test–retest reliability"
+          },
+          "comparator": {
+            "fr": "Test en consultation puis à domicile",
+            "en": "Initial test in clinic and repeat test at home"
+          },
+          "timeframe": {
+            "fr": "Deux à quatre semaines plus tard",
+            "en": "Two to four weeks later"
+          },
+          "finding": {
+            "fr": "Reproductibilité du score, r = 0,65 [0,55–0,67] selon le résumé.",
+            "en": "Score reproducibility, r = 0.65 [0.55–0.67] as reported in the abstract."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "off-label-transmucosal-fentanyl-prescribing",
+      "entity": "9130317d-0599-44c4-b599-208a09d02a14",
+      "question": {
+        "fr": "Dans quelles situations les généralistes français interrogés déclarent-ils prescrire du fentanyl transmuqueux à libération immédiate hors autorisation ?",
+        "en": "When did the French GPs surveyed report prescribing transmucosal immediate-release fentanyl off label?"
+      },
+      "answer": {
+        "fr": "L’analyse porte sur 682 des 685 questionnaires reçus. Parmi ces 682 généralistes, 244 (36 %) ont déclaré un usage hors autorisation pour une douleur liée à un soin et 32 % pour des troubles de la déglutition. Un même répondant pouvait citer les deux situations.",
+        "en": "Of 685 responses, 682 were analysed. Among these 682 GPs, 244 (36%) reported off-label use for procedural pain and 32% for swallowing difficulties. A respondent could report both situations."
+      },
+      "limits": {
+        "fr": "La participation volontaire et le taux de réponse de 10,2 % limitent la généralisation. Les déclarations des prescripteurs ne permettent pas d’établir le bénéfice ou la sécurité de ces usages chez les patients.",
+        "en": "Voluntary participation and a 10.2% response rate limit generalisability. Prescribers’ self-reports cannot establish patient benefit or safety for these uses."
+      },
+      "alerts": [],
+      "results": [
+        {
+          "claim": "b24ceaff6a52450f",
+          "relation": "f7f86ae9-783f-4054-b112-908a7a5fe7fe",
+          "revision": "346ac240-c649-46f5-81cb-6f9920ece48e",
+          "source": "5f8ae422-5f90-4198-8516-f20624ac32c2",
+          "sourceRevision": "db68773f-5250-4837-a4b9-236a5b945b18",
+          "pmid": "41379283",
+          "pmcid": "PMC12804524",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s40122-025-00801-y",
+          "start": 102,
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "843328f3257ed777488e761f449b4250c0c41743156f9697f5d621ccea62b8b5",
+          "excerpt": "546e744b9a4fab7491d57476908a08727a1447cf0caaaa57875bc3c684e6a22d",
+          "direction": "supports",
+          "label": {
+            "fr": "Douleur liée à un soin",
+            "en": "Procedural pain"
+          },
+          "author": "Guastella",
+          "year": "2026",
+          "locator": {
+            "fr": "Prescriptions de fentanyl · § 1 · douleur liée à un soin",
+            "en": "TIRF Prescribing · ¶ 1 · procedural pain"
+          },
+          "comparator": {
+            "fr": "682 questionnaires analysés en médecine générale",
+            "en": "682 GP questionnaires analysed"
+          },
+          "timeframe": {
+            "fr": "Octobre 2023 à juillet 2024",
+            "en": "October 2023 to July 2024"
+          },
+          "finding": {
+            "fr": "Usage hors autorisation déclaré par 244 généralistes, soit 36 % (IC à 95 % de 32 à 40 %).",
+            "en": "Off-label use reported by 244 GPs, 36% (95% CI 32–40%)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "6a435aba4289f747",
+          "relation": "35de3b19-13ef-4e0b-b8cd-51015d3c9479",
+          "revision": "e6c710bc-b6d1-44a5-b7c5-a59a8a225887",
+          "source": "5f8ae422-5f90-4198-8516-f20624ac32c2",
+          "sourceRevision": "db68773f-5250-4837-a4b9-236a5b945b18",
+          "pmid": "41379283",
+          "pmcid": "PMC12804524",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1007/s40122-025-00801-y",
+          "start": 256,
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "843328f3257ed777488e761f449b4250c0c41743156f9697f5d621ccea62b8b5",
+          "excerpt": "c735b76b9f05deb6cd0687171c54b65c41d4701702b3d04b41ada0cadea51312",
+          "direction": "supports",
+          "label": {
+            "fr": "Troubles de la déglutition",
+            "en": "Swallowing difficulties"
+          },
+          "author": "Guastella",
+          "year": "2026",
+          "locator": {
+            "fr": "Prescriptions de fentanyl · § 1 · déglutition",
+            "en": "TIRF Prescribing · ¶ 1 · swallowing disorders"
+          },
+          "comparator": {
+            "fr": "Même enquête, réponses multiples possibles",
+            "en": "Same survey, multiple responses allowed"
+          },
+          "timeframe": {
+            "fr": "Octobre 2023 à juillet 2024",
+            "en": "October 2023 to July 2024"
+          },
+          "finding": {
+            "fr": "Usage hors autorisation déclaré par 32 % des généralistes (IC à 95 % de 28 à 35 %).",
+            "en": "Off-label use reported by 32% of GPs (95% CI 28–35%)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "patient-treated-with-medical-cannabis",
+      "entity": "3e5f73c4-09e9-498e-97ac-7c76dbced480",
+      "question": {
+        "fr": "Quels événements coronariens et psychiatriques graves ont été signalés pendant l’expérimentation française du cannabis médical ?",
+        "en": "Which serious coronary and psychiatric events were reported during the French medical cannabis programme?"
+      },
+      "answer": {
+        "fr": "Dans les données du registre RECANN et des dispositifs français de vigilance, les auteurs relèvent six cas de syndrome coronarien aigu et huit cas d’idées suicidaires, dont une tentative. Ces deux décomptes portent sur des signalements graves.",
+        "en": "In the RECANN registry and French safety reporting data, the authors identified six cases of acute coronary syndrome and eight cases of suicidal thoughts, including one suicide attempt. Both counts concern serious reports."
+      },
+      "limits": {
+        "fr": "Les deux catégories peuvent concerner les mêmes personnes. Sans comparaison à un groupe non exposé, ces signalements ne permettent ni d’attribuer les événements au cannabis ni d’estimer un surcroît de risque.",
+        "en": "The categories may overlap at patient level. Without a comparison with an unexposed group, these reports cannot establish causation or estimate additional risk."
+      },
+      "alerts": [],
+      "results": [
+        {
+          "claim": "129b1be9bf522e00",
+          "relation": "2c4ac481-8c9a-4cf9-9c3c-f802ba980112",
+          "revision": "33a56538-0b71-4475-8d6b-c927ee5d27e8",
+          "source": "d5fbbfc7-95fe-4554-9e13-23681b9194bd",
+          "sourceRevision": "9d065537-304e-4a7a-af21-e636b6bd4a02",
+          "pmid": "41734782",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1111/fcp.70074",
+          "start": 235,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "93a6e427b4de54f2446a09c1317fee1237afd5a9b258f78c682899f3018c9b5a",
+          "excerpt": "dec1287f55a6aff75a9184e3375880c5fb104f04b748febfee5e7d3f31e31751",
+          "direction": "supports",
+          "label": {
+            "fr": "Syndromes coronariens aigus",
+            "en": "Acute coronary syndromes"
+          },
+          "author": "Chevallier",
+          "year": "2026",
+          "locator": {
+            "fr": "Résumé · résultats · § 3 · signalements coronariens",
+            "en": "Abstract · Result · ¶ 3 · coronary events"
+          },
+          "comparator": {
+            "fr": "Expérimentation française, sans groupe non exposé",
+            "en": "French programme, no unexposed comparison group"
+          },
+          "timeframe": {
+            "fr": "Mars 2021 à mars 2024",
+            "en": "March 2021 to March 2024"
+          },
+          "finding": {
+            "fr": "Six cas de syndrome coronarien aigu parmi les signalements graves.",
+            "en": "Six cases of acute coronary syndrome among the serious reports."
+          },
+          "i2": null
+        },
+        {
+          "claim": "c80028e5e497c645",
+          "relation": "2c1e41cd-5770-480f-b9bf-b85704d9db42",
+          "revision": "55081742-46b0-4865-8eb3-05c6bc692f53",
+          "source": "d5fbbfc7-95fe-4554-9e13-23681b9194bd",
+          "sourceRevision": "9d065537-304e-4a7a-af21-e636b6bd4a02",
+          "pmid": "41734782",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1111/fcp.70074",
+          "start": 312,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "93a6e427b4de54f2446a09c1317fee1237afd5a9b258f78c682899f3018c9b5a",
+          "excerpt": "5785ac5f689e755299eba36ce344ce959d988030d2139f0ce570a6bd77794a2f",
+          "direction": "supports",
+          "label": {
+            "fr": "Idées suicidaires rapportées",
+            "en": "Reported suicidal thoughts"
+          },
+          "author": "Chevallier",
+          "year": "2026",
+          "locator": {
+            "fr": "Résumé · résultats · § 3 · signalements psychiatriques",
+            "en": "Abstract · Result · ¶ 3 · psychiatric events"
+          },
+          "comparator": {
+            "fr": "Même programme de vigilance",
+            "en": "Same safety monitoring programme"
+          },
+          "timeframe": {
+            "fr": "Mars 2021 à mars 2024",
+            "en": "March 2021 to March 2024"
+          },
+          "finding": {
+            "fr": "Huit cas d’idées suicidaires, dont une tentative de suicide.",
+            "en": "Eight cases of suicidal thoughts, including one suicide attempt."
+          },
+          "i2": null
+        }
+      ]
+    }
+  ],
+  "outputSha256": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47"
+}

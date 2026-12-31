@@ -3,25 +3,24 @@ Final working tests for services (no PostgreSQL required).
 
 Tests error handling and critical business rules using mocks.
 """
-import pytest
 from unittest.mock import AsyncMock
 from uuid import uuid4
-from fastapi import HTTPException
 
-from app.services.entity_service import EntityService
-from app.services.source_service import SourceService
-from app.services.relation_service import RelationService
+import pytest
+from fastapi import HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.schemas.entity import EntityWrite
 from app.schemas.source import SourceWrite
+from app.services.entity_service import EntityService
+from app.services.relation_service import RelationService
+from app.services.source_service import SourceService
 
 
 @pytest.fixture
 def mock_db():
     """Mock database session."""
-    db = AsyncMock()
-    db.commit = AsyncMock()
-    db.rollback = AsyncMock()
-    return db
+    return AsyncMock(spec=AsyncSession)
 
 
 @pytest.fixture
@@ -74,13 +73,15 @@ class TestEntityService:
         payload = EntityWrite(slug="test")
 
         # Mock flush to raise exception
-        mock_db.flush.side_effect = Exception("Database error")
+        mock_db.flush.side_effect = RuntimeError("Database error")
 
-        with pytest.raises(Exception):
+        with pytest.raises(RuntimeError, match="Database error"):
             await service.create(payload)
 
-        # Verify rollback was called
-        assert mock_db.rollback.called
+        mock_db.add.assert_called_once()
+        mock_db.flush.assert_awaited_once()
+        mock_db.rollback.assert_awaited_once()
+        mock_db.commit.assert_not_awaited()
 
 
 @pytest.mark.asyncio

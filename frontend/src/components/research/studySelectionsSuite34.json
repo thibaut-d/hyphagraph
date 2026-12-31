@@ -1,0 +1,1207 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "952cfd92a7f174c8cade25a36ddd4ed642b365be38d1c91600093528ef9de709",
+  "topics": [
+    {
+      "slug": "pilates",
+      "entity": "699a7ac8-01bf-4135-a141-811cc9b7c56f",
+      "question": {
+        "fr": "Intestin irritable et Pilates — que montrent les essais ?",
+        "en": "IBS and Pilates — what do trials show?"
+      },
+      "answer": {
+        "fr": "Score dépressif — estimation plus basse. Intensité de la douleur — estimation plus basse.",
+        "en": "Depression score — lower estimate. Pain severity — lower estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "21dab5a3309da5d5",
+          "relation": "8fd0781c-be2a-404a-afa9-3ed6095f5a6b",
+          "revision": "77fbf618-1332-4aba-8658-024d424a404b",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 3,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "be77c9f1c45b24d9bf88bcbc1a744a179d24d05bb542394c54fc6131e09d0def",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Score dépressif · différence moyenne standardisée de −1,26 (IC à 95 % de −1,82 à −0,70) · I² non vérifié pour cette estimation",
+            "en": "Depression score · standardised mean difference −1.26 (95% CI −1.82 to −0.70) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6069902794227b01",
+          "relation": "1f76edab-6ecc-46f4-97ea-7ca126d37294",
+          "revision": "662cb038-6f70-4273-af82-1470ea7fe5eb",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 50,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 3,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "96a222e74a19230142c9a8d8360dd415d855d0dae41865961efc5a89863f4da3",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3",
+            "en": "Table 3 · row 3"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Intensité de la douleur · différence moyenne de −17,90 (IC à 95 % de −24,74 à −11,06) · I² non vérifié pour cette estimation",
+            "en": "Pain severity · mean difference −17.90 (95% CI −24.74 to −11.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "symptom-severity",
+      "entity": "d13c6296-a356-4d8a-b4dd-60bd78f1eb15",
+      "question": {
+        "fr": "Intestin irritable et sévérité globale — que montrent les essais ?",
+        "en": "IBS and overall severity — what do trials show?"
+      },
+      "answer": {
+        "fr": "Course à pied — estimation plus basse. Pilates — estimation plus basse.",
+        "en": "Running — lower estimate. Pilates — lower estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a678f41814090954",
+          "relation": "bf7de7a5-cbe9-473b-b2f9-ded82557402d",
+          "revision": "60fb9cf4-c3c6-4898-b668-cc5cadc11314",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 856,
+          "contextKind": "paragraph",
+          "block": "s3_7_4",
+          "position": 1,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "af4e3a0c87c4de26e23bf512397318c4c5539c892aa3180432c7153771198ff7",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "3.7.4 · ¶ 1",
+            "en": "3.7.4 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Course à pied · différence moyenne de −72,68 (IC à 95 % de −83,95 à −61,43) · I² non vérifié pour cette estimation",
+            "en": "Running · mean difference −72.68 (95% CI −83.95 to −61.43) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f4ec6e7862613e3b",
+          "relation": "ee62f7cb-6c16-427b-a2e6-d76a45f0d782",
+          "revision": "87a97f1a-9a60-42c1-a81c-fd506bb0d865",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 856,
+          "contextKind": "paragraph",
+          "block": "s3_7_4",
+          "position": 1,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "af4e3a0c87c4de26e23bf512397318c4c5539c892aa3180432c7153771198ff7",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "3.7.4 · ¶ 1",
+            "en": "3.7.4 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Pilates · différence moyenne de −71,32 (IC à 95 % de −95,48 à −46,66) · I² non vérifié pour cette estimation",
+            "en": "Pilates · mean difference −71.32 (95% CI −95.48 to −46.66) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pain-duration",
+      "entity": "574bd367-c5ea-411a-89d4-3aec7e707330",
+      "question": {
+        "fr": "Intestin irritable et durée de la douleur — que montrent les essais ?",
+        "en": "IBS and pain duration — what do trials show?"
+      },
+      "answer": {
+        "fr": "Tous exercices — estimation plus basse. Pilates — estimation plus basse.",
+        "en": "All exercise — lower estimate. Pilates — lower estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Pour l’ensemble, le modèle aléatoire du tableau 5 inclut zéro, contrairement au modèle fixe présenté.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. For the pooled group the random-effects interval in Table 5 includes zero unlike the fixed model shown."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Pour l’ensemble, le modèle aléatoire du tableau 5 inclut zéro, contrairement au modèle fixe présenté. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. For the pooled group the random-effects interval in Table 5 includes zero unlike the fixed model shown. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "12f541bd9c17c9ec",
+          "relation": "9e70ed61-fc01-4505-8387-c77db40e1579",
+          "revision": "1fe73df9-54e4-44aa-a849-417da40e0bf3",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 5,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "73cf657521693d0a4184bd907f29d7ef12468b210d512dee2a37271c7c4c107f",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 5",
+            "en": "Table 3 · row 5"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Tous exercices · différence moyenne de −5,16 (IC à 95 % de −9,16 à −1,17) · I² = 73,0 %",
+            "en": "All exercise · mean difference −5.16 (95% CI −9.16 to −1.17) · I² = 73.0%"
+          },
+          "i2": 73
+        },
+        {
+          "claim": "99b9b5a025a3323b",
+          "relation": "01283a81-4445-4684-8a57-449ee5f331bd",
+          "revision": "25dafc6b-c054-4a26-8809-563c6dc5cfb5",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 7,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "8fd2254367e7f2f1e0c9a254abfa2eab9d45c21d5ecb34f912ad42fa0416007c",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Pilates · différence moyenne de −13,33 (IC à 95 % de −20,72 à −5,94) · I² non vérifié pour cette estimation",
+            "en": "Pilates · mean difference −13.33 (95% CI −20.72 to −5.94) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bowel-habit-satisfaction",
+      "entity": "b9928403-f71b-41da-9d88-44a08decc84f",
+      "question": {
+        "fr": "Intestin irritable et satisfaction du transit — que montrent les essais ?",
+        "en": "IBS and bowel habit satisfaction — what do trials show?"
+      },
+      "answer": {
+        "fr": "Tous exercices — estimation plus basse. Yoga — estimation plus basse.",
+        "en": "All exercise — lower estimate. Yoga — lower estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2ed608c4dea6193f",
+          "relation": "960856c1-2179-4e10-93a9-85df27bf8a28",
+          "revision": "cd7944a8-e9b7-48d1-a39d-bccce9d6f8e4",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 66,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 13,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "066754b48dcc7e5fb6e89b2bde2220aedd7298e52f956c5716527c1ce388be2d",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 13",
+            "en": "Table 3 · row 13"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Tous exercices · différence moyenne de −4,78 (IC à 95 % de −7,72 à −1,84) · I² = 54,0 %",
+            "en": "All exercise · mean difference −4.78 (95% CI −7.72 to −1.84) · I² = 54.0%"
+          },
+          "i2": 54
+        },
+        {
+          "claim": "8f41927f9454f3bb",
+          "relation": "4d031cb1-2f57-458f-82f6-791dd49301c6",
+          "revision": "4641c3c7-b21e-42a3-9d63-033b2afa89f4",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 44,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 14,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "deb65632c128609cae8c295262d587aca20cdcf8cdb14d2aa115b461de7dc2a5",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 14",
+            "en": "Table 3 · row 14"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de −4,21 (IC à 95 % de −7,51 à −0,90) · I² = 57,0 %",
+            "en": "Yoga · mean difference −4.21 (95% CI −7.51 to −0.90) · I² = 57.0%"
+          },
+          "i2": 57
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-dysphoria",
+      "entity": "b311e235-69a5-489a-943b-2e12aa390c57",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · dysphorie — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · dysphoria — what do trials show?"
+      },
+      "answer": {
+        "fr": "Yoga — écart incertain. Exercice aérobie modéré — estimation plus haute.",
+        "en": "Yoga — uncertain difference. Moderate aerobic exercise — higher estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f66fdeedfd486527",
+          "relation": "9232c2dd-e6e9-4632-b223-26effaa3b678",
+          "revision": "c6239c4c-5371-45a6-af85-9195e6a251d2",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 2,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "34b0c69b1cc75151d68f26729ff6e957cf2a617931a24518e6a51bf1f55a4b88",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 2",
+            "en": "Table 4 · row 2"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de −3,66 (IC à 95 % de −8,78 à 1,45) · I² = 0,0 %",
+            "en": "Yoga · mean difference −3.66 (95% CI −8.78 to 1.45) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "75b6e5f2a2906d5a",
+          "relation": "f1fba656-f78b-49bb-9034-33be5f1f2ced",
+          "revision": "88108314-24bf-4676-b2a3-1efdeb3454b1",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 42,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 3,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "0c9aa0f98317a06eb496160477842121f13b4109acc7a0fd46596ed5f4b1860d",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 3",
+            "en": "Table 4 · row 3"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Exercice aérobie modéré · différence moyenne de 5,22 (IC à 95 % de 1,67 à 8,77) · I² non vérifié pour cette estimation",
+            "en": "Moderate aerobic exercise · mean difference 5.22 (95% CI 1.67 to 8.77) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-interference-with-activity",
+      "entity": "b20461a8-fefe-49aa-b065-74839ae9b699",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · gêne dans les activités — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · activity interference — what do trials show?"
+      },
+      "answer": {
+        "fr": "Yoga — écart incertain. Exercice aérobie modéré — estimation plus haute.",
+        "en": "Yoga — uncertain difference. Moderate aerobic exercise — higher estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "dab859876f886a88",
+          "relation": "6e8101e6-849b-46da-9e0f-a72b13fbc812",
+          "revision": "11caf955-1499-416c-ab52-e7b8dcdbafb8",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 5,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "fdd9d776aee6b218844fda0d9507bee6a0301d03a5e5b48ca66e98331099b48a",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 5",
+            "en": "Table 4 · row 5"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de −0,53 (IC à 95 % de −5,29 à 4,22) · I² = 6,0 %",
+            "en": "Yoga · mean difference −0.53 (95% CI −5.29 to 4.22) · I² = 6.0%"
+          },
+          "i2": 6
+        },
+        {
+          "claim": "f73415795186eb26",
+          "relation": "f2444067-09e0-4366-9ed0-b8d2bef104ab",
+          "revision": "475d501b-8d57-4265-93ae-8d8164ce8b73",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 6,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "3ba6e43e1ca906fcd2b0460535957690fa8d73818b10644037f2523edfaae32f",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 6",
+            "en": "Table 4 · row 6"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Exercice aérobie modéré · différence moyenne de 15,42 (IC à 95 % de 10,51 à 20,33) · I² non vérifié pour cette estimation",
+            "en": "Moderate aerobic exercise · mean difference 15.42 (95% CI 10.51 to 20.33) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-body-image",
+      "entity": "96b7743f-3eab-4f5d-9a88-5ab690017cb7",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · image corporelle — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · body image — what do trials show?"
+      },
+      "answer": {
+        "fr": "Tous exercices — estimation plus haute. Yoga — écart incertain.",
+        "en": "All exercise — higher estimate. Yoga — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b445dae296cb6e12",
+          "relation": "244cc6bf-272d-470c-877a-ada410136928",
+          "revision": "a7a182c1-5361-43f1-9cb3-df71b1e77931",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 62,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 7,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "e14fabcb90930e5413f7262b7b6761a0582e18a6756118929640116c60642d14",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 7",
+            "en": "Table 4 · row 7"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Tous exercices · différence moyenne de 6,35 (IC à 95 % de 3,20 à 9,51) · I² = 56,0 %",
+            "en": "All exercise · mean difference 6.35 (95% CI 3.20 to 9.51) · I² = 56.0%"
+          },
+          "i2": 56
+        },
+        {
+          "claim": "a6ca62489074d4f7",
+          "relation": "c6b8a284-5471-4337-bc1d-c5e4c3d5cd28",
+          "revision": "31fb33f8-7922-4d7f-bcae-314015197927",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 46,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 8,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "adf8370b161bed8f11e0eebfef8363973fcecdac341ad5d15666cb680cafa4ac",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 8",
+            "en": "Table 4 · row 8"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de 0,61 (IC à 95 % de −4,99 à 6,21) · I² = 0,0 %",
+            "en": "Yoga · mean difference 0.61 (95% CI −4.99 to 6.21) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-health-worry",
+      "entity": "794f4110-280e-4fd8-9bee-43aa50ad9595",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · inquiétudes de santé — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · health worry — what do trials show?"
+      },
+      "answer": {
+        "fr": "Tous exercices — estimation plus haute. Yoga — écart incertain.",
+        "en": "All exercise — higher estimate. Yoga — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "62b72c312e54b045",
+          "relation": "891efdec-2b8f-4a9f-856b-b5ac0fe09cfe",
+          "revision": "bb4f2ae9-c4f7-4c72-8749-8313b8e5d072",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 71,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 10,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "b798f3abca7b6ec5c193f78d5079114c139dcd82a8fd219ccd23058eab49da10",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 10",
+            "en": "Table 4 · row 10"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Tous exercices · différence moyenne de 5,90 (IC à 95 % de 3,26 à 8,54) · I² = 88,0 %",
+            "en": "All exercise · mean difference 5.90 (95% CI 3.26 to 8.54) · I² = 88.0%"
+          },
+          "i2": 88
+        },
+        {
+          "claim": "65b08e1ae680acdd",
+          "relation": "b3a57465-dbf6-4d8e-9192-7c65018da973",
+          "revision": "14f2f283-611d-4691-8a7c-9118f6493fc9",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 11,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "8fe0f572e2ac3acb4f46d1eaae7ba91a57181ad5985c7f69f45507030488e88a",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 11",
+            "en": "Table 4 · row 11"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de −3,96 (IC à 95 % de −9,55 à 1,63) · I² = 35,0 %",
+            "en": "Yoga · mean difference −3.96 (95% CI −9.55 to 1.63) · I² = 35.0%"
+          },
+          "i2": 35
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-food-avoidance",
+      "entity": "07b4f5e4-6af3-4a0e-84c7-40989ad4c864",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · évitement alimentaire — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · food avoidance — what do trials show?"
+      },
+      "answer": {
+        "fr": "Yoga — estimation plus haute. Exercice aérobie modéré — estimation plus haute.",
+        "en": "Yoga — higher estimate. Moderate aerobic exercise — higher estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fc61e621f17aaba5",
+          "relation": "a14806cc-e8e3-41cf-b3b9-a4a7a277c543",
+          "revision": "1cd6a907-9a38-4020-8476-2d3c4788b521",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 49,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 14,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "1ac7f7f89f3189224a7c02573ba493061ae5db20b2caa133c8e80b8cf8c527f9",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 14",
+            "en": "Table 4 · row 14"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de 13,68 (IC à 95 % de 5,52 à 21,83) · I² = 29,0 %",
+            "en": "Yoga · mean difference 13.68 (95% CI 5.52 to 21.83) · I² = 29.0%"
+          },
+          "i2": 29
+        },
+        {
+          "claim": "f66aa9086faf8017",
+          "relation": "434fa8dc-27d3-45b0-8c1c-219fd948e313",
+          "revision": "fa640cfe-4248-4785-9fb7-0e148b9e83da",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 15,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "042e258f90e86243b06dd1ff207b3ce072ac2abc86705a31971c4477ea0f4396",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 15",
+            "en": "Table 4 · row 15"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Exercice aérobie modéré · différence moyenne de 8,15 (IC à 95 % de 4,52 à 11,77) · I² = 0,0 %",
+            "en": "Moderate aerobic exercise · mean difference 8.15 (95% CI 4.52 to 11.77) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-social-reaction",
+      "entity": "37861e0f-4a05-4bc1-9dd9-8c6332c6d3d1",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · réactions sociales — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · social reactions — what do trials show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Tous exercices et Yoga), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (All exercise and Yoga), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f19bd8856daf35a7",
+          "relation": "1f3e6971-65d6-462b-9c31-98c50eca9ee6",
+          "revision": "2a020c04-60b0-4f3e-8f48-f2c8dcc4cf91",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 64,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 16,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "0d7e5c07b0aa8b695e4a7797ce41660fb21237b5d20fdb2201dedb975e1284e2",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 16",
+            "en": "Table 4 · row 16"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Tous exercices · différence moyenne de 2,63 (IC à 95 % de −0,26 à 5,52) · I² = 0,0 %",
+            "en": "All exercise · mean difference 2.63 (95% CI −0.26 to 5.52) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "bd78a3ade77ed81e",
+          "relation": "ea811169-adec-4dd7-ae3a-799872f378cc",
+          "revision": "bfcbc35c-a904-4b60-a114-13fe18fd0afa",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 17,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "5a0f4c2741de66af3ae5a325dec37604c5d5cdb63475806a9471d9d6ec929f53",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 17",
+            "en": "Table 4 · row 17"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de −0,44 (IC à 95 % de −5,59 à 4,71) · I² = 0,0 %",
+            "en": "Yoga · mean difference −0.44 (95% CI −5.59 to 4.71) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-sexual",
+      "entity": "25265c5d-bb21-4a73-84ff-d88a426b4244",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · vie sexuelle — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · sexual function — what do trials show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Tous exercices et Yoga), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (All exercise and Yoga), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "91a3dee27ea81158",
+          "relation": "ece636b8-5642-47fe-b2bd-fbba9b8fcd1a",
+          "revision": "e4264526-5813-4dd7-bba9-55044302dacd",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 56,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 19,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "d2bb80072714d917ee8e2cf9c45a3b9092b49c27e8d6a3090553f6ed859ab4b1",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 19",
+            "en": "Table 4 · row 19"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Tous exercices · différence moyenne de 1,45 (IC à 95 % de −2,33 à 5,24) · I² = 54,0 %",
+            "en": "All exercise · mean difference 1.45 (95% CI −2.33 to 5.24) · I² = 54.0%"
+          },
+          "i2": 54
+        },
+        {
+          "claim": "588e12d436bdb79c",
+          "relation": "9c3b15ca-98e1-4ef7-9d60-c9beeb333297",
+          "revision": "915e0719-70c3-47bb-b4ec-5606ead37f62",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 20,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "3dbffd983985f4c70896542cca1522e6395f8368a2f0de6c1773382aae2c6f4b",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 20",
+            "en": "Table 4 · row 20"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de −7,07 (IC à 95 % de −14,75 à 0,61) · I² = 0,0 %",
+            "en": "Yoga · mean difference −7.07 (95% CI −14.75 to 0.61) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "ibs-qol-relationships",
+      "entity": "47307c14-3f63-4ee8-a621-5c68cbcbfae1",
+      "question": {
+        "fr": "Intestin irritable et IBS-QOL · relations personnelles — que montrent les essais ?",
+        "en": "IBS and IBS-QOL · relationships — what do trials show?"
+      },
+      "answer": {
+        "fr": "Yoga — écart incertain. Exercice aérobie modéré — estimation plus haute.",
+        "en": "Yoga — uncertain difference. Moderate aerobic exercise — higher estimate."
+      },
+      "limits": {
+        "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique.",
+        "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model."
+      },
+      "alerts": [
+        {
+          "fr": "Les sous-groupes peuvent recouper le total. Les scores IBS-QOL élevés indiquent une meilleure qualité de vie. Certains résultats changent selon le modèle statistique. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Subgroups may overlap overall results. Higher IBS-QOL scores indicate better quality of life. Some results vary by statistical model. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5ebdb592e3c3df06",
+          "relation": "de9514c4-415f-40e2-abc7-63a497e6b045",
+          "revision": "68e3b1a3-31b4-412c-a70e-b1578f9ea4d0",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 23,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "67568547b5b357dfd1b19761ab4a4fe4aaa7e8488511a4f8f8941ad6099fe6ec",
+          "direction": "neutral",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 23",
+            "en": "Table 4 · row 23"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Yoga · différence moyenne de −5,04 (IC à 95 % de −12,61 à 2,53) · I² = 0,0 %",
+            "en": "Yoga · mean difference −5.04 (95% CI −12.61 to 2.53) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "3a7f5ef4fb9d204c",
+          "relation": "c36432a4-bc30-4ef1-860e-71fc39406582",
+          "revision": "b470acdf-96f2-4f79-92bd-9daca0952e7f",
+          "source": "78677095-079a-4e81-b204-7c486220fcb2",
+          "sourceRevision": "b6e37adb-1c7f-479b-ba3f-59ed0a68b481",
+          "pmid": "41756281",
+          "pmcid": "PMC12932423",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 42,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 24,
+          "column": null,
+          "document": "2fd6704e758a20b1f6d54504a462d27afd92776df23fe2391a36dda12aecb704",
+          "excerpt": "818f27b464b627fe6560b5f62d9109ca41e9c2fd37dac01908417a3344396f17",
+          "direction": "supports",
+          "author": "Quan",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 24",
+            "en": "Table 4 · row 24"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel variable",
+            "en": "Various conventional treatments"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Exercice aérobie modéré · différence moyenne de 5,08 (IC à 95 % de 1,99 à 8,17) · I² non vérifié pour cette estimation",
+            "en": "Moderate aerobic exercise · mean difference 5.08 (95% CI 1.99 to 8.17) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}
