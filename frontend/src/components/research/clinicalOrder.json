@@ -212,7 +212,13 @@
     "consultation-21",
     "jaw-meals",
     "jaw-first-steps",
-    "arthritis-eye-urgency"
+    "arthritis-eye-urgency",
+    "chronic-pain-neuropathic-first-line",
+    "chronic-pain-neuropathic-pregabalin-line",
+    "chronic-pain-neuropathic-second-line",
+    "chronic-pain-neuropathic-expected-benefit",
+    "chronic-pain-postherpetic-prevention",
+    "chronic-pain-central-post-stroke-pain"
   ],
   "focused": [
     "fibromyalgia-exercise-walking",
@@ -478,7 +484,11 @@
     "chronic-pain-cannabis-women-cardiovascular",
     "chronic-pain-cannabis-insomnia-anxiety",
     "chronic-pain-cannabis-older-adults-extracts",
-    "chronic-pain-cannabis-cancer-global-impression"
+    "chronic-pain-cannabis-cancer-global-impression",
+    "chronic-pain-neuropathic-focal-topical",
+    "chronic-pain-neuropathic-capsaicin",
+    "chronic-pain-neuropathic-third-line",
+    "chronic-pain-postherpetic-neuralgia"
   ],
   "specialist": [
     "fibromyalgia-exercise-water",
@@ -511,6 +521,9 @@
     "chronic-pain-cannabis-autism-behaviour",
     "chronic-pain-cannabis-epilepsy-quality",
     "chronic-pain-cannabis-glaucoma-blood-flow",
-    "chronic-pain-cannabis-dementia-observed-pain"
+    "chronic-pain-cannabis-dementia-observed-pain",
+    "chronic-pain-neuropathic-botulinum",
+    "chronic-pain-neuropathic-rtms-when",
+    "chronic-pain-neuropathic-scs-indications"
   ]
 }

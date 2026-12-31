@@ -25810,6 +25810,598 @@
       ],
       "date": "2026-12-31",
       "revision": "73d455d326307be3f4f6873615d776ac20a14065224412c554747bcda4ff9f33"
+    },
+    {
+      "id": "chronic-pain-neuropathic-first-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur neuropathique chronique de l’adulte, quels traitements les recommandations françaises placent-elles en première ligne ?",
+        "en": "Chronic neuropathic pain in adults: which treatments do the French recommendations place first line?"
+      },
+      "answer": {
+        "fr": "Trois familles. Les inhibiteurs de la recapture de la sérotonine et de la noradrénaline, duloxétine et venlafaxine. La gabapentine. Les antidépresseurs tricycliques. La revue systématique française de 2020 leur accorde, selon le GRADE, une recommandation d’usage allant de faible à forte, et les propose en première intention. La mise à jour de 2021 et le commentaire de 2024 maintiennent cet algorithme.",
+        "en": "Three families. Serotonin and noradrenaline reuptake inhibitors, duloxetine and venlafaxine. Gabapentin. Tricyclic antidepressants. The 2020 French systematic review gives them a weak-to-strong GRADE recommendation for use and proposes them as first line. The 2021 update and the 2024 commentary keep that algorithm."
+      },
+      "action": {
+        "fr": "Choisir dans ces trois familles selon les autres troubles de la personne, son sommeil, son humeur et les médicaments qu’elle prend déjà. Expliquer que l’effet s’évalue sur plusieurs semaines, pas sur quelques jours.",
+        "en": "Choose within these three families according to the person's other conditions, sleep, mood and current medicines. Explain that the effect is judged over several weeks, not a few days."
+      },
+      "caution": {
+        "fr": "La revue française n’a retenu que des essais publiés avant janvier 2018, en double insu pour les médicaments, d’au moins trois semaines et d’au moins dix patients par groupe. Les recommandations internationales de 2025, fondées sur une recherche arrêtée en février 2024, placent en première ligne, avec une recommandation forte, les tricycliques, les inhibiteurs de la recapture et les ligands alpha2delta, famille à laquelle appartient la gabapentine. Les deux textes ne se recouvrent donc ni par la période ni par la force de la recommandation.",
+        "en": "The French review included only trials published before January 2018, double blind for drugs, at least three weeks long and with at least ten patients per group. The 2025 international recommendations, from a search closed in February 2024, place first line, with a strong recommendation, tricyclics, reuptake inhibitors and alpha2delta ligands, the family gabapentin belongs to. The two texts match neither in period nor in strength."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandations de première ligne et système GRADE",
+            "en": "Abstract · first-line recommendations and GRADE"
+          }
+        },
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · première ligne de l’algorithme",
+            "en": "Abstract · first line of the algorithm"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · recommandation forte de première ligne",
+            "en": "Findings · strong first-line recommendation"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "fd78e856d4b4d13c72c2be5c8cf77613029fe7e8f976929c923a6c31d5ea9808"
+    },
+    {
+      "id": "chronic-pain-neuropathic-focal-topical",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur neuropathique limitée à un territoire : emplâtre de lidocaïne ou neurostimulation transcutanée TENS avant d’augmenter les traitements par la bouche ?",
+        "en": "Neuropathic pain confined to one territory: lidocaine plaster or transcutaneous electrical nerve stimulation TENS before stepping up oral treatment?"
+      },
+      "answer": {
+        "fr": "Deux options de première ligne, réservées à la douleur neuropathique périphérique focale : la lidocaïne topique et la neurostimulation électrique transcutanée. Les recommandations françaises les placent au même rang que les traitements par la bouche, mais seulement dans cette situation focale et périphérique.",
+        "en": "Two first-line options, reserved for focal peripheral neuropathic pain: topical lidocaine and transcutaneous electrical nerve stimulation. The French recommendations rank them with the oral treatments, but only in that focal peripheral situation."
+      },
+      "action": {
+        "fr": "Vérifier d’abord que la douleur est bien périphérique et bien limitée à un territoire. Dans ce cas, un traitement local peut être essayé seul ou en complément, en expliquant qu’il agit là où il est appliqué.",
+        "en": "First check that the pain really is peripheral and really is confined to one territory. There a local treatment can be tried alone or as an add-on, explaining that it works where it is applied."
+      },
+      "caution": {
+        "fr": "Le niveau de preuve diverge selon le texte. Les recommandations internationales de 2025 placent les emplâtres de lidocaïne à 5 % en deuxième ligne, avec un nombre de sujets à traiter de 14,5 (7,8 à 108,2) et une certitude jugée très faible. Hors d’une douleur focale périphérique, aucune de ces deux options n’est recommandée.",
+        "en": "The level of evidence differs between texts. The 2025 international recommendations place 5% lidocaine plasters second line, with a number needed to treat of 14.5 (7.8 to 108.2) and very low certainty. Outside focal peripheral pain neither option is recommended."
+      },
+      "sources": [
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · lidocaïne topique et TENS dans la douleur périphérique focale",
+            "en": "Abstract · topical lidocaine and TENS in focal peripheral pain"
+          }
+        },
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · première ligne spécifique à la douleur périphérique",
+            "en": "Abstract · first line specific to peripheral pain"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · emplâtres de lidocaïne à 5 %, NNT et certitude",
+            "en": "Findings · 5% lidocaine plasters, NNT and certainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "cf5f7b10608bdf8f4f3c36e92206e414b6ec0802d1858774f54d34aa896347a3"
+    },
+    {
+      "id": "chronic-pain-neuropathic-pregabalin-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La prégabaline est-elle un traitement de première ou de deuxième ligne de la douleur neuropathique ?",
+        "en": "Is pregabalin a first-line or a second-line treatment for neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Les deux réponses coexistent, et elles ne portent pas sur les mêmes textes. Les recommandations internationales la classent en première ligne. Les recommandations françaises, plus récentes, la classent en deuxième ligne, pour deux motifs énoncés : une efficacité moindre dans les études récentes et un risque de mésusage.",
+        "en": "Both answers stand, and they come from different texts. International recommendations place it first line. The more recent French recommendations place it second line, for two stated reasons: lower efficacy in recent studies and a risk of misuse."
+      },
+      "action": {
+        "fr": "En France, réserver la prégabaline à la deuxième intention, après un essai correctement conduit de première ligne. Si elle est déjà prescrite, ne pas l’arrêter brutalement et interroger le bénéfice obtenu.",
+        "en": "In France, keep pregabalin for second line, after a properly conducted first-line trial. If it is already prescribed, do not stop it abruptly and ask what benefit it has brought."
+      },
+      "caution": {
+        "fr": "La divergence est réelle et ne se tranche pas ici. Les recommandations internationales de 2025 placent les ligands de la sous-unité alpha2delta, famille à laquelle appartient la prégabaline, en première ligne avec recommandation forte, pour un nombre de sujets à traiter de 8,9 (7,4 à 11,10) et un nombre de sujets à traiter pour nuire de 26,2 (20,4 à 36,5). Le classement français tient compte d’un élément que ces chiffres ne portent pas : le mésusage.",
+        "en": "The divergence is real and is not settled here. The 2025 international recommendations place alpha2delta ligands, the family pregabalin belongs to, first line with a strong recommendation, with a number needed to treat of 8.9 (7.4 to 11.10) and a number needed to harm of 26.2 (20.4 to 36.5). The French ranking weighs something those figures do not carry: misuse."
+      },
+      "sources": [
+        {
+          "title": "Presse Med · 10.1016/j.lpm.2024.104232",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38641202/",
+          "locator": {
+            "fr": "Résumé · prégabaline, première ligne internationale et deuxième ligne française",
+            "en": "Abstract · pregabalin, first line internationally and second line in France"
+          }
+        },
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandation faible de deuxième ligne",
+            "en": "Abstract · weak second-line recommendation"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · ligands alpha2delta, NNT, NNH et recommandation forte",
+            "en": "Findings · alpha2delta ligands, NNT, NNH and strong recommendation"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "1e5df11d491a3153321d46f08b2344cb4028a49116334a8b657ae79fb12d252f"
+    },
+    {
+      "id": "chronic-pain-neuropathic-second-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La première ligne ne suffit pas pour une douleur neuropathique. Que propose la deuxième ligne ?",
+        "en": "First line is not enough for neuropathic pain. What does second line offer?"
+      },
+      "answer": {
+        "fr": "Quatre possibilités, toutes avec une recommandation d’usage faible : la prégabaline, le tramadol, l’association d’un antidépresseur et d’un gabapentinoïde, et la psychothérapie en complément des autres traitements. La thérapie cognitivo-comportementale et la pleine conscience sont nommées.",
+        "en": "Four options, all with a weak recommendation for use: pregabalin, tramadol, an antidepressant combined with a gabapentinoid, and psychotherapy as an add-on to other treatments. Cognitive behavioural therapy and mindfulness are named."
+      },
+      "action": {
+        "fr": "Avant de passer à la deuxième ligne, vérifier que la première a été menée à dose et à durée suffisantes. L’association d’un antidépresseur et d’un gabapentinoïde est une option à part entière, et non un échec de l’une des deux.",
+        "en": "Before moving to second line, check that first line was given at an adequate dose and for long enough. Combining an antidepressant with a gabapentinoid is an option in its own right, not a failure of either."
+      },
+      "caution": {
+        "fr": "La psychothérapie est recommandée en complément, jamais en remplacement d’un traitement qui soulage. La recommandation est faible pour les quatre options : elle traduit une efficacité modeste et une incertitude qui demeure.",
+        "en": "Psychotherapy is recommended as an add-on, never as a replacement for a treatment that relieves. The recommendation is weak for all four: it reflects modest efficacy and remaining uncertainty."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandations de deuxième ligne et psychothérapie en complément",
+            "en": "Abstract · second-line recommendations and add-on psychotherapy"
+          }
+        },
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · deuxième ligne de l’algorithme",
+            "en": "Abstract · second line of the algorithm"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "085707ccd316e5e8fea2632e5e191ef82566fe761fb33e2f53d029f5fba42b77"
+    },
+    {
+      "id": "chronic-pain-neuropathic-capsaicin",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Les patchs de capsaïcine à haute concentration, pour qui et avec quel bénéfice attendu ?",
+        "en": "High-concentration capsaicin patches: for whom and with what expected benefit?"
+      },
+      "answer": {
+        "fr": "Pour la douleur neuropathique périphérique seulement, en deuxième ligne, avec une recommandation faible dans les recommandations françaises. Les recommandations internationales de 2025 donnent un nombre de sujets à traiter de 13,2 (7,6 à 50,8) pour les patchs à 8 %, et un nombre de sujets à traiter pour nuire de 1 129,3, avec une certitude modérée.",
+        "en": "For peripheral neuropathic pain only, second line, with a weak recommendation in the French guidance. The 2025 international recommendations give a number needed to treat of 13.2 (7.6 to 50.8) for 8% patches and a number needed to harm of 1129.3, with moderate certainty."
+      },
+      "action": {
+        "fr": "Réserver à une douleur bien périphérique. Annoncer le chiffre : il faut traiter environ treize personnes pour qu’une réponde, mais les arrêts pour effet indésirable sont très rares.",
+        "en": "Keep it for clearly peripheral pain. State the figure: about thirteen people need treatment for one to respond, but withdrawal for an adverse effect is very rare."
+      },
+      "caution": {
+        "fr": "La crème de capsaïcine est un produit différent, avec un nombre de sujets à traiter de 6,1 dont la borne haute est infinie et une certitude très faible : ce chiffre apparemment meilleur ne permet aucune conclusion. L’application d’un patch à haute concentration relève d’une structure équipée.",
+        "en": "Capsaicin cream is a different product, with a number needed to treat of 6.1 whose upper bound is infinite and very low certainty: that apparently better figure supports no conclusion. Applying a high-concentration patch belongs in an equipped service."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · capsaïcine haute concentration, deuxième ligne périphérique",
+            "en": "Abstract · high-concentration capsaicin, second line peripheral"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · patchs de capsaïcine à 8 % et crème, NNT et certitude",
+            "en": "Findings · 8% capsaicin patches and cream, NNT and certainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "98b799fe0772f296cb67f1aa58f0d0e5fe7660d063ad6047657f31dee42dc274"
+    },
+    {
+      "id": "chronic-pain-neuropathic-botulinum",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La toxine botulique A a-t-elle une place dans la douleur neuropathique ?",
+        "en": "Does botulinum toxin A have a place in neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Oui, mais à des rangs différents selon le texte. Les recommandations françaises la proposent en deuxième ligne, spécifiquement pour la douleur neuropathique périphérique. Les recommandations internationales de 2025 la placent en troisième ligne avec une recommandation faible, tout en lui donnant le meilleur nombre de sujets à traiter de toute leur revue : 2,7 (1,8 à 9,61), pour un nombre de sujets à traiter pour nuire de 216,3.",
+        "en": "Yes, but at different ranks depending on the text. The French recommendations propose it second line, specifically for peripheral neuropathic pain. The 2025 international recommendations place it third line with a weak recommendation, while giving it the best number needed to treat in their whole review: 2.7 (1.8 to 9.61), with a number needed to harm of 216.3."
+      },
+      "action": {
+        "fr": "Y penser pour une douleur périphérique bien limitée qui résiste aux traitements par la bouche, et adresser à une équipe qui pratique ces injections.",
+        "en": "Consider it for well-delimited peripheral pain that resists oral treatment, and refer to a team that performs these injections."
+      },
+      "caution": {
+        "fr": "Le nombre de sujets à traiter de 2,7 a un intervalle qui monte jusqu’à 9,61 et une certitude seulement modérée : il ne justifie pas de remonter ce traitement dans l’algorithme. Le classement en troisième ligne malgré ce chiffre tient à l’accessibilité et au coût, que la revue de 2025 déclare avoir pris en compte.",
+        "en": "The number needed to treat of 2.7 has an interval reaching 9.61 and only moderate certainty: it does not justify moving this treatment up the algorithm. Its third-line rank despite that figure reflects accessibility and cost, which the 2025 review states it weighed."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · toxine botulique A, deuxième ligne périphérique",
+            "en": "Abstract · botulinum toxin A, second line peripheral"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · toxine botulique, NNT, NNH et troisième ligne",
+            "en": "Findings · botulinum toxin, NNT, NNH and third line"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "728752560f1d1744b49e3e1904edd5cf54b4407ba8de1bb4f1ba36f7996b726d"
+    },
+    {
+      "id": "chronic-pain-neuropathic-third-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur neuropathique résistante aux deux premières lignes : stimulation ou opioïdes forts, que reste-t-il ?",
+        "en": "Neuropathic pain resistant to the first two lines: stimulation or strong opioids, what is left?"
+      },
+      "answer": {
+        "fr": "Trois options de troisième ligne, toutes avec une recommandation faible : la stimulation magnétique transcrânienne répétitive à haute fréquence du cortex moteur, la stimulation médullaire, et les opioïdes forts en l’absence d’alternative. La formulation des recommandations françaises est explicite sur ce dernier point : les opioïdes forts n’arrivent qu’en l’absence d’autre solution.",
+        "en": "Three third-line options, all weakly recommended: high-frequency repetitive transcranial magnetic stimulation of the motor cortex, spinal cord stimulation, and strong opioids in the absence of an alternative. The French wording is explicit on the last point: strong opioids come only when nothing else is available."
+      },
+      "action": {
+        "fr": "À ce stade, adresser à une structure douleur plutôt que de poursuivre seul. Les deux techniques de stimulation ne s’engagent pas en ville.",
+        "en": "At this stage refer to a pain service rather than continue alone. Neither stimulation technique is started in primary care."
+      },
+      "caution": {
+        "fr": "Les opioïdes forts figurent en troisième ligne avec une recommandation faible, et la revue internationale de 2025 leur attribue un nombre de sujets à traiter de 5,9 (4,1 à 10,7) pour un nombre de sujets à traiter pour nuire de 15,4 (10,8 à 24,0), avec une certitude faible. Le bénéfice et le risque sont donc du même ordre de grandeur.",
+        "en": "Strong opioids sit third line with a weak recommendation, and the 2025 international review gives them a number needed to treat of 5.9 (4.1 to 10.7) against a number needed to harm of 15.4 (10.8 to 24.0), with low certainty. Benefit and harm are of the same order."
+      },
+      "sources": [
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · troisième ligne de l’algorithme",
+            "en": "Abstract · third line of the algorithm"
+          }
+        },
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandation faible de troisième ligne",
+            "en": "Abstract · weak third-line recommendation"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · opioïdes, NNT, NNH et certitude",
+            "en": "Findings · opioids, NNT, NNH and certainty"
+          }
+        }
+      ],
+      "studies": [
+        "strong-opioids"
+      ],
+      "date": "2026-12-31",
+      "revision": "dc892b53cd81382bb3e764b327e8e43d422af4e3bb5971339dca5e7778c2384e"
+    },
+    {
+      "id": "chronic-pain-neuropathic-expected-benefit",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Quel soulagement annoncer à une personne qui commence un traitement de la douleur neuropathique ?",
+        "en": "What relief should be described to someone starting treatment for neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Un soulagement modeste, et pas pour tout le monde. La revue internationale de 2025 a réuni 313 essais et 48 789 participants adultes. Pour une réponse définie par une baisse d’au moins la moitié ou du tiers de la douleur, le nombre de sujets à traiter est de 4,6 pour les tricycliques, 7,4 pour les inhibiteurs de la recapture de la sérotonine et de la noradrénaline, 8,9 pour les ligands alpha2delta. Les auteurs concluent eux-mêmes que les résultats sont modestes.",
+        "en": "Modest relief, and not for everyone. The 2025 international review pooled 313 trials and 48 789 adult participants. For a response defined as at least a half or a third reduction in pain, the number needed to treat is 4.6 for tricyclics, 7.4 for serotonin and noradrenaline reuptake inhibitors and 8.9 for alpha2delta ligands. The authors themselves conclude that outcomes are modest."
+      },
+      "action": {
+        "fr": "Dire le chiffre plutôt qu’une promesse. Fixer avec la personne un objectif de vie quotidienne, sommeil ou marche, et non un retour à zéro sur l’échelle.",
+        "en": "Give the figure rather than a promise. Agree an everyday goal with the person, sleep or walking, not a return to zero on the scale."
+      },
+      "caution": {
+        "fr": "Les arrêts pour effet indésirable sont du même ordre : un nombre de sujets à traiter pour nuire de 17,1 pour les tricycliques, 13,9 pour les inhibiteurs de la recapture, 26,2 pour les ligands alpha2delta. La revue a exclu, entre autres, la lombalgie sans radiculalgie, la fibromyalgie et la douleur orofaciale idiopathique : ces chiffres ne s’y appliquent pas.",
+        "en": "Withdrawals for adverse events are of the same order: a number needed to harm of 17.1 for tricyclics, 13.9 for reuptake inhibitors, 26.2 for alpha2delta ligands. The review excluded, among others, lumbar pain without radicular pain, fibromyalgia and idiopathic orofacial pain: these figures do not apply there."
+      },
+      "sources": [
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · NNT et NNH par famille, 313 essais et 48 789 participants",
+            "en": "Findings · NNT and NNH by family, 313 trials and 48 789 participants"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Interprétation · résultats modestes et incertitude persistante",
+            "en": "Interpretation · modest outcomes and remaining uncertainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "5046cc7fc97563ce7894b410ebdb0bdc26ab116a83fb90d54cbf18a944723ec7"
+    },
+    {
+      "id": "chronic-pain-neuropathic-rtms-when",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Quand envisager une stimulation magnétique transcrânienne répétitive pour une douleur neuropathique ?",
+        "en": "When should repetitive transcranial magnetic stimulation be considered for neuropathic pain?"
+      },
+      "answer": {
+        "fr": "En troisième ligne, quand les traitements par la bouche n’ont pas suffi. C’est la stimulation à haute fréquence du cortex moteur qui est recommandée, avec une recommandation faible. L’EFNS notait dès 2007 qu’une forme de cette technique a une efficacité transitoire dans les douleurs neuropathiques centrales et périphériques, de niveau B.",
+        "en": "Third line, once oral treatments have not been enough. It is high-frequency stimulation of the motor cortex that is recommended, with a weak recommendation. As early as 2007 the EFNS noted that one form of the technique has transient efficacy in central and peripheral neuropathic pain, at level B."
+      },
+      "action": {
+        "fr": "Adresser à un centre qui pratique la technique, en précisant les traitements déjà essayés et leur durée. Expliquer que l’effet est décrit comme transitoire et que des séances répétées sont la règle.",
+        "en": "Refer to a centre that performs it, stating which treatments have already been tried and for how long. Explain that the effect is described as transient and that repeated sessions are the rule."
+      },
+      "caution": {
+        "fr": "La revue internationale de 2025 donne un nombre de sujets à traiter de 4,2, mais avec un intervalle allant de 2,3 à 28,3 et une certitude faible. La technique est non invasive et l’EFNS la présente comme un traitement préliminaire ou d’appoint, non comme un remplacement.",
+        "en": "The 2025 international review gives a number needed to treat of 4.2, but with an interval from 2.3 to 28.3 and low certainty. The technique is non-invasive and the EFNS presents it as a preliminary or add-on treatment, not a replacement."
+      },
+      "sources": [
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · rTMS haute fréquence du cortex moteur en troisième ligne",
+            "en": "Abstract · high-frequency motor cortex rTMS third line"
+          }
+        },
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · rTMS, efficacité transitoire, niveau B",
+            "en": "Abstract · rTMS, transient efficacy, level B"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · rTMS, NNT et certitude",
+            "en": "Findings · rTMS, NNT and certainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "d12a667f7423fc467040e7b0da323c6825142082b4656cbec628b3a71906711e"
+    },
+    {
+      "id": "chronic-pain-neuropathic-scs-indications",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Dans quelles douleurs neuropathiques la stimulation médullaire a-t-elle été recommandée ?",
+        "en": "In which neuropathic pains has spinal cord stimulation been recommended?"
+      },
+      "answer": {
+        "fr": "Les recommandations françaises la placent en troisième ligne et nomment deux situations : la douleur persistante après chirurgie du dos et la polyneuropathie diabétique douloureuse. L’EFNS, en 2007, la jugeait elle aussi efficace dans la douleur persistante après chirurgie du dos, au niveau B.",
+        "en": "The French recommendations place it third line and name two situations: persistent pain after back surgery and painful diabetic polyneuropathy. In 2007 the EFNS likewise judged it effective in persistent pain after back surgery, at level B."
+      },
+      "action": {
+        "fr": "Adresser à une structure douleur ou à une équipe de neurochirurgie fonctionnelle, avec l’historique des traitements et le détail de la chirurgie antérieure s’il y en a eu une.",
+        "en": "Refer to a pain service or a functional neurosurgery team, with the treatment history and the details of any previous surgery."
+      },
+      "caution": {
+        "fr": "Les deux textes ne nomment pas exactement les mêmes indications, et celui de l’EFNS date de 2007. En dehors de ces situations, l’EFNS appelait lui-même à de nouveaux essais contrôlés. La technique est implantée : la décision revient à une équipe spécialisée.",
+        "en": "The two texts do not name exactly the same indications, and the EFNS one dates from 2007. Outside these situations the EFNS itself called for further controlled trials. The technique is implanted: the decision rests with a specialist team."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · stimulation médullaire, troisième ligne, indications nommées",
+            "en": "Abstract · spinal cord stimulation, third line, named indications"
+          }
+        },
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · SCS dans le FBSS et le SDRC de type I, niveau B",
+            "en": "Abstract · SCS in FBSS and CRPS type I, level B"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "7c7f2db7d41c45373424a38874814ce3a4145f4c41ebffb13d29a3489581f934"
+    },
+    {
+      "id": "chronic-pain-postherpetic-neuralgia",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Névralgie post-zostérienne : douleur persistante après un zona, que proposer quand les traitements par la bouche ne suffisent pas ?",
+        "en": "Postherpetic neuralgia: pain persisting after shingles, what can be offered when oral treatments are not enough?"
+      },
+      "answer": {
+        "fr": "Une revue systématique de 2019 consacrée aux traitements interventionnels de la névralgie post-zostérienne conclut qu’aucun ne se détache comme le meilleur. En tenant compte du caractère invasif, du prix et de la sécurité, elle propose d’essayer d’abord l’injection sous-cutanée de toxine botulique A ou de triamcinolone, la neurostimulation électrique transcutanée, la stimulation nerveuse périphérique et le bloc du ganglion stellaire, puis le bloc paravertébral et la radiofréquence pulsée.",
+        "en": "A 2019 systematic review of interventional treatments for postherpetic neuralgia concludes that none stands out as best. Weighing invasiveness, price and safety, it proposes trying first subcutaneous botulinum toxin A or triamcinolone injection, transcutaneous electrical nerve stimulation, peripheral nerve stimulation and stellate ganglion block, then paravertebral block and pulsed radiofrequency."
+      },
+      "action": {
+        "fr": "Poursuivre d’abord l’algorithme de la douleur neuropathique, la névralgie post-zostérienne étant une douleur périphérique focale qui relève aussi des traitements locaux. Adresser à une structure douleur pour les gestes interventionnels.",
+        "en": "First continue the neuropathic pain algorithm: postherpetic neuralgia is a focal peripheral pain and local treatments apply. Refer to a pain service for interventional procedures."
+      },
+      "caution": {
+        "fr": "Le niveau de preuve est faible. La revue classe la plupart de ces gestes au niveau 2 d’Oxford, soit un grade B, et appelle à évaluer le rapport bénéfice-risque avant chaque geste. La destruction du ganglion rachidien dorsal et l’injection intrathécale de méthylprednisolone demandent une prudence particulière.",
+        "en": "The level of evidence is low. The review rates most of these procedures Oxford level 2, grade B, and calls for a benefit-risk assessment before each. Dorsal root ganglion destruction and intrathecal methylprednisolone injection need particular caution."
+      },
+      "sources": [
+        {
+          "title": "Pain Physician · Interventional treatments for postherpetic neuralgia",
+          "edition": "2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31151330/",
+          "locator": {
+            "fr": "Résultats et conclusion · ordre proposé et niveau de preuve",
+            "en": "Results and conclusion · proposed order and level of evidence"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "d70722598a0b2a2a2b90767b6f120283bfb58debf5ac21bf27d9f6c0ca58cc37"
+    },
+    {
+      "id": "chronic-pain-postherpetic-prevention",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Zona : un corticoïde par la bouche prévient-il la névralgie post-zostérienne ?",
+        "en": "Shingles: does an oral corticosteroid prevent postherpetic neuralgia?"
+      },
+      "answer": {
+        "fr": "On ne le sait pas. Une revue Cochrane mise à jour en 2023 a réuni cinq essais randomisés en double insu contre placebo, 787 participants. Sur la prévention de la névralgie post-zostérienne à six mois, le rapport de risque est de 0,95 avec un intervalle de 0,45 à 1,99, sur deux essais et 114 participants seulement, et la certitude est jugée très faible.",
+        "en": "It is not known. A Cochrane review updated in 2023 pooled five randomised double-blind placebo-controlled trials, 787 participants. For preventing postherpetic neuralgia at six months the risk ratio is 0.95 with an interval from 0.45 to 1.99, on two trials and only 114 participants, and certainty is judged very low."
+      },
+      "action": {
+        "fr": "Ne pas présenter le corticoïde comme une prévention de la douleur persistante. S’il est prescrit pour la douleur de la phase aiguë, le dire comme tel.",
+        "en": "Do not present the corticosteroid as prevention of persisting pain. If it is prescribed for acute-phase pain, say so plainly."
+      },
+      "caution": {
+        "fr": "L’intervalle traverse largement l’absence d’effet : il ne permet d’exclure ni un bénéfice ni un effet contraire. Trois des cinq essais n’ont pas pu entrer dans la synthèse faute de données à six mois. Sur les effets indésirables, aucune différence n’a été observée, ni graves avec une certitude très faible, ni non graves avec une certitude faible.",
+        "en": "The interval crosses no effect by a wide margin: it rules out neither benefit nor harm. Three of the five trials could not enter the synthesis for lack of six-month data. For adverse events no difference was observed, neither serious at very low certainty nor non-serious at low certainty."
+      },
+      "sources": [
+        {
+          "title": "Cochrane · CD005582",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38050854/",
+          "locator": {
+            "fr": "Résultats principaux et conclusion des auteurs",
+            "en": "Main results and authors' conclusions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "01857eb565129c99eb2a0eeb00c8df9db309ea99910f89f4cd1a6ba06650219c"
+    },
+    {
+      "id": "chronic-pain-central-post-stroke-pain",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Après un accident vasculaire cérébral AVC, comment distinguer une douleur neuropathique centrale d’une autre douleur ?",
+        "en": "After a stroke, how can central neuropathic pain be told apart from other pain?"
+      },
+      "answer": {
+        "fr": "Par la localisation et par le type de sensation. Une étude contrôlée de 2022 a comparé 39 patients ayant une douleur centrale post-AVC avérée, 32 patients ayant une douleur non neuropathique apparue après l’AVC et 31 patients sans douleur. La douleur centrale siégeait surtout au visage et aux membres, la douleur non neuropathique surtout sur l’axe, au cou, aux épaules et aux genoux.",
+        "en": "By site and by the kind of sensation. A controlled 2022 study compared 39 patients with definite central post-stroke pain, 32 with non-neuropathic pain arising after the stroke and 31 without pain. Central pain was mostly in the face and limbs, non-neuropathic pain mostly axial, in the neck, shoulders and knees."
+      },
+      "action": {
+        "fr": "Rechercher les trois sensations plus fréquentes dans la douleur centrale : la brûlure, retrouvée chez 82 % des patients, les fourmillements chez 67 %, et une douleur déclenchée par le froid chez 64 %. Chercher aussi une hyperpathie et une allodynie thermique ou mécanique.",
+        "en": "Look for the three sensations more common in central pain: burning, found in 82% of patients, tingling in 67%, and pain triggered by cold in 64%. Look also for hyperpathia and thermal or mechanical allodynia."
+      },
+      "caution": {
+        "fr": "Ces proportions viennent d’une seule étude sur 39 patients ayant une douleur centrale, dans un service spécialisé : elles orientent, elles ne diagnostiquent pas. Un patient peut avoir les deux douleurs en même temps. La douleur centrale post-AVC touche jusqu’à 12 % des personnes ayant survécu à un AVC et reste réputée difficile à traiter.",
+        "en": "These proportions come from a single study of 39 patients with central pain in a specialist service: they point, they do not diagnose. A patient can have both pains at once. Central post-stroke pain affects up to 12% of stroke survivors and remains known as hard to treat."
+      },
+      "sources": [
+        {
+          "title": "Brain Commun · 10.1093/braincomms/fcac090",
+          "edition": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35528229/",
+          "locator": {
+            "fr": "Résultats · localisation, sensations et proportions",
+            "en": "Results · site, sensations and proportions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "311296707a7e18440d879fddd52ea726a8f973721a75387b78dd86a3c84684f6"
     }
   ]
 }

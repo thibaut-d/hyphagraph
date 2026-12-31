@@ -1524,6 +1524,8 @@ describe('Clinical decisions', () => {
     expect(searchIds('TENS', lang)).toEqual([
       'chronic-pain-nerve-pain-stimulation',
       'chronic-pain-child-tens-trial',
+      // The focal neuropathic decision weighs a lidocaine plaster against TENS.
+      'chronic-pain-neuropathic-focal-topical',
       'fibromyalgia-local-pain-tens',
       'fibromyalgia-vagus-nerve-stimulation',
     ]);

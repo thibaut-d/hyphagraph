@@ -3741,9 +3741,37 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   Hypothèse non vérifiée : qu'aucun document HAS sur la douleur neuropathique
   n'existe. Seule son absence de notre registre est constatée.
 
-- [ ] FA-10-P1 · Phase 1 de FA-10, douleur neuropathique. Lot de questions de
-  pratique sous le thème `chronic-pain`, ancré sur les recommandations ci-dessus.
-  En cours.
+- [x] FA-10-P1 · Phase 1 de FA-10, douleur neuropathique. 13 questions de pratique
+  sous le thème `chronic-pain`, dans `frontend/src/components/research/practiceReadings.json`
+  (479 → 492 cartes), classées dans `clinicalOrder.json` : 6 `general`, 4 `focused`,
+  3 `specialist`. Ancrées sur 8 recommandations déjà présentes dans le graphe et
+  signées par des membres ou le conseil scientifique de la Fondation : algorithme
+  français 2020 (32276788) et sa mise à jour 2021 (34332778), Presse Med 2024
+  (38641202), NeuPSIG 2025 (40252663), EFNS 2010 (20402746) et 2007 (17718686),
+  Pain Physician 2019 (31151330), Cochrane CD005582 (38050854), Brain Commun 2022
+  (35528229). Aucune n'est dans PMC : citées par leur page PubMed, avec un repère
+  de section du résumé, comme les fiches Cochrane existantes.
+  La carte `chronic-pain-neuropathic-pregabalin-line` affiche la contradiction sans
+  l'arbitrer : première ligne à l'international, deuxième ligne en France pour
+  efficacité moindre dans les études récentes et risque de mésusage.
+  Pas de carte sur la névralgie du trijumeau : la seule source du graphe (20609605)
+  est une étude d'imagerie fonctionnelle, sans contenu thérapeutique.
+  Trois règles de la plateforme vérifiées pendant ce lot, à connaître pour la phase 2 :
+  l'empreinte d'une carte est
+  `sha256(JSON.stringify([date, auteur du fichier, carte sans revision ni date]))`,
+  vérifiée au build (`frontend/studyCataloguePlugin.ts:180`) et reproduite sur les
+  479 cartes existantes avant d'écrire ; toute carte doit être classée dans
+  `clinicalOrder.json`, sinon `ClinicalList` lève ; un lien `studies` doit viser un
+  slug du catalogue des 668 études **de la même zone** que la carte
+  (`PracticeGuide.test.tsx:186`), d'où un seul lien retenu sur trente candidats
+  (`strong-opioids`), les autres slugs pertinents étant classés `migraine`,
+  `back-pain` ou `fibromyalgia`.
+- [ ] FA-10-P1-SDRC · Mineur · Le sigle SDRC est réservé à la zone `regional-pain` :
+  `PracticeGuide.test.tsx:1648` exige `searchIds('CRPS') === regional`. Deux faits
+  ont donc dû être retirés des cartes `chronic-pain` de FA-10-P1 : le SDRC dans la
+  liste d'exclusions de NeuPSIG 2025, et le niveau B de l'EFNS 2007 pour la
+  stimulation médullaire dans le SDRC de type I. Décider si une carte neuropathique
+  peut citer le SDRC, et si oui comment l'invariant de recherche doit évoluer.
 
 ## Primary chronic pain guidance · 21 December 2026
 
