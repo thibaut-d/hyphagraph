@@ -18,6 +18,7 @@ import {
 import { RelationGraph } from './RelationGraph';
 import { useLeadBranch } from './useLeadBranch';
 import { Contribute } from './Contribute';
+import { ReportContent } from '../report/ReportContent';
 import type { ReadingTrail } from './readingTrail';
 import { getExplanation } from '../../api/explanations';
 import type { ClaimInference, TopicRead } from '../../types/inference';
@@ -249,6 +250,12 @@ export function ResearchEvidence({
               to={'/?' + resultLink}
             />
             <Contribute key={id} entity={reading.entity_id} claim={claim.claim_id} row={current} />
+            <ReportContent
+              type="finding"
+              id={id}
+              version={current.relation.roles[0]?.relation_revision_id}
+              title={(source.source_title || t('research.unknown')).slice(0, 500)}
+            />
             <RelationGraph
               lead={lead}
               reading={evidence.data}

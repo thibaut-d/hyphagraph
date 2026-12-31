@@ -11,14 +11,14 @@ test.describe('Bug Report', () => {
     test('should show bug report icon on every page (anonymous)', async ({ page }) => {
       for (const path of ['/', '/entities', '/sources', '/search']) {
         await page.goto(path, { waitUntil: 'networkidle' });
-        await expect(page.getByRole('button', { name: /report a bug/i })).toBeVisible({ timeout: 10000 });
+        await expect(page.getByRole('button', { name: /report a problem/i })).toBeVisible({ timeout: 10000 });
       }
     });
 
     test('should show bug report icon when authenticated', async ({ page }) => {
       await loginAsAdminViaAPI(page);
       await page.goto('/');
-      await expect(page.getByRole('button', { name: /report a bug/i })).toBeVisible();
+      await expect(page.getByRole('button', { name: /report a problem/i })).toBeVisible();
     });
   });
 
@@ -30,14 +30,14 @@ test.describe('Bug Report', () => {
 
     test('should open dialog on icon click', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
-      await expect(page.getByText(/report a bug/i).first()).toBeVisible();
+      await expect(page.getByText(/report a problem/i).first()).toBeVisible();
     });
 
     test('should not show CAPTCHA for authenticated users', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
       // CAPTCHA field is only shown for anonymous users
       await expect(page.getByText(/loading captcha/i)).not.toBeVisible();
@@ -46,9 +46,10 @@ test.describe('Bug Report', () => {
 
     test('should show validation error when message is too short', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
-      await page.getByLabel(/describe the issue/i).fill('too short');
+      await page.getByRole('radio', { name: 'Bug' }).check();
+      await page.getByLabel(/your message/i).fill('too short');
       await page.getByRole('button', { name: /submit report/i }).click();
       await expect(page.getByRole('alert')).toBeVisible({ timeout: 3000 });
       await expect(page.getByText(/10 characters/i)).toBeVisible();
@@ -56,18 +57,20 @@ test.describe('Bug Report', () => {
 
     test('should submit report and show success', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
-      await page.getByLabel(/describe the issue/i).fill('This is a test bug report with enough detail to pass validation.');
+      await page.getByRole('radio', { name: 'Bug' }).check();
+      await page.getByLabel(/your message/i).fill('This is a test bug report with enough detail to pass validation.');
       await page.getByRole('button', { name: /submit report/i }).click();
       await expect(page.getByRole('alert').filter({ hasText: /thank you|submitted/i })).toBeVisible({ timeout: 5000 });
     });
 
     test('should close dialog after successful submission', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
-      await page.getByLabel(/describe the issue/i).fill('Bug report closed after success — enough text here.');
+      await page.getByRole('radio', { name: 'Bug' }).check();
+      await page.getByLabel(/your message/i).fill('Bug report closed after success — enough text here.');
       await page.getByRole('button', { name: /submit report/i }).click();
       await expect(page.getByRole('alert').filter({ hasText: /thank you|submitted/i })).toBeVisible({ timeout: 5000 });
       await page.getByRole('button', { name: /close/i }).click();
@@ -79,9 +82,10 @@ test.describe('Bug Report', () => {
       const message = `E2E-admin-report-${Date.now()}-enough-length`;
 
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
-      await page.getByLabel(/describe the issue/i).fill(message);
+      await page.getByRole('radio', { name: 'Bug' }).check();
+      await page.getByLabel(/your message/i).fill(message);
       await page.getByRole('button', { name: /submit report/i }).click();
       await expect(page.getByRole('alert').filter({ hasText: /thank you|submitted/i })).toBeVisible({ timeout: 5000 });
 
@@ -91,8 +95,8 @@ test.describe('Bug Report', () => {
         headers: { Authorization: `Bearer ${token}` },
       });
       expect(resp.ok()).toBeTruthy();
-      const items: { message: string }[] = await resp.json();
-      const found = items.some((r) => r.message === message);
+      const { items }: { items: { message: string; kind: string }[] } = await resp.json();
+      const found = items.some((r) => r.message === message && r.kind === 'bug');
       expect(found).toBeTruthy();
     });
   });
@@ -101,13 +105,13 @@ test.describe('Bug Report', () => {
   test.describe('Anonymous user', () => {
     test('should open dialog on icon click', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
     });
 
     test('should show CAPTCHA for anonymous users', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
       // CAPTCHA field (numeric input) must appear
       await expect(page.locator('[inputmode="numeric"]')).toBeVisible({ timeout: 5000 });
@@ -115,11 +119,12 @@ test.describe('Bug Report', () => {
 
     test('should show validation error for too-short message', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
       // Wait for CAPTCHA to load
       await expect(page.locator('[inputmode="numeric"]')).toBeVisible({ timeout: 5000 });
-      await page.getByLabel(/describe the issue/i).fill('tiny');
+      await page.getByRole('radio', { name: 'Bug' }).check();
+      await page.getByLabel(/your message/i).fill('tiny');
       await page.getByRole('button', { name: /submit report/i }).click();
       await expect(page.getByRole('alert')).toBeVisible({ timeout: 3000 });
       await expect(page.getByText(/10 characters/i)).toBeVisible();
@@ -127,7 +132,7 @@ test.describe('Bug Report', () => {
 
     test('should submit report with correct CAPTCHA answer', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
 
       // Wait for CAPTCHA to load and read the question from the label
@@ -157,7 +162,8 @@ test.describe('Bug Report', () => {
         else answer = String(a * b);
       }
 
-      await page.getByLabel(/describe the issue/i).fill('Anonymous E2E test report with enough characters here.');
+      await page.getByRole('radio', { name: 'Bug' }).check();
+      await page.getByLabel(/your message/i).fill('Anonymous E2E test report with enough characters here.');
       await captchaInput.fill(answer);
       await page.getByRole('button', { name: /submit report/i }).click();
       await expect(page.getByRole('alert').filter({ hasText: /thank you|submitted/i })).toBeVisible({ timeout: 5000 });
@@ -165,13 +171,14 @@ test.describe('Bug Report', () => {
 
     test('should show error on wrong CAPTCHA answer', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /report a bug/i }).click();
+      await page.getByRole('button', { name: /report a problem/i }).click();
       await expect(page.getByRole('dialog')).toBeVisible({ timeout: 3000 });
 
       const captchaInput = page.locator('[inputmode="numeric"]');
       await expect(captchaInput).toBeVisible({ timeout: 5000 });
 
-      await page.getByLabel(/describe the issue/i).fill('Wrong CAPTCHA test — this message is long enough to pass.');
+      await page.getByRole('radio', { name: 'Bug' }).check();
+      await page.getByLabel(/your message/i).fill('Wrong CAPTCHA test — this message is long enough to pass.');
       await captchaInput.fill('9999');
       await page.getByRole('button', { name: /submit report/i }).click();
       await expect(page.getByRole('alert').filter({ hasText: /failed|error|captcha/i })).toBeVisible({ timeout: 5000 });

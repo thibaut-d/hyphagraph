@@ -1,24 +1,41 @@
 from datetime import datetime
 from uuid import UUID
-from typing import Optional
+from typing import Literal, Optional
 
-from pydantic import Field
+from pydantic import EmailStr, Field
 
 from app.schemas.base import Schema
 
+ReportKind = Literal["bug", "suggestion", "content"]
+
 
 class CaptchaChallenge(Schema):
-    """Math CAPTCHA challenge for anonymous reporters."""
+    """Math CAPTCHA challenge. The question is a bare operation the client can translate around."""
 
     token: str
     question: str
+
+
+class ReportSubject(Schema):
+    """The exact content a reader was looking at."""
+
+    type: Literal["consultation", "synthesis", "finding"]
+    id: str = Field(..., min_length=1, max_length=255)
+    version: Optional[str] = Field(None, max_length=255)
+    title: str = Field(..., min_length=1, max_length=500)
 
 
 class BugReportCreate(Schema):
     """Payload for submitting a bug report."""
 
     message: str = Field(..., min_length=10, max_length=4000)
-    page_url: Optional[str] = Field(None, max_length=2048)
+    # Optional so that a page loaded before this release can still report
+    kind: Optional[ReportKind] = None
+    contact_email: Optional[EmailStr] = None
+    language: Optional[str] = Field(None, max_length=8)
+    subject: Optional[ReportSubject] = None
+    # Opened as a link by administrators: web addresses only
+    page_url: Optional[str] = Field(None, max_length=2048, pattern=r"^https?://")
     user_agent: Optional[str] = Field(None, max_length=512)
     # Required only for anonymous submissions
     captcha_token: Optional[str] = None
@@ -30,6 +47,14 @@ class BugReportRead(Schema):
 
     id: UUID
     user_id: Optional[UUID] = None
+    user_email: Optional[str] = None
+    kind: Optional[str] = None
+    contact_email: Optional[str] = None
+    language: Optional[str] = None
+    subject_type: Optional[str] = None
+    subject_id: Optional[str] = None
+    subject_version: Optional[str] = None
+    subject_title: Optional[str] = None
     message: str
     page_url: Optional[str] = None
     user_agent: Optional[str] = None
@@ -37,6 +62,15 @@ class BugReportRead(Schema):
     resolved: bool = False
     resolved_at: Optional[datetime] = None
     resolved_by: Optional[UUID] = None
+
+
+class BugReportPage(Schema):
+    """One page of reports. Counts cover every report of the selected kind."""
+
+    items: list[BugReportRead]
+    total: int
+    open_count: int
+    resolved_count: int
 
 
 class BugReportUpdate(Schema):

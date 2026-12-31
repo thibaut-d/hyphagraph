@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -10,9 +10,12 @@ from app.models.base import Base
 
 
 class BugReport(Base):
-    """User-submitted bug report."""
+    """User feedback. A report never changes the graph or a published reading."""
 
     __tablename__ = "bug_reports"
+    __table_args__ = (
+        Index("uq_bug_reports_captcha_nonce", "captcha_nonce", unique=True),
+    )
 
     id: Mapped[UUID] = mapped_column(
         PGUUID(as_uuid=True), primary_key=True, default=uuid4
@@ -24,6 +27,18 @@ class BugReport(Base):
         nullable=True,
         index=True,
     )
+    # bug | suggestion | content. NULL for reports received before the kinds existed.
+    kind: Mapped[str | None] = mapped_column(String(20), nullable=True, index=True)
+    # Erased CONTACT_RETENTION after the report is closed
+    contact_email: Mapped[str | None] = mapped_column(String(320), nullable=True)
+    language: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    # The content on screen when the report was opened from a reading
+    subject_type: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    subject_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    subject_version: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    subject_title: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # Unique: an answered CAPTCHA can create one report only
+    captcha_nonce: Mapped[str | None] = mapped_column(String(32), nullable=True)
     message: Mapped[str] = mapped_column(Text, nullable=False)
     page_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     user_agent: Mapped[str | None] = mapped_column(String(512), nullable=True)

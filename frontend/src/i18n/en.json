@@ -2677,16 +2677,30 @@
     "reload": "Try again"
   },
   "bug_report": {
+    "content_action": "Report an error",
+    "about": "About:",
+    "kind_label": "What is it about?",
+    "kind_bug": "Bug",
+    "kind_suggestion": "Suggestion",
+    "kind_content": "Inaccurate content",
+    "kind_required": "Choose what your message is about.",
+    "contact_label": "Email for a reply (optional)",
+    "contact_hint": "Erased 90 days after the report is closed.",
+    "contact_invalid": "Check the email address or leave it empty.",
+    "captcha_question": "What is {{question}}?",
+    "captcha_wrong": "Check the calculation, then send again.",
+    "too_many": "Too many reports at once. Try again in a minute.",
+    "privacy": "The page address and your browser version are sent with the message. Do not include any information that could identify a patient.",
     "captcha_load_error": "Could not load CAPTCHA. Please try again.",
     "message_too_short": "Please describe the issue in at least 10 characters.",
     "captcha_required": "Please answer the CAPTCHA.",
     "submit_error": "Failed to submit report. Please try again.",
-    "title": "Report a Bug",
+    "title": "Report a problem",
     "success": "Thank you! Your report has been submitted.",
-    "message_label": "Describe the issue",
+    "message_label": "Your message",
     "loading_captcha": "Loading CAPTCHA…",
     "submit": "Submit Report",
-    "tooltip": "Report a bug"
+    "tooltip": "Report a problem"
   },
   "admin": {
     "panel": "Administration"
@@ -3054,7 +3068,7 @@
       "limit_merge_text": "Two close but distinct terms can be merged by mistake.",
       "limit_rare_title": "Rare results",
       "limit_rare_text": "The AI synthesis text receives the main claims only and can leave out a rare result.",
-      "report": "Spotted an error? Use “Report a bug” at the bottom of the menu.",
+      "report": "Spotted an error? Use “Report a problem” at the bottom of the menu.",
       "limit_instrument_title": "Questionnaires that measure several things",
       "limit_instrument_text": "A score like the FIQ mixes pain, function and fatigue. It is read apart, never counted as a pain measure.",
       "is_a": "is a kind of",

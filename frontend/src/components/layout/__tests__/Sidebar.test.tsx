@@ -100,7 +100,7 @@ describe("Sidebar", () => {
 
   it("opens the bug report", () => {
     const { onReportBug } = renderSidebar();
-    fireEvent.click(screen.getByRole("button", { name: "Report a bug" }));
+    fireEvent.click(screen.getByRole("button", { name: "Report a problem" }));
     expect(onReportBug).toHaveBeenCalled();
   });
 });

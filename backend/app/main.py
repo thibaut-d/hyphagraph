@@ -34,6 +34,7 @@ from app.database import AsyncSessionLocal
 from app.middleware.error_handler import register_error_handlers
 from app.services.user.tokens import purge_expired_tokens
 from app.startup import run_startup_tasks
+from app.services.bug_report_service import purge_report_contacts
 from app.utils.rate_limit import limiter
 
 _logger = logging.getLogger(__name__)
@@ -59,7 +60,7 @@ def _record_token_purge_failure() -> None:
 
 
 async def _token_purge_loop() -> None:
-    """Background task: purge expired/revoked refresh tokens every 24 hours."""
+    """Every 24 hours, purge expired refresh tokens and contacts of long-closed reports."""
     while True:
         try:
             async with AsyncSessionLocal() as db:
@@ -68,6 +69,13 @@ async def _token_purge_loop() -> None:
         except Exception:
             _record_token_purge_failure()
             _logger.exception("Token purge failed; will retry in %d s", _PURGE_INTERVAL_SECONDS)
+        try:
+            async with AsyncSessionLocal() as db:
+                await purge_report_contacts(db)
+        except Exception:
+            _logger.exception(
+                "Report contact purge failed; will retry in %d s", _PURGE_INTERVAL_SECONDS
+            )
         await asyncio.sleep(_PURGE_INTERVAL_SECONDS)
 
 # Import all models to ensure SQLAlchemy discovers all tables and relationships

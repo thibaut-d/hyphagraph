@@ -3,6 +3,7 @@ Wipe all knowledge graph data while preserving users, sessions, and seed data.
 
 Safe to run repeatedly during development and testing. Leaves intact:
   - users, refresh_tokens          (accounts and sessions)
+  - bug_reports                    (user feedback)
   - relation_types, semantic_role_types, ui_categories  (migration-seeded config)
   - alembic_version                (schema state)
 
@@ -13,7 +14,6 @@ Wipes:
   - staged_extractions
   - computed_relations
   - audit_logs
-  - bug_reports
 
 Usage:
   uv run python scripts/wipe_graph_data.py          # prompts for confirmation
@@ -44,12 +44,12 @@ WIPE_TABLES = [
     "entities",
     "sources",
     "audit_logs",
-    "bug_reports",
 ]
 
 KEEP_TABLES = [
     "users",
     "refresh_tokens",
+    "bug_reports",
     "relation_types",
     "semantic_role_types",
     "ui_categories",

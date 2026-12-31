@@ -276,7 +276,7 @@ export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarPr
           startIcon={<BugReportOutlinedIcon />}
           sx={{ justifyContent: "flex-start", color: "text.secondary", pl: 1.5 }}
         >
-          {t("bug_report.tooltip", "Report a bug")}
+          {t("bug_report.tooltip", "Report a problem")}
         </Button>
       </Box>
     </Box>

@@ -1,4 +1,5 @@
 import { Favorite } from '../notebook/Favorite';
+import { ReportContent } from '../report/ReportContent';
 import { useMediaQuery, useTheme } from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
 import { ClinicalList, ClinicalReturn } from './ClinicalList';
@@ -931,6 +932,12 @@ function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: Qu
         <code>{card.revision}</code>
         <PreviousVersion id={card.id} lang={lang} />
       </details>
+      <ReportContent
+        type="consultation"
+        id={card.id}
+        version={card.revision}
+        title={card.question[lang]}
+      />
     </article>
   );
 }

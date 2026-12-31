@@ -8,6 +8,8 @@ import { NotebookContext, createNotebook } from "./notebook/notebook";
 import { Navbar } from "./layout/Navbar";
 import { MobileSearchDialog } from "./layout/MobileSearchDialog";
 import { BugReportDialog } from "./BugReportDialog";
+import { ReportContext } from "./report/reportContext";
+import type { ReportSubject } from "../api/bugReport";
 import { ReadingNotice } from "./research/ReadingNotice";
 import { useAuthContext } from "../auth/AuthContext";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
@@ -33,11 +35,17 @@ export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [bugReportOpen, setBugReportOpen] = useState(false);
+  const [reportSubject, setReportSubject] = useState<ReportSubject>();
   const [categories, setCategories] = useState<UICategoryOption[]>([]);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const openBugReport = useCallback(() => {
     setMenuOpen(false);
+    setReportSubject(undefined);
+    setBugReportOpen(true);
+  }, []);
+  const reportContent = useCallback((subject: ReportSubject) => {
+    setReportSubject(subject);
     setBugReportOpen(true);
   }, []);
 
@@ -144,13 +152,19 @@ export function Layout() {
           }}
         >
           {!noticeInReader && <ReadingNotice example={physician} />}
-          <Outlet />
+          <ReportContext.Provider value={reportContent}>
+            <Outlet />
+          </ReportContext.Provider>
         </Box>
         </NotebookContext.Provider>
       </Box>
 
       <MobileSearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <BugReportDialog open={bugReportOpen} onClose={() => setBugReportOpen(false)} />
+      <BugReportDialog
+        open={bugReportOpen}
+        subject={reportSubject}
+        onClose={() => setBugReportOpen(false)}
+      />
     </Box>
   );
 }

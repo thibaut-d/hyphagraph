@@ -364,7 +364,7 @@ Accessible only through interactions within pages:
 Allow users to **switch global context at any time**.
 
 ### 4.2 Expected Content
-- Sidebar: product name (returns to Home), the sections of §3.1, "Report a bug"
+- Sidebar: product name (returns to Home), the sections of §3.1, "Report a problem"
 - Navbar: breadcrumb (section / page), global search entry, colour mode,
   language, user menu or login
 - The page title stays in the page (its single `h1`), not in the navbar

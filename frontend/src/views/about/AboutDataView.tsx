@@ -189,7 +189,7 @@ export function AboutDataView() {
           ))}
         </Box>
         <Typography sx={{ mt: 3, fontWeight: 700 }}>
-          {t("about.data.report", "Spotted an error? Use “Report a bug” at the bottom of the menu.")}
+          {t("about.data.report", "Spotted an error? Use “Report a problem” at the bottom of the menu.")}
         </Typography>
       </Paper>
     </Stack>

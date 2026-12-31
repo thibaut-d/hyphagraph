@@ -1,157 +1,268 @@
-"""
-Tests for BugReportService — CAPTCHA generation/verification and report creation.
-"""
+"""User reports: CAPTCHA, submission API, administration list and contact retention."""
+import base64
+import re
 import time
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
+from uuid import uuid4
 
 import pytest
+import pytest_asyncio
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import select
 
+from app.database import get_db
+from app.dependencies.auth import get_current_active_superuser, get_optional_current_user
+from app.main import app
 from app.models.bug_report import BugReport
-from app.services.bug_report_service import BugReportService, _CAPTCHA_TTL
+from app.models.user import User
+from app.schemas.bug_report import BugReportCreate
+from app.services.bug_report_service import BugReportService, purge_report_contacts
+from app.utils.rate_limit import limiter
+
+URL = "/api/bug-reports"
+MESSAGE = "Something is broken on this page"
+
+
+def solve(question: str) -> str:
+    a, op, b = re.fullmatch(r"(\d) ([+-]) (\d)", question).groups()
+    return str(int(a) + int(b) if op == "+" else int(a) - int(b))
 
 
 # ---------------------------------------------------------------------------
-# CAPTCHA tests (pure logic, no DB)
+# CAPTCHA (pure logic, no DB)
 # ---------------------------------------------------------------------------
+
 
 class TestCaptcha:
-    def test_generate_returns_token_and_question(self):
-        challenge = BugReportService.generate_captcha()
-        assert challenge.token
-        assert "?" in challenge.question
+    def test_each_challenge_accepts_its_own_answer(self):
+        challenges = [BugReportService.generate_captcha() for _ in range(20)]
+        assert len({c.token for c in challenges}) == 20
+        nonces = {BugReportService.verify_captcha(c.token, solve(c.question)) for c in challenges}
+        assert len(nonces) == 20 and None not in nonces
 
-    def test_valid_answer_verifies(self):
-        challenge = BugReportService.generate_captcha()
-        # Extract expected answer from token internals via verify round-trip
-        import base64
-        raw = base64.urlsafe_b64decode(challenge.token.encode()).decode()
-        expected_answer = raw.split(":")[0]
-        assert BugReportService.verify_captcha(challenge.token, expected_answer)
-
-    def test_wrong_answer_rejected(self):
-        challenge = BugReportService.generate_captcha()
-        assert not BugReportService.verify_captcha(challenge.token, "9999")
-
-    def test_expired_token_rejected(self):
-        # Build a token with expiry in the past
-        past_expiry = int(time.time()) - 1
-        token = BugReportService._sign_captcha("5", past_expiry, "testnonce")
-        assert not BugReportService.verify_captcha(token, "5")
-
-    def test_tampered_token_rejected(self):
-        challenge = BugReportService.generate_captcha()
-        tampered = challenge.token[:-4] + "XXXX"
-        import base64
-        raw = base64.urlsafe_b64decode(challenge.token.encode()).decode()
-        answer = raw.split(":")[0]
-        assert not BugReportService.verify_captcha(tampered, answer)
-
-    def test_malformed_token_rejected(self):
-        assert not BugReportService.verify_captcha("not-base64!!!", "5")
-
-    def test_malformed_token_logs_warning(self):
-        with patch("app.services.bug_report_service.logger.warning") as warning_mock:
-            assert not BugReportService.verify_captcha("not-base64!!!", "5")
-
-        warning_mock.assert_called_once_with(
-            "CAPTCHA decode failed — malformed token (possible tampering attempt)"
-        )
+    def test_token_does_not_reveal_the_answer(self):
+        """Same expiry and nonce, two answers: only the keyed signature differs."""
+        tokens = [BugReportService._sign_captcha(a, 1, "n") for a in ("5", "6")]
+        plain = [base64.urlsafe_b64decode(t).decode().split(":") for t in tokens]
+        assert plain[0][:-1] == plain[1][:-1] == ["1", "n"]
 
     def test_whitespace_in_answer_stripped(self):
-        challenge = BugReportService.generate_captcha()
-        import base64
-        raw = base64.urlsafe_b64decode(challenge.token.encode()).decode()
-        expected_answer = raw.split(":")[0]
-        assert BugReportService.verify_captcha(challenge.token, f"  {expected_answer}  ")
+        c = BugReportService.generate_captcha()
+        assert BugReportService.verify_captcha(c.token, f"  {solve(c.question)} ")
 
-    def test_token_with_valid_base64_but_missing_colons_rejected(self):
-        """A token that decodes cleanly but lacks the 3-part colon structure is rejected."""
-        import base64
-        # Valid base64, but no colons — split(":") returns a 1-element list
-        bad = base64.urlsafe_b64encode(b"nodividers").decode()
-        assert not BugReportService.verify_captcha(bad, "5")
+    def test_wrong_answer_rejected(self):
+        c = BugReportService.generate_captcha()
+        assert BugReportService.verify_captcha(c.token, "9999") is None
 
-    def test_concurrent_captcha_tokens_are_independent(self):
-        """Multiple tokens generated in sequence have distinct values and each verifies independently."""
-        import base64
-        challenges = [BugReportService.generate_captcha() for _ in range(20)]
-        tokens = [c.token for c in challenges]
-        # All tokens are unique
-        assert len(set(tokens)) == len(tokens)
-        # Each token verifies only with its own answer
-        for challenge in challenges:
-            raw = base64.urlsafe_b64decode(challenge.token.encode()).decode()
-            answer = raw.split(":")[0]
-            assert BugReportService.verify_captcha(challenge.token, answer)
+    def test_expired_token_rejected(self):
+        token = BugReportService._sign_captcha("5", int(time.time()) - 1, "nonce")
+        assert BugReportService.verify_captcha(token, "5") is None
+
+    def test_extended_expiry_rejected(self):
+        token = BugReportService._sign_captcha("5", int(time.time()) - 1, "nonce")
+        _, nonce, sig = base64.urlsafe_b64decode(token).decode().split(":")
+        forged = f"{int(time.time()) + 600}:{nonce}:{sig}".encode()
+        assert BugReportService.verify_captcha(base64.urlsafe_b64encode(forged).decode(), "5") is None
+
+    @pytest.mark.parametrize(
+        "token", ["", "not-base64!!!", "é", base64.urlsafe_b64encode(b"nodividers").decode()]
+    )
+    def test_malformed_token_rejected_and_logged(self, token):
+        with patch("app.services.bug_report_service.logger.warning") as warning:
+            assert BugReportService.verify_captcha(token, "5") is None
+        warning.assert_called_once()
 
 
 # ---------------------------------------------------------------------------
-# Service DB tests
+# API
 # ---------------------------------------------------------------------------
 
-@pytest.mark.asyncio
-async def test_create_bug_report_authenticated(db_session):
-    """Authenticated report stores user_id and message."""
-    from uuid import uuid4
-    from app.models.user import User
-    from sqlalchemy import select
 
+@pytest_asyncio.fixture
+async def user(db_session):
     user = User(
         id=uuid4(),
-        email=f"bugreport-{uuid4()}@test.com",
+        email="reader@example.com",
         hashed_password="x",
         is_active=True,
         is_verified=True,
     )
     db_session.add(user)
-    await db_session.flush()
-
-    service = BugReportService(db_session)
-    report = await service.create(
-        message="Something is broken on this page",
-        user_id=user.id,
-        page_url="https://example.com/entities",
-        user_agent="TestAgent/1.0",
-    )
-
-    assert report.user_id == user.id
-    assert report.message == "Something is broken on this page"
-    assert report.page_url == "https://example.com/entities"
-
-    row = (await db_session.execute(
-        select(BugReport).where(BugReport.id == report.id)
-    )).scalar_one_or_none()
-    assert row is not None
+    await db_session.commit()
+    return user
 
 
-@pytest.mark.asyncio
-async def test_create_bug_report_anonymous(db_session):
-    """Anonymous report stores None for user_id."""
-    service = BugReportService(db_session)
-    report = await service.create(
-        message="Anonymous bug report description",
-        user_id=None,
-        page_url=None,
-        user_agent=None,
-    )
-    assert report.user_id is None
-    assert report.message == "Anonymous bug report description"
+@pytest_asyncio.fixture
+async def client(db_session):
+    async def session():
+        yield db_session
+
+    app.dependency_overrides[get_db] = session
+    limiter.reset()
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+        yield c
+    app.dependency_overrides.clear()
+    limiter.reset()
+
+
+async def anonymous(client, **fields):
+    challenge = (await client.get(URL + "/captcha")).json()
+    return {
+        "message": MESSAGE,
+        "captcha_token": challenge["token"],
+        "captcha_answer": solve(challenge["question"]),
+        **fields,
+    }
 
 
 @pytest.mark.asyncio
-async def test_list_reports_returns_newest_first(db_session):
-    """list_reports returns items ordered newest-first."""
+async def test_anonymous_report_keeps_the_reading_and_its_version(client, db_session):
+    payload = await anonymous(
+        client,
+        kind="content",
+        contact_email="doctor@example.com",
+        language="fr",
+        page_url="https://example.com/?facet=x",
+        subject={"type": "consultation", "id": "x", "version": "abc", "title": "Question"},
+    )
+    response = await client.post(URL, json=payload)
+    assert response.status_code == 201, response.text
+    row = (await db_session.execute(select(BugReport))).scalar_one()
+    assert (row.kind, row.contact_email, row.language) == ("content", "doctor@example.com", "fr")
+    assert (row.subject_type, row.subject_id, row.subject_version, row.subject_title) == (
+        "consultation",
+        "x",
+        "abc",
+        "Question",
+    )
+    assert row.user_id is None
+
+
+@pytest.mark.asyncio
+async def test_solved_captcha_creates_one_report_only(client, db_session):
+    payload = await anonymous(client)
+    assert (await client.post(URL, json=payload)).status_code == 201
+    again = await client.post(URL, json=payload)
+    assert again.status_code == 400
+    assert again.json()["error"]["field"] == "captcha_answer"
+    assert len((await db_session.execute(select(BugReport))).all()) == 1
+
+
+@pytest.mark.asyncio
+async def test_anonymous_report_without_captcha_rejected(client):
+    response = await client.post(URL, json={"message": MESSAGE})
+    assert response.status_code == 400
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"message": "short"},
+        {"kind": "praise"},
+        {"contact_email": "not-an-address"},
+        {"page_url": "javascript:alert(1)"},
+        {"subject": {"type": "consultation", "id": "x"}},
+    ],
+)
+async def test_invalid_fields_rejected(client, fields):
+    response = await client.post(URL, json=await anonymous(client, **fields))
+    assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_two_authenticated_reports_need_no_captcha(client, user):
+    app.dependency_overrides[get_optional_current_user] = lambda: user
+    for _ in range(2):
+        response = await client.post(URL, json={"message": MESSAGE, "kind": "bug"})
+        assert response.status_code == 201
+        assert response.json()["user_id"] == str(user.id)
+
+
+@pytest.mark.asyncio
+async def test_submissions_limited_per_minute(client, user):
+    app.dependency_overrides[get_optional_current_user] = lambda: user
+    codes = [
+        (await client.post(URL, json={"message": MESSAGE})).status_code for _ in range(11)
+    ]
+    assert codes == [201] * 10 + [429]
+
+
+@pytest.mark.asyncio
+async def test_administration_requires_superuser(client, user):
+    assert (await client.get(URL)).status_code == 401
+    assert (await client.patch(f"{URL}/{uuid4()}", json={"resolved": True})).status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_list_filters_and_counts_beyond_the_page(client, db_session, user):
+    app.dependency_overrides[get_current_active_superuser] = lambda: user
     service = BugReportService(db_session)
-    for i in range(3):
-        await service.create(
-            message=f"Report number {i} with enough text",
-            user_id=None,
-            page_url=None,
-            user_agent=None,
+    created = [
+        await service.create(BugReportCreate(message=MESSAGE, kind=kind), user_id=user.id)
+        for kind in ("bug", "bug", "bug", "suggestion", None)
+    ]
+    closed = await client.patch(f"{URL}/{created[0].id}", json={"resolved": True})
+    assert closed.status_code == 200 and closed.json()["resolved_by"] == str(user.id)
+
+    everything = (await client.get(URL, params={"page_size": 2})).json()
+    assert len(everything["items"]) == 2
+    assert (everything["total"], everything["open_count"], everything["resolved_count"]) == (5, 4, 1)
+    assert everything["items"][0]["user_email"] == "reader@example.com"
+
+    bugs = (await client.get(URL, params={"kind": "bug", "resolved": False})).json()
+    assert (bugs["total"], bugs["open_count"], bugs["resolved_count"]) == (2, 2, 1)
+    assert {r["kind"] for r in bugs["items"]} == {"bug"}
+    old = (await client.get(URL, params={"kind": "unclassified"})).json()
+    assert [r["id"] for r in old["items"]] == [str(created[4].id)]
+
+    seen = set()
+    for page in (1, 2, 3):
+        data = (await client.get(URL, params={"page_size": 2, "page": page})).json()
+        seen |= {r["id"] for r in data["items"]}
+    assert len(seen) == 5
+
+
+@pytest.mark.asyncio
+async def test_unknown_report_not_found(client, user):
+    app.dependency_overrides[get_current_active_superuser] = lambda: user
+    response = await client.patch(f"{URL}/{uuid4()}", json={"resolved": True})
+    assert response.status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# Retention
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_contact_erased_90_days_after_closing_only(db_session):
+    now = datetime.now(timezone.utc)
+
+    def report(name, closed_days):
+        return BugReport(
+            message=name,
+            contact_email="doctor@example.com",
+            created_at=now - timedelta(days=400),
+            resolved=closed_days is not None,
+            resolved_at=None if closed_days is None else now - timedelta(days=closed_days),
         )
 
-    items, total = await service.list_reports(page=1, page_size=10)
-    assert total >= 3
-    # Newest first
-    for a, b in zip(items, items[1:]):
-        assert a.created_at >= b.created_at
+    db_session.add_all([report("old", 91), report("recent", 89), report("open", None)])
+    await db_session.commit()
+    assert await purge_report_contacts(db_session) == 1
+    db_session.expire_all()
+    rows = (await db_session.execute(select(BugReport))).scalars().all()
+    assert {r.message: bool(r.contact_email) for r in rows} == {
+        "old": False,
+        "recent": True,
+        "open": True,
+    }
+
+
+def test_wiping_the_graph_keeps_reports():
+    from scripts.wipe_graph_data import KEEP_TABLES, WIPE_TABLES
+
+    assert "bug_reports" in KEEP_TABLES
+    assert "bug_reports" not in WIPE_TABLES

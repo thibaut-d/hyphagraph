@@ -122,7 +122,7 @@ describe("Layout", () => {
     await renderLayout();
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const drawer = await screen.findByRole("presentation");
-    fireEvent.click(within(drawer).getByRole("button", { name: "Report a bug" }));
+    fireEvent.click(within(drawer).getByRole("button", { name: "Report a problem" }));
     expect(screen.getByRole("dialog", { name: "bug report" })).toBeInTheDocument();
   });
 });

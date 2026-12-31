@@ -3,6 +3,7 @@ import { Box, Button, Chip } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AutoGraphIcon from "@mui/icons-material/AutoGraph";
 import { EntityPageHeader } from "../entity/EntityPageHeader";
+import { ReportContent } from "../report/ReportContent";
 
 interface SynthesisHeaderSectionProps {
   entityId: string;
@@ -40,9 +41,12 @@ export function SynthesisHeaderSection({
         "Computed overview of the evidence linked to this entity, including confidence, disagreement, and source-backed relation quality."
       )}
       actions={
-        <Button startIcon={<ArrowBackIcon />} onClick={onBack} variant="outlined" size="small">
-          {t("common.back", "Back to entity")}
-        </Button>
+        <>
+          <ReportContent type="synthesis" id={entityId} title={entityLabel} />
+          <Button startIcon={<ArrowBackIcon />} onClick={onBack} variant="outlined" size="small">
+            {t("common.back", "Back to entity")}
+          </Button>
+        </>
       }
     />
   );

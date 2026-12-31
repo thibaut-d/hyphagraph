@@ -61,8 +61,9 @@ def test_merge_keeps_existing_revisions(
     config = Config()
     config.set_main_option("script_location", str(Path(__file__).parents[1] / "alembic"))
     scripts = ScriptDirectory.from_config(config)
-    assert scripts.get_current_head() == INTEGRATED
-    assert JOIN in {step.revision for step in scripts.walk_revisions()}
+    # A single head, built on both joins (get_current_head fails on several heads).
+    lineage = {step.revision for step in scripts.walk_revisions(head=scripts.get_current_head())}
+    assert {JOIN, INTEGRATED} <= lineage
 
     # Only the existing tables referenced by the two branches are needed.
     engine = sa.create_engine(f"sqlite:///{database}", poolclass=sa.pool.NullPool)
@@ -197,7 +198,7 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
             db.exec_driver_sql("UPDATE practitioner_drafts SET citations=?", (citation,))
             if start != READINGS:
                 db.exec_driver_sql("UPDATE selection_readings SET support=?", (support,))
-    command.upgrade(config, "head")
+    command.upgrade(config, INTEGRATED)
     with engine.connect() as db:
         assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalars().all() == [
             INTEGRATED
@@ -235,5 +236,5 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
     assert sa.inspect(engine).has_table("has_publications")
     command.downgrade(config, JOURNAL)
     assert not sa.inspect(engine).has_table("has_publications")
-    command.upgrade(config, "head")
+    command.upgrade(config, INTEGRATED)
     assert sa.inspect(engine).has_table("has_publications")
