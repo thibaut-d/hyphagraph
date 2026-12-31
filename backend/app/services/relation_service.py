@@ -142,6 +142,7 @@ class RelationService:
         entity_ids = {role.entity_id for role in current_revision.roles}
         entity_slug_map = await resolve_entity_slugs(self.db, entity_ids)
         result = relation_to_read(relation, current_revision, entity_slug_map=entity_slug_map)
+        await self._attach_role_names([result], entity_ids)
         await attach_passages(self.db, [result])
         return result
 

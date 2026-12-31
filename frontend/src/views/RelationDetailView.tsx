@@ -109,7 +109,7 @@ export function RelationDetailView() {
   const sourceState = trail ? { reading: { ...trail, focusId: relation.id } } : undefined;
   const label = (role: RelationRead["roles"][number]) => {
     const member = trail?.members.find((item) => item.entity_id === role.entity_id);
-    return member ? participantName(member, i18n?.language) : role.entity_slug || role.entity_id;
+    return participantName(member ?? role, i18n?.language);
   };
   const participantSummary = relation.roles
     .map(label)
@@ -154,7 +154,9 @@ export function RelationDetailView() {
               </Typography>
             )}
             <Typography fontSize="inherit" color="text.primary">
-              {relation.kind || t("relation.untitled", "Untitled relation")}
+              {relation.kind
+                ? t(`extraction_preview.relation.relationType.${relation.kind}`, relation.kind)
+                : t("relation.untitled", "Untitled relation")}
             </Typography>
           </Breadcrumbs>
         }
@@ -308,7 +310,7 @@ export function RelationDetailView() {
               {t("relation.detail_description", "Status and confidence describe the recorded relation.")}
             </Typography>
             <Stack direction="row" gap={1} useFlexGap flexWrap="wrap">
-              <Chip size="small" variant="outlined" label={t("relation.status", "Status") + " · " + relation.status} />
+              <Chip size="small" variant="outlined" label={t("relation.status", "Status") + " · " + t(`common.${relation.status}`, relation.status)} />
               {relation.confidence != null && (
                 <Chip size="small" variant="outlined" label={t("relation.confidence", "Confidence") + " · " + Math.round(relation.confidence * 100) + "%"} />
               )}
@@ -331,7 +333,7 @@ export function RelationDetailView() {
                   {relation.llm_review_status && (
                     <Chip
                       label={t("relation.llm_review_status", "Review: {{value}}", {
-                        value: relation.llm_review_status,
+                        value: t(`review_queue.${relation.llm_review_status}`, relation.llm_review_status),
                       })}
                       size="small"
                       variant="outlined"

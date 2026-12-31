@@ -234,6 +234,31 @@ class TestRelationService:
             assert roles[drug.id].display_names == {"fr": "Duloxétine"}
             assert roles[pain.id].entity_slug == "chronic-pain"
 
+    async def test_get_names_participants(self, db_session):
+        """The extraction page shows names, not slugs: get() carries display names too."""
+        relation_service = RelationService(db_session)
+        source = await SourceService(db_session).create(
+            SourceWrite(kind="study", title="One", url="https://example.com/one")
+        )
+        entity_service = EntityService(db_session)
+        drug = await entity_service.create(EntityWrite(slug="duloxetine"))
+        pain = await entity_service.create(EntityWrite(slug="chronic-pain"))
+        db_session.add(EntityTerm(entity_id=drug.id, term="Duloxétine", language="fr", is_display_name=True))
+        created = await relation_service.create(RelationWrite(
+            source_id=str(source.id), kind="treats", direction="supports",
+            roles=[
+                RoleWrite(role_type="agent", entity_id=str(drug.id)),
+                RoleWrite(role_type="target", entity_id=str(pain.id)),
+            ],
+        ))
+        await db_session.commit()
+
+        result = await relation_service.get(created.id)
+
+        roles = {role.entity_id: role for role in result.roles}
+        assert roles[drug.id].display_names == {"fr": "Duloxétine"}
+        assert roles[pain.id].entity_slug == "chronic-pain"
+
     async def test_update_relation(self, db_session):
         """Test updating a relation."""
         # Arrange

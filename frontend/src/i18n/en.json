@@ -1604,6 +1604,7 @@
     "evidence_statements_description": "Check extracted assertions against the publication.",
     "no_evidence_statements": "No summary or extracted assertion is available.",
     "document_summary": "Document summary",
+    "source_kind": {"study": "Study", "report": "Report", "guideline": "Guideline"},
     "recorded_statements": "Extracted assertions",
     "open_statement_relation": "Open relation evidence",
     "linked_relations_entities": "Linked relations and entities",
