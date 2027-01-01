@@ -15,8 +15,9 @@ import {
 } from "../components/ui";
 import { listRelations } from "../api/relations";
 import type { RelationRead } from "../types/relation";
-import { formatClaimStatement, participantName } from "../utils/claimPresentation";
-import { isComparator, relationContext } from "../utils/relationContext";
+import { participantName } from "../utils/claimPresentation";
+import { formatRelationStatement } from "../utils/relationPresentation";
+import { relationContext } from "../utils/relationContext";
 import { RelationFilters } from "../components/relations/RelationFilters";
 
 const PAGE_SIZE = 50;
@@ -25,10 +26,8 @@ const READINGS = ["supports", "contradicts", "neutral"];
 function RelationItem({ relation }: { relation: RelationRead }) {
   const { t, i18n } = useTranslation();
   const language = i18n.language;
-  // Comparators are listed in the context, not as a party to the statement.
-  const participants = relation.roles.filter((role) => !isComparator(role));
-  const statement = participants.length > 0
-    ? formatClaimStatement({ kind: relation.kind || "other", participants, qualifiers: [] }, t, language)
+  const statement = relation.roles.length > 0
+    ? formatRelationStatement(relation, t, language)
     : t("relation.untitled", "Untitled relation");
 
   return (

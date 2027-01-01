@@ -39,6 +39,7 @@ import {
 import { DisagreementsHeaderSection } from "../components/disagreements/DisagreementsHeaderSection";
 import { DisagreementsSummarySection } from "../components/disagreements/DisagreementsSummarySection";
 import { entityPath, entitySubpath } from "../utils/entityPath";
+import { entityName } from "../utils/claimPresentation";
 
 /**
  * DisagreementsView Component
@@ -55,7 +56,7 @@ import { entityPath, entitySubpath } from "../utils/entityPath";
  */
 export function DisagreementsView() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useEntityNavigation();
   const { data, error, loading } = useEntityInferenceDetail(id, "Failed to load disagreements");
   const entity = data?.entity ?? null;
@@ -94,7 +95,7 @@ export function DisagreementsView() {
     );
   }
 
-  const entityLabel = entity.slug;
+  const entityLabel = entityName(entity, inference?.entity_names, i18n.language);
   const canonicalEntityPath = entityPath(entity);
 
   // Group relations by role type and direction

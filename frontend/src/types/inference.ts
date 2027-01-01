@@ -78,6 +78,8 @@ export interface ClaimInference {
 
 export interface InferenceRead {
   entity_id: string;
+  /** Display names (language -> name) of the entities named in the relations. */
+  entity_names?: Record<string, Record<string, string>>;
   relations_by_kind: Record<string, RelationRead[]>;
   claim_inferences?: ClaimInference[];
   /** The entity read with its subtypes and subgroups, summed with a per-part breakdown. */

@@ -89,6 +89,9 @@ class ClaimInference(Schema):
 class InferenceRead(Schema):
     entity_id: UUID
     relations_by_kind: dict[str, list[RelationRead]]
+    # Language -> display name of every entity named in the relations, once per reading:
+    # repeated on each role it would add about a tenth to the largest responses.
+    entity_names: dict[UUID, dict[str, str]] = {}
     claim_inferences: list[ClaimInference] = []  # Aggregated evidence per claim
     # The entity read together with its subtypes (is-a hierarchy) and subgroups, summed
     # with a per-part breakdown. Served by GET /inferences/entity/{ref}/rollups (empty here).

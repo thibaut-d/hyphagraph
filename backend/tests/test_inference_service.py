@@ -10,6 +10,7 @@ from app.services.inference_service import InferenceService
 from app.services.entity_service import EntityService
 from app.services.source_service import SourceService
 from app.services.relation_service import RelationService
+from app.models.entity_term import EntityTerm
 from app.schemas.entity import EntityWrite
 from fixtures.scientific_data import ScientificEntities
 from app.schemas.source import SourceWrite
@@ -34,6 +35,32 @@ class TestInferenceService:
         # Assert
         assert result.entity_id == entity.id
         assert result.relations_by_kind == {}
+
+    async def test_names_every_entity_of_the_relations_once(self, db_session):
+        """A role that no claim lists (here the population) is named too, and the detail keeps the names."""
+        entity_service = EntityService(db_session)
+        drug = await entity_service.create(EntityWrite(slug="tramadol"))
+        effect = await entity_service.create(EntityWrite(slug="drowsiness"))
+        adults = await entity_service.create(EntityWrite(slug="adults"))
+        db_session.add(EntityTerm(entity_id=effect.id, term="Somnolence", language="fr", is_display_name=True))
+        db_session.add(EntityTerm(entity_id=adults.id, term="Adultes", language="fr", is_display_name=True))
+        source = await SourceService(db_session).create(
+            SourceWrite(kind="study", title="One", url="https://example.com/one")
+        )
+        await RelationService(db_session).create(RelationWrite(
+            source_id=str(source.id), kind="causes", direction="neutral", confidence=0.6,
+            roles=[
+                RoleWrite(role_type="agent", entity_id=str(drug.id)),
+                RoleWrite(role_type="target", entity_id=str(effect.id)),
+                RoleWrite(role_type="population", entity_id=str(adults.id)),
+            ],
+        ))
+        await db_session.commit()
+
+        service = InferenceService(db_session)
+        expected = {effect.id: {"fr": "Somnolence"}, adults.id: {"fr": "Adultes"}}
+        assert (await service.infer_for_entity(drug.id)).entity_names == expected
+        assert (await service.get_detail_for_entity(drug.id)).entity_names == expected
 
     async def test_infer_for_entity_single_kind(self, db_session):
         """Test inference groups relations by kind."""

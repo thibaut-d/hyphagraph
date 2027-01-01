@@ -26,6 +26,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import type { RelationRead } from "../../types/relation";
 import { sourceRelationKind } from "./sourceRelationKind";
 import { SourceParticipants } from "./SourceParticipants";
+import { formatDirectionLabel, normalizeRelationDirection } from "../../utils/relationPresentation";
 import { resultLinks } from "virtual:study-catalogue";
 import { practicePath } from "../research/practiceNav";
 
@@ -83,13 +84,8 @@ export function SourceRelationsSection({
 
 
   const getDirectionBucket = (relation: RelationRead): "supports" | "contradicts" | "other" => {
-    if (relation.direction === "supports") {
-      return "supports";
-    }
-    if (relation.direction === "contradicts") {
-      return "contradicts";
-    }
-    return "other";
+    const direction = normalizeRelationDirection(relation.direction);
+    return direction === "neutral" ? "other" : direction;
   };
 
   const supportsCount = relations.filter((relation) => getDirectionBucket(relation) === "supports").length;
@@ -281,9 +277,9 @@ export function SourceRelationsSection({
                               borderColor:
                                 isHighlighted
                                   ? "primary.main"
-                                  : relation.direction === "supports"
+                                  : getDirectionBucket(relation) === "supports"
                                     ? "success.main"
-                                    : relation.direction === "contradicts"
+                                    : getDirectionBucket(relation) === "contradicts"
                                       ? "error.main"
                                       : "grey.400",
                               mb: 1,
@@ -327,9 +323,9 @@ export function SourceRelationsSection({
                                   </Link>
                                   {relation.direction && (
                                     <Chip
-                                      label={relation.direction}
+                                      label={formatDirectionLabel(relation.direction, t)}
                                       size="small"
-                                      color={relation.direction === "supports" ? "success" : relation.direction === "contradicts" ? "error" : "default"}
+                                      color={{ supports: "success" as const, contradicts: "error" as const, other: "default" as const }[getDirectionBucket(relation)]}
                                       sx={{ fontSize: "0.7rem" }}
                                     />
                                   )}

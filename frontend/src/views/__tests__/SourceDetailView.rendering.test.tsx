@@ -121,8 +121,9 @@ describe("SourceDetailView rendering", () => {
         expect(screen.getByRole("heading", { name: "Linked relations and entities" })).toBeInTheDocument();
         expect(screen.getAllByText("effect").length).toBeGreaterThanOrEqual(1);
         expect(screen.getAllByText("mechanism").length).toBeGreaterThanOrEqual(1);
-        expect(screen.getByText("positive")).toBeInTheDocument();
-        expect(screen.getAllByText("supports").length).toBeGreaterThanOrEqual(1);
+        // Both findings, one of them recorded with the older "positive", and the filter.
+        expect(screen.getAllByText("Supports")).toHaveLength(3);
+        expect(screen.queryByText("supports")).not.toBeInTheDocument();
       });
     });
 
@@ -160,7 +161,7 @@ describe("SourceDetailView rendering", () => {
         expect(screen.getByText("Delete", { selector: "button" })).toBeInTheDocument();
       });
 
-      const effectGroup = await screen.findByRole("button", { name: /effect 1 1 neutral/i });
+      const effectGroup = await screen.findByRole("button", { name: /effect 1 1 supports/i });
       if (effectGroup.getAttribute("aria-expanded") === "false") {
         fireEvent.click(effectGroup);
       }

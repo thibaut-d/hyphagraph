@@ -24,6 +24,22 @@ export function getGraphEvidence(graph: TopicGraphRead, claims: string[], signal
   }>(`/inferences/entity/${graph.entity_id}/graph/evidence?${params}`, { signal });
 }
 
+/** The server sends each entity's names once; put them on the roles that every view reads. */
+function withRoleNames<T extends InferenceRead | InferenceDetailRead>(reading: T): T {
+  const names = reading.entity_names ?? {};
+  const groups = [
+    ...Object.values(reading.relations_by_kind ?? {}),
+    ...("evidence_items" in reading ? [reading.evidence_items ?? []] : []),
+    ...("disagreement_groups" in reading
+      ? (reading.disagreement_groups ?? []).flatMap((group) => [group.supporting, group.contradicting])
+      : []),
+  ];
+  for (const role of groups.flat().flatMap((relation) => relation.roles)) {
+    role.display_names ??= names[role.entity_id];
+  }
+  return reading;
+}
+
 export type ScopeFilterValue = string | number | boolean;
 
 export interface ScopeFilter {
@@ -37,7 +53,7 @@ export function getInferenceForEntity(
   const params = createSearchParams((query) => {
     appendOptionalJson(query, "scope", scopeFilter);
   });
-  return apiFetch(`/inferences/entity/${entityId}${buildQueryString(params)}`);
+  return apiFetch<InferenceRead>(`/inferences/entity/${entityId}${buildQueryString(params)}`).then(withRoleNames);
 }
 
 /** Claims summed over the entity's subtypes and subgroups, with a per-part breakdown.
@@ -68,7 +84,7 @@ export function getInferenceDetailForEntity(
   const params = createSearchParams((query) => {
     appendOptionalJson(query, "scope", scopeFilter);
   });
-  return apiFetch(`/inferences/entity/${entityId}/detail${buildQueryString(params)}`);
+  return apiFetch<InferenceDetailRead>(`/inferences/entity/${entityId}/detail${buildQueryString(params)}`).then(withRoleNames);
 }
 
 export function generateEntityAISynthesis(

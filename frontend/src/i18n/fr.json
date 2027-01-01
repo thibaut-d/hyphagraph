@@ -2602,6 +2602,8 @@
     "comparator_one_group": "résultat dans un seul groupe",
     "qualifier": {
       "timeframe": "période",
+      "outcome_measure": "critère évalué",
+      "condition": "affection",
       "population": "population",
       "severity": "sévérité",
       "setting": "cadre",
