@@ -21,14 +21,8 @@ import {
 } from './discovery';
 import { discoveryCopy } from './discoveryCopy';
 import physicianFacets from './physicianFacets.json';
-import {
-  areaLabel,
-  clinicalAreaPath,
-  commonArea,
-  exerciseId,
-  needs,
-  practicePath,
-} from './practiceNav';
+import { commonArea, exerciseId, needs, practicePath } from './practiceNav';
+import { practiceSubjects, subjectPath } from './practiceSubjects';
 import type { StudyEntry } from './studyReading';
 import { ConsultationGuide, ConsultationLink } from './ConsultationGuide';
 import styles from './DiscoveryGuide.module.css';
@@ -107,7 +101,8 @@ export function DiscoveryGuide({
   const first = needFirst ? 'need' : undefined;
   const section = useRef<HTMLElement>(null);
   const themes = useRef<HTMLHeadingElement>(null);
-  const key = JSON.stringify([area, goal, facet, first]);
+  const subject = params.get('subject') ?? '';
+  const key = JSON.stringify([area, goal, facet, first, subject]);
   const previous = useRef(key);
   useEffect(() => {
     if (previous.current === key) return;
@@ -159,6 +154,7 @@ export function DiscoveryGuide({
         area={area}
         facet={id}
         first={first}
+        subject={subject}
         renderQuestions={renderQuestions}
       >
         {children}
@@ -264,12 +260,14 @@ export function DiscoveryGuide({
 
   const subjectLinks = (
     <div className={styles.panel}>
-      {physician && root && (
-        <Link className={styles.row} to={clinicalAreaPath(commonArea)}>
-          <span>{areaLabel(commonArea, lang)}</span>
-          <Next />
-        </Link>
-      )}
+      {physician &&
+        root &&
+        practiceSubjects.map((item) => (
+          <Link key={item.id} className={styles.row} to={subjectPath(item)}>
+            <span>{item[lang]}</span>
+            <Next />
+          </Link>
+        ))}
       {Object.entries(areas)
         .filter(([id]) => byArea.has(id) && !(physician && root && id === commonArea))
         .map(([id, a]) => (

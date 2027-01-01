@@ -332,9 +332,8 @@ describe('Clinical decisions', () => {
     );
   });
   it('opens both new decisions and earlier source records from the chronic pain list', async () => {
-    const { container } = visit('/?mode=physician');
-    const link = await screen.findByRole('link', { name: /Douleur chronique et autres/ });
-    fireEvent.click(link);
+    // The home page now leads to subjects. Older links still open the full theme.
+    const { container } = visit(practicePath(commonArea, ''));
     const first = await screen.findByText(
       visibleText(readings.find((c) => c.id === 'chronic-pain-care-plan')!.question.fr),
     );
