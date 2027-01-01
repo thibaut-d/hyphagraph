@@ -5,6 +5,7 @@ import { Autocomplete, Box, TextField, Typography } from "@mui/material";
 import { listSources } from "../../api/sources";
 import type { Study } from "../../api/workshop";
 import { studyFromSource } from "../../utils/dossier";
+import { designLabel } from "../../utils/watchPresentation";
 import { useDebounce } from "../../hooks/useDebounce";
 import type { SourceRead } from "../../types/source";
 
@@ -47,7 +48,7 @@ export function SourceFinder({ taken, disabled, onAdd }: SourceFinderProps) {
         <Box component="li" key={key} {...props} sx={{ display: "block !important" }}>
           <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>{source.title}</Typography>
           <Typography variant="caption" color="text.secondary">
-            {[source.authors?.[0], source.origin, source.year, taken.has(source.id) && t("metaAnalysis.studies.already")]
+            {[designLabel(source.source_metadata?.study_design as string | undefined, t), source.authors?.[0], source.origin, source.year, taken.has(source.id) && t("metaAnalysis.studies.already")]
               .filter(Boolean).join(" · ")}
           </Typography>
         </Box>

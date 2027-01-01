@@ -67,6 +67,9 @@ class Figures(Schema):
 class Study(Schema):
     key: Key
     label: Name
+    # Absent from dossiers exported before January 2027.
+    title: Text = ""
+    study_design: Name | None = None  # as recorded for the source: see utils/study_design.py
     pmid: Name | None
     doi: Name | None
     registry: Name | None

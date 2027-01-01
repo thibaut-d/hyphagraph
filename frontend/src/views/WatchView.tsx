@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Box, Button, FormControlLabel, Link, List, MenuItem, Radio, RadioGroup, Stack, Tab, Tabs, TextField, Typography,
+  Box, Button, FormControlLabel, Link, List, MenuItem, Radio, RadioGroup, Tab, Tabs, TextField, Typography,
 } from "@mui/material";
 import ShareRoundedIcon from "@mui/icons-material/ShareRounded";
 
@@ -103,15 +103,15 @@ function EmptyPeriod({ view, filters, onChange }: {
 }
 
 /** Consecutive items of one month, under its name. */
-function Months<Item>({ items, dateOf, children }: {
-  items: Item[]; dateOf: (item: Item) => string | null; children: (item: Item) => ReactNode;
+function Months<Item>({ items, dateOf, heading, children }: {
+  items: Item[]; dateOf: (item: Item) => string | null; heading?: (month: string) => string; children: (item: Item) => ReactNode;
 }) {
   const { t, i18n } = useTranslation();
   const groups: { name: string; items: Item[] }[] = [];
   for (const item of items) {
     const date = dateOf(item);
     const name = date
-      ? watchDate(date).toLocaleDateString(i18n.language, { month: "long", year: "numeric" })
+      ? (heading ?? String)(watchDate(date).toLocaleDateString(i18n.language, { month: "long", year: "numeric" }))
       : t("watch.unknown_date", "Exact date unknown");
     const last = groups[groups.length - 1];
     if (last?.name === name) last.items.push(item);
@@ -200,7 +200,10 @@ export function WatchView() {
             {(item) => <PublicationItem key={item.source.id} publication={item} />}
           </Months>
         ) : (
-          <Months items={readings.items} dateOf={(item) => item.changes[0].changed_at}>
+          <Months
+            items={readings.items} dateOf={(item) => item.changes[0].changed_at}
+            heading={(month) => t("watch.corrected_in", { defaultValue: "Corrected in {{month}}", month })}
+          >
             {(item) => <ReadingItem key={item.source.id} reading={item} />}
           </Months>
         )}
@@ -287,13 +290,18 @@ export function WatchView() {
           label={`${t("watch.readings", "Changed readings")}${count(readings.page?.change_total)}`}
         />
       </Tabs>
-      <Box id="watch-panel" role="tabpanel" aria-labelledby={`watch-tab-${view}`}>{body}</Box>
-      <Stack sx={{ mt: 2 }}>
-        <Typography variant="body2" color="text.secondary">
-          {view === "publications"
-            ? t("watch.publications_note", "Only publications already in the database are listed, at the date they entered PubMed.")
-            : t("watch.readings_note", "A changed reading corrects the direction given to a finding already recorded. It is not a new study.")}
-          {view === "publications" && known.length > 0 && publications.page && (
+      <Box id="watch-panel" role="tabpanel" aria-labelledby={`watch-tab-${view}`}>
+        {view === "readings" && (
+          <Typography variant="body2" sx={{ mb: 2 }}>
+            {t("watch.readings_note", "A changed reading corrects the direction given to a finding already recorded. It is not a new study.")}
+          </Typography>
+        )}
+        {body}
+      </Box>
+      {view === "publications" && (
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+          {t("watch.publications_note", "Only publications already in the database are listed, at the date they entered PubMed.")}
+          {known.length > 0 && publications.page && (
             <>
               {" "}
               <Link href={pubmedSearch(known, filters.link, publications.page.since)} target="_blank" rel="noopener noreferrer">
@@ -302,7 +310,7 @@ export function WatchView() {
             </>
           )}
         </Typography>
-      </Stack>
+      )}
     </>
   );
 }

@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Box, Button, Link, ListItem, Stack, Typography } from "@mui/material";
+import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import { visuallyHidden } from "@mui/utils";
 
 import type { WatchChange, WatchFinding, WatchPublication, WatchReading, WatchSource } from "../../api/watch";
 import { formatClaimStatement } from "../../utils/claimPresentation";
-import { watchDate } from "../../utils/watchPresentation";
-import { DirectionBadge } from "../ui";
+import { designLabel, watchDate } from "../../utils/watchPresentation";
+import { DirectionBadge, StatusBadge } from "../ui";
 
 const DIRECTIONS = ["supports", "contradicts", "neutral"];
 
@@ -19,6 +20,17 @@ function useStatement(finding: Pick<WatchFinding, "kind" | "participants">): str
       { kind: finding.kind || "other", participants: finding.participants, qualifiers: [] }, t, i18n.language,
     )
     : t("relation.untitled", "Untitled relation");
+}
+
+/**
+ * Direction towards the statement beside it. No thumb: an added risk can be supported,
+ * and that is not good news.
+ */
+function LinkDirection({ direction }: { direction: string | null }) {
+  const { t } = useTranslation();
+  if (direction === "supports") return <StatusBadge tone="info" icon={CheckCircleRoundedIcon} label={t("watch.supports", "Supports this link")} />;
+  if (direction === "contradicts") return <StatusBadge tone="error" label={t("watch.contradicts", "Goes against this link")} />;
+  return <DirectionBadge direction={direction} />;
 }
 
 function Line({ badges, children }: { badges: ReactNode; children: ReactNode }) {
@@ -45,7 +57,7 @@ function FindingLine({ finding }: { finding: WatchFinding }) {
     <Line
       badges={directions.map((direction) => (
         <Stack key={direction} direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-          <DirectionBadge direction={direction} />
+          <LinkDirection direction={direction} />
           {several && <Typography variant="caption">× {finding.directions[direction]}</Typography>}
         </Stack>
       ))}
@@ -64,10 +76,10 @@ function ChangeLine({ change }: { change: WatchChange }) {
     <Line
       badges={(
         <>
-          <DirectionBadge direction={change.previous_direction} />
+          <LinkDirection direction={change.previous_direction} />
           <span aria-hidden>→</span>
           <Box component="span" sx={visuallyHidden}>{t("watch.becomes", "becomes")}</Box>
-          <DirectionBadge direction={change.direction} />
+          <LinkDirection direction={change.direction} />
         </>
       )}
     >
@@ -76,19 +88,23 @@ function ChangeLine({ change }: { change: WatchChange }) {
   );
 }
 
-function Item({ source, date, lines, shown, moreKey }: {
+function Item({ source, date, corrected, lines, shown, moreKey }: {
   source: WatchSource;
+  /** Entry in PubMed. Without it, the year of publication is shown. */
   date: string | null;
+  /** Day the reading was corrected, never to be taken for the date of the study. */
+  corrected?: string;
   lines: ReactNode[];
   shown: number;
   moreKey: "watch.more_findings" | "watch.more_changes";
 }) {
   const { t, i18n } = useTranslation();
   const [all, setAll] = useState(false);
+  const day = (value: string) => watchDate(value).toLocaleDateString(i18n.language, { day: "numeric", month: "long", year: "numeric" });
   const details = [
-    date ? watchDate(date).toLocaleDateString(i18n.language, { day: "numeric", month: "long", year: "numeric" }) : source.year,
+    date ? day(date) : source.year,
     source.journal,
-    source.study_design && source.study_design !== "withdrawn" && t(`watch.design.${source.study_design}`, { defaultValue: source.study_design.replace(/_/g, " ") }),
+    designLabel(source.study_design, t),
   ].filter(Boolean).join(" · ");
   const hidden = lines.length - shown;
   return (
@@ -100,6 +116,11 @@ function Item({ source, date, lines, shown, moreKey }: {
         <Link component={RouterLink} to={`/sources/${source.id}`}>{source.title}</Link>
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>{details}</Typography>
+      {corrected && (
+        <Typography variant="body2" color="text.secondary">
+          {t("watch.corrected_on", { defaultValue: "Reading corrected on {{date}}", date: day(corrected) })}
+        </Typography>
+      )}
       {source.publication_notice && (
         <Typography variant="body2" color="error" sx={{ mt: 0.25, fontWeight: 700 }}>
           {t(`publication_notice.${source.publication_notice.status}`)}
@@ -137,7 +158,8 @@ export function ReadingItem({ reading }: { reading: WatchReading }) {
   return (
     <Item
       source={reading.source}
-      date={reading.changes[0].changed_at}
+      date={null}
+      corrected={reading.changes[0].changed_at}
       shown={3}
       moreKey="watch.more_changes"
       lines={reading.changes.map((change) => <ChangeLine key={change.relation_id} change={change} />)}

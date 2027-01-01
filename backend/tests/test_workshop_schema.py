@@ -16,6 +16,14 @@ def test_reference_case_is_accepted():
     assert Dossier.model_validate_json(dossier.model_dump_json()) == dossier
 
 
+def test_title_and_type_are_kept_and_may_be_missing_from_an_older_file():
+    dossier = pool_dossier()
+    assert Dossier.model_validate(dossier).studies[0].title == ""
+    study(dossier, "lund-2008").update(title="Aquatic exercise", study_design="trial")
+    kept = next(s for s in Dossier.model_validate(dossier).studies if s.key == "lund-2008")
+    assert (kept.title, kept.study_design) == ("Aquatic exercise", "trial")
+
+
 def test_excluded_study_needs_a_reason():
     dossier = pool_dossier()
     study(dossier, "lund-2008").update(decision="excluded", reason="  ")

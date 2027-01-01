@@ -26,7 +26,7 @@ const ask = async (question: string, wait = 600) => {
   fireEvent.change(screen.getByLabelText("Votre question"), { target: { value: question } });
   await act(async () => { await vi.advanceTimersByTimeAsync(wait); });
 };
-const copyButton = () => screen.getByRole("button", { name: "Copier le prompt" });
+const copyButton = () => screen.getByRole("button", { name: "Copier pour mon IA" });
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -39,8 +39,8 @@ beforeEach(() => {
 });
 
 describe("ChatView", () => {
-  it("has exactly one prompt button, unusable under two characters", async () => {
-    expect(screen.getAllByRole("button", { name: /copier.*prompt/i })).toHaveLength(1);
+  it("has exactly one copy button, unusable under two characters", async () => {
+    expect(screen.getAllByRole("button", { name: /copier/i })).toHaveLength(1);
     expect(copyButton()).toBeDisabled();
     await ask("a");
     expect(copyButton()).toBeDisabled();
@@ -53,7 +53,7 @@ describe("ChatView", () => {
     await ask("duloxétine et fibromyalgie");
     await act(async () => { fireEvent.click(copyButton()); });
     expect(writeText.mock.calls[0][0]).toContain("« duloxétine et fibromyalgie »");
-    expect(notify.showSuccess).toHaveBeenCalledWith("Prompt copié. Collez-le dans votre assistant.");
+    expect(notify.showSuccess).toHaveBeenCalledWith("Texte copié. Collez-le dans votre assistant.");
   });
 
   it("shows recognised, ambiguous and unused words after a pause in typing", async () => {
@@ -108,15 +108,22 @@ describe("ChatView", () => {
     writeText.mockRejectedValue(new Error("denied"));
     await ask("duloxétine");
     await act(async () => { fireEvent.click(copyButton()); });
-    expect((screen.getByLabelText("Prompt") as HTMLTextAreaElement).value).toContain("« duloxétine »");
-    const field = screen.getByLabelText<HTMLTextAreaElement>("Prompt");
+    expect((screen.getByLabelText("Texte pour votre IA") as HTMLTextAreaElement).value).toContain("« duloxétine »");
+    const field = screen.getByLabelText<HTMLTextAreaElement>("Texte pour votre IA");
     expect(field).toHaveFocus();
     expect(field.selectionEnd - field.selectionStart).toBe(field.value.length);
     expect(notify.showError).toHaveBeenCalled();
   });
 
-  it("copies the address of the MCP server", async () => {
+  it("gives the steps before the field", () => {
+    const steps = screen.getByRole("list", { name: "Comment ça marche" });
+    expect(steps.compareDocumentPosition(screen.getByLabelText("Votre question")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("copies the address of the MCP server, folded at first", async () => {
     const address = `${window.location.origin}/api/mcp`;
+    expect(screen.queryByText(address)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /connecter votre assistant/ }));
     expect(screen.getByText(address)).toBeInTheDocument();
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Copier l’adresse" })); });
     expect(writeText).toHaveBeenCalledWith(address);

@@ -38,6 +38,9 @@ export type Decision = "pending" | "included" | "excluded";
 export interface Study {
   key: string;
   label: string;
+  /** Title and type recorded in AlgiaGraph. Absent from older files. */
+  title?: string;
+  study_design?: string | null;
   pmid: string | null;
   doi: string | null;
   registry: string | null;

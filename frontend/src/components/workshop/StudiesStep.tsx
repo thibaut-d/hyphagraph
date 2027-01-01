@@ -9,7 +9,8 @@ import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 
 import { READINGS } from "../../api/workshop";
 import type { Decision, Study } from "../../api/workshop";
-import { addStudy, changeStudy, deleteStudy, possibleRepeats } from "../../utils/dossier";
+import { addStudy, changeStudy, deleteStudy, gathersStudies, possibleRepeats } from "../../utils/dossier";
+import { designLabel } from "../../utils/watchPresentation";
 import { EmptyState, SectionCard } from "../ui";
 import { ChoiceField } from "./ChoiceField";
 import type { StepProps } from "./shared";
@@ -78,8 +79,11 @@ function StudyCard({ study, others, repeats, onChange, onDelete }: StudyCardProp
       >
         <Box sx={{ minWidth: 0 }}>
           <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{study.label}</Typography>
+          {study.title && study.title !== study.label && (
+            <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>{study.title}</Typography>
+          )}
           <Typography variant="caption" color="text.secondary">
-            {[study.pmid && `PMID ${study.pmid}`, t(`metaAnalysis.reading.${study.reading}`)].filter(Boolean).join(" · ")}
+            {[designLabel(study.study_design, t), study.pmid && `PMID ${study.pmid}`, t(`metaAnalysis.reading.${study.reading}`)].filter(Boolean).join(" · ")}
             {study.source_id && (
               <>
                 {" · "}
@@ -109,6 +113,9 @@ function StudyCard({ study, others, repeats, onChange, onDelete }: StudyCardProp
             onExclude={(reason) => { setExcluding(false); onChange({ decision: "excluded", reason }); }}
           />
         </Box>
+      )}
+      {shown !== "excluded" && gathersStudies(study) && (
+        <Alert severity={shown === "included" ? "warning" : "info"} sx={{ mt: 1.5 }}>{t("metaAnalysis.studies.gathers")}</Alert>
       )}
       {repeats && (
         <Alert

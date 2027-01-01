@@ -73,9 +73,33 @@ describe("MetaAnalysisView", () => {
     fireEvent.click(await screen.findByText("Aquatic exercise"));
     expect(listSources).toHaveBeenLastCalledWith({ search: "aquatic", sort: "relevance", limit: 12 });
     expect(kept().studies[0]).toMatchObject({
-      label: "Lund 2008", pmid: "18311794", source_id: "11111111-1111-4111-8111-111111111111", decision: "pending", figures: null,
+      label: "Lund 2008", title: "Aquatic exercise", study_design: null, pmid: "18311794", source_id: "11111111-1111-4111-8111-111111111111", decision: "pending", figures: null,
     });
   });
+
+  it.each([["meta_analysis", "Méta-analyse"], ["systematic_review", "Revue systématique"], ["review", "Revue"], ["trial", "Essai"]])(
+    "names the type before and after adding, and warns about what gathers studies: %s", async (study_design, name) => {
+      vi.mocked(listSources).mockResolvedValue({
+        total: 1, limit: 12, offset: 0, items: [{
+          id: "11111111-1111-4111-8111-111111111111", created_at: "", kind: "study", title: "Aquatic exercise", status: "confirmed",
+          authors: ["Julia Bidonde"], year: 2014, url: "https://example.org", source_metadata: { study_design },
+        }],
+      });
+      show("studies");
+      fireEvent.change(screen.getByLabelText(words.studies.find), { target: { value: "aquatic" } });
+      expect(await screen.findByText(`${name} · Julia Bidonde · 2014`)).toBeInTheDocument();
+      fireEvent.click(screen.getByText("Aquatic exercise"));
+      const card = within(screen.getByRole("article", { name: "Bidonde 2014" }));
+      expect(card.getByText("Aquatic exercise")).toBeInTheDocument();
+      expect(card.getByText(new RegExp(`^${name} · `))).toBeInTheDocument();
+      const warned = study_design === "trial" ? 0 : 1;
+      expect(card.queryAllByText(words.studies.gathers)).toHaveLength(warned);
+      fireEvent.click(card.getByRole("button", { name: words.decision.included }));
+      expect(card.queryAllByText(words.studies.gathers)).toHaveLength(warned);
+      fireEvent.click(card.getByRole("button", { name: words.decision.excluded }));
+      expect(card.queryByText(words.studies.gathers)).toBeNull();
+    },
+  );
 
   it("asks for a reason before excluding a study", () => {
     show("studies", twoStudies());

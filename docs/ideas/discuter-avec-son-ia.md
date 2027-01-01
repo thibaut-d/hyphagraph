@@ -1,5 +1,8 @@
 # « Discuter » : interroger AlgiaGraph avec une IA
 
+Depuis le 1er janvier 2027, l’outil s’appelle « Interroger avec votre IA », nom retenu par Thibaut.
+L’adresse `/chat` ne change pas. « Discuter » reste le nom du chantier dans ce document.
+
 Conception du 1er janvier 2027 · validée par Thibaut, sans démo, avec un seul bouton et un MCP · rien n'est codé.
 Référence du code lu : `claude/fa10-live` (`08be1124`). Repartir de la dernière version en ligne, notée dans [TODO.md](../../TODO.md). [Plan de construction](discuter-avec-son-ia-plan.md).
 

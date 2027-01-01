@@ -88,11 +88,18 @@ function text(value: unknown): string | null {
   return typeof value === "string" || typeof value === "number" ? String(value).slice(0, 200) : null;
 }
 
+/** A publication that gathers other studies: its own trials may be in the dossier too. */
+export function gathersStudies(study: Pick<Study, "study_design">): boolean {
+  return ["meta_analysis", "systematic_review", "review"].includes(study.study_design ?? "");
+}
+
 /** Identity only: no figure is taken from the database. */
 export function studyFromSource(source: SourceRead): Partial<Study> & { label: string } {
   const author = source.authors?.[0]?.trim().split(/\s+/).pop();
   return {
     label: (author ? [author, source.year].filter(Boolean).join(" ") : source.title).slice(0, 200),
+    title: source.title.slice(0, 2000),
+    study_design: text(source.source_metadata?.study_design),
     pmid: text(source.source_metadata?.pmid) ?? source.url.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/)?.[1] ?? null,
     doi: text(source.source_metadata?.doi),
     source_id: source.id,

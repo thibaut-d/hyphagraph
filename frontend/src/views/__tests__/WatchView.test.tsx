@@ -80,9 +80,9 @@ describe("WatchView", () => {
     ]);
     const first = screen.getByRole("link", { name: "Étude A" }).closest("li")!;
     expect(within(first).getByText("30 décembre 2026 · Pain · Essai")).toBeInTheDocument();
-    expect(within(first).getByText("Soutient")).toBeInTheDocument();
+    expect(within(first).getByText("Appuie ce lien")).toBeInTheDocument();
     expect(within(first).getByText("× 2")).toBeInTheDocument();
-    expect(within(first).getByText("Contredit")).toBeInTheDocument();
+    expect(within(first).getByText("Va contre ce lien")).toBeInTheDocument();
     expect(within(first).getByRole("link", { name: "cannabidiol · mesure de\u00a0: fibromyalgie" })).toHaveAttribute("href", "/relations/s-00");
     expect(within(first).queryByText("cannabidiol · prévention de : fibromyalgie")).not.toBeInTheDocument();
     fireEvent.click(within(first).getByRole("button", { name: "Voir 1 autre résultat" }));
@@ -95,7 +95,7 @@ describe("WatchView", () => {
 
   it("reads the whole selection from the address and names the subject", async () => {
     renderView("/watch?subjects=fibromyalgia,cannabidiol&link=all&months=6&design=trial&view=readings");
-    expect(await screen.findByText("Contredit")).toBeInTheDocument();
+    expect(await screen.findByText("Va contre ce lien")).toBeInTheDocument();
     expect(filtersOf(watchApi.listWatchReadings)).toEqual({
       subjects: ["fibromyalgia", "cannabidiol"], link: "all", narrower: true, months: 6, design: "trial",
     });
@@ -104,6 +104,17 @@ describe("WatchView", () => {
     expect(screen.getByRole("tab", { name: "Lectures modifiées 1" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Publications 3" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "cannabidiol · effet étudié sur\u00a0: fibromyalgie" })).toHaveAttribute("href", "/relations/r1");
+  });
+
+  it("explains corrections first, and never dates a study by its correction", async () => {
+    renderView("/watch?subjects=fibromyalgia&view=readings");
+    const study = await screen.findByRole("link", { name: "Étude R" });
+    const note = screen.getByText(/^Une lecture modifiée corrige/);
+    expect(note.compareDocumentPosition(study) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/^Corrigées en (décembre 2026|janvier 2027)$/);
+    const item = within(study.closest("li")!);
+    expect(item.getByText("2026 · Pain · Essai")).toBeInTheDocument();
+    expect(item.getByText(/^Lecture corrigée le (31 décembre 2026|1 janvier 2027)$/)).toBeInTheDocument();
   });
 
   it("ignores values the address cannot hold", async () => {

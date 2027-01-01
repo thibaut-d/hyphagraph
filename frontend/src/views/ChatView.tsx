@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Box, Button, Link, Stack, TextField, Typography } from "@mui/material";
+import {
+  Accordion, AccordionDetails, AccordionSummary, Box, Button, Link, Stack, TextField, Typography,
+} from "@mui/material";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 
 import { readConcepts } from "../api/agent";
 import type { Concept, Concepts } from "../api/agent";
@@ -102,6 +105,11 @@ export function ChatView() {
       <Stack spacing={2}>
         <SectionCard>
           <Stack spacing={2} alignItems="flex-start">
+            <Box component="ol" aria-label={t("chat.how")} sx={{ m: 0, pl: 2.5 }}>
+              {["copy", "paste", "check"].map((step) => (
+                <Typography key={step} component="li" sx={{ mb: 0.5 }}>{t(`chat.step_${step}`)}</Typography>
+              ))}
+            </Box>
             <TextField
               fullWidth multiline minRows={2} label={t("chat.question")} placeholder={t("chat.placeholder")}
               helperText={t("chat.privacy")} value={text} onChange={(event) => setText(event.target.value)}
@@ -123,25 +131,28 @@ export function ChatView() {
             )}
           </Stack>
         </SectionCard>
-        <SectionCard title={t("chat.how")}>
-          <Box component="ol" sx={{ m: 0, pl: 2.5 }}>
-            {["copy", "paste", "check"].map((step) => (
-              <Typography key={step} component="li" sx={{ mb: 0.5 }}>{t(`chat.step_${step}`)}</Typography>
-            ))}
-          </Box>
-          <Link href={`/api/agent?lang=${language}`} target="_blank" rel="noopener noreferrer" variant="body2">
-            {t("chat.guide")}
-          </Link>
-        </SectionCard>
-        <SectionCard title={t("chat.mcp_title")}>
-          <Typography sx={{ mb: 1 }}>{t("chat.mcp_text")}</Typography>
-          <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap" alignItems="center" sx={{ mb: 1 }}>
-            <Typography component="code" sx={{ fontFamily: "monospace", overflowWrap: "anywhere" }}>{mcpAddress}</Typography>
-            <Button size="small" variant="outlined" startIcon={<ContentCopyRoundedIcon />} onClick={() => void copyAddress()}>
-              {t("chat.mcp_copy")}
-            </Button>
-          </Stack>
-          <Typography variant="body2" color="text.secondary">{t("chat.mcp_who")}</Typography>
+        <SectionCard>
+          <Accordion
+            disableGutters elevation={0} sx={{ bgcolor: "transparent", "&::before": { display: "none" } }}
+            slotProps={{ heading: { component: "h2" }, transition: { unmountOnExit: true } }}
+          >
+            <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />} sx={{ px: 0, minHeight: 44 }}>
+              <Typography component="span" fontWeight={700}>{t("chat.mcp_title")}</Typography>
+            </AccordionSummary>
+            <AccordionDetails sx={{ px: 0 }}>
+              <Typography sx={{ mb: 1 }}>{t("chat.mcp_text")}</Typography>
+              <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap" alignItems="center" sx={{ mb: 1 }}>
+                <Typography component="code" sx={{ fontFamily: "monospace", overflowWrap: "anywhere" }}>{mcpAddress}</Typography>
+                <Button size="small" variant="outlined" startIcon={<ContentCopyRoundedIcon />} onClick={() => void copyAddress()}>
+                  {t("chat.mcp_copy")}
+                </Button>
+              </Stack>
+              <Typography variant="body2" color="text.secondary">{t("chat.mcp_who")}</Typography>
+              <Link href={`/api/agent?lang=${language}`} target="_blank" rel="noopener noreferrer" variant="body2">
+                {t("chat.guide")}
+              </Link>
+            </AccordionDetails>
+          </Accordion>
         </SectionCard>
       </Stack>
     </>
