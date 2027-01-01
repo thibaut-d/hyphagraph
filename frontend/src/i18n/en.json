@@ -1425,7 +1425,6 @@
       "counted": "Count",
       "left_out": "Included, but absent from the calculation",
       "excluded": "Excluded when sorting",
-      "put_back": "Put back in the calculation",
       "complete_figures": "Complete the figures",
       "without": "If one study is removed",
       "without_help": "A result that changes a lot without one study depends mostly on it.",

@@ -49,15 +49,17 @@ interface ForestPlotProps {
   dossier: Dossier;
   result: MetaResult;
   names: [string, string];
-  onRemove: (key: string) => void;
+  /** A study taken out keeps its line, so that it can be put back from the same place. */
+  onCount: (key: string, counted: boolean) => void;
 }
 
 /** One table: each drawing sits beside the numbers it shows. */
-export function ForestPlot({ dossier, result, names, onRemove }: ForestPlotProps) {
+export function ForestPlot({ dossier, result, names, onCount }: ForestPlotProps) {
   const { t, i18n } = useTranslation();
   const interval = useInterval();
   const { effects, combined } = result;
-  const labels = new Map(dossier.studies.map((study) => [study.key, study.label]));
+  const byKey = new Map(effects.map((effect) => [effect.key, effect]));
+  const rows = dossier.studies.filter((study) => byKey.has(study.key) || dossier.removed.includes(study.key));
   const limit = Math.max(1, Math.min(3, ...[Math.max(...effects.flatMap((e) => [Math.abs(e.low), Math.abs(e.high)]))]));
   const show = (value: number) => showNumber(value, i18n.language);
 
@@ -82,21 +84,26 @@ export function ForestPlot({ dossier, result, names, onRemove }: ForestPlotProps
         <Box role="columnheader" sx={{ textAlign: "right" }}>{t("metaAnalysis.result.effect")}</Box>
         <Box role="columnheader" sx={{ ...onlyWide, textAlign: "right" }}>{t("metaAnalysis.result.weight")}</Box>
       </Box>
-      {effects.map((effect) => {
-        const label = labels.get(effect.key) ?? effect.key;
+      {rows.map(({ key, label }) => {
+        const counted = !dossier.removed.includes(key);
+        const effect = counted ? byKey.get(key) : undefined;
         return (
-          <Box role="row" key={effect.key} sx={row}>
+          <Box role="row" key={key} sx={row}>
             <Box role="cell">
               <Checkbox
-                checked size="small" onChange={() => onRemove(effect.key)} sx={{ ml: -1 }}
+                checked={counted} size="small" onChange={() => onCount(key, !counted)} sx={{ ml: -1 }}
                 slotProps={{ input: { "aria-label": t("metaAnalysis.result.in_calculation", { name: label }) } }}
               />
             </Box>
             <Box role="rowheader" sx={{ overflowWrap: "anywhere" }}>{label}</Box>
-            <Box role="cell" sx={plot}><Plot limit={limit} value={effect.value} low={effect.low} high={effect.high} weight={effect.weight} /></Box>
-            <Box role="cell" sx={number}>{show(effect.value)} {interval(effect.low, effect.high)}</Box>
+            <Box role="cell" sx={effect ? plot : { ...plot, display: { xs: "none", md: "block" } }}>
+              {effect && <Plot limit={limit} value={effect.value} low={effect.low} high={effect.high} weight={effect.weight} />}
+            </Box>
+            <Box role="cell" sx={effect ? number : { textAlign: "right", color: "text.secondary" }}>
+              {effect ? `${show(effect.value)} ${interval(effect.low, effect.high)}` : t("metaAnalysis.left_out.removed")}
+            </Box>
             <Box role="cell" sx={{ ...onlyWide, ...number }}>
-              {effect.weight === null ? "" : `${showNumber(effect.weight, i18n.language, 1)} %`}
+              {effect?.weight == null ? "" : `${showNumber(effect.weight, i18n.language, 1)} %`}
             </Box>
           </Box>
         );

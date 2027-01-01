@@ -121,7 +121,7 @@ describe("MetaAnalysisView", () => {
     vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({
       effects: [], combined: null, refusal: "too_few", without: [], left_out: [{ key: "lund-2008", reason }],
     }));
-    show("result", twoStudies());
+    show("result", { ...twoStudies(), removed: reason === "removed" ? ["lund-2008"] : [] });
     expect(await screen.findByText(words.left_out[reason])).toBeInTheDocument();
     expect(screen.getByText("Lund 2008")).toBeInTheDocument();
   });
@@ -139,10 +139,11 @@ describe("MetaAnalysisView", () => {
     show("result", twoStudies());
     fireEvent.click(await screen.findByLabelText("Compter Lund 2008 dans le calcul"));
     await waitFor(() => expect(sent().removed).toEqual(["lund-2008"]));
-    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({ left_out: [{ key: "lund-2008", reason: "removed" }] }));
-    fireEvent.click(screen.getByLabelText("Compter Assar 2020 dans le calcul"));
-    fireEvent.click(await screen.findByText(words.result.put_back));
-    expect(kept().removed).toEqual(["assar-2020"]);
+    const box = screen.getByLabelText("Compter Lund 2008 dans le calcul");
+    expect(box).not.toBeChecked();
+    expect(screen.getByText(words.left_out.removed)).toBeInTheDocument();
+    fireEvent.click(box);
+    expect(kept().removed).toEqual([]);
   });
 
   it("shows an error, not an old result, when the calculation fails", async () => {

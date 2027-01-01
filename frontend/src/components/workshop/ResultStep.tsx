@@ -78,8 +78,12 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
     ...dossier, studies: dossier.studies.filter((study) => counted.has(study.key) || study.decision !== "included"),
   })].filter(([key, earlier]) => counted.has(key) && counted.has(earlier.key));
   const gaps = new Map(result.effects.map((effect) => [effect.key, effect.start_gap]));
-  const remove = (key: string) => onChange({ ...dossier, removed: [...dossier.removed, key] });
-  const putBack = (key: string) => onChange({ ...dossier, removed: dossier.removed.filter((other) => other !== key) });
+  // Studies taken out by hand stay in the table, with their box unticked.
+  const incomplete = result.left_out.filter(({ reason }) => reason !== "removed");
+  const count = (key: string, wanted: boolean) => {
+    const others = dossier.removed.filter((other) => other !== key);
+    onChange({ ...dossier, removed: wanted ? others : [...others, key] });
+  };
 
   return (
     // The previous result stays in place, dimmed, while the next one is computed.
@@ -139,20 +143,18 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
         )}
         <Typography sx={{ mt: 2, fontWeight: 700 }}>{t("metaAnalysis.result.caveat")}</Typography>
       </SectionCard>
-      {result.effects.length > 0 && (
+      {(result.effects.length > 0 || dossier.removed.length > 0) && (
         <SectionCard flush title={t("metaAnalysis.result.effects")}>
-          <ForestPlot dossier={dossier} result={result} names={names} onRemove={remove} />
+          <ForestPlot dossier={dossier} result={result} names={names} onCount={count} />
         </SectionCard>
       )}
-      {result.left_out.length > 0 && (
+      {incomplete.length > 0 && (
         <SectionCard flush title={t("metaAnalysis.result.left_out")}>
           <Box component="ul" sx={PLAIN_LIST}>
-            {result.left_out.map(({ key, reason }) => (
+            {incomplete.map(({ key, reason }) => (
               <Line
                 key={key}
-                end={reason === "removed"
-                  ? <Button size="small" onClick={() => putBack(key)}>{t("metaAnalysis.result.put_back")}</Button>
-                  : <Button size="small" onClick={() => onGo("figures")}>{t("metaAnalysis.result.complete_figures")}</Button>}
+                end={<Button size="small" onClick={() => onGo("figures")}>{t("metaAnalysis.result.complete_figures")}</Button>}
               >
                 {label(key)}
                 <Typography variant="body2" color="text.secondary">{t(`metaAnalysis.left_out.${reason}`)}</Typography>
