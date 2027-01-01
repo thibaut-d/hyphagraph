@@ -68,3 +68,13 @@ Les services habituels créent les sources et leurs révisions, valident les pas
 Le vocabulaire actuel emploie la relation `other` et les rôles `condition` et `target`. La position est portée par `scope.guidance_position`. La direction d'effet reste vide. La mention « Neutral » sur une fiche source ne préjuge donc pas de la position de l'auteur. `evidence_context.statement_kind=background` exclut ces énoncés des votes d'efficacité. `guidance_batch=pain-guidance-2026-12` et `guidance_key` identifient chaque ligne.
 
 En vérification, relire les relations courantes via `/api/relations/by-source/{source_id}`, comparer les repères, rôles et grades, puis relancer la commande sans `--apply`. Le rapport doit indiquer zéro ajout pour les sources et les relations et une liste vide pour les nouveaux concepts. Le test ciblé est `tests/test_pain_guidance.py`.
+
+## Sept passages HAS pour les consultations du 28 décembre 2026
+
+Le registre préparé passe de 563 à 570 passages, répartis sur 36 documents. Ce décompte décrit le registre et ne prouve pas l’application en base. Reproduire les positions avec pypdf 6.5.0. Une autre extraction, en particulier avec 6.10.0, peut décaler les pages 17 et 31 du guide. Si une empreinte diffère, vérifier le PDF et les limites du passage avant toute nouvelle indexation.
+
+- Les 16 entrées initiales de `path` restent dans le même ordre. Les lignes Neurologie et Cancérologie suivent le numéro de tableau 4 imprimé, pages 31 et 32. Les exemples d’affections graves du § 2.2 précèdent la conduite générale, qui garde sa propre relation.
+- Les deux paragraphes de `oncopain` viennent de la fiche spécifique à la douleur du cancer. La portée du document `opi` reste inchangée.
+- La fiche `gonalgie` distingue les indications de l’imagerie de deuxième intention du recours spécialisé. Le passage `apsarthrose` concerne la hanche uniquement et s’arrête à la référence 79.
+
+Vérifier après import la conservation des relations précédentes, les rôles effectifs et les révisions attribuées. Une relation liée à un document ne prouve pas quelle révision historique de ce document était utilisée. Ne pas reprendre les identifiants d’une simulation.

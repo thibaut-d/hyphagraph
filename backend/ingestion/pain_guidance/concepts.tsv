@@ -89,3 +89,9 @@ traction	treatment	Traction
 turmeric	treatment	turmeric
 white-willow	treatment	White willow
 z-drugs	drug	z-drugs
+neurology	other	Neurologie
+oncology	other	Cancérologie
+cancer-related-pain	symptom	Douleur chronique liée au cancer
+breakthrough-pain	symptom	accès douloureux paroxystiques
+knee-osteoarthritis	disease	arthrose
+magnetic-resonance-imaging	other	IRM

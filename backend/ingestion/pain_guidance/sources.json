@@ -387,7 +387,8 @@
     "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf",
     "topic": "chronic-pain",
     "format": "pdf",
-    "sha256": "1a6ab5a23ff333e220eddb6a0b2963b61d884446b49f86d72b09d574febb454a"
+    "sha256": "ba90d23a650c64038388486eff2811d35529a9457c964f6c13a702f626c1d866",
+    "previous_sha256": "1a6ab5a23ff333e220eddb6a0b2963b61d884446b49f86d72b09d574febb454a"
   },
   {
     "key": "grid",
@@ -440,5 +441,44 @@
     "topic": "chronic-pain",
     "format": "pdf",
     "sha256": "4f4c2450ebdf18340874ef3ba8e3442dbd3338d836ea3a60b28ef2671ea2ac0a"
+  },
+  {
+    "key": "oncopain",
+    "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+    "issuer": "HAS",
+    "year": 2022,
+    "jurisdiction": "FR",
+    "kind": "guideline",
+    "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+    "topic": "cancer-related-pain",
+    "format": "pdf",
+    "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf",
+    "sha256": "218a41fcfff393328ffcd3b8add830080e91f5eb604fcf66ba64424bfe8ac4d7"
+  },
+  {
+    "key": "gonalgie",
+    "title": "Pertinence de l’imagerie dans l’exploration d’une gonalgie non traumatique chez l’adulte",
+    "issuer": "HAS",
+    "year": 2022,
+    "jurisdiction": "FR",
+    "kind": "guideline",
+    "scope": "HAS 2022. Douleur du genou sans traumatisme chez l’adulte. Deuxième intention après signes radiographiques typiques d’arthrose.",
+    "topic": "knee-osteoarthritis",
+    "format": "pdf",
+    "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-06/app_445_fiche_imagerie_gonalgie_non_trauma_mel_2022-06-24_12-03-4_460.pdf",
+    "sha256": "3de7e3131663075f4de93554f9d87e767e31cb64277d82fe5980e10518431232"
+  },
+  {
+    "key": "apsarthrose",
+    "title": "Arthroses périphériques",
+    "issuer": "HAS",
+    "year": 2022,
+    "jurisdiction": "FR",
+    "kind": "guideline",
+    "scope": "HAS 2022. Exercices spécifiques dans la coxarthrose, selon la présentation de la fiche de 2022. Hors paragraphe sur les exercices aquatiques regroupant hanche et genou.",
+    "topic": "hip-osteoarthritis",
+    "format": "pdf",
+    "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/fiche_aps_arthroses_vf.pdf",
+    "sha256": "1caa5846c4a1879ac540df0da51fed9a5277e1fd6f52c9056ff50209297b13c5"
   }
 ]

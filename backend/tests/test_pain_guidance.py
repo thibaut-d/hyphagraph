@@ -284,3 +284,26 @@ async def test_append_requires_intact_prefix_preserves_source_history_and_replay
     assert original.id in {r.id for r in await service.list_by_source(source.source_id)}
     replay = await ingest(db_session, bundle, test_user.id)
     assert replay[1]["added"] == 0 and not replay[1]["extended"]
+
+
+def test_has_consultation_passages_preserve_document_scope_and_prefix():
+    docs = {d["key"]: d for d in json.loads((REGISTER / "sources.json").read_text(encoding="utf-8"))}
+    rows = read_tsv("statements.tsv")
+    path = [r for r in rows if r["document"] == "path"]
+    assert docs["path"]["previous_sha256"] == (
+        "1a6ab5a23ff333e220eddb6a0b2963b61d884446b49f86d72b09d574febb454a"
+    )
+    assert [(r["page"], r["conditions"]) for r in path[16:19]] == [
+        ("31", "chronic-neuropathic-pain"),
+        ("32", "cancer-related-pain"),
+        ("17", "cancer-related-pain"),
+    ]
+    cancer = [r for r in rows if r["document"] == "oncopain"]
+    assert len(cancer) == 2 and docs["oncopain"]["url"] != docs["opi"]["url"]
+    assert all(r["page"] == "1" and r["conditions"] == "cancer-related-pain" for r in cancer)
+    for document, condition, page in (
+        ("gonalgie", "knee-osteoarthritis", "5"),
+        ("apsarthrose", "hip-osteoarthritis", "6"),
+    ):
+        [row] = [r for r in rows if r["document"] == document]
+        assert row["conditions"] == condition and row["page"] == page
