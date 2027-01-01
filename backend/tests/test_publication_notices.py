@@ -1,4 +1,4 @@
-"""Retractions and expressions of concern: read at import, checked later, shown, undoable."""
+"""Retractions: read at import, checked later, shown, undoable. Concerns are only listed."""
 from uuid import uuid4
 from xml.etree import ElementTree as ET
 
@@ -10,7 +10,7 @@ from app.models.source_revision import SourceRevision
 from app.services.document_extraction_discovery import create_source_from_pubmed_article
 from app.services.pubmed_fetcher import PubMedFetcher
 from app.services.source_service import SourceService
-from app.utils.publication_notices import notice_from_xml, publication_notice
+from app.utils.publication_notices import concerns_from_xml, notice_from_xml, publication_notice
 from scripts.check_publication_notices import check, undo
 
 CONCERN = '<CommentsCorrections RefType="ExpressionOfConcernIn"><RefSource>J. 2020</RefSource><PMID>7</PMID></CommentsCorrections>'
@@ -33,9 +33,10 @@ def _notice(*args):
     return notice_from_xml(ET.fromstring(_xml(*args)).find("PubmedArticle"))
 
 
-def test_only_a_notice_about_this_article_counts_and_a_retraction_comes_first():
+def test_only_a_retraction_of_this_article_counts():
     assert _notice(OTHERS) is None  # a correction, or this record being itself a notice
-    assert _notice(CONCERN) == {"status": "concern", "pmid": "7", "reference": "J. 2020"}
+    assert _notice(CONCERN) is None  # the journal may have rescinded it
+    assert concerns_from_xml(ET.fromstring(_xml(CONCERN)).find("PubmedArticle")) == ["7"]
     assert _notice(CONCERN + RETRACTION) == {"status": "retracted", "pmid": "9", "reference": "J. 2026"}
     assert _notice("", "<PublicationType>Retracted Publication</PublicationType>") == {"status": "retracted"}
 
@@ -47,7 +48,7 @@ def test_sources_excluded_before_the_notice_was_recorded_are_still_announced():
     assert publication_notice(
         {"study_design": "withdrawn", "publication_types": ["Retracted Publication"]}
     ) == {"status": "retracted"}
-    assert publication_notice({"publication_notice": {"status": "concern", "pmid": "7"}})["pmid"] == "7"
+    assert publication_notice({"publication_notice": {"status": "retracted", "pmid": "7"}})["pmid"] == "7"
 
 
 @pytest.mark.asyncio
@@ -88,27 +89,27 @@ async def test_check_marks_new_notices_once_and_undo_restores(db_session):
     }
     ids = {name: await _source(db_session, metadata) for name, metadata in before.items()}
     await _source(db_session, {"pmid": "4"}, current=False)
-    found = {"1": {"status": "retracted", "pmid": "9"}, "2": {"status": "concern", "pmid": "7"}}
+    found = {"1": {"status": "retracted", "pmid": "9"}}
     asked = []
 
     async def fetch(pmids):
         asked.append(pmids)
-        return found, {"1", "2"}
+        return found, {"2": ["7"]}, {"1", "2"}
 
     report = await check(db_session, False, None, fetch)
-    assert asked == [["1", "2", "3"]] and report["written"] == 0 and len(report["new"]) == 2
+    assert asked == [["1", "2", "3"]] and report["written"] == 0 and len(report["new"]) == 1
+    assert report["to_read"] == {"2": ["7"]}
     assert report["unknown_to_pubmed"] == ["3"] and report["without_pmid"] == 1
     assert await _metadata(db_session, ids["trial"]) == before["trial"]
 
-    assert (await check(db_session, True, "r", fetch))["written"] == 2
+    assert (await check(db_session, True, "r", fetch))["written"] == 1
     trial = await _metadata(db_session, ids["trial"])
     assert trial["study_design"] == "withdrawn" and "Retracted Publication" in trial["publication_types"]
-    review = await _metadata(db_session, ids["review"])
-    assert review["study_design"] == "review" and review["publication_notice"]["status"] == "concern"
+    assert await _metadata(db_session, ids["review"]) == before["review"]
     assert await _metadata(db_session, ids["clean"]) == before["clean"]
     assert (await check(db_session, True, "r2", fetch))["new"] == []
 
-    assert (await undo(db_session, "r"))["undone"] == 2
+    assert (await undo(db_session, "r"))["undone"] == 1
     for name, metadata in before.items():
         assert await _metadata(db_session, ids[name]) == metadata
 
@@ -119,10 +120,10 @@ async def test_undo_of_a_later_run_gives_back_the_earlier_notice(db_session):
 
     def fetch(notice):
         async def run(_):
-            return {"1": notice}, {"1"}
+            return {"1": notice}, {}, {"1"}
         return run
 
-    await check(db_session, True, "a", fetch({"status": "concern", "pmid": "7"}))
+    await check(db_session, True, "a", fetch({"status": "retracted"}))
     first = await _metadata(db_session, source)
     await check(db_session, True, "b", fetch({"status": "retracted", "pmid": "9"}))
     await undo(db_session, "b")

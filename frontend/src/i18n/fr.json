@@ -1239,8 +1239,6 @@
     "retracted_detail": "La revue a annulé cette publication. Ses résultats restent visibles pour mémoire, mais ne comptent pas dans les lectures calculées.",
     "withdrawn": "Publication retirée",
     "withdrawn_detail": "Cette version a été retirée par son éditeur. Ses résultats restent visibles pour mémoire, mais ne comptent pas dans les lectures calculées.",
-    "concern": "Mise en garde de la revue",
-    "concern_detail": "La revue a signalé des doutes sur cette publication sans l'annuler. Ses résultats comptent toujours dans les lectures calculées.",
     "read": "Lire l'avis sur PubMed"
   },
   "watch": {

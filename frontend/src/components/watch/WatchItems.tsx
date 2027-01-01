@@ -101,10 +101,7 @@ function Item({ source, date, lines, shown, moreKey }: {
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>{details}</Typography>
       {source.publication_notice && (
-        <Typography
-          variant="body2"
-          sx={{ mt: 0.25, fontWeight: 700, color: source.publication_notice.status === "concern" ? "warning.dark" : "error.main" }}
-        >
+        <Typography variant="body2" color="error" sx={{ mt: 0.25, fontWeight: 700 }}>
           {t(`publication_notice.${source.publication_notice.status}`)}
         </Typography>
       )}

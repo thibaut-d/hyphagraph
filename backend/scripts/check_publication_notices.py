@@ -1,5 +1,5 @@
 """
-Ask PubMed which sources were retracted or carry an expression of concern
+Ask PubMed which sources were retracted
 (see app/utils/publication_notices.py). No LLM; one efetch call per 200 sources, sending
 PMIDs only.
 
@@ -9,7 +9,8 @@ PMIDs only.
 
 Notices appear years after publication, so every current source is checked each time. On a
 new retraction, publication_types and study_design are updated too, which takes the study out
-of the computed readings. The previous values are kept under publication_notice_previous.
+of the computed readings. Expressions of concern are listed under "to_read" and never
+written: some were rescinded. The previous values are kept under publication_notice_previous.
 """
 import argparse
 import asyncio
@@ -26,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.database import AsyncSessionLocal, engine  # noqa: E402
 from app.models.source_revision import SourceRevision  # noqa: E402
-from app.utils.publication_notices import KEY, RETRACTED_TYPE, notice_from_xml  # noqa: E402
+from app.utils.publication_notices import KEY, RETRACTED_TYPE, concerns_from_xml, notice_from_xml  # noqa: E402
 
 EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 RUN = "publication_notice_run"
@@ -34,9 +35,10 @@ PREVIOUS = "publication_notice_previous"
 CHANGED = (KEY, "publication_types", "study_design", RUN, PREVIOUS)
 
 
-async def fetch_notices(pmids: list[str]) -> tuple[dict[str, dict], set[str]]:
-    """The notices, and the PMIDs PubMed answered for."""
+async def fetch_notices(pmids: list[str]) -> tuple[dict[str, dict], dict[str, list[str]], set[str]]:
+    """Retractions, expressions of concern to read, and the PMIDs PubMed answered for."""
     notices: dict[str, dict] = {}
+    concerns: dict[str, list[str]] = {}
     seen: set[str] = set()
     async with httpx.AsyncClient(timeout=90) as client:
         for i in range(0, len(pmids), 200):
@@ -57,17 +59,18 @@ async def fetch_notices(pmids: list[str]) -> tuple[dict[str, dict], set[str]]:
                 seen.add(pmid)
                 if notice := notice_from_xml(article):
                     notices[pmid] = notice
+                if found := concerns_from_xml(article):
+                    concerns[pmid] = found
             await asyncio.sleep(0.4)  # NCBI: at most 3 requests per second without a key
-    return notices, seen
+    return notices, concerns, seen
 
 
 def with_notice(metadata: dict, notice: dict, run: str | None) -> dict:
     updated = {**metadata, KEY: notice, RUN: run}
     updated[PREVIOUS] = {k: metadata[k] for k in CHANGED if k in metadata}
-    if notice["status"] == "retracted":
-        types = list(metadata.get("publication_types") or [])
-        updated["publication_types"] = types if RETRACTED_TYPE in types else [*types, RETRACTED_TYPE]
-        updated["study_design"] = "withdrawn"
+    types = list(metadata.get("publication_types") or [])
+    updated["publication_types"] = types if RETRACTED_TYPE in types else [*types, RETRACTED_TYPE]
+    updated["study_design"] = "withdrawn"
     return updated
 
 
@@ -77,7 +80,7 @@ async def check(db: AsyncSession, apply: bool, run: str | None, fetch=fetch_noti
         select(SourceRevision.id, SourceRevision.source_metadata).where(SourceRevision.is_current.is_(True))
     )).all()
     pmids = {row.id: str(row.source_metadata["pmid"]) for row in rows if (row.source_metadata or {}).get("pmid")}
-    notices, seen = await fetch(sorted(set(pmids.values())))
+    notices, concerns, seen = await fetch(sorted(set(pmids.values())))
     wanted = [key for key, pmid in pmids.items() if pmid in notices]
     # PubMed took a while to answer: read the rows again, locked, so that metadata changed in
     # the meantime is kept.
@@ -92,7 +95,7 @@ async def check(db: AsyncSession, apply: bool, run: str | None, fetch=fetch_noti
     ]
     report = [
         {"source_id": str(r.source_id), "pmid": str(r.source_metadata["pmid"]), "title": r.title,
-         **{"notice": notices[str(r.source_metadata["pmid"])]}}
+         "notice": notices[str(r.source_metadata["pmid"])]}
         for r in new
     ]
     if apply:
@@ -102,7 +105,7 @@ async def check(db: AsyncSession, apply: bool, run: str | None, fetch=fetch_noti
         await db.flush()
     return {
         "checked": len(seen), "unknown_to_pubmed": sorted(set(pmids.values()) - seen),
-        "without_pmid": len(rows) - len(pmids), "new": report,
+        "without_pmid": len(rows) - len(pmids), "new": report, "to_read": concerns,
         "written": len(new) if apply else 0, "run": run,
     }
 

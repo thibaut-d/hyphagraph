@@ -2,7 +2,7 @@ import type { JsonObject } from "./json";
 
 /** What the journal published about the study since. */
 export interface PublicationNotice {
-  status: "retracted" | "withdrawn" | "concern";
+  status: "retracted" | "withdrawn";
   /** PubMed record of the notice. */
   pmid?: string | null;
   reference?: string | null;

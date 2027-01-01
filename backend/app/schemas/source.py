@@ -68,7 +68,7 @@ class SourceRevisionRead(Schema):
 
 class PublicationNotice(Schema):
     """What the journal published about the study since (utils/publication_notices.py)."""
-    status: Literal["retracted", "withdrawn", "concern"]
+    status: Literal["retracted", "withdrawn"]
     pmid: str | None = None
     reference: str | None = None
 

@@ -1,10 +1,12 @@
-"""Retraction or expression of concern published about a source.
+"""Retraction published about a source.
 
-PubMed links both to the original record (CommentsCorrections). They are stored in
+PubMed links the notice to the original record (CommentsCorrections). It is stored in
 source_metadata["publication_notice"] at import and by scripts/check_publication_notices.py,
 and read through publication_notice() so that every page says the same thing. A retracted or
-withdrawn study never votes (utils/study_design.py); an expression of concern is shown but
-leaves the vote unchanged, as the journal has not decided.
+withdrawn study never votes (utils/study_design.py).
+
+Expressions of concern are only listed by the script, for someone to read: PubMed keeps the
+link after the journal rescinds one (PMID 32139370, about PMID 31666220).
 """
 from __future__ import annotations
 
@@ -12,26 +14,28 @@ from xml.etree.ElementTree import Element
 
 KEY = "publication_notice"
 RETRACTED_TYPE = "Retracted Publication"
-# Most serious first.
-_REF_TYPES = {
-    "RetractionIn": "retracted",
-    "RetractedandRepublishedIn": "retracted",
-    "ExpressionOfConcernIn": "concern",
-}
+_RETRACTIONS = ("RetractionIn", "RetractedandRepublishedIn")
+
+
+def _links(article: Element) -> list[Element]:
+    return article.findall("./MedlineCitation/CommentsCorrectionsList/CommentsCorrections")
+
+
+def concerns_from_xml(article: Element) -> list[str]:
+    """PMIDs of the expressions of concern, still standing or not."""
+    return [link.findtext("PMID") or "" for link in _links(article) if link.get("RefType") == "ExpressionOfConcernIn"]
 
 
 def notice_from_xml(article: Element) -> dict[str, str] | None:
-    """From an efetch PubmedArticle: the most serious notice and where it was published."""
-    links = article.findall("./MedlineCitation/CommentsCorrectionsList/CommentsCorrections")
-    for ref_type, status in _REF_TYPES.items():
-        for link in links:
-            if link.get("RefType") == ref_type:
-                notice = {"status": status}
-                if pmid := link.findtext("PMID"):
-                    notice["pmid"] = pmid
-                if reference := link.findtext("RefSource"):
-                    notice["reference"] = reference
-                return notice
+    """From an efetch PubmedArticle: the retraction and where it was published."""
+    for link in _links(article):
+        if link.get("RefType") in _RETRACTIONS:
+            notice = {"status": "retracted"}
+            if pmid := link.findtext("PMID"):
+                notice["pmid"] = pmid
+            if reference := link.findtext("RefSource"):
+                notice["reference"] = reference
+            return notice
     types = {e.text for e in article.findall("./MedlineCitation/Article/PublicationTypeList/PublicationType")}
     return {"status": "retracted"} if RETRACTED_TYPE in types else None
 

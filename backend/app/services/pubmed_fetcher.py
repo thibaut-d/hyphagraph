@@ -53,7 +53,7 @@ class PubMedArticle:
     full_text: str  # Combined title + abstract for extraction
     publication_types: list[str] = field(default_factory=list)  # PubMed PublicationTypeList
     pubmed_date: str | None = None  # Day the record entered PubMed (YYYY-MM-DD)
-    publication_notice: dict[str, str] | None = None  # Retraction or expression of concern
+    publication_notice: dict[str, str] | None = None  # Retraction
 
 
 class PubMedFetcher:

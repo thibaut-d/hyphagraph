@@ -1239,8 +1239,6 @@
     "retracted_detail": "The journal has retracted this publication. Its findings remain visible for the record but do not count in the computed readings.",
     "withdrawn": "Withdrawn publication",
     "withdrawn_detail": "Its publisher has withdrawn this version. Its findings remain visible for the record but do not count in the computed readings.",
-    "concern": "Expression of concern",
-    "concern_detail": "The journal has raised concerns about this publication without retracting it. Its findings still count in the computed readings.",
     "read": "Read the notice on PubMed"
   },
   "watch": {
