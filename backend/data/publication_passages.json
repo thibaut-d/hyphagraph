@@ -1318,5 +1318,269 @@
         "en": "The second estimate is for dronabinol (−0.23 points). The first is for nabilone (−1.59 points). Each drug is compared with placebo on a 0 to 10 pain scale. Trials lasting 1 to 6 months did not establish pain relief with dronabinol. The abstract does not report confidence intervals."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "4dd247e2078495f64f465e47b4a95f7d3045492e0284cdd64af55d844244b4ad",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec4",
+      "position": 1,
+      "column": null,
+      "locator": "Results, HTT variant, ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec4",
+      "excerpt": "The most significant association in the primary analysis was with rs149109767-A (OR = 1.09, P = 2.2 × 10−12), an inframe glutamic acid deletion in the Huntingtin (HTT) gene.",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le rapport de cotes est donné pour l’allèle A. Le variant supprime un seul acide aminé de la protéine.",
+        "en": "The odds ratio is for the A allele. The variant removes a single amino acid from the protein."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "ab42cc94fe1770cffef69a8ff729e9068ef436ea6c875d7a8291462dc74e2581",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec4",
+      "position": 2,
+      "column": null,
+      "locator": "Results, HTT variant, ¶ 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec4",
+      "excerpt": "While our fibromyalgia variant rs149109767-A did associate with HD risk (OR = 2.118, P = 0.00354), this association disappeared in the UK Biobank after conditioning on rs71180116 (conditional OR = 1.328, P = 0.297), an effect replicated in the smaller Icelandic GWAS.",
+      "start": 477,
+      "assessment": "scope",
+      "note": {
+        "fr": "L’association brute avec la maladie de Huntington disparaît après ajustement. Le faible nombre de cas limite la précision.",
+        "en": "The crude association with Huntington’s disease disappears after adjustment. The small number of cases limits precision."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "18cc4878b5913e7f5a4f4313937d2d875b143660d90f7e7f2c01b8cf4df6b37f",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec11",
+      "position": 6,
+      "column": null,
+      "locator": "Discussion, ¶ 6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec11",
+      "excerpt": "We did not find a significant GWAS signal in the major histocompatibility complex (MHC) region, nor heritability enrichment in either peripheral immune cell types or glia, but did observe modest genetic correlations between fibromyalgia and autoimmune disorders including Sjögren’s syndrome and RA.",
+      "start": 89,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les auteurs concluent que la fibromyalgie n’est pas principalement auto-immune, sans exclure une composante immunitaire.",
+        "en": "The authors conclude that fibromyalgia is not primarily autoimmune, without ruling out an immune component."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521668/",
+    "title": "The genetics of fibromyalgia and its relationships to psychiatric and medical traits.",
+    "year": 2026,
+    "finding_sha256": "48a2ad07eefaf6824cd13b29bad1b8fd2fb20451113f39d51a263ddba7d40d7e",
+    "passage": {
+      "doi": "10.1038/s41467-026-75256-6",
+      "document_sha256": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+      "block": "Sec4",
+      "position": 1,
+      "column": null,
+      "locator": "Results, main analysis and Table 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13415558/#Sec4",
+      "excerpt": "we discovered ten independent lead SNPs: LOC105378797*rs1993709, FBLN7*rs72831629, TRAIP*rs71080556, PRR16*rs56405820, BAG6*rs2242656, TSBP1-AS1*rs9279546, PBX3*rs6478712, rs2587363, rs181388182 and rs11395028",
+      "start": 683,
+      "assessment": "scope",
+      "note": {
+        "fr": "La phrase cite les dix variants. Ceux de la région CMH sont proches de BAG6 et de TSBP1-AS1. Le tableau 2 donne leurs positions et valeurs P.",
+        "en": "The sentence lists all ten variants. Those in the MHC region are near BAG6 and TSBP1-AS1. Table 2 gives their positions and P values."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "47595435f67bf96d8a8bed4ef76ffcb420aa6c6139fd8e60a2bfe7507e77d47f",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec3",
+      "position": 3,
+      "column": null,
+      "locator": "Results, comparison by sex",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec3",
+      "excerpt": "the inter-sex genetic correlation in European-ancestry individuals was 1.03 (P = 2.9 × 10−16), statistically indistinguishable from perfect correlation",
+      "start": 566,
+      "assessment": "scope",
+      "note": {
+        "fr": "La méthode peut donner une estimation légèrement supérieure à 1. La valeur P teste l’absence de corrélation.",
+        "en": "The method can yield an estimate slightly above 1. The P value tests for no correlation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521668/",
+    "title": "The genetics of fibromyalgia and its relationships to psychiatric and medical traits.",
+    "year": 2026,
+    "finding_sha256": "19e17c29b9775cd8600080387a799e4b7a58c61453cee081c813fce74bacaab2",
+    "passage": {
+      "doi": "10.1038/s41467-026-75256-6",
+      "document_sha256": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+      "block": "Sec6",
+      "position": 1,
+      "column": null,
+      "locator": "Results, heritability and genetic correlations, ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13415558/#Sec6",
+      "excerpt": "The genetic correlation between fibromyalgia in males vs females was rg = 0.73 ( ± 0.064; p = 3.7 x 10−30).",
+      "start": 570,
+      "assessment": "scope",
+      "note": {
+        "fr": "L’intervalle à 95 % calculé à partir de l’erreur type va d’environ 0,60 à 0,86. Il ne comprend pas 1.",
+        "en": "The 95% interval calculated from the standard error runs from about 0.60 to 0.86. It does not include 1."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "b408dd1f21143c6e8611f53abd29f086af12174664d08260ce1781dc9cc2f891",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec9",
+      "position": 3,
+      "column": null,
+      "locator": "Results, genetic correlations, ¶ 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec9",
+      "excerpt": "Fibromyalgia showed substantial genetic correlations with mental and behavioral disorders, with a magnitude for some traits, such as post-traumatic stress disorder (rg = 0.78, P = 6.6 × 10−16), that rivaled those of pain conditions.",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Cette valeur est du même ordre que celles trouvées avec les maladies douloureuses.",
+        "en": "This value is similar to those found with pain conditions."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521668/",
+    "title": "The genetics of fibromyalgia and its relationships to psychiatric and medical traits.",
+    "year": 2026,
+    "finding_sha256": "b56910fb2abae11c42343bf8d5db5d97e79fc1986571906072d58c9eea8b300c",
+    "passage": {
+      "doi": "10.1038/s41467-026-75256-6",
+      "document_sha256": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+      "block": "Sec6",
+      "position": 1,
+      "column": null,
+      "locator": "Results, heritability and genetic correlations, ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13415558/#Sec6",
+      "excerpt": "The strongest positive genetic correlations were with chronic pain (rg = 0.8 ± 0.023), PTSD (rg = 0.72 ± 0.026) and depression (rg = 0.69 ± 0.021)",
+      "start": 1198,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le stress post-traumatique arrive en deuxième position, après la douleur chronique (0,80).",
+        "en": "Post-traumatic stress disorder ranks second, after chronic pain (0.80)."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "03adcb4daeeb7453c5c5210935f61c1ec2bccaf55f45498b62984bc0dfcaa5cc",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec10",
+      "position": 1,
+      "column": null,
+      "locator": "Results, polygenic risk score, ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec10",
+      "excerpt": "The PRS showed modest predictive ability, commensurate with fibromyalgia’s modest observed-scale heritability of 10.4% (95% confidence interval (CI) 9.8% to 11.0%).",
+      "start": 283,
+      "assessment": "scope",
+      "note": {
+        "fr": "L’échelle observée dépend de la proportion de personnes atteintes dans l’étude.",
+        "en": "The observed scale depends on the proportion of cases in the study."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521668/",
+    "title": "The genetics of fibromyalgia and its relationships to psychiatric and medical traits.",
+    "year": 2026,
+    "finding_sha256": "68a2c917786eb6ba690a0ce65a9a4fa4287285d909b22f7fa0ce9cc47913d094",
+    "passage": {
+      "doi": "10.1038/s41467-026-75256-6",
+      "document_sha256": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+      "block": "Sec6",
+      "position": 1,
+      "column": null,
+      "locator": "Results, heritability and genetic correlations, ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13415558/#Sec6",
+      "excerpt": "We used LD score regression (LDSC) to calculate the heritability estimates (h2) of the individual and meta-analyzed EUR cohorts, and found that the SNP heritability of fibromyalgia in the EUR meta-analysis is 6.9% (h2 = 0.069 ± 0.004) (Supplementary Data 7).",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "L’estimation porte sur les personnes d’ascendance européenne.",
+        "en": "The estimate covers people of European ancestry."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "cf0b2b8f3cc8ebd9b15019e3c126a84d4fb462385c6c0d0b073d0fa10636ebe0",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec10",
+      "position": 1,
+      "column": null,
+      "locator": "Results, polygenic risk score, ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec10",
+      "excerpt": "Performance was highest among European-ancestry UK Biobank participants (area under the receiver-operating curve (AUC) = 0.59), with attenuated South Asian (AUC = 0.55) and African (AUC = 0.55) accuracies (Extended Data Fig. 5a) reflecting the mostly European composition of our samples.",
+      "start": 448,
+      "assessment": "scope",
+      "note": {
+        "fr": "La phrase donne les trois groupes. Ici, le résultat retenu est 0,59.",
+        "en": "The sentence covers all three groups. The result used here is 0.59."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42521817/",
+    "title": "The genetic architecture of fibromyalgia across 2.5 million individuals.",
+    "year": 2026,
+    "finding_sha256": "6bd6a1d65768d1c2ebb3283209481ccfde1d88eaebe9276a7054439ce66dd939",
+    "passage": {
+      "doi": "10.1038/s41591-026-04492-6",
+      "document_sha256": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+      "block": "Sec10",
+      "position": 1,
+      "column": null,
+      "locator": "Results, polygenic risk score, ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec10",
+      "excerpt": "Performance was highest among European-ancestry UK Biobank participants (area under the receiver-operating curve (AUC) = 0.59), with attenuated South Asian (AUC = 0.55) and African (AUC = 0.55) accuracies (Extended Data Fig. 5a) reflecting the mostly European composition of our samples.",
+      "start": 448,
+      "assessment": "scope",
+      "note": {
+        "fr": "La phrase donne les trois groupes. Ici, le résultat retenu est celui du groupe d’ascendance africaine, 0,55.",
+        "en": "The sentence covers all three groups. The result used here is for the African ancestry group, 0.55."
+      }
+    }
   }
 ]

@@ -3128,5 +3128,35 @@
     "fr": "Surdose d’opioïdes · Coprescriptions et hospitalisation",
     "en": "Opioid overdose · Coprescribing and hospitalisation",
     "aliases": "Nicolas Authier Célian Bertin surdose opioïdes intoxication coprescription benzodiazépines anxiolytiques prégabaline méthadone buprénorphine morphine trouble usage France 2015 association opioid overdose benzodiazepines anxiolytics pregabalin coprescribing hospital discharge"
+  },
+  "htt-rs149109767": {
+    "fr": "Fibromyalgie · Gène HTT et maladie de Huntington",
+    "en": "Fibromyalgia · HTT gene and Huntington’s disease",
+    "aliases": "huntingtine huntingtin rs149109767 CAG exon génétique ADN DNA genetics genetic mutation variant GWAS Kerrebijn Bright"
+  },
+  "major-histocompatibility-complex": {
+    "fr": "Fibromyalgie · Région immunitaire CMH",
+    "en": "Fibromyalgia · MHC immune region",
+    "aliases": "HLA MHC auto-immune autoimmune immunité immunity chromosome 6 BAG6 TSBP1 génétique ADN DNA genetics genetic GWAS Kerrebijn Bright"
+  },
+  "genetic-correlation": {
+    "fr": "Fibromyalgie · Génétique selon le sexe",
+    "en": "Fibromyalgia · Genetics by sex",
+    "aliases": "homme femme hommes femmes sexe male female men women sex génétique ADN DNA genetics genetic GWAS Kerrebijn Bright"
+  },
+  "post-traumatic-stress-disorder": {
+    "fr": "Fibromyalgie · Stress post-traumatique et génétique",
+    "en": "Fibromyalgia · Post-traumatic stress disorder and genetics",
+    "aliases": "TSPT ESPT PTSD traumatisme trauma corrélation génétique ADN DNA genetics genetic correlation GWAS Kerrebijn Bright"
+  },
+  "heritability": {
+    "fr": "Fibromyalgie · Héritabilité",
+    "en": "Fibromyalgia · Heritability",
+    "aliases": "héréditaire hérédité hereditary inherited famille family héritabilité heritability génétique ADN DNA genetics genetic GWAS Kerrebijn Bright"
+  },
+  "fibromyalgia-polygenic-risk-score": {
+    "fr": "Fibromyalgie · Score de risque génétique",
+    "en": "Fibromyalgia · Genetic risk score",
+    "aliases": "PRS polygénique polygenic test génétique genetic test dépistage screening prédire predict ADN DNA genetics GWAS Kerrebijn"
   }
 }

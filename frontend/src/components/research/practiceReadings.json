@@ -25810,6 +25810,72 @@
       ],
       "date": "2026-12-31",
       "revision": "73d455d326307be3f4f6873615d776ac20a14065224412c554747bcda4ff9f33"
+    },
+    {
+      "id": "fibromyalgia-heredity-genetic-test",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "La fibromyalgie est-elle héréditaire, et un test génétique est-il utile ?",
+        "en": "Is fibromyalgia hereditary, and is genetic testing useful?"
+      },
+      "answer": {
+        "fr": "Il existe une prédisposition familiale, sans transmission prévisible d’une génération à l’autre. Les variants génétiques courants n’expliquent qu’une part modeste des différences entre personnes. Aucun test génétique ne permet aujourd’hui de confirmer ou d’exclure une fibromyalgie.",
+        "en": "Fibromyalgia can run in families, but it does not pass from one generation to the next in a predictable way. Common genetic variants explain only a modest share of the differences between people. No genetic test can currently confirm or rule out fibromyalgia."
+      },
+      "action": {
+        "fr": "Poser le diagnostic sur l’histoire des symptômes et l’examen clinique. Expliquer qu’avoir un proche atteint augmente la probabilité sans rendre la maladie certaine. Une étude familiale de 2004 trouve une cote 8,5 fois plus élevée chez les proches au premier degré, avec une large incertitude (IC à 95 % de 2,8 à 26).",
+        "en": "Base the diagnosis on the symptom history and clinical examination. Explain that having an affected relative raises the likelihood but does not make the condition certain. A 2004 family study found 8.5 times higher odds among first-degree relatives, with wide uncertainty (95% CI 2.8 to 26)."
+      },
+      "caution": {
+        "fr": "La recommandation de la HAS ne traite pas du test génétique. La réponse s’appuie ici sur l’absence de biomarqueur spécifique qu’elle rappelle et sur les études citées. Une prédisposition familiale peut aussi refléter un environnement partagé.",
+        "en": "The HAS guideline does not address genetic testing. This answer relies on its statement that no specific biomarker exists and on the studies cited. Familial clustering can also reflect a shared environment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=6",
+          "locator": {
+            "fr": "Messages clés · p. 6 · Diagnostic clinique en l’absence de biomarqueurs spécifiques",
+            "en": "Key messages · p. 6 · Clinical diagnosis in the absence of specific biomarkers"
+          }
+        },
+        {
+          "title": "Arnold et al. · Arthritis & Rheumatism 50, 944–952 · PMID 15022338",
+          "edition": "2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15022338/",
+          "locator": {
+            "fr": "Résumé, résultats · 533 proches de 78 personnes atteintes, comparés à 272 proches de 40 personnes atteintes de polyarthrite rhumatoïde",
+            "en": "Abstract, results · 533 relatives of 78 people with fibromyalgia compared with 272 relatives of 40 people with rheumatoid arthritis"
+          }
+        },
+        {
+          "title": "Kerrebijn et al. · Nature Medicine · PMID 42521817",
+          "edition": "2026",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec10",
+          "locator": {
+            "fr": "Résultats, score de risque génétique · héritabilité de 10,4 %, aire sous la courbe de 0,59 au mieux",
+            "en": "Results, polygenic risk score · heritability 10.4%, area under the curve 0.59 at best"
+          }
+        },
+        {
+          "title": "Bright et al. · Nature Communications · PMID 42521668",
+          "edition": "2026",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13415558/#Sec6",
+          "locator": {
+            "fr": "Résultats, héritabilité · 6,9 % chez les personnes d’ascendance européenne",
+            "en": "Results, heritability · 6.9% in people of European ancestry"
+          }
+        }
+      ],
+      "studies": [
+        "heritability",
+        "fibromyalgia-polygenic-risk-score"
+      ],
+      "author": "Claude · IA / AI",
+      "date": "2027-01-01",
+      "revision": "b84b18caa42f92d3f3e9bbe34f611769283d04f32d02e15d11eb1bc64f2e77e9"
     }
   ]
 }

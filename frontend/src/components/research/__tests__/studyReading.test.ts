@@ -324,6 +324,28 @@ describe('Documentary selections', () => {
       }
     }
   });
+  it('keeps the two fibromyalgia genetics studies and their disagreements side by side', () => {
+    const studies = studyTopics().filter((_, i) => catalogue()[i].batch === 78);
+    expect(studies).toHaveLength(6);
+    const authors = (slug: string) =>
+      studies.find((study) => study.slug === slug)!.results.map((pin) => pin.author);
+    for (const slug of [
+      'major-histocompatibility-complex',
+      'genetic-correlation',
+      'post-traumatic-stress-disorder',
+      'heritability',
+    ])
+      expect(authors(slug), slug).toEqual(['Kerrebijn', 'Bright']);
+    const pins = studies.flatMap((study) => study.results);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(12);
+    for (const pin of pins) expect(pin.anchorOrigin).toBe('publication_passage');
+    const mhc = studies.find((study) => study.slug === 'major-histocompatibility-complex')!;
+    expect(mhc.results.map((pin) => pin.direction)).toEqual(['neutral', 'supports']);
+    // The common exon 58 variant must never read as the Huntington repeat expansion.
+    const htt = studies.find((study) => study.slug === 'htt-rs149109767')!;
+    expect(htt.answer.fr).toMatch(/^Non\..*exon 58.*exon 1\./);
+    expect(htt.answer.en).toMatch(/^No\..*exon 58.*exon 1\./);
+  });
   it('distinguishes overlapping claims and different thresholds in the new publications', () => {
     const studies = studyTopics();
     const results = (slug: string) => studies.find((study) => study.slug === slug)!.results;

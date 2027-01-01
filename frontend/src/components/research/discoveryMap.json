@@ -666,5 +666,11 @@
   "pain-management-training": ["chronic-pain", "understanding", "training-rheumatology"],
   "pharmacy-students": ["chronic-pain", "understanding", "pharmacy-perception"],
   "morphine-sulfate": ["chronic-pain", "risks", "morphine-buprenorphine"],
-  "opioid-overdose": ["chronic-pain", "risks", "coprescriptions-overdose"]
+  "opioid-overdose": ["chronic-pain", "risks", "coprescriptions-overdose"],
+  "htt-rs149109767": ["fibromyalgia", "understanding", "genetics"],
+  "major-histocompatibility-complex": ["fibromyalgia", "understanding", "genetics"],
+  "genetic-correlation": ["fibromyalgia", "understanding", "genetics"],
+  "post-traumatic-stress-disorder": ["fibromyalgia", "understanding", "genetics"],
+  "heritability": ["fibromyalgia", "understanding", "genetics"],
+  "fibromyalgia-polygenic-risk-score": ["fibromyalgia", "understanding", "genetics"]
 }

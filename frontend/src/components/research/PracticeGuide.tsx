@@ -49,6 +49,7 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-cannabis-vomiting': 'cannabinoïde',
   'chronic-pain-opioid-access-africa': 'analgésiques',
   'chronic-pain-opioids-taper': 'décroissance diminution taper tapering',
+  'fibromyalgia-heredity-genetic-test': 'hérédité génétique ADN DNA famille familial family inherited',
   'fibromyalgia-suicidal-thoughts': 'urgence emergency risque suicidaire suicide',
   'chronic-pain-opioid-use-assessment': 'TUO OUD',
   'chronic-pain-substitution-chronic': 'MSO TSO traitement substitution opioid substitution',
@@ -919,7 +920,7 @@ function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: Qu
       <details className={css.proof}>
         <summary>{fr ? 'Historique de cette fiche' : 'History of this summary'}</summary>
         <p>
-          <time dateTime={date}>{date}</time> · {data.author} ·{' '}
+          <time dateTime={date}>{date}</time> · {card.author ?? data.author} ·{' '}
           {fr
             ? 'Lecture des passages indiqués, rédaction et traduction assistées par IA. Les dossiers d’étude ont leur propre historique.'
             : 'AI-assisted reading of the cited sections, drafting and translation. Study records have their own histories.'}

@@ -39,7 +39,7 @@ describe('Editorial discovery paths', () => {
   it('covers each catalogue slug exactly once with an existing area, need and facet', () => {
     expectUniqueKeys(rawMap, discovery);
     const slugs = studyTopics().map((entry) => entry.slug);
-    expect(slugs).toHaveLength(668);
+    expect(slugs).toHaveLength(674);
     expect(Object.keys(paths).sort()).toEqual(slugs.sort());
     const used = new Set<string>();
     for (const [slug, path] of Object.entries(paths)) {

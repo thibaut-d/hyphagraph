@@ -1,0 +1,643 @@
+{
+  "model": "Claude Opus 5.6 (Claude Code)",
+  "date": "2027-01-01",
+  "outputSha256": "3d43d9af31516a0ff05a977244ad244e01ab4ecac3cd8e404a2e2b5239c68769",
+  "topics": [
+    {
+      "slug": "htt-rs149109767",
+      "entity": "e142ed49-74f4-46a5-838c-ea4cf6c92af6",
+      "question": {
+        "fr": "Fibromyalgie et gène HTT. Le variant associé est-il l’anomalie de la maladie de Huntington ?",
+        "en": "Fibromyalgia and the HTT gene. Is the associated variant the one that causes Huntington’s disease?"
+      },
+      "answer": {
+        "fr": "Non. Il s’agit de deux anomalies distinctes du même gène. Le variant associé à la fibromyalgie est courant, se situe dans l’exon 58 et s’accompagne d’une cote de fibromyalgie environ 9 % plus élevée. La maladie de Huntington est causée par une répétition rare et excessive dans l’exon 1.",
+        "en": "No. These are two separate changes in the same gene. The variant associated with fibromyalgia is common, lies in exon 58 and goes with about 9% higher odds of fibromyalgia. Huntington’s disease is caused by a rare, excessive repeat in exon 1."
+      },
+      "limits": {
+        "fr": "L’étude montre une association. Elle ne prouve pas que ce variant provoque la fibromyalgie, et ce résultat n’a pas de valeur diagnostique. La comparaison avec la maladie de Huntington repose sur 184 personnes atteintes de cette maladie.",
+        "en": "The study shows an association. It does not prove that this variant causes fibromyalgia, and the finding has no diagnostic value. The Huntington’s disease comparison rests on 184 people with that condition."
+      },
+      "alerts": [
+        {
+          "fr": "La seconde grande étude de 2026 (Bright) ne confirme pas ce signal. Son test du gène HTT entier n’est plus significatif après correction (données supplémentaires 3). Un tel test peut manquer l’effet d’un variant isolé.",
+          "en": "The other large 2026 study (Bright) does not confirm this signal. Its test of the whole HTT gene is no longer significant after correction (Supplementary Data 3). Such a test can miss the effect of a single variant."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4a0200697b5e07f1",
+          "relation": "06e60ee4-43de-49d0-a8e2-94a5844395b7",
+          "revision": "e2cb43c8-a947-47cb-9d94-a00cc121ad0e",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 0,
+          "block": "Sec4",
+          "position": 1,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "0cea7f74be18ef0b4f56f16dfa6d14ee05ea3f3a200b6f5661d31e2ef899e4f5",
+          "direction": "supports",
+          "label": {
+            "fr": "Variant de l’exon 58 et fibromyalgie",
+            "en": "Exon 58 variant and fibromyalgia"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, variant du gène HTT, ¶ 1",
+            "en": "Results, HTT variant, ¶ 1"
+          },
+          "comparator": {
+            "fr": "54 629 personnes atteintes et 2 509 126 témoins",
+            "en": "54,629 cases and 2,509,126 controls"
+          },
+          "timeframe": {
+            "fr": "11 cohortes",
+            "en": "11 cohorts"
+          },
+          "finding": {
+            "fr": "Rapport de cotes de 1,09 (P = 2,2 × 10⁻¹²). C’est l’association la plus forte de l’étude.",
+            "en": "Odds ratio 1.09 (P = 2.2 × 10⁻¹²). This is the strongest association in the study."
+          },
+          "i2": null
+        },
+        {
+          "claim": "a42a900c3a12df13",
+          "relation": "dd08fdc1-305e-4874-9278-fee3f3fb17f3",
+          "revision": "258ad5ee-4b64-4ca8-953f-d0bc7ef60978",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 477,
+          "block": "Sec4",
+          "position": 2,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "83dd1befb8662f463f9ce35f24cde54b3a5317b7f5be73c29d2813f083e493bb",
+          "direction": "neutral",
+          "label": {
+            "fr": "Même variant et maladie de Huntington",
+            "en": "Same variant and Huntington’s disease"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, variant du gène HTT, ¶ 2",
+            "en": "Results, HTT variant, ¶ 2"
+          },
+          "comparator": {
+            "fr": "Analyse tenant compte du principal marqueur de la maladie de Huntington, UK Biobank",
+            "en": "Analysis accounting for the main Huntington’s disease marker, UK Biobank"
+          },
+          "timeframe": {
+            "fr": "Cohortes européennes",
+            "en": "European cohorts"
+          },
+          "finding": {
+            "fr": "Rapport de cotes de 1,328, non significatif (P = 0,297). Sans cet ajustement, il était de 2,118 (P = 0,00354).",
+            "en": "Odds ratio 1.328, not significant (P = 0.297). Without this adjustment it was 2.118 (P = 0.00354)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "major-histocompatibility-complex",
+      "entity": "50d93855-c9b0-4b0a-990c-b5587a49b753",
+      "question": {
+        "fr": "Fibromyalgie et région immunitaire CMH. Pourquoi deux grandes études génétiques divergent-elles ?",
+        "en": "Fibromyalgia and the MHC immune region. Why do two large genetic studies disagree?"
+      },
+      "answer": {
+        "fr": "Kerrebijn ne trouve aucun signal dans cette région du chromosome 6, importante pour l’immunité. Bright y trouve deux variants significatifs. Kerrebijn avance une explication possible : Bright inclut des diagnostics déclarés par les participants.",
+        "en": "Kerrebijn finds no signal in this chromosome 6 region, which matters for immunity. Bright finds two significant variants there. Kerrebijn offers one possible explanation: Bright includes self-reported diagnoses."
+      },
+      "limits": {
+        "fr": "L’article de Bright ne nomme pas le CMH. Une IA a rattaché les deux variants à cette région d’après leur position. Ce désaccord ne permet pas de dire si la fibromyalgie est une maladie auto-immune.",
+        "en": "The Bright paper does not name the MHC. AI assigned both variants to this region from their position. This disagreement cannot settle whether fibromyalgia is an autoimmune disease."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux études partagent trois cohortes. Bright ajoute des vétérans américains, surtout des hommes, et des diagnostics déclarés par les participants.",
+          "en": "The two studies share three cohorts. Bright adds US veterans, mostly men, and self-reported diagnoses."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7730e8e71d30d47e",
+          "relation": "bf9a2d88-b89f-4281-b5f9-d0748262c52d",
+          "revision": "5228ffaf-e891-456f-8026-42d90d232310",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 89,
+          "block": "Sec11",
+          "position": 6,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "c97da4f093ae972888c3000b03d4a9287ccf3186f184ec165def60ef9a868456",
+          "direction": "neutral",
+          "label": {
+            "fr": "Aucun signal",
+            "en": "No signal"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Discussion, ¶ 6",
+            "en": "Discussion, ¶ 6"
+          },
+          "comparator": {
+            "fr": "54 629 personnes atteintes et 2 509 126 témoins",
+            "en": "54,629 cases and 2,509,126 controls"
+          },
+          "timeframe": {
+            "fr": "11 cohortes",
+            "en": "11 cohorts"
+          },
+          "finding": {
+            "fr": "Aucun variant significatif dans la région CMH. Des corrélations génétiques modestes existent avec des maladies auto-immunes.",
+            "en": "No significant variant in the MHC region. There are modest genetic correlations with autoimmune diseases."
+          },
+          "i2": null
+        },
+        {
+          "claim": "7730e8e71d30d47e",
+          "relation": "fe3a21ab-1091-428e-a084-95417571921b",
+          "revision": "e9af2046-f55e-446d-bb8f-20eff16e87cb",
+          "source": "c084edda-58f4-46c2-9c26-52b90a824c74",
+          "sourceRevision": "e2cdeed2-5393-4060-a443-829951557d61",
+          "pmid": "42521668",
+          "pmcid": "PMC13415558",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41467-026-75256-6",
+          "start": 683,
+          "block": "Sec4",
+          "position": 1,
+          "column": null,
+          "document": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+          "excerpt": "60290083ed20651cd70fbd7afd6b005c9fc8653d8fee2c51c08402f3ca71fea6",
+          "direction": "supports",
+          "label": {
+            "fr": "Deux variants significatifs",
+            "en": "Two significant variants"
+          },
+          "author": "Bright",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, analyse principale et tableau 2",
+            "en": "Results, main analysis and Table 2"
+          },
+          "comparator": {
+            "fr": "62 808 personnes atteintes et 1 377 716 témoins",
+            "en": "62,808 cases and 1,377,716 controls"
+          },
+          "timeframe": {
+            "fr": "4 cohortes, ascendance européenne",
+            "en": "4 cohorts, European ancestry"
+          },
+          "finding": {
+            "fr": "Près de BAG6, rs2242656 (P = 1,56 × 10⁻⁸). Près de TSBP1-AS1, rs9279546 (P = 6,95 × 10⁻⁹).",
+            "en": "Near BAG6, rs2242656 (P = 1.56 × 10⁻⁸). Near TSBP1-AS1, rs9279546 (P = 6.95 × 10⁻⁹)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "genetic-correlation",
+      "entity": "ae495af7-e2ee-4938-b6a5-5a5abdf05765",
+      "question": {
+        "fr": "Fibromyalgie. Les facteurs génétiques sont-ils les mêmes chez les hommes et les femmes ?",
+        "en": "Fibromyalgia. Are genetic factors the same in men and women?"
+      },
+      "answer": {
+        "fr": "Les deux études trouvent une base génétique largement commune. Kerrebijn estime la corrélation à 1,03, sans différence détectable. Bright l’estime à 0,73, ce qui laisse place à des facteurs propres à chaque sexe.",
+        "en": "Both studies find a largely shared genetic basis. Kerrebijn estimates the correlation at 1.03, with no detectable difference. Bright estimates it at 0.73, leaving room for sex-specific factors."
+      },
+      "limits": {
+        "fr": "Une corrélation de 1 correspond à des facteurs identiques. Chez Bright, la plupart des hommes atteints viennent d’une cohorte de vétérans américains, ce qui peut peser sur l’écart. Chez Kerrebijn, le nombre d’hommes atteints était plus faible.",
+        "en": "A correlation of 1 means identical factors. In Bright, most men with fibromyalgia come from a US veterans cohort, which may contribute to the gap. Kerrebijn had fewer male cases."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux études partagent trois cohortes. Bright ajoute des vétérans américains, surtout des hommes, et des diagnostics déclarés par les participants.",
+          "en": "The two studies share three cohorts. Bright adds US veterans, mostly men, and self-reported diagnoses."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a384a85e15c92ad6",
+          "relation": "1a5ae0bf-bc40-4d76-b55c-843a1795eb88",
+          "revision": "b50a2178-3660-4b84-b3c5-f4a18e84f6a1",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 566,
+          "block": "Sec3",
+          "position": 3,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "f64379a452d214225b86d613e53a26b4ba35a0f4467debcbb339d3cf7c33a7ec",
+          "direction": "supports",
+          "label": {
+            "fr": "Aucune différence détectée",
+            "en": "No difference detected"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, comparaison selon le sexe",
+            "en": "Results, comparison by sex"
+          },
+          "comparator": {
+            "fr": "Hommes et femmes d’ascendance européenne",
+            "en": "Men and women of European ancestry"
+          },
+          "timeframe": {
+            "fr": "11 cohortes",
+            "en": "11 cohorts"
+          },
+          "finding": {
+            "fr": "Corrélation génétique de 1,03 (P = 2,9 × 10⁻¹⁶).",
+            "en": "Genetic correlation 1.03 (P = 2.9 × 10⁻¹⁶)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "a384a85e15c92ad6",
+          "relation": "77fa61e2-936b-4883-8350-dcfdf4e8e2be",
+          "revision": "1c0af7b9-1373-4df8-a0ef-da2aa61f1084",
+          "source": "c084edda-58f4-46c2-9c26-52b90a824c74",
+          "sourceRevision": "e2cdeed2-5393-4060-a443-829951557d61",
+          "pmid": "42521668",
+          "pmcid": "PMC13415558",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41467-026-75256-6",
+          "start": 570,
+          "block": "Sec6",
+          "position": 1,
+          "column": null,
+          "document": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+          "excerpt": "5669edda7d8f0b204821c0cddd6bff287af2cfff5a716b18d90e98b8ef5eb3c1",
+          "direction": "supports",
+          "label": {
+            "fr": "Correspondance partielle",
+            "en": "Partial overlap"
+          },
+          "author": "Bright",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, héritabilité et corrélations génétiques, ¶ 1",
+            "en": "Results, heritability and genetic correlations, ¶ 1"
+          },
+          "comparator": {
+            "fr": "35 772 hommes et 23 209 femmes atteints",
+            "en": "35,772 men and 23,209 women with fibromyalgia"
+          },
+          "timeframe": {
+            "fr": "4 cohortes, ascendance européenne",
+            "en": "4 cohorts, European ancestry"
+          },
+          "finding": {
+            "fr": "Corrélation génétique de 0,73, erreur type 0,064 (P = 3,7 × 10⁻³⁰).",
+            "en": "Genetic correlation 0.73, standard error 0.064 (P = 3.7 × 10⁻³⁰)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "post-traumatic-stress-disorder",
+      "entity": "81a5efe6-12e6-4010-8084-f3bf3ae0f74e",
+      "question": {
+        "fr": "Fibromyalgie et stress post-traumatique. Partagent-ils des facteurs génétiques ?",
+        "en": "Fibromyalgia and post-traumatic stress disorder. Do they share genetic factors?"
+      },
+      "answer": {
+        "fr": "Oui, en grande partie. Les deux études trouvent une corrélation génétique forte et proche, de 0,78 chez Kerrebijn et de 0,72 chez Bright.",
+        "en": "Yes, to a large extent. Both studies find a strong and similar genetic correlation, 0.78 in Kerrebijn and 0.72 in Bright."
+      },
+      "limits": {
+        "fr": "Une corrélation génétique ne dit pas que l’un cause l’autre. Elle ne signifie pas non plus qu’une personne atteinte de fibromyalgie a vécu un traumatisme.",
+        "en": "A genetic correlation does not show that one causes the other. Nor does it mean that a person with fibromyalgia has experienced trauma."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux études partagent trois cohortes, All of Us, UK Biobank et FinnGen. Leur accord n’est pas une confirmation indépendante.",
+          "en": "The two studies share three cohorts, All of Us, UK Biobank and FinnGen. Agreement between them is not independent confirmation."
+        }
+      ],
+      "results": [
+        {
+          "claim": "953d80ebf5a10323",
+          "relation": "eb4f0972-1d86-4232-b7f0-d8dd1b077da6",
+          "revision": "ffc5203e-dece-4753-937f-b1f2951464ad",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 0,
+          "block": "Sec9",
+          "position": 3,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "609103d63e23554239c42562130062385543bf2fe8637996275ebe44b885707e",
+          "direction": "supports",
+          "label": {
+            "fr": "Corrélation de 0,78",
+            "en": "Correlation 0.78"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, corrélations génétiques, ¶ 3",
+            "en": "Results, genetic correlations, ¶ 3"
+          },
+          "comparator": {
+            "fr": "Étude génétique distincte, cohorte finlandaise FinnGen",
+            "en": "Separate genetic study, Finnish FinnGen cohort"
+          },
+          "timeframe": {
+            "fr": "Cohortes européennes, sans FinnGen",
+            "en": "European cohorts, without FinnGen"
+          },
+          "finding": {
+            "fr": "Corrélation génétique de 0,78 (P = 6,6 × 10⁻¹⁶).",
+            "en": "Genetic correlation 0.78 (P = 6.6 × 10⁻¹⁶)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "953d80ebf5a10323",
+          "relation": "7b4eae51-f593-4238-89ce-1e42ea3dcbdb",
+          "revision": "5a1de1ef-3713-45bb-8c36-27ec3ddfda9c",
+          "source": "c084edda-58f4-46c2-9c26-52b90a824c74",
+          "sourceRevision": "e2cdeed2-5393-4060-a443-829951557d61",
+          "pmid": "42521668",
+          "pmcid": "PMC13415558",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41467-026-75256-6",
+          "start": 1198,
+          "block": "Sec6",
+          "position": 1,
+          "column": null,
+          "document": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+          "excerpt": "21f76ca3b2981f5072fcec6b946223ecce8e65c862e849a74cf1956ed231b875",
+          "direction": "supports",
+          "label": {
+            "fr": "Corrélation de 0,72",
+            "en": "Correlation 0.72"
+          },
+          "author": "Bright",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, héritabilité et corrélations génétiques, ¶ 1",
+            "en": "Results, heritability and genetic correlations, ¶ 1"
+          },
+          "comparator": {
+            "fr": "Étude génétique distincte du stress post-traumatique",
+            "en": "Separate genetic study of post-traumatic stress disorder"
+          },
+          "timeframe": {
+            "fr": "4 cohortes, ascendance européenne",
+            "en": "4 cohorts, European ancestry"
+          },
+          "finding": {
+            "fr": "Corrélation génétique de 0,72, erreur type 0,026.",
+            "en": "Genetic correlation 0.72, standard error 0.026."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "heritability",
+      "entity": "d37e51df-80f6-4d4c-acd0-cf976e35b410",
+      "question": {
+        "fr": "Fibromyalgie. Quelle part est liée aux variants génétiques courants ?",
+        "en": "Fibromyalgia. How much is linked to common genetic variants?"
+      },
+      "answer": {
+        "fr": "Une part modeste. L’estimation est de 10,4 % chez Kerrebijn et de 6,9 % chez Bright. L’essentiel des différences entre personnes reste inexpliqué par ces variants.",
+        "en": "A modest share. The estimate is 10.4% in Kerrebijn and 6.9% in Bright. These variants leave most differences between people unexplained."
+      },
+      "limits": {
+        "fr": "Les deux pourcentages ne se comparent pas directement, car les échelles de calcul diffèrent. Ils décrivent une population et ne donnent pas le risque d’une personne. Les variants rares et l’histoire familiale ne sont pas mesurés ici.",
+        "en": "The two percentages are not directly comparable because they use different scales. They describe a population and do not give an individual’s risk. Rare variants and family history are not measured here."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux études partagent trois cohortes, All of Us, UK Biobank et FinnGen. Leur accord n’est pas une confirmation indépendante.",
+          "en": "The two studies share three cohorts, All of Us, UK Biobank and FinnGen. Agreement between them is not independent confirmation."
+        }
+      ],
+      "results": [
+        {
+          "claim": "97f5b66ba904f54d",
+          "relation": "5e426b9a-8cfd-479b-a469-fc5422841c84",
+          "revision": "bc306d33-c1c3-403d-9dea-8515b5507028",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 283,
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "714e00166544c628ad595161d0179393fa58a35143db5a78e0b25230b1774ee9",
+          "direction": "supports",
+          "label": {
+            "fr": "Échelle observée",
+            "en": "Observed scale"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, score de risque génétique, ¶ 1",
+            "en": "Results, polygenic risk score, ¶ 1"
+          },
+          "comparator": {
+            "fr": "54 629 personnes atteintes et 2 509 126 témoins",
+            "en": "54,629 cases and 2,509,126 controls"
+          },
+          "timeframe": {
+            "fr": "11 cohortes",
+            "en": "11 cohorts"
+          },
+          "finding": {
+            "fr": "Héritabilité de 10,4 % (IC à 95 % de 9,8 à 11,0).",
+            "en": "Heritability 10.4% (95% CI 9.8 to 11.0)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "97f5b66ba904f54d",
+          "relation": "2b7f5466-5031-46ca-a599-41c0d9fe00d6",
+          "revision": "9a7116fd-8cc1-4a68-b6ee-4858a06dac31",
+          "source": "c084edda-58f4-46c2-9c26-52b90a824c74",
+          "sourceRevision": "e2cdeed2-5393-4060-a443-829951557d61",
+          "pmid": "42521668",
+          "pmcid": "PMC13415558",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41467-026-75256-6",
+          "start": 0,
+          "block": "Sec6",
+          "position": 1,
+          "column": null,
+          "document": "34b99d27b3b24bca1d17fd24862bb3a6970053e956d300f64ef7979888d1ca77",
+          "excerpt": "fb5e6b7bce186c3c57acb340e5828ece154e9b1a85b803b1639a6a758e40fc11",
+          "direction": "supports",
+          "label": {
+            "fr": "Méta-analyse européenne",
+            "en": "European meta-analysis"
+          },
+          "author": "Bright",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, héritabilité et corrélations génétiques, ¶ 1",
+            "en": "Results, heritability and genetic correlations, ¶ 1"
+          },
+          "comparator": {
+            "fr": "62 808 personnes atteintes et 1 377 716 témoins",
+            "en": "62,808 cases and 1,377,716 controls"
+          },
+          "timeframe": {
+            "fr": "4 cohortes, ascendance européenne",
+            "en": "4 cohorts, European ancestry"
+          },
+          "finding": {
+            "fr": "Héritabilité de 6,9 %, erreur type 0,4 point.",
+            "en": "Heritability 6.9%, standard error 0.4 points."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "fibromyalgia-polygenic-risk-score",
+      "entity": "bd042a64-228e-400b-8d9f-334bd2a08fe7",
+      "question": {
+        "fr": "Fibromyalgie. Un score génétique permet-il de repérer les personnes à risque ?",
+        "en": "Fibromyalgia. Can a genetic score identify people at risk?"
+      },
+      "answer": {
+        "fr": "Pas à l’échelle d’une personne. Le score distingue mal les personnes atteintes des autres, avec une aire sous la courbe de 0,59 au mieux. Une valeur de 0,50 correspond au hasard.",
+        "en": "Not for an individual. The score poorly separates people with fibromyalgia from others, with an area under the curve of 0.59 at best. A value of 0.50 is no better than chance."
+      },
+      "limits": {
+        "fr": "La capacité du score baisse chez les personnes d’ascendance sud-asiatique ou africaine, peu représentées dans l’étude. L’étude n’a pas évalué son utilité en consultation.",
+        "en": "The score performs less well in people of South Asian or African ancestry, who were under-represented in the study. Its usefulness in practice was not assessed."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux résultats viennent de la même étude et de la même cohorte d’évaluation, UK Biobank.",
+          "en": "Both results come from the same study and the same evaluation cohort, UK Biobank."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4fc5b1bda5432f4e",
+          "relation": "a86643a6-763a-4891-91db-7754411c8c73",
+          "revision": "62ebae75-3620-47a7-9196-0c60587bc8d4",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 448,
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "389367bbc4b34bd6c264413938e7440e42a91d0905b0fac472a045a97f51b55b",
+          "direction": "neutral",
+          "label": {
+            "fr": "Ascendance européenne",
+            "en": "European ancestry"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, score de risque génétique, ¶ 1",
+            "en": "Results, polygenic risk score, ¶ 1"
+          },
+          "comparator": {
+            "fr": "Participants de UK Biobank, non utilisés pour construire le score",
+            "en": "UK Biobank participants, not used to build the score"
+          },
+          "timeframe": {
+            "fr": "UK Biobank",
+            "en": "UK Biobank"
+          },
+          "finding": {
+            "fr": "Aire sous la courbe de 0,59.",
+            "en": "Area under the curve 0.59."
+          },
+          "i2": null
+        },
+        {
+          "claim": "4fc5b1bda5432f4e",
+          "relation": "5e0a3d3d-5db4-4c04-b35c-f98fd770bc51",
+          "revision": "30212d3b-b915-47cf-9eb7-1c566e2415eb",
+          "source": "a1f15456-2415-42f4-82d8-310246e6200c",
+          "sourceRevision": "7e5ff819-363d-40bc-99b4-1feb3e1deede",
+          "pmid": "42521817",
+          "pmcid": "PMC13472937",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1038/s41591-026-04492-6",
+          "start": 448,
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "a862a0c9eff6152e0cece8ce8e29b71b45c7e481e4ef093bcf3113172497ed68",
+          "excerpt": "389367bbc4b34bd6c264413938e7440e42a91d0905b0fac472a045a97f51b55b",
+          "direction": "neutral",
+          "label": {
+            "fr": "Ascendance africaine",
+            "en": "African ancestry"
+          },
+          "author": "Kerrebijn",
+          "year": "2026",
+          "locator": {
+            "fr": "Résultats, score de risque génétique, ¶ 1",
+            "en": "Results, polygenic risk score, ¶ 1"
+          },
+          "comparator": {
+            "fr": "Participants de UK Biobank, non utilisés pour construire le score",
+            "en": "UK Biobank participants, not used to build the score"
+          },
+          "timeframe": {
+            "fr": "UK Biobank",
+            "en": "UK Biobank"
+          },
+          "finding": {
+            "fr": "Aire sous la courbe de 0,55. La valeur est la même pour l’ascendance sud-asiatique.",
+            "en": "Area under the curve 0.55. The value is the same for South Asian ancestry."
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}
