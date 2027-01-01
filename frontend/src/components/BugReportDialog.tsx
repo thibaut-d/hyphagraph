@@ -20,6 +20,7 @@ import {
 import {
   submitBugReport,
   type ReportKind,
+  type ReportOrigin,
   type ReportSubject,
 } from "../api/bugReport";
 import { useAuthContext } from "../auth/AuthContext";
@@ -32,9 +33,10 @@ interface BugReportDialogProps {
   onClose: () => void;
   /** Set when the report was opened from a reading */
   subject?: ReportSubject;
+  origin?: ReportOrigin;
 }
 
-export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps) {
+export function BugReportDialog({ open, onClose, subject, origin = "reader" }: BugReportDialogProps) {
   const { t, i18n } = useTranslation();
   const { user } = useAuthContext();
 
@@ -79,6 +81,7 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
     try {
       await submitBugReport({
         kind,
+        origin,
         message: message.trim(),
         contact_email: contact.trim() || undefined,
         language: i18n.language?.slice(0, 2),
@@ -133,6 +136,14 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
               <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>
                 {t("bug_report.about", "About:")} <strong>{subject.title}</strong>
               </Typography>
+            )}
+            {origin === "ai_assisted" && (
+              <Alert severity="info">
+                {t(
+                  "bug_report.ai_hint",
+                  "Paste the text prepared by your assistant, check it, then send it yourself.",
+                )}
+              </Alert>
             )}
             <FormControl disabled={submitting}>
               <FormLabel id="bug-report-kind">

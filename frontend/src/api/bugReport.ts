@@ -1,11 +1,13 @@
 import { apiFetch } from "./client";
 
 export type ReportKind = "bug" | "suggestion" | "content" | "contact";
+/** ai_assisted: text prepared by the reader's own assistant, sent by the reader. */
+export type ReportOrigin = "reader" | "ai_assisted";
 export type ReportStatus = "new" | "in_progress" | "fixed" | "declined";
 
 /** The exact reading a report is about. */
 export interface ReportSubject {
-  type: "consultation" | "synthesis" | "finding";
+  type: "consultation" | "synthesis" | "finding" | "study";
   id: string;
   version?: string;
   title: string;
@@ -19,6 +21,7 @@ export interface CaptchaChallenge {
 
 export interface BugReportPayload {
   kind: ReportKind;
+  origin?: ReportOrigin;
   message: string;
   contact_email?: string;
   language?: string;
@@ -35,6 +38,7 @@ export interface BugReportRead {
   user_email: string | null;
   /** null for reports received before kinds existed */
   kind: ReportKind | null;
+  origin: ReportOrigin;
   message: string;
   contact_email: string | null;
   language: string | null;
@@ -65,6 +69,7 @@ export interface BugReportFilters {
   page_size: number;
   kind?: ReportKind | "unclassified";
   status?: ReportStatus | "open";
+  origin?: ReportOrigin;
 }
 
 export function getCaptcha(): Promise<CaptchaChallenge> {

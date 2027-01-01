@@ -19,6 +19,7 @@ import {
   type BugReportFilters,
   type BugReportPage,
   type BugReportRead,
+  type ReportOrigin,
   type ReportStatus,
 } from "../../api/bugReport";
 import { OpenReportsContext } from "../report/openReports";
@@ -32,6 +33,8 @@ const KINDS = {
   unclassified: "Unclassified",
 } as const;
 type Kind = keyof typeof KINDS;
+
+const ORIGINS = { reader: "Written by the reader", ai_assisted: "With an AI" } as const;
 
 const STATUSES = {
   new: { label: "New", color: "warning" },
@@ -47,6 +50,7 @@ export function BugReportsPanel() {
   const handlePageError = usePageErrorHandler();
   const [kind, setKind] = useState<Kind | "all">("all");
   const [state, setState] = useState<ReportStatus | "open" | "all">("open");
+  const [origin, setOrigin] = useState<ReportOrigin | "all">("all");
   const [page, setPage] = useState(0);
   const [data, setData] = useState<BugReportPage | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +63,7 @@ export function BugReportsPanel() {
       page_size: PAGE_SIZE,
       kind: kind === "all" ? undefined : kind,
       status: state === "all" ? undefined : state,
+      origin: origin === "all" ? undefined : origin,
     };
     listBugReports(filters)
       .then((result) => {
@@ -74,7 +79,7 @@ export function BugReportsPanel() {
     return () => {
       current = false;
     };
-  }, [page, kind, state, version, handlePageError]);
+  }, [page, kind, state, origin, version, handlePageError]);
 
   const refreshOpenReports = useContext(OpenReportsContext);
   const update = useCallback(
@@ -138,6 +143,24 @@ export function BugReportsPanel() {
             </MenuItem>
           ))}
         </TextField>
+        <TextField
+          select
+          size="small"
+          label="Origin"
+          value={origin}
+          onChange={(e) => {
+            setOrigin(e.target.value as ReportOrigin | "all");
+            setPage(0);
+          }}
+          sx={{ minWidth: 180 }}
+        >
+          <MenuItem value="all">All origins</MenuItem>
+          {Object.entries(ORIGINS).map(([value, label]) => (
+            <MenuItem key={value} value={value}>
+              {label}
+            </MenuItem>
+          ))}
+        </TextField>
         {data &&
           Object.entries(STATUSES).map(([value, { label, color }]) => (
             <Chip
@@ -196,6 +219,9 @@ function Report({
     <Stack component="article" gap={1} py={2} sx={{ overflowWrap: "anywhere" }}>
       <Stack direction="row" gap={1} flexWrap="wrap" alignItems="center">
         <Chip size="small" label={KINDS[report.kind ?? "unclassified"]} />
+        {report.origin === "ai_assisted" && (
+          <Chip size="small" variant="outlined" label="Reported with an AI" />
+        )}
         <Chip
           size="small"
           label={STATUSES[report.status].label}

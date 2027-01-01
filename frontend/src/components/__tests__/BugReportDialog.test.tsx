@@ -83,6 +83,17 @@ describe("BugReportDialog", () => {
     else expect(sent).toMatchObject({ captcha_token: "t1", captcha_answer: "2" });
   });
 
+  it("marks a report prepared with an assistant and asks to check it", async () => {
+    auth.user = { id: "u" };
+    vi.mocked(submitBugReport).mockResolvedValue({} as never);
+    render(<BugReportDialog open onClose={() => {}} subject={subject} origin="ai_assisted" />);
+    expect(screen.getByText(/Paste the text prepared by your assistant/)).toBeInTheDocument();
+    write(/your message/i, "The direction contradicts the abstract");
+    send();
+    await waitFor(() => expect(submitBugReport).toHaveBeenCalledOnce());
+    expect(vi.mocked(submitBugReport).mock.calls[0][0]).toMatchObject({ origin: "ai_assisted", subject });
+  });
+
   it("asks for a kind before sending a report opened from the menu", async () => {
     auth.user = { id: "u" };
     vi.mocked(submitBugReport).mockResolvedValue({} as never);
@@ -99,6 +110,7 @@ describe("BugReportDialog", () => {
       kind: "suggestion",
       contact_email: undefined,
       subject: undefined,
+      origin: "reader",
     });
     expect(getCaptcha).not.toHaveBeenCalled();
   });

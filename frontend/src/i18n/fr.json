@@ -3207,6 +3207,7 @@
     "error": "Votre message n’a pas pu être envoyé. Réessayez."
   },
   "bug_report": {
+    "ai_hint": "Collez le texte préparé par votre assistant, relisez-le, puis envoyez-le vous-même.",
     "content_action": "Signaler une erreur",
     "open_count_one": "{{count}} signalement ouvert",
     "open_count_other": "{{count}} signalements ouverts",

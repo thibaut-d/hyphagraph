@@ -109,6 +109,11 @@ class AgentService:
     def _claim_page(self, slug: str, claim_id: str) -> str:
         return f"{self._site()}/entities/{quote(slug, safe='')}/claims/{claim_id}"
 
+    @staticmethod
+    def _report_url(page_url: str) -> str:
+        """Opens the report form about this record. The visitor checks the text and sends it."""
+        return f"{page_url}?report=ai"
+
     # ------------------------------------------------------------------ answers
 
     async def concepts(self, question: str, lang: str) -> ConceptsRead:
@@ -225,6 +230,7 @@ class AgentService:
                 api_url=self._claim_url(entity.slug, claim_id, lang, fmt),
                 page_url=self._claim_page(entity.slug, claim_id),
             ),
+            report_url=self._report_url(self._claim_page(entity.slug, claim_id)),
             partial_reading=entity.id not in {p.entity_id for p in claim.participants},
         )
         chain = sorted(explanation.source_chain, key=lambda s: (
@@ -257,6 +263,7 @@ class AgentService:
             lang=lang, date=_today(), source_id=source.id, title=clip(source.title, 300) or "?",
             authors=_authors(source.authors), year=source.year, journal=clip(source.origin, 200),
             publication_url=clip(source.url, 500) or "", page_url=f"{self._site()}/sources/{source.id}",
+            report_url=self._report_url(f"{self._site()}/sources/{source.id}"),
             total=len(relations),
         )
         rows = [

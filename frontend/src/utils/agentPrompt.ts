@@ -25,7 +25,7 @@ Pour répondre :
 - Montre les désaccords entre études, la population et le comparateur.
 - L'absence d'un résultat dans la base ne prouve pas l'absence d'études.
 - Ne donne pas de conseil médical personnel.
-- Si une fiche te semble incomplète ou incohérente, explique-moi pourquoi.
+- Si une fiche te semble incomplète ou incohérente, explique-moi pourquoi. Prépare un signalement avec la fiche, le problème et le passage ou la référence à l'appui, puis donne-moi son lien « Signaler un problème ». Je relirai et j'enverrai moi-même.
 `,
   en: (question, file, guide) => `Help me answer this question with the public data of AlgiaGraph, a base of studies on pain: "${question}"
 
@@ -44,7 +44,7 @@ To answer:
 - Show the disagreements between studies, the population and the comparator.
 - A result missing from the base does not prove that no study exists.
 - Give no personal medical advice.
-- If a record seems incomplete or inconsistent, explain why to me.
+- If a record seems incomplete or inconsistent, explain why to me. Prepare a report with the record, the problem and the passage or reference supporting it, then give me its "Report a problem" link. I will check it and send it myself.
 `,
 };
 

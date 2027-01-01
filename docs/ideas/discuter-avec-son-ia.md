@@ -161,9 +161,9 @@ Il demande une nouvelle dépendance, le SDK officiel `mcp`, **à accepter par Th
 
 L'IA ne publie rien elle-même. Chaque fiche de l'API donne un **lien de signalement** tout prêt. L'IA rédige le texte, le visiteur ouvre le lien, colle, relit et envoie.
 
-- Le lien ne contient que le type et l'identifiant de la fiche. L'IA n'a rien à encoder, ce qui fonctionne aussi avec Gemini.
+- Le lien est l'adresse de la page de la fiche, suivie de `?report=ai`. L'IA n'a rien à encoder, ce qui fonctionne aussi avec Gemini.
 - Il ouvre le formulaire existant, type `content`, captcha compris. Ce formulaire est aujourd'hui une fenêtre sans adresse propre : il faut lui en donner une.
-- Ajouter `study` et `entity` aux types de contenu acceptés (`consultation`, `synthesis` et `finding` aujourd'hui).
+- Type de contenu `study` ajouté pour une étude. Une synthèse utilise `finding`, avec l'identifiant `concept/synthèse`. Les synthèses d'un dossier n'affichent pas leur lien une à une, pour garder la place : le mode d'emploi l'explique, et la fiche ouverte le donne.
 - Nouveau champ d'origine sur `bug_reports` : `reader` ou `ai_assisted`. L'administration le montre et permet de filtrer.
 - L'IA doit donner la fiche, le problème et un passage ou une référence à l'appui. Sans appui, le signalement reste recevable, mais marqué comme tel.
 - Aucun signalement ne modifie le graphe ni une lecture publiée. C'est déjà la règle de `BugReport`.

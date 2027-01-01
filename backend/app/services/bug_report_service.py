@@ -125,6 +125,7 @@ class BugReportService:
         report = BugReport(
             user_id=user_id,
             kind=data.kind,
+            origin=data.origin,
             message=data.message,
             contact_email=data.contact_email,
             language=data.language,
@@ -160,6 +161,7 @@ class BugReportService:
         page_size: int = 50,
         kind: str | None = None,
         report_status: str | None = None,
+        origin: str | None = None,
     ) -> BugReportPage:
         """Newest first. kind="unclassified": no kind. report_status="open": new or in progress."""
         scope = []
@@ -167,6 +169,8 @@ class BugReportService:
             scope.append(BugReport.kind.is_(None))
         elif kind:
             scope.append(BugReport.kind == kind)
+        if origin:
+            scope.append(BugReport.origin == origin)
         rows = await self.db.execute(
             select(BugReport.status, func.count()).where(*scope).group_by(BugReport.status)
         )
@@ -250,6 +254,8 @@ async def notify_new_report(report: BugReportRead) -> None:
     title = "nouveau message de contact" if report.kind == "contact" else "nouveau signalement"
     url = f"{settings.FRONTEND_URL.rstrip('/')}/admin?tab=reports"
     details = [("Type", kind)]
+    if report.origin == "ai_assisted":
+        details.append(("Origine", "signalé avec une IA"))
     if report.subject_title:
         details.append(("À propos de", report.subject_title))
     if report.page_url:

@@ -272,3 +272,17 @@ async def test_long_comparator_lists_are_counted(graph):
 async def test_english_has_no_space_before_colons(graph):
     text = dossier_markdown(await ask(graph, "duloxetine fibromyalgia", lang="en"))
     assert "Comparator: " in text and " : " not in text
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("lang", ["fr", "en"])
+async def test_each_record_gives_its_report_link(graph, lang):
+    service = AgentService(graph.db)
+    found = (await ask(graph, "duloxetine fibromyalgia", lang=lang)).claims[0]
+    claim = await service.claim("fibromyalgia", found.claim_id, lang)
+    study = await service.study(graph.sources["Trial A"], lang)
+    assert claim.report_url == f"{SITE}/entities/fibromyalgia/claims/{found.claim_id}?report=ai"
+    assert study.report_url == f"{SITE}/sources/{graph.sources['Trial A']}?report=ai"
+    assert claim_markdown(claim).count(claim.report_url) == 1
+    assert study_markdown(study).count(study.report_url) == 1
+    assert "?report=ai" in guide(lang)

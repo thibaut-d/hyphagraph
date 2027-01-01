@@ -229,6 +229,51 @@ async def test_list_filters_and_counts_beyond_the_page(client, db_session, user)
 
 
 @pytest.mark.asyncio
+async def test_report_written_with_an_ai_is_marked_and_filtered(client, db_session, user):
+    study = {"type": "study", "id": str(uuid4()), "title": "Trial"}
+    with_ai = await client.post(
+        URL, json=await anonymous(client, kind="content", subject=study, origin="ai_assisted")
+    )
+    assert with_ai.status_code == 201, with_ai.text
+    assert with_ai.json()["origin"] == "ai_assisted" and with_ai.json()["subject_type"] == "study"
+    # A page loaded before this release sends no origin
+    alone = await client.post(URL, json=await anonymous(client, kind="bug"))
+    assert alone.json()["origin"] == "reader"
+    assert (await client.post(URL, json=await anonymous(client, origin="robot"))).status_code == 422
+
+    app.dependency_overrides[get_current_active_superuser] = lambda: user
+    for origin, report in (("ai_assisted", with_ai), ("reader", alone)):
+        page = (await client.get(URL, params={"origin": origin})).json()
+        assert [r["id"] for r in page["items"]] == [report.json()["id"]]
+        assert (page["total"], page["open_count"]) == (1, 1)
+    assert (await client.get(URL, params={"origin": "robot"})).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_report_changes_no_relation(client, db_session):
+    from app.models.relation_revision import RelationRevision
+    from fixtures.graph import Graph
+
+    graph = Graph(db_session)
+    await graph.entity("duloxetine", {"fr": "Duloxétine"})
+    await graph.entity("fibromyalgia", {"fr": "Fibromyalgie"})
+    source = await graph.source("Trial")
+    await graph.relation(source, [("agent", "duloxetine"), ("target", "fibromyalgia")])
+
+    async def revisions():
+        rows = await db_session.scalars(select(RelationRevision).order_by(RelationRevision.id))
+        return [(r.id, r.direction, r.is_current, r.created_at) for r in rows]
+
+    before = await revisions()
+    subject = {"type": "study", "id": str(source), "title": "Trial"}
+    response = await client.post(
+        URL, json=await anonymous(client, kind="content", subject=subject, origin="ai_assisted")
+    )
+    assert response.status_code == 201
+    assert before and await revisions() == before
+
+
+@pytest.mark.asyncio
 async def test_unknown_report_not_found(client, user):
     app.dependency_overrides[get_current_active_superuser] = lambda: user
     response = await client.patch(f"{URL}/{uuid4()}", json={"status": "fixed"})

@@ -29,6 +29,11 @@ describe("agentPrompt", () => {
     expect(prompt.slice(order[2])).toMatch(/^3\. (un navigateur|a browser)/);
   });
 
+  it("has the visitor send the report", () => {
+    expect(agentPrompt("pain", "fr")).toContain("Je relirai et j'enverrai moi-même.");
+    expect(agentPrompt("pain", "en")).toContain("I will check it and send it myself.");
+  });
+
   it("is translated", () => {
     expect(agentPrompt("pain", "en")).toContain("Give no personal medical advice.");
   });

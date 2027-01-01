@@ -1,4 +1,5 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@mui/material";
 import FlagIcon from "@mui/icons-material/OutlinedFlagRounded";
@@ -21,4 +22,27 @@ export function ReportContent(subject: ReportSubject) {
       {t("bug_report.content_action", "Report an error")}
     </Button>
   );
+}
+
+/** The same button, also opened by `?report=ai`: the link an assistant gives to its reader. */
+export function LinkedReport({ type, id, version, title }: ReportSubject) {
+  const open = useContext(ReportContext);
+  const { state } = useLocation();
+  const [params, setParams] = useSearchParams();
+  const asked = params.get("report") === "ai";
+
+  useEffect(() => {
+    if (!open || !asked) return;
+    open({ type, id, version, title }, "ai_assisted");
+    // Once: closing the dialog and reloading must not open it again.
+    setParams(
+      (current) => {
+        current.delete("report");
+        return current;
+      },
+      { replace: true, state },
+    );
+  }, [open, asked, type, id, version, title, setParams, state]);
+
+  return <ReportContent type={type} id={id} version={version} title={title} />;
 }

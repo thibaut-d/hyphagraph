@@ -29,6 +29,10 @@ class BugReport(Base):
     )
     # bug | suggestion | content | contact. NULL for reports received before the kinds existed.
     kind: Mapped[str | None] = mapped_column(String(20), nullable=True, index=True)
+    # reader | ai_assisted: text prepared by the reader's own assistant, sent by the reader
+    origin: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="reader", default="reader"
+    )
     # Erased CONTACT_RETENTION after the report is closed
     contact_email: Mapped[str | None] = mapped_column(String(320), nullable=True)
     language: Mapped[str | None] = mapped_column(String(8), nullable=True)

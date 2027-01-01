@@ -7,6 +7,7 @@ from pydantic import EmailStr, Field, model_validator
 from app.schemas.base import Schema
 
 ReportKind = Literal["bug", "suggestion", "content", "contact"]
+ReportOrigin = Literal["reader", "ai_assisted"]
 ReportStatus = Literal["new", "in_progress", "fixed", "declined"]
 
 
@@ -20,7 +21,7 @@ class CaptchaChallenge(Schema):
 class ReportSubject(Schema):
     """The exact content a reader was looking at."""
 
-    type: Literal["consultation", "synthesis", "finding"]
+    type: Literal["consultation", "synthesis", "finding", "study"]
     id: str = Field(..., min_length=1, max_length=255)
     version: Optional[str] = Field(None, max_length=255)
     title: str = Field(..., min_length=1, max_length=500)
@@ -32,6 +33,7 @@ class BugReportCreate(Schema):
     message: str = Field(..., min_length=10, max_length=4000)
     # Optional so that a page loaded before this release can still report
     kind: Optional[ReportKind] = None
+    origin: ReportOrigin = "reader"
     contact_email: Optional[EmailStr] = None
     language: Optional[str] = Field(None, max_length=8)
     subject: Optional[ReportSubject] = None
@@ -56,6 +58,7 @@ class BugReportRead(Schema):
     user_id: Optional[UUID] = None
     user_email: Optional[str] = None
     kind: Optional[str] = None
+    origin: ReportOrigin
     contact_email: Optional[str] = None
     language: Optional[str] = None
     subject_type: Optional[str] = None

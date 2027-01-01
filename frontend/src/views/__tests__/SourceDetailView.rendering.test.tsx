@@ -56,6 +56,16 @@ describe("SourceDetailView rendering", () => {
       expect(screen.queryByRole("note")).not.toBeInTheDocument();
     });
 
+    it("opens a report about this study from an assistant's link", async () => {
+      const open = vi.fn();
+      renderSourceDetailViewAt(`/sources/${mockSource.id}?report=ai`, open);
+      await waitFor(() => expect(open).toHaveBeenCalledOnce());
+      expect(open).toHaveBeenCalledWith(
+        { type: "study", id: mockSource.id, title: mockSource.title }, "ai_assisted",
+      );
+      expect(window.location.search).toBe("");
+    });
+
     it("displays source title", async () => {
       renderSourceDetailView(mockSource.id);
 

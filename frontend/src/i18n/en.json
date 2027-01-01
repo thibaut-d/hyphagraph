@@ -3122,6 +3122,7 @@
     "error": "Your message could not be sent. Please try again."
   },
   "bug_report": {
+    "ai_hint": "Paste the text prepared by your assistant, check it, then send it yourself.",
     "content_action": "Report an error",
     "open_count_one": "{{count}} open report",
     "open_count_other": "{{count}} open reports",

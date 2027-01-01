@@ -1,8 +1,10 @@
+import type { ContextType } from "react";
 import { render, type RenderResult } from "@testing-library/react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { vi } from "vitest";
 
 import { SourceDetailView } from "../SourceDetailView";
+import { ReportContext } from "../../components/report/reportContext";
 import { NotificationProvider } from "../../notifications/NotificationContext";
 import type { SourceRead } from "../../types/source";
 import type { RelationRead } from "../../types/relation";
@@ -115,15 +117,20 @@ export function renderSourceDetailView(sourceId: string): RenderResult {
   return renderSourceDetailViewAt(`/sources/${sourceId}`);
 }
 
-export function renderSourceDetailViewAt(path: string): RenderResult {
+export function renderSourceDetailViewAt(
+  path: string,
+  openReport: ContextType<typeof ReportContext> = null,
+): RenderResult {
   return render(
+    <ReportContext.Provider value={openReport}>
     <NotificationProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/sources/:id" element={<SourceDetailView />} />
         </Routes>
       </BrowserRouter>
-    </NotificationProvider>,
+    </NotificationProvider>
+    </ReportContext.Provider>,
     {
       wrapper: ({ children }) => {
         window.history.pushState({}, "", path);

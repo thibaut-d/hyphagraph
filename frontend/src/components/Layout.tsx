@@ -10,7 +10,7 @@ import { MobileSearchDialog } from "./layout/MobileSearchDialog";
 import { BugReportDialog } from "./BugReportDialog";
 import { ReportContext } from "./report/reportContext";
 import { OpenReportsContext, useOpenReports } from "./report/openReports";
-import type { ReportSubject } from "../api/bugReport";
+import type { ReportOrigin, ReportSubject } from "../api/bugReport";
 import { ReadingNotice } from "./research/ReadingNotice";
 import { useAuthContext } from "../auth/AuthContext";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
@@ -39,16 +39,19 @@ export function Layout() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [bugReportOpen, setBugReportOpen] = useState(false);
   const [reportSubject, setReportSubject] = useState<ReportSubject>();
+  const [reportOrigin, setReportOrigin] = useState<ReportOrigin>("reader");
   const [categories, setCategories] = useState<UICategoryOption[]>([]);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const openBugReport = useCallback(() => {
     setMenuOpen(false);
     setReportSubject(undefined);
+    setReportOrigin("reader");
     setBugReportOpen(true);
   }, []);
-  const reportContent = useCallback((subject: ReportSubject) => {
+  const reportContent = useCallback((subject: ReportSubject, origin: ReportOrigin = "reader") => {
     setReportSubject(subject);
+    setReportOrigin(origin);
     setBugReportOpen(true);
   }, []);
 
@@ -169,6 +172,7 @@ export function Layout() {
       <BugReportDialog
         open={bugReportOpen}
         subject={reportSubject}
+        origin={reportOrigin}
         onClose={() => setBugReportOpen(false)}
       />
     </Box>

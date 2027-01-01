@@ -31,6 +31,7 @@ import { SourceDetailDialogs } from "../components/source-detail/SourceDetailDia
 import { SourceEvidenceSection } from "../components/source-detail/SourceEvidenceSection";
 import { SourceExtractionSection } from "../components/source-detail/SourceExtractionSection";
 import { SourceMetadataSection } from "../components/source-detail/SourceMetadataSection";
+import { LinkedReport } from "../components/report/ReportContent";
 import { SourceRelationsSection } from "../components/source-detail/SourceRelationsSection";
 import { useAsyncResource } from "../hooks/useAsyncResource";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
@@ -355,6 +356,8 @@ export function SourceDetailView() {
         statementsCount={statementCount}
         onDelete={user ? () => setDeleteDialogOpen(true) : undefined}
       />
+
+      <LinkedReport type="study" id={source.id} title={(source.title || source.id).slice(0, 500)} />
 
       {user && source.status === "confirmed" && (
         <Button

@@ -33,6 +33,8 @@ Quick reference for navigating the codebase.
 - `backend/app/schemas/` — I/O contracts
 - `backend/app/models/` — ORM models
 - `backend/app/utils/` — focused helpers
+- `backend/app/services/agent/` — texts for visitors' AI assistants, served by `/api/agent` and by
+  `/api/mcp` (`backend/app/mcp_server.py`). Read-only, public, no LLM call, no score of its own
 - `backend/tests/` — backend behavior coverage
 
 ### Frontend module ownership

@@ -118,6 +118,7 @@ class ClaimRead(Schema):
     lang: str
     date: Date
     claim: AgentClaimRead
+    report_url: str
     partial_reading: bool  # the concept of the address is not a participant
     sources: list[AgentEvidence] = []
     total: int = 0
@@ -148,6 +149,7 @@ class StudyRead(Schema):
     journal: str | None
     publication_url: str
     page_url: str
+    report_url: str
     findings: list[AgentFinding] = []
     total: int = 0
     page: int = 1

@@ -286,7 +286,7 @@ it("has exactly one copy button")
 
 ### Task 7 · Trois outils en lecture
 
-**Préalable.** Accord de Thibaut sur la dépendance `mcp>=2.4,<3`.
+**Préalable.** Accord de Thibaut sur la dépendance `mcp>=2.3,<2.4`.
 
 **Fichiers.** Créer `backend/app/mcp_server.py`, `tests/test_mcp_server.py`. Modifier `pyproject.toml`, `uv.lock`, `main.py`, `ChatView.tsx`.
 

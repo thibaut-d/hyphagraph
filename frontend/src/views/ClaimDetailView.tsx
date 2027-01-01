@@ -42,6 +42,7 @@ import type { EntityRead } from "../types/entity";
 import { EvidenceTrace } from "../components/EvidenceTrace";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { entityPath, entitySubpath } from "../utils/entityPath";
+import { LinkedReport } from "../components/report/ReportContent";
 import { EntityPageHeader } from "../components/entity/EntityPageHeader";
 import { ClaimNotFound } from "../components/entity/ClaimNotFound";
 import { ErrorCode, parseError } from "../utils/errorHandler";
@@ -277,14 +278,21 @@ export function ClaimDetailView() {
           </Stack>
         }
         actions={
-          <Button
-            startIcon={<ArrowBackIcon />}
-            onClick={() => fromResearch ? navigate(-1) : navigate(canonicalEntityPath)}
-            variant="outlined"
-            size="small"
-          >
-            {fromResearch ? t("research.resume") : t("common.back", "Back to entity")}
-          </Button>
+          <>
+            <LinkedReport
+              type="finding"
+              id={`${entity.slug || entity.id}/${claimId}`}
+              title={statement.slice(0, 500)}
+            />
+            <Button
+              startIcon={<ArrowBackIcon />}
+              onClick={() => fromResearch ? navigate(-1) : navigate(canonicalEntityPath)}
+              variant="outlined"
+              size="small"
+            >
+              {fromResearch ? t("research.resume") : t("common.back", "Back to entity")}
+            </Button>
+          </>
         }
       />
 

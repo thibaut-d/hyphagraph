@@ -21,6 +21,7 @@ from app.schemas.bug_report import (
     BugReportRead,
     BugReportUpdate,
     CaptchaChallenge,
+    ReportOrigin,
 )
 from app.services.bug_report_service import (
     BugReportService,
@@ -81,12 +82,13 @@ async def list_bug_reports(
     report_status: Optional[Literal["open", "new", "in_progress", "fixed", "declined"]] = Query(
         None, alias="status"
     ),
+    origin: Optional[ReportOrigin] = None,
     _: User = Depends(get_current_active_superuser),
     service: BugReportService = Depends(_get_service),
 ):
     """List reports with totals. Superuser only."""
     return await service.list_reports(
-        page=page, page_size=page_size, kind=kind, report_status=report_status
+        page=page, page_size=page_size, kind=kind, report_status=report_status, origin=origin
     )
 
 

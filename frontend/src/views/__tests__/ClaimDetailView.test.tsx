@@ -5,6 +5,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import { ClaimDetailView } from "../ClaimDetailView";
+import { ReportContext } from "../../components/report/reportContext";
 import { NotificationProvider } from "../../notifications/NotificationContext";
 import type { ExplanationRead, SourceContribution } from "../../api/explanations";
 import type { EntityRead } from "../../types/entity";
@@ -362,5 +363,27 @@ describe("ClaimDetailView", () => {
       expect(screen.getByText("Weak Evidence")).toBeInTheDocument();
     });
     expect(screen.queryByText("Strong Consensus")).not.toBeInTheDocument();
+  });
+
+  it("opens a report about this very claim from an assistant's link", async () => {
+    window.history.pushState({}, "", "/entities/paracetamol/claims/claim-1?report=ai");
+    vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
+    vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(createMockExplanation());
+    const open = vi.fn();
+    render(
+      <ReportContext.Provider value={open}>
+        <NotificationProvider>
+          <BrowserRouter>
+            <ClaimDetailView />
+          </BrowserRouter>
+        </NotificationProvider>
+      </ReportContext.Provider>,
+    );
+    await waitFor(() => expect(open).toHaveBeenCalledOnce());
+    expect(open).toHaveBeenCalledWith(
+      { type: "finding", id: "paracetamol/claim-1", title: expect.stringMatching(/paracetamol/i) },
+      "ai_assisted",
+    );
+    expect(window.location.search).toBe("");
   });
 });

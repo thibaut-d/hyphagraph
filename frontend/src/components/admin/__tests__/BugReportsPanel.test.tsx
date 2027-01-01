@@ -19,6 +19,7 @@ const long = "A long description. ".repeat(20) + "THE END";
 const report: BugReportRead = {
   id: "1",
   user_id: null,
+  origin: "reader",
   user_email: null,
   kind: "content",
   message: long,
@@ -120,4 +121,20 @@ it("keeps an unsaved note when saving fails", async () => {
   );
   expect((await screen.findAllByRole("alert")).length).toBeGreaterThan(0);
   expect(screen.getByLabelText("Internal note")).toHaveValue("Check table 2");
+});
+
+it("labels and filters the reports written with an AI", async () => {
+  show();
+  await screen.findByText("Which exercise?");
+  expect(screen.queryByText("Reported with an AI")).not.toBeInTheDocument();
+  vi.mocked(listBugReports).mockResolvedValue({
+    items: [{ ...report, origin: "ai_assisted" }],
+    total: 1,
+    open_count: 1,
+    counts: { new: 1, in_progress: 0, fixed: 0, declined: 0 },
+  });
+  fireEvent.mouseDown(screen.getByRole("combobox", { name: "Origin" }));
+  fireEvent.click(screen.getByRole("option", { name: "With an AI" }));
+  expect(await screen.findByText("Reported with an AI")).toBeInTheDocument();
+  expect(lastQuery()).toMatchObject({ origin: "ai_assisted", page: 1 });
 });
