@@ -27444,6 +27444,222 @@
       "author": "Claude · IA / AI",
       "date": "2027-01-01",
       "revision": "41b27103a238898ecbf8a60c982fa3a8dd0e30a42141e7dade26127e7364d031"
+    },
+    {
+      "id": "fibromyalgia-insomnia-early-sign",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Une insomnie peut-elle annoncer une fibromyalgie ?",
+        "en": "Can insomnia be an early sign of fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Elle peut la précéder, sans prouver qu’elle la cause. Parmi 14 172 femmes suivies environ 11 ans, le risque de déclarer une fibromyalgie augmente avec le nombre de symptômes d’insomnie. Il est multiplié par 2,66 avec trois symptômes.",
+        "en": "It can come first, which does not prove that it is the cause. Among 14,172 women followed for about 11 years, the risk of reporting fibromyalgia rose with the number of insomnia symptoms. It was 2.66 times higher with three symptoms."
+      },
+      "action": {
+        "fr": "Devant une insomnie, demander s’il existe aussi des douleurs diffuses depuis plus de trois mois. Si c’est le cas, avec un examen normal et sans autre cause, évoquer une fibromyalgie. Explorer le sommeil et rechercher des apnées ou un syndrome des jambes sans repos.",
+        "en": "When someone reports insomnia, ask whether they have also had widespread pain for more than three months. If so, with a normal examination and no other cause, consider fibromyalgia. Assess sleep and look for sleep apnoea or restless legs syndrome."
+      },
+      "caution": {
+        "fr": "Quand l’étude tient compte des douleurs déjà présentes au départ, le risque tombe à 1,67 avec trois symptômes, et le lien n’est plus net avec un ou deux. L’insomnie peut donc accompagner une fibromyalgie débutante. L’étude n’inclut que des femmes. Elle ne montre pas que traiter l’insomnie prévient la fibromyalgie.",
+        "en": "Once pain already present at the start is taken into account, the risk falls to 1.67 with three symptoms, and the link is no longer clear with one or two. Insomnia may therefore accompany early fibromyalgia. The study includes only women. It does not show that treating insomnia prevents fibromyalgia."
+      },
+      "sources": [
+        {
+          "title": "Skarpsno et al. · BMJ Open · PMID 31444184",
+          "edition": "2019",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707686/",
+          "locator": {
+            "fr": "Résultats, tableau 2 et analyses supplémentaires · Cohorte norvégienne HUNT, fibromyalgie déclarée par les participantes",
+            "en": "Results, Table 2 and supplementary analyses · Norwegian HUNT cohort, self-reported fibromyalgia"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=8",
+          "locator": {
+            "fr": "§ 1.4 · R.5 · p. 8 · Quand évoquer une fibromyalgie",
+            "en": "§ 1.4 · R.5 · p. 8 · When to consider fibromyalgia"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+          "locator": {
+            "fr": "R.55 · p. 22 · Plainte de sommeil, chez une personne atteinte de fibromyalgie",
+            "en": "R.55 · p. 22 · Sleep complaints in a person with fibromyalgia"
+          }
+        }
+      ],
+      "studies": [],
+      "author": "Claude · IA / AI",
+      "date": "2027-01-01",
+      "revision": "f45bb5bcee99518e4b6fc727ebc22ee6748147bbaa71c9a06a985dc636ef3ea7"
+    },
+    {
+      "id": "fibromyalgia-conditions-higher-risk",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Quelles maladies exposent davantage à une fibromyalgie ?",
+        "en": "Which conditions carry a higher risk of fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Dans un registre suédois de 889 938 adultes, ce diagnostic est plus fréquent après une polyarthrite rhumatoïde (× 3,6), une endométriose (× 2,8) ou une maladie inflammatoire chronique de l’intestin (× 2,3). Une cohorte néerlandaise ajoute l’arthrose, l’intestin irritable et la migraine.",
+        "en": "In a Swedish register of 889,938 adults, this diagnosis is more frequent after rheumatoid arthritis (× 3.6), endometriosis (× 2.8) or inflammatory bowel disease (× 2.3). A Dutch cohort adds osteoarthritis, irritable bowel syndrome and migraine."
+      },
+      "action": {
+        "fr": "Si les douleurs persistent ou s’étendent, réexaminer la personne avant de les attribuer à une fibromyalgie. Choisir les examens selon les signes retrouvés. Les deux maladies peuvent coexister, et chacune nécessite ses propres soins.",
+        "en": "If pain persists or spreads, examine the person again before attributing it to fibromyalgia. Choose tests according to the findings. Both conditions can coexist, and each needs its own care."
+      },
+      "caution": {
+        "fr": "Ces chiffres comparent des groupes et ne donnent pas la probabilité pour une personne. Un patient déjà suivi peut recevoir plus facilement un second diagnostic. La HAS cite la polyarthrite et l’arthrose parmi les maladies qui peuvent coexister, mais pas l’endométriose ni les maladies inflammatoires de l’intestin.",
+        "en": "These figures compare groups and do not give the probability for one person. People already in care may receive a second diagnosis more readily. HAS lists rheumatoid arthritis and osteoarthritis among conditions that can coexist, but not endometriosis or inflammatory bowel disease."
+      },
+      "sources": [
+        {
+          "title": "Larrosa Pardo et al. · European Journal of Pain · PMID 31131959",
+          "edition": "2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31131959/",
+          "locator": {
+            "fr": "Résumé, résultats · Registre de soins de Scanie, 2007 à 2016",
+            "en": "Abstract, results · Skåne healthcare register, 2007 to 2016"
+          }
+        },
+        {
+          "title": "Creed · Journal of Psychosomatic Research · PMID 35123251",
+          "edition": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35123251/",
+          "locator": {
+            "fr": "Résumé, résultats · Cohorte Lifelines, fibromyalgie déclarée par les participants",
+            "en": "Abstract, results · Lifelines cohort, self-reported fibromyalgia"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9",
+          "locator": {
+            "fr": "§ 1.5.1 · R.8 · p. 9 · Maladies concomitantes",
+            "en": "§ 1.5.1 · R.8 · p. 9 · Coexisting conditions"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=10",
+          "locator": {
+            "fr": "§ 1.5.2 · R.10 · p. 10 · Choix des examens complémentaires",
+            "en": "§ 1.5.2 · R.10 · p. 10 · Choice of further tests"
+          }
+        }
+      ],
+      "studies": [],
+      "author": "Claude · IA / AI",
+      "date": "2027-01-01",
+      "revision": "a2fc85543c87c20becefa44ace8f486ea5b5ccdc2c02d8597a4d96323717ddb8"
+    },
+    {
+      "id": "fibromyalgia-depression-cause",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "La dépression est-elle la cause de la fibromyalgie ?",
+        "en": "Does depression cause fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Les études ne permettent pas de l’affirmer. La maladie apparaît plus souvent chez les personnes déjà dépressives, et les deux partagent une partie de leurs facteurs génétiques. Les analyses génétiques qui cherchent un lien de cause à effet se contredisent.",
+        "en": "Studies cannot establish this. The condition appears more often in people who already have depression, and the two share some of their genetic factors. Genetic analyses looking for cause and effect contradict one another."
+      },
+      "action": {
+        "fr": "Repérer et traiter une dépression associée, sans en faire l’explication des douleurs. La HAS précise que la dépression peut accompagner la fibromyalgie sans impliquer une cause psychologique, et que les douleurs chroniques peuvent elles-mêmes conduire à une dépression.",
+        "en": "Look for and treat associated depression without presenting it as the explanation for the pain. HAS states that depression can accompany fibromyalgia without implying a psychological cause, and that chronic pain can itself lead to depression."
+      },
+      "caution": {
+        "fr": "Trois analyses de 2024 cherchent un lien causal à partir des gènes. Deux trouvent un effet, avec une cote multipliée par 2,1 ou par 6,7. La troisième ne trouve pas de lien significatif (× 1,67, IC à 95 % de 0,85 à 3,29). Toutes trois utilisent les données de la même biobanque finlandaise, donc elles ne sont pas indépendantes. Une origine commune reste possible.",
+        "en": "Three 2024 analyses use genes to look for a causal link. Two find an effect, with odds ratios of 2.1 and 6.7. The third finds no significant link (1.67, 95% CI 0.85 to 3.29). All three use data from the same Finnish biobank, so they are not independent. A shared origin remains possible."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9",
+          "locator": {
+            "fr": "Tableau 1 · p. 9 · Dépression associée, sans impliquer nécessairement une cause psychologique",
+            "en": "Table 1 · p. 9 · Associated depression, without necessarily implying a psychological cause"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+          "locator": {
+            "fr": "§ 2.6 · R.57 · p. 22 · Repérage et traitement des troubles de l’humeur",
+            "en": "§ 2.6 · R.57 · p. 22 · Detecting and treating mood disorders"
+          }
+        },
+        {
+          "title": "Creed · Pain · PMID 32040078",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32040078/",
+          "locator": {
+            "fr": "Résumé · Revue de cohortes, dépression parmi les liens les plus forts",
+            "en": "Abstract · Review of cohorts, depression among the strongest associations"
+          }
+        },
+        {
+          "title": "Arnold et al. · Arthritis & Rheumatism · PMID 15022338",
+          "edition": "2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15022338/",
+          "locator": {
+            "fr": "Résumé, résultats · Troubles de l’humeur dans les familles",
+            "en": "Abstract, results · Mood disorders in families"
+          }
+        },
+        {
+          "title": "Kerrebijn et al. · Nature Medicine · PMID 42521817",
+          "edition": "2026",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472937/#Sec9",
+          "locator": {
+            "fr": "Résultats, corrélations génétiques · 0,63 avec la dépression",
+            "en": "Results, genetic correlations · 0.63 with depression"
+          }
+        },
+        {
+          "title": "Zu et al. · Journal of Pain Research · PMID 39411195",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39411195/",
+          "locator": {
+            "fr": "Résumé, résultats · Cote × 2,09",
+            "en": "Abstract, results · Odds ratio 2.09"
+          }
+        },
+        {
+          "title": "Chang et al. · Journal of Pain Research · PMID 39703886",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39703886/",
+          "locator": {
+            "fr": "Résumé, résultats · Cote × 6,75, intervalle de 2,29 à 19,87",
+            "en": "Abstract, results · Odds ratio 6.75, interval 2.29 to 19.87"
+          }
+        },
+        {
+          "title": "Ma et al. · Frontiers in Psychiatry · PMID 39600790",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39600790/",
+          "locator": {
+            "fr": "Résumé, résultats · Lien non significatif",
+            "en": "Abstract, results · No significant link"
+          }
+        }
+      ],
+      "studies": [],
+      "author": "Claude · IA / AI",
+      "date": "2027-01-01",
+      "revision": "6e3b1899f0d284868a6275aa4775706b64c85a89fa06a5897b601320350a5289"
     }
   ]
 }

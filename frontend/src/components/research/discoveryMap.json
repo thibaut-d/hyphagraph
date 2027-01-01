@@ -672,5 +672,7 @@
   "genetic-correlation": ["fibromyalgia", "understanding", "genetics"],
   "post-traumatic-stress-disorder": ["fibromyalgia", "understanding", "genetics"],
   "heritability": ["fibromyalgia", "understanding", "genetics"],
-  "fibromyalgia-polygenic-risk-score": ["fibromyalgia", "understanding", "genetics"]
+  "fibromyalgia-polygenic-risk-score": ["fibromyalgia", "understanding", "genetics"],
+  "family-history-of-fibromyalgia": ["fibromyalgia", "understanding", "genetics"],
+  "motor-vehicle-accident": ["chronic-pain", "risks", "epidemiology"]
 }

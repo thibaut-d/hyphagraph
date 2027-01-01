@@ -346,6 +346,20 @@ describe('Documentary selections', () => {
     expect(htt.answer.fr).toMatch(/^Non\..*exon 58.*exon 1\./);
     expect(htt.answer.en).toMatch(/^No\..*exon 58.*exon 1\./);
   });
+  it('keeps family and accident findings apart from proof of cause', () => {
+    const studies = studyTopics().filter((_, i) => catalogue()[i].batch === 79);
+    expect(studies.map((study) => study.slug)).toEqual([
+      'family-history-of-fibromyalgia',
+      'motor-vehicle-accident',
+    ]);
+    for (const pin of studies.flatMap((study) => study.results))
+      expect(pin.anchorOrigin).toBe('publication_passage');
+    // The adult study gives no figure for road accidents and stays uncertain.
+    expect(studies[1].results.map((pin) => pin.direction)).toEqual(['supports', 'neutral']);
+    // Both accident studies measured chronic widespread pain, not fibromyalgia.
+    expect(studies[1].question.fr).not.toMatch(/fibromyalgie/i);
+    expect(studies[1].limits.fr).toMatch(/non sur la fibromyalgie diagnostiquée/);
+  });
   it('distinguishes overlapping claims and different thresholds in the new publications', () => {
     const studies = studyTopics();
     const results = (slug: string) => studies.find((study) => study.slug === slug)!.results;

@@ -59,7 +59,7 @@ describe('Progressive discovery', () => {
     // The broad chronic-pain graph is distinct from its study entities.
     expect(areas['chronic-pain'].topic).toBe('chronic-pain');
     const chronic = visit({ area: 'chronic-pain' }).results;
-    expect(chronic).toHaveLength(26);
+    expect(chronic).toHaveLength(27);
     expect(chronic.map((topic) => topic.slug)).not.toContain(areas['chronic-pain'].topic);
     for (const [area, { topic }] of Object.entries(areas)) {
       if (area === 'chronic-pain') continue;

@@ -1582,5 +1582,93 @@
         "en": "The sentence covers all three groups. The result used here is for the African ancestry group, 0.55."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/15022338/",
+    "title": "Family study of fibromyalgia.",
+    "year": 2004,
+    "finding_sha256": "092c5703a670c2a58624e2dafce9937903b980540bccf2afd311721f052c974c",
+    "passage": {
+      "doi": "10.1002/art.20042",
+      "document_sha256": "582fe19e9d1a0d3056ab6a6ad5c2bf08c49f152efab9e46009b15172a48d46d5",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15022338/#abstract",
+      "excerpt": "FM aggregated strongly in families: the odds ratio (OR) measuring the odds of FM in a relative of a proband with FM versus the odds of FM in a relative of a proband with RA was 8.5 (95% confidence interval [95% CI] 2.8-26, P = 0.0002)",
+      "start": 109,
+      "assessment": "scope",
+      "note": {
+        "fr": "533 proches de 78 personnes atteintes de fibromyalgie. Une partie des proches a été décrite par un autre membre de la famille.",
+        "en": "533 relatives of 78 people with fibromyalgia. Some relatives were described by another family member."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/15022338/",
+    "title": "Family study of fibromyalgia.",
+    "year": 2004,
+    "finding_sha256": "0902dc0c1285bcf02ab7ef104a0564c35670e029518eaf63b10c25c9f60b6301",
+    "passage": {
+      "doi": "10.1002/art.20042",
+      "document_sha256": "582fe19e9d1a0d3056ab6a6ad5c2bf08c49f152efab9e46009b15172a48d46d5",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15022338/#abstract",
+      "excerpt": "FM coaggregated significantly with major mood disorder: the OR measuring the odds of major mood disorder in a relative of a proband with FM versus the odds of major mood disorder in a relative of a proband with RA was 1.8 (95% CI 1.1-2.9, P = 0.013)",
+      "start": 537,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les troubles majeurs de l’humeur regroupent la dépression majeure et le trouble bipolaire.",
+        "en": "Major mood disorders cover major depression and bipolar disorder."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/19304391/",
+    "title": "Adverse events in childhood and chronic widespread pain in adult life: Results from the 1958 British Birth Cohort Study.",
+    "year": 2009,
+    "finding_sha256": "811cdb2d2f344b7fbff9306e6a1b630b0c59cfc116f3916c7516381e0dc5e135",
+    "passage": {
+      "doi": "10.1016/j.pain.2009.02.003",
+      "document_sha256": "b3be2537cd9dcdbd62548576f11e8cdd5dab1813d9d25e1cfa17f87617770b23",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19304391/#abstract",
+      "excerpt": "children who had been hospitalised following a road traffic accident experienced a significant increase in the risk of future CWP (1.5; 1.05-2.1)",
+      "start": 1108,
+      "assessment": "scope",
+      "note": {
+        "fr": "7 571 personnes. L’accident a été signalé par les parents pendant l’enfance, et non rappelé à l’âge adulte.",
+        "en": "7,571 people. Parents reported the accident during childhood, so it does not rely on adult recall."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/21425478/",
+    "title": "Role of road traffic accidents and other traumatic events in the onset of chronic widespread pain: Results from a population-based prospective study.",
+    "year": 2011,
+    "finding_sha256": "0acd7b91a94882b06e62e1e28765343acd3ab1221594aa4824579a05e1d2c57d",
+    "passage": {
+      "doi": "10.1002/acr.20417",
+      "document_sha256": "169c320158bc4f897ce7372b8d80dcf3cb937176108ee3100825e6228286bc70",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21425478/#abstract",
+      "excerpt": "there was some evidence to suggest that involvement in a road traffic accident, specifically, may confer an increase in the risk of CWP onset",
+      "start": 406,
+      "assessment": "scope",
+      "note": {
+        "fr": "2 069 adultes ont participé au suivi, soit 46,6 %. Le résultat est classé incertain.",
+        "en": "2,069 adults took part in the follow-up, or 46.6%. The finding is recorded as uncertain."
+      }
+    }
   }
 ]

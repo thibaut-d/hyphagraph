@@ -1,0 +1,219 @@
+{
+  "model": "Claude Opus 5.6 (Claude Code)",
+  "date": "2027-01-01",
+  "outputSha256": "45d9c2303f2ff3ac2201d8901755076514ff3bc50b44c19d4000efcfcbbd548d",
+  "topics": [
+    {
+      "slug": "family-history-of-fibromyalgia",
+      "entity": "963438bf-0eba-4045-93e7-363d117991a7",
+      "question": {
+        "fr": "La fibromyalgie est-elle plus fréquente dans certaines familles ?",
+        "en": "Does fibromyalgia run in families?"
+      },
+      "answer": {
+        "fr": "Oui. Dans une étude de 2004, avoir un proche au premier degré atteint multiplie la cote de fibromyalgie par 8,5. Les troubles majeurs de l’humeur sont aussi plus fréquents dans ces familles.",
+        "en": "Yes. In a 2004 study, having an affected first-degree relative went with 8.5 times higher odds of fibromyalgia. Major mood disorders were also more common in these families."
+      },
+      "limits": {
+        "fr": "L’intervalle est large, de 2,8 à 26. L’étude compare des familles de patients suivis en rhumatologie. Elle ne sépare pas les gènes de l’environnement partagé.",
+        "en": "The interval is wide, from 2.8 to 26. The study compared families of rheumatology patients. It cannot separate genes from shared environment."
+      },
+      "alerts": [
+        {
+          "fr": "Une étude suédoise de jumeaux (Kato 2006) porte sur la douleur chronique diffuse, plus large que la fibromyalgie. Les gènes et l’environnement familial y expliquent ensemble environ la moitié des différences entre personnes. Les auteurs jugent l’influence des gènes modeste.",
+          "en": "A Swedish twin study (Kato 2006) covers chronic widespread pain, which is broader than fibromyalgia. Genes and family environment together explain about half of the differences between people. The authors call the genetic influence modest."
+        }
+      ],
+      "results": [
+        {
+          "claim": "40dd79ee9229c675",
+          "relation": "26904e74-322b-4720-8503-6800ad6aa5c8",
+          "revision": "2b5de5cc-94ff-43e9-86a3-74bb73f5a7ca",
+          "source": "42b1c97a-78a5-43d7-9924-fb67049be540",
+          "sourceRevision": "8f8ec4b2-3f6b-43cb-9d68-d2b114e5531c",
+          "pmid": "15022338",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1002/art.20042",
+          "start": 109,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "582fe19e9d1a0d3056ab6a6ad5c2bf08c49f152efab9e46009b15172a48d46d5",
+          "excerpt": "3838b67426abbaf866c449d66298f844107afa5957b4bc3b373b21b881e6a3f1",
+          "direction": "supports",
+          "label": {
+            "fr": "Fibromyalgie chez les proches",
+            "en": "Fibromyalgia in relatives"
+          },
+          "author": "Arnold",
+          "year": "2004",
+          "locator": {
+            "fr": "Résumé, résultats",
+            "en": "Abstract, results"
+          },
+          "comparator": {
+            "fr": "272 proches de 40 personnes atteintes de polyarthrite rhumatoïde",
+            "en": "272 relatives of 40 people with rheumatoid arthritis"
+          },
+          "timeframe": {
+            "fr": "Étude familiale, une seule évaluation",
+            "en": "Family study, single assessment"
+          },
+          "finding": {
+            "fr": "Rapport de cotes de 8,5 (IC à 95 % de 2,8 à 26).",
+            "en": "Odds ratio 8.5 (95% CI 2.8 to 26)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "fe7fb75241bb5f8b",
+          "relation": "8d71495a-9c3b-47aa-a51c-eaef068feef5",
+          "revision": "f9beb756-3551-4db3-996d-92c2a3e3d812",
+          "source": "42b1c97a-78a5-43d7-9924-fb67049be540",
+          "sourceRevision": "8f8ec4b2-3f6b-43cb-9d68-d2b114e5531c",
+          "pmid": "15022338",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1002/art.20042",
+          "start": 537,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "582fe19e9d1a0d3056ab6a6ad5c2bf08c49f152efab9e46009b15172a48d46d5",
+          "excerpt": "45df6e2adacb7fb4e520d226adbef64ee8173ad8debe440ca4da89bc4aa10db2",
+          "direction": "supports",
+          "label": {
+            "fr": "Troubles majeurs de l’humeur chez les proches",
+            "en": "Major mood disorders in relatives"
+          },
+          "author": "Arnold",
+          "year": "2004",
+          "locator": {
+            "fr": "Résumé, résultats",
+            "en": "Abstract, results"
+          },
+          "comparator": {
+            "fr": "272 proches de 40 personnes atteintes de polyarthrite rhumatoïde",
+            "en": "272 relatives of 40 people with rheumatoid arthritis"
+          },
+          "timeframe": {
+            "fr": "Étude familiale, une seule évaluation",
+            "en": "Family study, single assessment"
+          },
+          "finding": {
+            "fr": "Rapport de cotes de 1,8 (IC à 95 % de 1,1 à 2,9).",
+            "en": "Odds ratio 1.8 (95% CI 1.1 to 2.9)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "motor-vehicle-accident",
+      "entity": "40d346fe-c4ed-40b0-a341-873a68e93e80",
+      "question": {
+        "fr": "Un accident de la route peut-il précéder une douleur chronique diffuse ?",
+        "en": "Can a road traffic accident precede chronic widespread pain?"
+      },
+      "answer": {
+        "fr": "C’est possible, mais peu établi. Une hospitalisation après un accident de la route dans l’enfance s’accompagne d’un risque 1,5 fois plus élevé à 45 ans. Chez l’adulte, une autre étude évoque un lien avec ces accidents, mais n’en trouve pas pour l’ensemble des traumatismes physiques.",
+        "en": "Possibly, but the evidence is thin. Hospital admission after a road traffic accident in childhood goes with a 1.5 times higher risk at age 45. In adults, another study suggests a link with these accidents but finds none for physical trauma overall."
+      },
+      "limits": {
+        "fr": "Ces études portent sur la douleur chronique diffuse, et non sur la fibromyalgie diagnostiquée. Elles ne permettent pas de dire qu’un accident en est la cause chez une personne donnée.",
+        "en": "These studies cover chronic widespread pain, not diagnosed fibromyalgia. They cannot show that an accident caused the pain in a given person."
+      },
+      "alerts": [
+        {
+          "fr": "Pour l’ensemble des traumatismes physiques de l’adulte, le rapport de cotes ajusté est de 1,01 (IC à 95 % de 0,73 à 1,40). Le résumé ne donne pas de chiffre propre aux accidents de la route.",
+          "en": "For all physical trauma in adults, the adjusted odds ratio is 1.01 (95% CI 0.73 to 1.40). The abstract gives no figure for road traffic accidents alone."
+        }
+      ],
+      "results": [
+        {
+          "claim": "13d70867773b6989",
+          "relation": "7d1450ec-a767-40fd-8f3a-9d0fb02fafc7",
+          "revision": "1fd6c92d-a739-471e-bb7c-869dcec3f3fb",
+          "source": "687b26fa-4147-4f03-8444-447af68f0de5",
+          "sourceRevision": "f4d4053d-23e1-4f9a-81c6-b7792a3bc733",
+          "pmid": "19304391",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.pain.2009.02.003",
+          "start": 1108,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "b3be2537cd9dcdbd62548576f11e8cdd5dab1813d9d25e1cfa17f87617770b23",
+          "excerpt": "f7d2dc5804a4e0452f0f61ddd7b07e21bb470cc80035d2d272e8ab2128f9c4ff",
+          "direction": "supports",
+          "label": {
+            "fr": "Accident dans l’enfance",
+            "en": "Accident in childhood"
+          },
+          "author": "Jones",
+          "year": "2009",
+          "locator": {
+            "fr": "Résumé",
+            "en": "Abstract"
+          },
+          "comparator": {
+            "fr": "Enfants sans hospitalisation pour cette raison",
+            "en": "Children without such an admission"
+          },
+          "timeframe": {
+            "fr": "De 7 à 45 ans, cohorte britannique née en 1958",
+            "en": "From age 7 to 45, British cohort born in 1958"
+          },
+          "finding": {
+            "fr": "Risque relatif de 1,5 (IC à 95 % de 1,05 à 2,1).",
+            "en": "Relative risk 1.5 (95% CI 1.05 to 2.1)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "9f11f049c8e7f93d",
+          "relation": "d1c71941-7219-460c-b335-e8fbb973c396",
+          "revision": "95fcc283-59a8-44ee-a3b6-0710ef9a8015",
+          "source": "9d2561a0-cc2c-4803-b366-51c1718f876e",
+          "sourceRevision": "1c352fef-0363-4909-a08f-7ebbb359eae2",
+          "pmid": "21425478",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1002/acr.20417",
+          "start": 406,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "169c320158bc4f897ce7372b8d80dcf3cb937176108ee3100825e6228286bc70",
+          "excerpt": "3a1e607e4df6c58ff4fd4bddf5cec0378cfcba0848c14c94830683ee3c59f1a1",
+          "direction": "neutral",
+          "label": {
+            "fr": "Accident à l’âge adulte",
+            "en": "Accident in adulthood"
+          },
+          "author": "Jones",
+          "year": "2011",
+          "locator": {
+            "fr": "Résumé, résultats",
+            "en": "Abstract, results"
+          },
+          "comparator": {
+            "fr": "Adultes sans accident de la route",
+            "en": "Adults without a road traffic accident"
+          },
+          "timeframe": {
+            "fr": "Suivi de quatre ans",
+            "en": "Four-year follow-up"
+          },
+          "finding": {
+            "fr": "Lien évoqué par les auteurs, sans chiffre dans le résumé.",
+            "en": "The authors suggest a link. The abstract gives no figure."
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

@@ -75,7 +75,9 @@ def pubmed_text(root: ET.Element, entry: PassageIndexEntry) -> str:
         or not pmid.isdecimal()
         or [n.text for n in ids if n.get("IdType") == "pubmed"] != [pmid]
         or [n.text for n in ids if n.get("IdType") == "doi"] != [passage.doi]
-        or [n.text for n in article.findall("ELocationID[@EIdType='doi']")] != [passage.doi]
+        # Older records carry the DOI in ArticleIdList only, checked above.
+        or [n.text for n in article.findall("ELocationID[@EIdType='doi']")]
+        not in ([], [passage.doi])
         or len(titles) != 1
         or normalized(titles[0]) != " ".join(entry.title.split())
         or [n.text for n in years] != [str(entry.year)]

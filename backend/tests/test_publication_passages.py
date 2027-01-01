@@ -111,6 +111,15 @@ def test_replay_one_pubmed_article(pubmed_example):
         verify(entry, raw)
 
 
+def test_replay_an_older_record_without_electronic_location(pubmed_example):
+    entry, raw = pubmed_example
+    doi = entry.passage.doi
+    old = raw.replace(f'<ELocationID EIdType="doi">{doi}</ELocationID>'.encode(), b"")
+    assert old != raw
+    entry.passage.document_sha256 = hashlib.sha256(old).hexdigest()
+    verify(entry, old)
+
+
 @pytest.mark.parametrize(
     "field,value",
     [
