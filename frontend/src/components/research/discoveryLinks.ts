@@ -32,7 +32,7 @@ export function searchRouteKey(params: URLSearchParams) {
 // An empty catalog keeps the catalogue open. q is a separate concept search.
 export function discoverySelection(params: URLSearchParams): Record<string, string> {
   const selection: Record<string, string> = {};
-  for (const key of ['area', 'goal', 'first', 'facet', 'catalog']) {
+  for (const key of ['area', 'goal', 'first', 'facet', 'subject', 'catalog']) {
     const value = params.get(key);
     if (value === null || (key !== 'catalog' && !value)) continue;
     if (key === 'first' && value !== 'need') continue;

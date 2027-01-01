@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { DiscoveryGuide } from '../DiscoveryGuide';
+import { areas, discoveryPath, tagged } from '../discovery';
+import { publicReadingParams } from '../discoveryLinks';
+import { commonArea, practicePath } from '../practiceNav';
+import { practiceSubjects, subjectPath } from '../practiceSubjects';
+import { readings } from '../practiceReadings.json';
+import consultations from '../consultationReadings.json';
+import { studyTopics } from '../studyReading';
+
+const common = [...readings, ...consultations].filter((c) => c.area === commonArea);
+const visibleText = (s: string) => s.replace(/\s+/gu, ' ');
+const subject = (id: string) => practiceSubjects.find((s) => s.id === id)!;
+const question = (id: string) => common.find((c) => c.id === id)!.question;
+
+function visit(path: string, { lang = 'fr' as 'fr' | 'en', physician = true } = {}) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <DiscoveryGuide
+        physician={physician}
+        lang={lang}
+        renderQuestions={() => null}
+        guidance={null}
+      />
+    </MemoryRouter>,
+  );
+}
+const shown = (root: HTMLElement) =>
+  Array.from(root.querySelectorAll<HTMLElement>('[data-question]'), (a) => a.dataset.question!);
+
+describe('Physician subjects for the chronic pain theme', () => {
+  it('files every question of the theme, and only those, under at least one subject', () => {
+    const filed = new Set(practiceSubjects.flatMap((s) => s.questions));
+    // A new card must be added to practiceSubjects.json to stay reachable from home.
+    expect(common.map((c) => c.id).filter((id) => !filed.has(id))).toEqual([]);
+    expect([...filed].filter((id) => !common.some((c) => c.id === id))).toEqual([]);
+    for (const s of practiceSubjects) expect(new Set(s.questions).size).toBe(s.questions.length);
+    expect(new Set(practiceSubjects.map((s) => s.id)).size).toBe(practiceSubjects.length);
+  });
+
+  it.each(['fr', 'en'] as const)('replaces the single row on the home page in %s', async (lang) => {
+    const { container } = visit('/?mode=physician', { lang });
+    for (const s of practiceSubjects)
+      expect(screen.getByText(s[lang]).closest('a')).toHaveAttribute('href', subjectPath(s));
+    expect(screen.queryByText(areas[commonArea][lang])).toBeNull();
+    // Themes without a study in the catalogue have no row of their own.
+    const withStudies = new Set(studyTopics().map((entry) => tagged(entry).area));
+    const others = Object.keys(areas).filter((id) => id !== commonArea && withStudies.has(id));
+    expect(others.length).toBeGreaterThan(5);
+    const links = Array.from(container.querySelectorAll('a'), (a) => [
+      a.getAttribute('href'),
+      a.textContent,
+    ]);
+    for (const id of others)
+      expect(links).toContainEqual([discoveryPath(true, { area: id }), areas[id][lang]]);
+  });
+
+  it('leaves the Researcher home unchanged', () => {
+    visit('/?mode=research', { physician: false });
+    expect(screen.getByText(areas[commonArea].fr)).toBeVisible();
+    expect(screen.queryByText(subject('cannabis').fr)).toBeNull();
+  });
+
+  it.each(practiceSubjects.map((s) => [s.id, s] as const))(
+    'lists exactly the questions of %s',
+    async (_, s) => {
+      const { container } = visit(subjectPath(s));
+      expect(await screen.findByRole('heading', { level: 2, name: s.fr })).toBeVisible();
+      expect(shown(container).sort()).toEqual([...s.questions].sort());
+    },
+  );
+
+  it('combines a subject with a clinical need', async () => {
+    const { container } = visit(subjectPath(subject('cancer')) + '&clinicalNeed=refer');
+    await screen.findByRole('heading', { level: 2, name: subject('cancer').fr });
+    const ids = shown(container);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids.length).toBeLessThan(subject('cancer').questions.length);
+    for (const id of ids) expect(subject('cancer').questions).toContain(id);
+  });
+
+  it('returns to the subject the reader came from when a card has two', async () => {
+    const id = 'chronic-pain-cancer-opioid-review';
+    for (const s of [subject('opioids'), subject('cancer')]) {
+      expect(s.questions).toContain(id);
+      const { container, unmount } = visit(subjectPath(s));
+      fireEvent.click(await screen.findByText(visibleText(question(id).fr)));
+      const crumbs = within(screen.getByRole('navigation', { name: 'Mon parcours' }));
+      expect(crumbs.getByText(s.fr).closest('a')).toHaveAttribute('href', subjectPath(s));
+      expect(screen.getByText(/Toutes les questions de consultation/)).toHaveAttribute(
+        'href',
+        subjectPath(s),
+      );
+      fireEvent.click(container.querySelector('[data-clinical-back]')!);
+      expect(await screen.findByRole('heading', { level: 2, name: s.fr })).toBeVisible();
+      unmount();
+    }
+  });
+
+  it('gives a direct card link its subject and keeps older theme links complete', async () => {
+    const direct = visit(practicePath(commonArea, 'chronic-pain-knee-exercise'));
+    expect(
+      (await screen.findByText(subject('osteoarthritis').fr)).closest('a'),
+    ).toHaveAttribute('href', subjectPath(subject('osteoarthritis')));
+    direct.unmount();
+    const { container } = visit(practicePath(commonArea, ''));
+    await screen.findByRole('heading', { level: 2, name: areas[commonArea].fr });
+    expect(shown(container)).toHaveLength(common.length);
+  });
+
+  it('rejects an unknown subject or one attached to another theme', async () => {
+    for (const path of [
+      practicePath(commonArea, '') + '&subject=unknown',
+      practicePath('migraine', '') + '&subject=cancer',
+    ]) {
+      const { unmount } = visit(path);
+      expect(await screen.findByText(/Parcours indisponible/)).toBeVisible();
+      unmount();
+    }
+  });
+
+  it('keeps the subject in shared reading links', () => {
+    const params = new URLSearchParams(subjectPath(subject('children')).slice(2));
+    expect(publicReadingParams(params).get('subject')).toBe('children');
+  });
+});
