@@ -3,9 +3,11 @@ import asyncio
 
 import pytest
 import pytest_asyncio
+from fixtures.graph import Graph
+from pydantic import TypeAdapter
 
 from app.schemas.agent import AgentClaim
-from app.schemas.inference import ClaimInference
+from app.schemas.inference import ClaimInference, InferenceRead
 from app.services.agent import claims as agent_claims
 from app.services.agent.claims import (
     about_all,
@@ -15,9 +17,8 @@ from app.services.agent.claims import (
     ranked,
     smallest_reading,
 )
-from app.services.inference.response_cache import READINGS
+from app.services.inference.response_cache import READINGS, reading_key
 from app.services.inference_service import InferenceService
-from fixtures.graph import Graph
 
 
 def claim(claim_id="c", **values):
@@ -155,3 +156,25 @@ def test_disputed_claims_come_first():
 
     rows = [compact("d", False, 9, 9), compact("c", True, 1, 1), compact("b", False, 9, 12), compact("a", False, 9, 9)]
     assert [c.claim_id for c in ranked(rows)] == ["c", "b", "a", "d"]
+
+
+@pytest.mark.asyncio
+async def test_the_reading_already_computed_for_the_site_is_reused(graph, monkeypatch):
+    entity_id = graph.entities["fibromyalgia"]
+    expected = await compact_claims(graph.db, entity_id)
+    reading = await InferenceService(graph.db).infer_for_entity(entity_id)
+
+    async def stamp(db):
+        return 7
+
+    async def unexpected(*args, **kwargs):
+        raise AssertionError("already computed")
+
+    monkeypatch.setattr(agent_claims, "graph_stamp", stamp)
+    READINGS.clear()
+    READINGS.put(
+        reading_key("inference", entity_id, None), 7, TypeAdapter(InferenceRead).dump_json(reading, by_alias=True),
+    )
+    monkeypatch.setattr(InferenceService, "infer_for_entity", unexpected)
+    assert await compact_claims(graph.db, entity_id) == expected
+    READINGS.clear()

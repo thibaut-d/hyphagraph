@@ -4,6 +4,7 @@ Find the concepts a question names, from the recorded names only.
 No language model: the same question always gives the same concepts, and the answer says
 which words it used and which it did not.
 """
+import asyncio
 import difflib
 import re
 from dataclasses import dataclass, field
@@ -23,6 +24,7 @@ from app.utils.text_match import plain
 MAX_WORDS = 8
 ACRONYM_LENGTH = 4
 NEARBY_CUTOFF = 0.8
+NEARBY_WORDS = 5  # each one is compared with every recorded name
 
 _WORD = re.compile(r"[^\W_]+")
 # "concept:back-pain" designates one entity by its slug, for the links that settle an ambiguity.
@@ -61,6 +63,7 @@ class _Index:
 
 
 _cached: tuple[int, _Index] | None = None
+_LOADING = asyncio.Lock()
 
 
 def _key(text: str) -> str:
@@ -99,12 +102,13 @@ async def _load(db: AsyncSession) -> _Index:
 async def _index(db: AsyncSession) -> _Index:
     """Rebuilt when the graph changes; on every call when its stamp cannot be read."""
     global _cached
-    stamp = await graph_stamp(db)
-    if stamp is not None and _cached is not None and _cached[0] == stamp:
-        return _cached[1]
-    index = await _load(db)
-    _cached = (stamp, index) if stamp is not None else None
-    return index
+    async with _LOADING:
+        stamp = await graph_stamp(db)
+        if stamp is not None and _cached is not None and _cached[0] == stamp:
+            return _cached[1]
+        index = await _load(db)
+        _cached = (stamp, index) if stamp is not None else None
+        return index
 
 
 def _singular(key: str) -> str:
@@ -169,10 +173,11 @@ async def nearby_terms(db: AsyncSession, words: list[str], lang: str, limit: int
     """Concepts whose name is spelt almost like an unrecognised word."""
     index = await _index(db)
     near: dict[UUID, AgentConcept] = {}
-    for word in words:
-        if len(word) <= ACRONYM_LENGTH:
-            continue
-        for name in difflib.get_close_matches(plain(word), index.names, n=limit, cutoff=NEARBY_CUTOFF):
+    for word in [w for w in words if len(w) > ACRONYM_LENGTH][:NEARBY_WORDS]:
+        # In a thread: the single process serves the whole site.
+        for name in await asyncio.to_thread(
+            difflib.get_close_matches, plain(word), list(index.names), n=limit, cutoff=NEARBY_CUTOFF,
+        ):
             for entity_id in sorted(index.names[name], key=str):
                 near.setdefault(entity_id, index.concept(entity_id, lang, word))
     return list(near.values())[:limit]

@@ -11,11 +11,12 @@ from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
 from app.models.relation_role_revision import RelationRoleRevision
 from app.schemas.agent import AgentClaim
-from app.schemas.inference import ClaimInference, ClaimParticipant
+from app.schemas.inference import ClaimInference, ClaimParticipant, InferenceRead
 from app.services.inference.response_cache import READINGS, graph_stamp, reading_key
 from app.services.inference_service import InferenceService
 from app.services.query_predicates import canonical_relation_predicate
 
+_READING = TypeAdapter(InferenceRead)
 _CLAIMS = TypeAdapter(list[AgentClaim])
 _SAME_FIELDS = set(AgentClaim.model_fields) - {"others", "disputed"}
 # One computation at a time per reading: a cold one takes seconds on a single process.
@@ -38,7 +39,9 @@ def compact(claim: ClaimInference, others: list[ClaimParticipant]) -> AgentClaim
 
 
 async def _own(db: AsyncSession, entity_id: UUID) -> list[AgentClaim]:
-    reading = await InferenceService(db).infer_for_entity(entity_id)
+    # The site's entity page computes the same reading, and a release warms the largest ones.
+    body = READINGS.get(reading_key("inference", entity_id, None), await graph_stamp(db))
+    reading = _READING.validate_json(body) if body else await InferenceService(db).infer_for_entity(entity_id)
     roles = {r.id: r.roles for rows in reading.relations_by_kind.values() for r in rows}
     result = []
     for claim in reading.claim_inferences:

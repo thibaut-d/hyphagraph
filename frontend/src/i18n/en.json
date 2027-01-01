@@ -1570,7 +1570,7 @@
     "description": "Ask your own AI. It will read our data and cite the studies.",
     "question": "Your question",
     "placeholder": "Does duloxetine work in fibromyalgia?",
-    "privacy": "Do not include personal information. Not for clinical use.",
+    "privacy": "Do not include personal information: the question is sent to AlgiaGraph, then to your AI. Not for clinical use.",
     "checking": "Looking for concepts…",
     "recognised": "Recognised: {{names}}",
     "ambiguous": "“{{term}}” can mean: {{names}}. Your AI will receive these choices.",

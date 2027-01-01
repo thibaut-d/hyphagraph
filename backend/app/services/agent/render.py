@@ -2,6 +2,7 @@
 import re
 from collections.abc import Callable, Sequence
 from typing import TypeVar
+from urllib.parse import quote
 
 from app.config import settings
 from app.schemas.agent import AgentClaimRead, ClaimLink, ClaimRead, DossierRead, StudyRead
@@ -78,7 +79,13 @@ T = {
                            "Ces chiffres peuvent être incomplets.",
         "directions": {"supports": "pour", "contradicts": "contre", "neutral": "neutre"},
         "context": "contexte, ne compte pas dans le score", "within": "évolution dans un seul groupe, demi-poids",
-        "weight": "poids", "assertion": "Énoncé extrait, à vérifier dans la publication", "note": "Note",
+        "weight": "poids", "no_weight": "ne compte pas dans le score",
+        "set_aside": "Études plus anciennes que les revues ({reviews}), hors du score : {n}.",
+        "wider": "Ce dossier ne tient pas compte de ces mots : il est plus large que la question.",
+        "assessments": {
+            "scope": "La portée de ce passage diffère de celle du résultat enregistré.",
+            "conflict": "DÉSACCORD entre ce passage et le résultat enregistré.",
+        }, "assertion": "Énoncé extrait, à vérifier dans la publication", "note": "Note",
         "scope": "Cadre", "study": "Étude", "publication": "Publication", "passage": "Passage de la publication",
         "findings": "Résultats enregistrés ({total})", "no_finding": "Aucun résultat enregistré pour cette étude.",
     },
@@ -114,7 +121,13 @@ T = {
                            "These numbers may be incomplete.",
         "directions": {"supports": "for", "contradicts": "against", "neutral": "neutral"},
         "context": "context, not counted in the score", "within": "change inside one group, half weight",
-        "weight": "weight", "assertion": "Extracted statement, to check in the publication", "note": "Note",
+        "weight": "weight", "no_weight": "not counted in the score",
+        "set_aside": "Studies older than the reviews ({reviews}), left out of the score: {n}.",
+        "wider": "This file does not take these words into account: it is wider than the question.",
+        "assessments": {
+            "scope": "The scope of this passage differs from that of the recorded result.",
+            "conflict": "DISAGREEMENT between this passage and the recorded result.",
+        }, "assertion": "Extracted statement, to check in the publication", "note": "Note",
         "scope": "Scope", "study": "Study", "publication": "Publication", "passage": "Passage of the publication",
         "findings": "Recorded results ({total})", "no_finding": "No result recorded for this study.",
     },
@@ -136,6 +149,13 @@ def clip(text: str | None, limit: int = 600) -> str | None:
 def safe(text: str | None) -> str:
     """Stored text on one line, unable to open a heading, a link, a tag or a code block."""
     return re.sub(r"([`\[\]<>#*])", r"\\\1", clip(text) or "")
+
+
+def address(url: str) -> str:
+    """A stored web address, still usable, on one line and without a tag. "?" when there is none."""
+    if not re.match(r"https?://", url):
+        return "?"
+    return re.sub(r"[\s<>]", lambda found: quote(found[0]), url)
 
 
 def name(participant: ClaimParticipant, lang: str) -> str:
@@ -179,6 +199,9 @@ def _claim_lines(claim: AgentClaimRead, lang: str) -> list[str]:
             score=t["no_score"] if claim.score is None else _number(claim.score, lang),
             confidence=_number(claim.confidence, lang), disagreement=_number(claim.disagreement, lang)),
     ]
+    older = claim.set_aside_agreeing + claim.set_aside_disagreeing
+    if older:
+        lines.append(t["set_aside"].format(n=older, reviews=claim.review_count))
     if claim.qualifiers:
         lines.append(f"{t['subgroup']}{t[':']}" + ", ".join(f"{safe(q.key)} {safe(q.value)}" for q in claim.qualifiers))
     if claim.others:
@@ -223,6 +246,8 @@ def dossier_markdown(d: DossierRead) -> str:
         lines += [t["no_concept"], t["absence"]]
     if found.ignored:
         lines.append(f"{t['ignored']}{t[':']}{', '.join(safe(word) for word in found.ignored)}")
+        if found.concepts:
+            lines += [t["wider"], t["absence"]]
     for term in found.ambiguous:
         lines.append(t["ambiguous"].format(term=safe(term.matched)))
         lines += [f"- {safe(c.name)} ({c.slug}){t[':']}{c.api_url}" for c in term.candidates]
@@ -240,7 +265,7 @@ def dossier_markdown(d: DossierRead) -> str:
         if d.partial_match:
             lines.append(t["partial"])
         elif not d.claims_total:
-            lines += [t["nothing"], t["absence"]]
+            lines += [t["nothing"]] if found.ignored else [t["nothing"], t["absence"]]
         lines.append(t["counts"].format(
             claims=d.claims_total, disputed=d.disputed_total, total=d.total, page=d.page))
     if d.claims:
@@ -276,15 +301,19 @@ def claim_markdown(c: ClaimRead) -> str:
     lines += [claim_item(c.claim, lang), f"{t['report']}{t[':']}{c.report_url}", "", f"## {t['sources'].format(total=c.total)}"]
     for s in c.sources:
         facts = [t["directions"].get(s.direction, s.direction)]
-        facts.append(
-            f"{t['weight']} {s.weight_percent:.0f} %" if s.statement_kind == "finding" else t["context"])
+        if s.statement_kind != "finding":
+            facts.append(t["context"])
+        elif not s.weight_percent:
+            facts.append(t["no_weight"])
+        else:
+            facts.append(f"{t['weight']} " + ("< 1 %" if s.weight_percent < 1 else f"{s.weight_percent:.0f} %"))
         if s.within_group:
             facts.append(t["within"])
         lines += [
             "", f"- **{facts[0]}** · {safe(s.title)} ({safe(s.authors)}, {s.year or '?'}) · {' · '.join(facts[1:])}",
             *_details(s.assertion, s.note, s.scope, lang),
             f"  {t['study']}{t[':']}{s.api_url}", f"  {t['page']}{t[':']}{s.page_url}",
-            f"  {t['publication']}{t[':']}{safe(s.publication_url)}",
+            f"  {t['publication']}{t[':']}{address(s.publication_url)}",
         ]
     return "\n".join([*lines, "", _footer(c.next_url, lang), ""])
 
@@ -294,7 +323,7 @@ def study_markdown(s: StudyRead) -> str:
     lines = _header(t["study"], s.date, lang)
     lines += [
         f"**{safe(s.title)}**", f"{safe(s.authors)} · {safe(s.journal)} · {s.year or '?'}",
-        f"{t['publication']}{t[':']}{safe(s.publication_url)}", f"{t['page']}{t[':']}{s.page_url}",
+        f"{t['publication']}{t[':']}{address(s.publication_url)}", f"{t['page']}{t[':']}{s.page_url}",
         f"{t['report']}{t[':']}{s.report_url}", "",
         f"## {t['findings'].format(total=s.total)}" if s.total else t["no_finding"],
     ]
@@ -304,7 +333,11 @@ def study_markdown(s: StudyRead) -> str:
             *_details(f.assertion, f.note, f.scope, lang),
         ]
         if f.passage:
-            lines.append(f"  {t['passage']}{t[':']}« {safe(f.passage)} » {safe(f.passage_url)}")
+            lines.append(f"  {t['passage']}{t[':']}« {safe(f.passage)} » {address(f.passage_url or "")}")
+            if f.passage_assessment in t["assessments"]:
+                lines.append(f"  **{t['assessments'][f.passage_assessment]}**")
+            if f.passage_note:
+                lines.append(f"  {t['note']}{t[':']}{safe(f.passage_note)}")
         lines.append(f"  {t['page']}{t[':']}{f.page_url}")
     return "\n".join([*lines, "", _footer(s.next_url, lang), ""])
 
@@ -345,11 +378,13 @@ Les dossiers donnent les liens complets des deux dernières : suivez-les au lieu
 Ajoutez format=json pour du JSON, lang=en pour l'anglais. Le lien « Suite » mène à la page suivante.
 Encodez la question dans l'adresse. Deux ou trois concepts donnent le meilleur dossier.
 « concept:low-back-pain » désigne un concept précis quand un nom est ambigu.
-300 lectures par minute et par adresse IP.
+300 lectures par minute et par adresse IP, MCP compris.
 
 ## Lire une synthèse
 - Les nombres pour, contre et neutre comptent des résultats, pas des études.
 - Score : de -1 (contre) à 1 (pour). Il résume les résultats enregistrés, pas la taille de l'effet.
+- Quand des revues existent, les études plus anciennes sont supposées couvertes par elles et ne comptent pas
+  dans le score. Le score peut donc différer de ce que suggèrent les nombres : ce n'est pas une incohérence.
 - CONTESTÉE : au moins un résultat ou une revue s'oppose aux autres, même si le désaccord affiché est 0.
 - Les lectures élargies aux sous-types partagent leurs études avec les synthèses. Ne les additionnez pas.
 
@@ -390,11 +425,13 @@ Files give the full links of the last two: follow them rather than building them
 Add format=json for JSON, lang=fr for French. The "Next" link leads to the following page.
 Encode the question in the address. Two or three concepts give the best file.
 "concept:low-back-pain" designates one concept when a name is ambiguous.
-300 reads per minute and per IP address.
+300 reads per minute and per IP address, MCP included.
 
 ## Reading a claim
 - The numbers for, against and neutral count results, not studies.
 - Score: from -1 (against) to 1 (for). It sums up the recorded results, not the size of the effect.
+- When reviews exist, older studies are assumed covered by them and do not count in the score. The score
+  can therefore differ from what the numbers suggest: this is not an inconsistency.
 - DISPUTED: at least one result or review opposes the others, even if the disagreement shown is 0.
 - Readings widened to subtypes share studies with the claims. Do not add them up.
 

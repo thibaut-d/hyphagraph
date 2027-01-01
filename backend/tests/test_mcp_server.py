@@ -1,8 +1,10 @@
 """The MCP server gives the same texts as the API, and can change nothing."""
+import asyncio
 from contextlib import asynccontextmanager
 
 import pytest
 import pytest_asyncio
+from fixtures.graph import Graph
 from httpx import ASGITransport, AsyncClient
 from mcp.client import Client
 
@@ -11,8 +13,8 @@ from app.config import settings
 from app.database import get_db
 from app.main import app
 from app.services.agent.service import AgentService
+from app.utils.errors import AppException, ErrorCode
 from app.utils.rate_limit import limiter
-from fixtures.graph import Graph
 
 HOST = settings.FRONTEND_URL.split("://", 1)[1].rstrip("/")
 HEADERS = {"accept": "application/json, text/event-stream", "host": HOST}
@@ -116,5 +118,30 @@ async def test_http_address(graph, http, monkeypatch):
 
         monkeypatch.setattr(limiter, "enabled", True)
         limiter.reset()
-        statuses = [(await http.post("/api/mcp", json=INITIALIZE, headers=HEADERS)).status_code for _ in range(301)]
-        assert statuses[:300] == [200] * 300 and statuses[300] == 429
+        # One limit for every address assistants use
+        for _ in range(125):
+            assert (await http.get("/api/agent")).status_code == 200
+            assert (await http.get("/api/agent/concepts", params={"q": "xy"})).status_code == 200
+        for _ in range(50):
+            assert (await http.post("/api/mcp", json=INITIALIZE, headers=HEADERS)).status_code == 200
+        assert (await http.post("/api/mcp", json=INITIALIZE, headers=HEADERS)).status_code == 429
+        assert (await http.get("/api/agent")).status_code == 429
+
+
+@pytest.mark.asyncio
+async def test_few_files_are_computed_at_once(graph, monkeypatch):
+    """Waiting calls hold no database connection, so the rest of the site keeps its own."""
+    running, most = 0, 0
+
+    async def slow(self, *args, **kwargs):
+        nonlocal running, most
+        running += 1
+        most = max(most, running)
+        await asyncio.sleep(0.01)
+        running -= 1
+        raise AppException(404, ErrorCode.NOT_FOUND, "stop")
+
+    monkeypatch.setattr(AgentService, "_dossier", slow)
+    service = AgentService(graph.db)
+    await asyncio.gather(*(service.dossier("duloxetine", "fr") for _ in range(20)), return_exceptions=True)
+    assert most == 4

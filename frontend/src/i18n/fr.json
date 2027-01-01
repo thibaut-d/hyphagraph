@@ -1570,7 +1570,7 @@
     "description": "Posez votre question à votre propre IA. Elle lira nos données et citera les études.",
     "question": "Votre question",
     "placeholder": "La duloxétine est-elle efficace dans la fibromyalgie ?",
-    "privacy": "N’indiquez aucune information personnelle. Sans usage clinique.",
+    "privacy": "N’indiquez aucune information personnelle : la question est envoyée à AlgiaGraph, puis à votre IA. Sans usage clinique.",
     "checking": "Recherche des concepts…",
     "recognised": "Reconnu : {{names}}",
     "ambiguous": "« {{term}} » peut désigner : {{names}}. Votre IA recevra ces choix.",

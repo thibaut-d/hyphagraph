@@ -1,12 +1,12 @@
 """The public addresses an assistant reads: GET and HEAD, no account, bounded rate."""
 import pytest
 import pytest_asyncio
+from fixtures.graph import Graph
 from httpx import ASGITransport, AsyncClient
 
 from app.database import get_db
 from app.main import app
 from app.utils.rate_limit import limiter
-from fixtures.graph import Graph
 
 
 @pytest_asyncio.fixture

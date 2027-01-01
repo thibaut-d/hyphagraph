@@ -4,12 +4,21 @@ import re
 
 import pytest
 import pytest_asyncio
-
-from app.services.agent import service as agent_service
-from app.services.agent.render import MAX_BYTES, claim_markdown, dossier_markdown, guide, study_markdown
-from app.services.agent.service import AgentService
-from app.utils.errors import AppException
 from fixtures.graph import Graph
+
+from app.schemas.passage import PassageRead
+from app.services.agent import service as agent_service
+from app.services.agent.render import (
+    MAX_BYTES,
+    address,
+    claim_markdown,
+    dossier_markdown,
+    guide,
+    study_markdown,
+)
+from app.services.agent.service import AgentService
+from app.services.relation_service import RelationService
+from app.utils.errors import AppException
 
 SITE = "https://site.test"
 
@@ -286,3 +295,63 @@ async def test_each_record_gives_its_report_link(graph, lang):
     assert claim_markdown(claim).count(claim.report_url) == 1
     assert study_markdown(study).count(study.report_url) == 1
     assert "?report=ai" in guide(lang)
+
+
+@pytest.mark.parametrize("url, shown", [
+    ("https://pmc.example/articles/PMC1/#p12", "https://pmc.example/articles/PMC1/#p12"),
+    ("https://doi.org/10.1016/S0304-3959(97)00121-2<a[1]*>", "https://doi.org/10.1016/S0304-3959(97)00121-2%3Ca[1]*%3E"),
+    ("https://a.example/x y\n# Title", "https://a.example/x%20y%0A#%20Title"),
+    ("javascript:alert(1)", "?"), ("", "?"),
+])
+def test_links_stay_usable_and_on_one_line(url, shown):
+    assert address(url) == shown
+
+
+@pytest.mark.asyncio
+async def test_a_passage_that_conflicts_with_its_reading_says_so(graph, monkeypatch):
+    read_relations = RelationService.list_by_source
+    passage = PassageRead.model_construct(
+        url="https://pmc.example/articles/PMC1/#p12", excerpt="No difference was found.", assessment="conflict",
+        note={"fr": "Le texte ne montre pas de différence.", "en": "The text shows no difference."},
+    )
+
+    async def with_passage(self, source_id):
+        return [r.model_copy(update={"passage": passage}) for r in await read_relations(self, source_id)]
+
+    monkeypatch.setattr(RelationService, "list_by_source", with_passage)
+    study = await AgentService(graph.db).study(graph.sources["Trial A"], "fr")
+    assert study.findings[0].passage_assessment == "conflict"
+    text = study_markdown(study)
+    assert "https://pmc.example/articles/PMC1/#p12" in text
+    assert "DÉSACCORD entre ce passage et le résultat enregistré" in text
+    assert "Le texte ne montre pas de différence." in text
+
+
+@pytest.mark.asyncio
+async def test_results_left_out_of_the_score_are_explained(graph):
+    service = AgentService(graph.db)
+    found = (await ask(graph, "duloxetine fibromyalgie")).claims[0]
+    claim = await service.claim("fibromyalgia", found.claim_id, "fr")
+    assert "ne comptent pas dans le score" not in claim_markdown(claim)
+    pooled = claim.claim.model_copy(update={
+        "supporting_count": 8, "contradicting_count": 0, "score": -1.0,
+        "counted_studies": 1, "review_count": 1, "set_aside_agreeing": 0, "set_aside_disagreeing": 8,
+    })
+    rows = [claim.sources[0].model_copy(update={"weight_percent": w}) for w in (0.0, 0.4, 60.0)]
+    text = claim_markdown(claim.model_copy(update={"claim": pooled, "sources": rows}))
+    assert "Études plus anciennes que les revues (1), hors du score : 8." in text
+    assert text.count("ne compte pas dans le score") == 1
+    assert "poids < 1 %" in text and "poids 60 %" in text and "poids 0 %" not in text
+    assert "supposées couvertes" in guide("fr") and "assumed covered" in guide("en")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("lang, expected", [
+    ("fr", ("Ce dossier ne tient pas compte de ces mots", "ne prouve pas l'absence")),
+    ("en", ("This file does not take these words into account", "does not prove")),
+])
+async def test_a_file_wider_than_the_question_says_so(graph, lang, expected):
+    wide = dossier_markdown(await ask(graph, "duloxetine arthrose", lang=lang))
+    exact = dossier_markdown(await ask(graph, "duloxetine", lang=lang))
+    assert all(text in wide for text in expected)
+    assert expected[0] not in exact

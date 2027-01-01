@@ -25,13 +25,12 @@ from app.database import AsyncSessionLocal
 from app.services.agent.render import claim_markdown, dossier_markdown, guide, study_markdown
 from app.services.agent.service import AgentService
 from app.utils.errors import AppException
-from app.utils.rate_limit import limiter, rate_limit_key
+from app.utils.rate_limit import AGENT_READS, AGENT_SCOPE, limiter, rate_limit_key
 
 logger = logging.getLogger(__name__)
 
 PATH = "/api/mcp"
-# Same bound as /api/agent, for the same reason: assistants share their provider's addresses.
-CALLS = parse("300/minute")
+CALLS = parse(AGENT_READS)
 
 Lang = Annotated[Literal["fr", "en"], Field(description="Language of the answer")]
 Page = Annotated[int, Field(ge=1, description="Page, when the previous answer announces a next one")]
@@ -98,13 +97,13 @@ async def study(
 
 
 class _Limited:
-    """The rate limit of the decorated routes, for an address that is not one of them."""
+    """The allowance shared with /api/agent, for an address that is not one of them."""
 
     def __init__(self, app: ASGIApp):
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if limiter.enabled and not limiter.limiter.hit(CALLS, "mcp", rate_limit_key(Request(scope))):
+        if limiter.enabled and not limiter.limiter.hit(CALLS, rate_limit_key(Request(scope)), AGENT_SCOPE):
             await JSONResponse({"error": "Too many calls. Try again in a minute."}, 429)(scope, receive, send)
             return
         await self.app(scope, receive, send)

@@ -9,12 +9,9 @@ from app.api.service_dependencies import get_agent_service
 from app.schemas.agent import ConceptsRead
 from app.services.agent.render import claim_markdown, dossier_markdown, guide, study_markdown
 from app.services.agent.service import AgentService, Format
-from app.utils.rate_limit import limiter
+from app.utils.rate_limit import AGENT_READS, AGENT_SCOPE, limiter
 
 router = APIRouter()
-
-# Assistants often read from their provider's servers, so many visitors share an address.
-READS_PER_MINUTE = "300/minute"
 
 Service = Annotated[AgentService, Depends(get_agent_service)]
 Question = Annotated[str, Query(min_length=2, max_length=500, description="The question, in French or English")]
@@ -38,14 +35,14 @@ def _read(request: Request, value: BaseModel, render, fmt: Format) -> Response:
 
 @router.head("", include_in_schema=False)
 @router.get("")
-@limiter.limit(READS_PER_MINUTE)
+@limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_guide(request: Request, lang: Lang = "fr"):
     """How to read AlgiaGraph and how to quote it."""
     return _answer(request, guide(lang), "text/markdown")
 
 
 @router.get("/concepts", response_model=ConceptsRead)
-@limiter.limit(READS_PER_MINUTE)
+@limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_concepts(request: Request, service: Service, q: Question, lang: Lang = "fr"):
     """The concepts a question names, for the preview of the chat page."""
     return await service.concepts(q, lang)
@@ -53,7 +50,7 @@ async def read_concepts(request: Request, service: Service, q: Question, lang: L
 
 @router.head("/dossier", include_in_schema=False)
 @router.get("/dossier")
-@limiter.limit(READS_PER_MINUTE)
+@limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_dossier(
     request: Request, service: Service, q: Question,
     lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1,
@@ -64,7 +61,7 @@ async def read_dossier(
 
 @router.head("/claims/{entity_ref}/{claim_id}", include_in_schema=False)
 @router.get("/claims/{entity_ref}/{claim_id}")
-@limiter.limit(READS_PER_MINUTE)
+@limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_claim(
     request: Request, service: Service, entity_ref: str, claim_id: str,
     lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1,
@@ -75,7 +72,7 @@ async def read_claim(
 
 @router.head("/studies/{source_id}", include_in_schema=False)
 @router.get("/studies/{source_id}")
-@limiter.limit(READS_PER_MINUTE)
+@limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_study(
     request: Request, service: Service, source_id: UUID,
     lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1,

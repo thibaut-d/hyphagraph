@@ -81,7 +81,8 @@ export function BugReportDialog({ open, onClose, subject, origin = "reader" }: B
     try {
       await submitBugReport({
         kind,
-        origin,
+        // Only when it differs: an API from before this release refuses unknown fields.
+        ...(origin !== "reader" && { origin }),
         message: message.trim(),
         contact_email: contact.trim() || undefined,
         language: i18n.language?.slice(0, 2),

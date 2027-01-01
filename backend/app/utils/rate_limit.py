@@ -50,3 +50,8 @@ limiter = ToggleableLimiter(
     storage_uri="memory://",  # In-memory storage (use Redis in production for multi-process)
     default_limits=[f"{settings.RATE_LIMIT_PER_MINUTE}/minute"],
 )
+
+# One allowance for /api/agent and /api/mcp together. Larger than the default: assistants often
+# read from their provider's servers, so many visitors share an address.
+AGENT_READS = "300/minute"
+AGENT_SCOPE = "agent"

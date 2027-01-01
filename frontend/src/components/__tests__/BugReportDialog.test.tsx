@@ -110,8 +110,9 @@ describe("BugReportDialog", () => {
       kind: "suggestion",
       contact_email: undefined,
       subject: undefined,
-      origin: "reader",
     });
+    // The former API refuses unknown fields: a tab open during a release must still report.
+    expect(JSON.stringify(vi.mocked(submitBugReport).mock.calls[0][0])).not.toContain("origin");
     expect(getCaptcha).not.toHaveBeenCalled();
   });
 

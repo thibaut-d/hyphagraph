@@ -1,4 +1,5 @@
 """Answers for AI assistants, built from the site's own readings."""
+import asyncio
 import json
 from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
@@ -83,6 +84,10 @@ def _note(notes: dict[str, str] | None, lang: str) -> str | None:
 def _scope(scope: dict | None) -> dict[str, str]:
     return {clip(key, 60) or "": clip(str(value), 200) or "" for key, value in list((scope or {}).items())[:12]}
 
+# A first reading of a large concept takes seconds on a single process. The calls waiting here
+# have not touched the database yet, so they leave its connections to the rest of the site.
+_TURNS = asyncio.Semaphore(4)
+
 
 class AgentService:
     def __init__(self, db: AsyncSession):
@@ -121,6 +126,10 @@ class AgentService:
         return ConceptsRead(**found.model_dump(), nearby=await self._nearby(found, lang))
 
     async def dossier(self, question: str, lang: str, page: int = 1, fmt: Format = "md") -> DossierRead:
+        async with _TURNS:
+            return await self._dossier(question, lang, page, fmt)
+
+    async def _dossier(self, question: str, lang: str, page: int, fmt: Format) -> DossierRead:
         found = self._limited(await recognise(self.db, question, lang))
         slugs = {c.entity_id: c.slug for c in found.concepts}
         ids = list(slugs)
@@ -220,6 +229,12 @@ class AgentService:
     async def claim(
         self, entity_ref: str, claim_id: str, lang: str, page: int = 1, fmt: Format = "md",
     ) -> ClaimRead:
+        async with _TURNS:
+            return await self._claim(entity_ref, claim_id, lang, page, fmt)
+
+    async def _claim(
+        self, entity_ref: str, claim_id: str, lang: str, page: int, fmt: Format,
+    ) -> ClaimRead:
         entity = await EntityService(self.db).get_by_ref(entity_ref)
         explanation = await self._explanation(entity.id, claim_id)
         claim = explanation.claim
@@ -240,9 +255,9 @@ class AgentService:
         rows = [
             AgentEvidence(
                 source_id=s.source_id, title=clip(s.source_title, 300) or "?", authors=_authors(s.source_authors),
-                year=s.source_year, publication_url=clip(s.source_url, 500) or "", direction=s.relation_direction,
+                year=s.source_year, publication_url=s.source_url or "", direction=s.relation_direction,
                 statement_kind=s.statement_kind, within_group=s.within_group,
-                weight_percent=round(s.contribution_percentage, 1), assertion=clip(s.relation_assertion),
+                weight_percent=round(s.contribution_percentage, 3), assertion=clip(s.relation_assertion),
                 note=_note(s.relation_notes, lang), scope=_scope(s.relation_scope),
                 api_url=self._study_url(s.source_id, lang, fmt), page_url=f"{self._site()}/sources/{s.source_id}",
             )
@@ -256,13 +271,17 @@ class AgentService:
         return shell.model_copy(update={"sources": chosen, "page": page, "next_url": next_url})
 
     async def study(self, source_id: UUID, lang: str, page: int = 1, fmt: Format = "md") -> StudyRead:
+        async with _TURNS:
+            return await self._study(source_id, lang, page, fmt)
+
+    async def _study(self, source_id: UUID, lang: str, page: int, fmt: Format) -> StudyRead:
         source = await SourceService(self.db).get(source_id)
         relations = await RelationService(self.db).list_by_source(source_id)
         names = await load_display_names(self.db, {role.entity_id for r in relations for role in r.roles})
         shell = StudyRead(
             lang=lang, date=_today(), source_id=source.id, title=clip(source.title, 300) or "?",
             authors=_authors(source.authors), year=source.year, journal=clip(source.origin, 200),
-            publication_url=clip(source.url, 500) or "", page_url=f"{self._site()}/sources/{source.id}",
+            publication_url=source.url or "", page_url=f"{self._site()}/sources/{source.id}",
             report_url=self._report_url(f"{self._site()}/sources/{source.id}"),
             total=len(relations),
         )
@@ -277,7 +296,10 @@ class AgentService:
                 ],
                 assertion=clip((r.evidence_context or {}).get("assertion_text")), note=_note(r.notes, lang),
                 scope=_scope(r.scope), passage=clip(r.passage.excerpt) if r.passage else None,
-                passage_url=r.passage.url if r.passage else None, page_url=f"{self._site()}/relations/{r.id}",
+                passage_url=r.passage.url if r.passage else None,
+                passage_assessment=r.passage.assessment if r.passage else None,
+                passage_note=clip(r.passage.note.get(lang)) if r.passage else None,
+                page_url=f"{self._site()}/relations/{r.id}",
             )
             for r in sorted(relations, key=lambda r: str(r.id))
         ]

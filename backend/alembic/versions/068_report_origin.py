@@ -1,6 +1,7 @@
 """Record whether a report was prepared with an AI assistant. Older ones were not."""
 
 import sqlalchemy as sa
+
 from alembic import op
 
 revision = "068_report_origin"

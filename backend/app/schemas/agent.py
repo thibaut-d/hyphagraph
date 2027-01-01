@@ -49,6 +49,12 @@ class AgentClaim(Schema):
     contradicting_count: int
     neutral_count: int
     source_count: int
+    # Results above include those left out of the score: studies older than the reviews,
+    # assumed covered by them. counted_studies is the number of votes in the score.
+    counted_studies: int
+    review_count: int
+    set_aside_agreeing: int
+    set_aside_disagreeing: int
     disputed: bool
 
 
@@ -136,6 +142,8 @@ class AgentFinding(Schema):
     scope: dict[str, str]
     passage: str | None  # quotation of the publication, when it was located
     passage_url: str | None
+    passage_assessment: str | None  # located, scope (wider or narrower) or conflict with the recorded result
+    passage_note: str | None
     page_url: str
 
 

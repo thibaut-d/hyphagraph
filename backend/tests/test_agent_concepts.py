@@ -1,13 +1,16 @@
 """Which concepts of the graph a question names, without a language model."""
+import asyncio
+import threading
 from uuid import uuid4
 
 import pytest
 import pytest_asyncio
+from fixtures.graph import Graph
 
 from app.models.entity import Entity
 from app.models.entity_term import EntityTerm
+from app.services.agent import concepts
 from app.services.agent.concepts import nearby_terms, recognise
-from fixtures.graph import Graph
 
 
 @pytest_asyncio.fixture
@@ -113,3 +116,39 @@ async def test_an_exact_concept_can_be_asked_for(graph):
     assert slugs(found) == ["low-back-pain", "duloxetine"]
     assert found.ambiguous == []
     assert found.ignored == ["concept:unknown-thing"]
+
+
+@pytest.mark.asyncio
+async def test_many_unknown_words_stay_cheap(graph, monkeypatch):
+    searched, threads = [], set()
+    search = concepts.difflib.get_close_matches
+
+    def spy(word, *args, **kwargs):
+        searched.append(word)
+        threads.add(threading.current_thread())
+        return search(word, *args, **kwargs)
+
+    monkeypatch.setattr(concepts.difflib, "get_close_matches", spy)
+    await nearby_terms(graph.db, [f"inconnu{i}" for i in range(80)], "fr")
+    assert len(searched) == 5
+    assert threading.main_thread() not in threads  # the site keeps answering meanwhile
+
+
+@pytest.mark.asyncio
+async def test_names_are_loaded_once_for_simultaneous_questions(graph, monkeypatch):
+    loads = []
+    load = concepts._load
+
+    async def spy(db):
+        loads.append(1)
+        await asyncio.sleep(0.01)
+        return await load(db)
+
+    async def stamp(db):
+        return 7
+
+    monkeypatch.setattr(concepts, "_load", spy)
+    monkeypatch.setattr(concepts, "graph_stamp", stamp)
+    monkeypatch.setattr(concepts, "_cached", None)
+    await asyncio.gather(*(concepts._index(graph.db) for _ in range(5)))
+    assert len(loads) == 1
