@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import (
     admin,
+    agent,
     auth,
     bug_reports,
     document_extraction,
@@ -190,6 +191,7 @@ app.include_router(import_routes.router, prefix="/api")
 app.include_router(long_running_jobs.router, prefix="/api")
 app.include_router(watch.router, prefix="/api/watch", tags=["watch"])
 app.include_router(workshop.router, prefix="/api/workshop", tags=["workshop"])
+app.include_router(agent.router, prefix="/api/agent", tags=["agent"])
 
 # --- Test Helpers (only in testing mode) ---
 if settings.TESTING:

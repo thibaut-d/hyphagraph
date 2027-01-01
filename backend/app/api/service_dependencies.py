@@ -14,6 +14,7 @@ from app.database import get_db
 from app.dependencies.auth import get_current_active_superuser
 from app.llm.client import is_llm_available
 from app.models.user import User
+from app.services.agent.service import AgentService
 from app.services.admin_service import AdminService
 from app.services.document_service import DocumentService
 from app.services.entity_service import EntityService
@@ -135,3 +136,8 @@ async def get_extraction_service(db: AsyncSession = Depends(get_db)) -> Extracti
 def get_watch_service(db: AsyncSession = Depends(get_db)) -> WatchService:
     """Return a WatchService bound to the current request's database session."""
     return WatchService(db)
+
+
+def get_agent_service(db: AsyncSession = Depends(get_db)) -> AgentService:
+    """Return an AgentService bound to the current request's database session."""
+    return AgentService(db)

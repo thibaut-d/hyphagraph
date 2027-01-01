@@ -1,0 +1,6 @@
+# AlgiaGraph
+
+> Results of studies on pain, with their sources and their disagreements. Research data without human validation. Not for clinical use.
+
+AI assistants can read the base without an account. Start with the guide: https://algiagraph.com/api/agent?lang=en
+Guide en francais : https://algiagraph.com/api/agent
