@@ -3,6 +3,8 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter, useLocation } from "react-router-dom";
 
 import { HomeView } from "../HomeView";
+// The home page loads this page lazily. Load it here, outside the timed queries.
+import "../../components/research/PracticeGuide";
 import { saveHomeReading } from "../../components/research/homeReading";
 import { studyTopics } from "../../components/research/studyReading";
 import { studyPriority } from "../../components/research/questionOrder";
