@@ -71,6 +71,7 @@ describe("MetaAnalysisView", () => {
     show("studies");
     fireEvent.change(screen.getByLabelText(words.studies.find), { target: { value: "aquatic" } });
     fireEvent.click(await screen.findByText("Aquatic exercise"));
+    expect(listSources).toHaveBeenLastCalledWith({ search: "aquatic", sort: "relevance", limit: 12 });
     expect(kept().studies[0]).toMatchObject({
       label: "Lund 2008", pmid: "18311794", source_id: "11111111-1111-4111-8111-111111111111", decision: "pending", figures: null,
     });

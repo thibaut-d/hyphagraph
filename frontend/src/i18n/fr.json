@@ -1304,7 +1304,7 @@
     "studies": {
       "title": "Études à trier",
       "find": "Ajouter depuis AlgiaGraph",
-      "find_hint": "Titre ou auteur",
+      "find_hint": "Titre, auteur ou année",
       "none_found": "Aucune publication trouvée. Vous pouvez l’ajouter à la main.",
       "find_failed": "La recherche a échoué. Réessayez.",
       "type_to_find": "Tapez au moins deux lettres.",

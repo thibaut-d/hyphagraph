@@ -1,5 +1,6 @@
 """Word-by-word search, recorded alternative names and request filters."""
 
+import json
 from uuid import uuid4
 
 import httpx
@@ -15,8 +16,11 @@ from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
 from app.models.source import Source
 from app.models.source_revision import SourceRevision
+from app.schemas.filters import SourceFilters
 from app.schemas.search import SearchFilters, SearchSuggestionRequest
+from app.services.export_service import ExportService
 from app.services.search_service import SearchService
+from app.services.source_service import SourceService
 
 
 async def entity(db, slug, *names, status="confirmed"):
@@ -32,13 +36,13 @@ async def entity(db, slug, *names, status="confirmed"):
     return item
 
 
-async def source(db, title, authors=None):
+async def source(db, title, authors=None, year=None):
     item = Source(id=uuid4())
     db.add(item)
     await db.flush()
     db.add(
         SourceRevision(
-            source_id=item.id, title=title, authors=authors, kind="study",
+            source_id=item.id, title=title, authors=authors, year=year, kind="study",
             url="https://example.org", is_current=True, status="confirmed",
         )
     )
@@ -197,3 +201,39 @@ async def test_filters_are_read_from_the_address(corpus):
     assert kind.json()["total"] == 0
     assert bad.status_code == 422
     assert {s["type"] for s in typed.json()["suggestions"]} == {"source"}
+
+
+async def listed(db, query, **options):
+    found, total = await SourceService(db).list_all(SourceFilters(search=query, **options))
+    assert total == len(found)
+    return [item.title for item in found]
+
+
+@pytest.mark.parametrize("query", ["exercise fibromyalgia trial", "trial FIBROMYALGIA", "fibromyalgie trial", "muller trial"])
+async def test_source_list_finds_separate_words(corpus, query):
+    assert await listed(corpus, query) == ["Aerobic exercise in fibromyalgia: a trial"]
+
+
+async def test_source_list_requires_every_word(corpus):
+    assert await listed(corpus, "fibromyalgia surgery") == []
+    assert await listed(corpus, "%") == []
+
+
+async def test_source_list_puts_the_closest_title_first(corpus):
+    assert await listed(corpus, "fibromyalgia exercise", sort="relevance") == [
+        "Fibromyalgia exercise programmes",
+        "Aerobic exercise in fibromyalgia: a trial",
+    ]
+
+
+async def test_author_and_year_find_a_study(corpus):
+    await source(corpus, "Aquatic training", ["Julia Bidonde"], year=2014)
+    await source(corpus, "Resistance training", ["Julia Bidonde"], year=2019)
+    assert await listed(corpus, "bidonde 2014") == ["Aquatic training"]
+    assert await titles(corpus, "bidonde 2014", "source") == ["Aquatic training"]
+
+
+async def test_export_keeps_the_listed_sources(corpus):
+    exported = json.loads(await ExportService(corpus).export_sources(search="fibromyalgie trial"))
+    assert [item["title"] for item in exported["sources"]] == await listed(corpus, "fibromyalgie trial")
+    assert len(exported["sources"]) == 1

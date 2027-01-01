@@ -29,7 +29,7 @@ class PaginationParams(BaseModel):
 
 
 EntitySort = Literal["relations", "recent", "name"]
-SourceSort = Literal["usage", "recent", "year", "authority", "title"]
+SourceSort = Literal["usage", "relevance", "recent", "year", "authority", "title"]
 
 
 class EntityFilters(BaseModel):
@@ -125,6 +125,7 @@ class SourceFilters(BaseModel):
         "usage",
         description=(
             "Order: 'usage' (most relations in the graph first, the default), "
+            "'relevance' (closest to the search first, then usage), "
             "'recent' (newest added first), 'year' (latest publication first), "
             "'authority' (highest trust level first) or 'title' (A-Z)."
         ),

@@ -1304,7 +1304,7 @@
     "studies": {
       "title": "Studies to sort",
       "find": "Add from AlgiaGraph",
-      "find_hint": "Title or author",
+      "find_hint": "Title, author or year",
       "none_found": "No publication found. You can add it by hand.",
       "find_failed": "The search failed. Try again.",
       "type_to_find": "Type at least two letters.",

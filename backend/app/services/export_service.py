@@ -15,7 +15,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from collections import defaultdict
 
-from sqlalchemy import String, and_, case, cast, distinct, func, or_, select
+from sqlalchemy import and_, case, distinct, func, or_, select
 
 from app.models.entity import Entity
 from app.models.entity_revision import EntityRevision
@@ -29,6 +29,7 @@ from app.models.ui_category import UiCategory
 from app.schemas.filters import SourceFilters
 from app.schemas.export import EntityExportItem, RelationExportItem, RelationRoleExportItem, SourceExportItem
 from app.services.query_predicates import canonical_relation_predicate, relation_filter_conditions
+from app.services.search.source_search import source_matches, source_query_parts
 from app.services.source_service import DOMAIN_KEYWORDS
 
 
@@ -54,7 +55,7 @@ class ExportService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    def _build_filtered_source_query(self, filters: SourceFilters | None = None):
+    async def _build_filtered_source_query(self, filters: SourceFilters | None = None):
         query = (
             select(Source, SourceRevision)
             .join(SourceRevision, Source.id == SourceRevision.source_id)
@@ -76,14 +77,8 @@ class ExportService:
         if filters.trust_level_max is not None:
             query = query.where(SourceRevision.trust_level <= filters.trust_level_max)
         if filters.search:
-            search_pattern = f"%{filters.search.lower()}%"
-            query = query.where(
-                or_(
-                    SourceRevision.title.ilike(search_pattern),
-                    SourceRevision.origin.ilike(search_pattern),
-                    cast(SourceRevision.authors, String).ilike(search_pattern),
-                )
-            )
+            parts = await source_query_parts(self.db, filters.search)
+            query = query.where(source_matches(parts))
 
         if filters.domain:
             domain_conditions = []
@@ -261,7 +256,7 @@ class ExportService:
         include_source_metadata: bool = False,
         filters: SourceFilters | None = None,
     ) -> list[SourceExportItem]:
-        result = await self.db.execute(self._build_filtered_source_query(filters))
+        result = await self.db.execute(await self._build_filtered_source_query(filters))
         return [
             self._serialize_source_row(
                 source,
@@ -280,7 +275,7 @@ class ExportService:
         entity_id: UUID | None = None,
         relation_kind: str | None = None,
     ) -> list[RelationExportItem]:
-        filtered_sources = self._build_filtered_source_query(filters).subquery()
+        filtered_sources = (await self._build_filtered_source_query(filters)).subquery()
         stmt = (
             select(Relation, RelationRevision, SourceRevision.title)
             .join(RelationRevision, Relation.id == RelationRevision.relation_id)

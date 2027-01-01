@@ -115,10 +115,10 @@ async def list_sources(
     year_max: Optional[int] = Query(None, description="Maximum publication year", ge=1000, le=9999),
     trust_level_min: Optional[float] = Query(None, description="Minimum trust level", ge=0.0, le=1.0),
     trust_level_max: Optional[float] = Query(None, description="Maximum trust level", ge=0.0, le=1.0),
-    search: Optional[str] = Query(None, description="Search in title, authors, or origin", max_length=100),
+    search: Optional[str] = Query(None, description="Words to find in title, authors, origin or year, in any order", max_length=100),
     domain: Optional[List[str]] = Query(None, description="Filter by medical domain/topic"),
     role: Optional[List[str]] = Query(None, description="Filter by role in graph (pillar/supporting/contradictory/single)"),
-    sort: SourceSort = Query("usage", description="Order: usage (most relations first, default), recent, year, authority, title"),
+    sort: SourceSort = Query("usage", description="Order: usage (most relations first, default), relevance (closest to the search first), recent, year, authority, title"),
     limit: int = Query(50, description="Maximum number of results", ge=1, le=100),
     offset: int = Query(0, description="Number of results to skip", ge=0),
     service: SourceService = Depends(get_source_service),
@@ -132,7 +132,7 @@ async def list_sources(
     - **kind**: Filter by kind (multiple values use OR logic)
     - **year_min/year_max**: Filter by publication year range
     - **trust_level_min/trust_level_max**: Filter by trust level range
-    - **search**: Case-insensitive search in title, authors, or origin
+    - **search**: Every word, in any order, in title, authors, origin or year
 
     Advanced Filters (require aggregations):
     - **domain**: Filter by medical domain (cardiology, neurology, etc.)

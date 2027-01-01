@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from typing import Optional, Tuple
 from uuid import UUID
 
-from sqlalchemy import String, and_, case, cast, distinct, func, or_, select
+from sqlalchemy import and_, case, distinct, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import defer
 from sqlalchemy.sql import Select
@@ -18,6 +18,8 @@ from app.schemas.filters import SourceFilterOptions, SourceFilters
 from app.schemas.source import SourceRead, SourceWrite
 from app.services.derived_properties_service import DerivedPropertiesService
 from app.services.query_predicates import canonical_relation_predicate
+from app.services.search.common import QueryPart
+from app.services.search.source_search import source_matches, source_query_parts, source_relevance
 from app.utils.errors import SourceNotFoundException
 from app.utils.revision_helpers import create_new_revision, get_current_revision
 
@@ -134,7 +136,8 @@ class SourceService:
         - kind: Filter by kind field (OR logic for multiple values)
         - year_min/year_max: Filter by publication year range
         - trust_level_min/trust_level_max: Filter by trust level range
-        - search: Case-insensitive search in title, authors, or origin
+        - search: Every word, in any order, in title, authors, origin or year, or another
+          recorded name of the concept it names
         - domain: Filter by medical domain (advanced)
         - role: Filter by role in graph (advanced)
         - limit: Maximum number of results to return
@@ -143,7 +146,8 @@ class SourceService:
         Returns:
             Tuple of (items, total_count)
         """
-        base_query = self._build_list_query(filters)
+        parts = await source_query_parts(self.db, filters.search if filters else None)
+        base_query = self._build_list_query(filters, parts)
         count_query = select(func.count()).select_from(base_query.subquery())
         total_result = await self.db.execute(count_query)
         total = total_result.scalar() or 0
@@ -155,7 +159,7 @@ class SourceService:
         items = self._map_list_rows(result_rows.all())
         return items, total
 
-    def _build_list_query(self, filters: Optional[SourceFilters]) -> Select:
+    def _build_list_query(self, filters: Optional[SourceFilters], parts: list[QueryPart]) -> Select:
         relation_stats = self._build_relation_stats_subquery()
         query = (
             select(
@@ -174,16 +178,18 @@ class SourceService:
         )
 
         if filters:
-            query = self._apply_basic_filters(query, filters)
+            query = self._apply_basic_filters(query, filters, parts)
             query = self._apply_domain_filters(query, filters.domain)
             query = self._apply_role_filters(query, filters.role, relation_stats)
+        if filters and filters.sort == "relevance" and filters.search:
+            query = query.order_by(source_relevance(filters.search, parts).desc())
         return self._apply_sort(query, filters.sort if filters else "usage", relation_stats)
 
     @staticmethod
     def _apply_sort(query: Select, sort: str, relation_stats) -> Select:
         """Order sources; every order ends with Source.id so pagination is deterministic."""
         usage = func.coalesce(relation_stats.c.relation_count, 0)
-        if sort == "usage":
+        if sort in ("usage", "relevance"):  # relevance comes first, when there is a search
             return query.order_by(usage.desc(), Source.created_at.desc(), Source.id)
         if sort == "recent":
             return query.order_by(Source.created_at.desc(), Source.id)
@@ -195,7 +201,7 @@ class SourceService:
             return query.order_by(SourceRevision.title.asc(), Source.id)
         raise ValueError(f"Unknown source sort: {sort}")
 
-    def _apply_basic_filters(self, query: Select, filters: SourceFilters) -> Select:
+    def _apply_basic_filters(self, query: Select, filters: SourceFilters, parts: list[QueryPart]) -> Select:
         if filters.kind:
             query = query.where(SourceRevision.kind.in_(filters.kind))
 
@@ -210,14 +216,7 @@ class SourceService:
             query = query.where(SourceRevision.trust_level <= filters.trust_level_max)
 
         if filters.search:
-            search_pattern = f"%{filters.search.lower()}%"
-            query = query.where(
-                or_(
-                    SourceRevision.title.ilike(search_pattern),
-                    SourceRevision.origin.ilike(search_pattern),
-                    cast(SourceRevision.authors, String).ilike(search_pattern),
-                )
-            )
+            query = query.where(source_matches(parts))
 
         return query
 

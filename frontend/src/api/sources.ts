@@ -26,7 +26,7 @@ export interface SourceFilters {
   offset?: number;
 }
 
-export type SourceSort = "usage" | "recent" | "year" | "authority" | "title";
+export type SourceSort = "usage" | "relevance" | "recent" | "year" | "authority" | "title";
 
 export interface PaginatedResponse<T> {
   items: T[];

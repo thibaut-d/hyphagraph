@@ -25,7 +25,7 @@ export function SourceFinder({ taken, disabled, onAdd }: SourceFinderProps) {
   useEffect(() => {
     if (query.length < 2) return;
     let active = true;
-    listSources({ search: query, limit: 12 })
+    listSources({ search: query, sort: "relevance", limit: 12 })
       .then(({ items }) => { if (active) setAnswer({ query, items, failed: false }); })
       .catch(() => { if (active) setAnswer({ query, items: [], failed: true }); });
     return () => { active = false; };
