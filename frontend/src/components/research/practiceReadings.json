@@ -26878,6 +26878,473 @@
       "studies": [],
       "date": "2027-01-01",
       "revision": "426ccd9d3799f6e8ca406995aaaea07d42e720cba4564e098bb64f9904984e1d"
+    },
+    {
+      "id": "chronic-pain-postoperative-persistent",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Une douleur postopératoire persiste trois mois après l’opération. Est-ce fréquent, et que rechercher ?",
+        "en": "Postoperative pain persists three months after the operation. Is this common, and what should be looked for?"
+      },
+      "answer": {
+        "fr": "Au-delà de trois mois, on parle de douleur chronique postopératoire. Dans une cohorte canadienne suivie après chirurgie cardiaque, 29 % des personnes déclaraient encore une douleur à trois mois, 19 % à six mois et 15 % à un an. Parmi celles qui avaient mal et dont la douleur a été caractérisée, la part compatible avec une douleur neuropathique passait de 34 % à trois mois à 64 % à un an.",
+        "en": "Beyond three months, this is called chronic postsurgical pain. In a Canadian cohort followed after cardiac surgery, 29% still reported pain at three months, 19% at six months and 15% at one year. Among those in pain whose pain was characterised, the share compatible with neuropathic pain rose from 34% at three months to 64% at one year."
+      },
+      "action": {
+        "fr": "Chercher d’abord une complication de l’opération. Puis demander si la douleur brûle, pique ou s’accompagne d’une perte de sensibilité près de la cicatrice, et évaluer son retentissement.",
+        "en": "First look for a complication of the operation. Then ask whether the pain burns, prickles or comes with loss of sensation near the scar, and assess its impact."
+      },
+      "caution": {
+        "fr": "Ces chiffres viennent d’un seul hôpital et comptent toute douleur supérieure à zéro sur dix, même légère. Ils ne se transposent pas aux autres opérations. La recherche d’une complication relève de la prudence clinique et non de cette étude.",
+        "en": "These figures come from one hospital and count any pain above zero out of ten, even mild. They do not carry over to other operations. Looking for a complication is clinical prudence, not a finding of this study."
+      },
+      "sources": [
+        {
+          "title": "Anesthesiology · 10.1097/ALN.0000000000004621",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37192204/",
+          "locator": {
+            "fr": "Résultats · fréquence à 3, 6 et 12 mois et part neuropathique",
+            "en": "Results · frequency at 3, 6 and 12 months and neuropathic share"
+          }
+        },
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2026.04.082",
+          "edition": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42425794/",
+          "locator": {
+            "fr": "Contexte · définition au-delà de trois mois",
+            "en": "Background · definition beyond three months"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "c1e3c871578b953255c924110a78c489c9c831c08bde8fe9e731df19e092bacf"
+    },
+    {
+      "id": "chronic-pain-postoperative-risk-before",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Avant une opération programmée, qui risque le plus de garder une douleur durable ?",
+        "en": "Before planned surgery, who is most at risk of lasting pain?"
+      },
+      "answer": {
+        "fr": "La douleur déjà présente avant l’opération est le signal qui revient le plus. Après chirurgie cardiaque, le sexe féminin, une douleur chronique préexistante et une dépression étaient associés à la douleur à trois, six et douze mois. Après prothèse totale de genou, une revue de 32 études retient aussi l’anxiété, les troubles du sommeil, une douleur diffuse et des croyances négatives sur la santé.",
+        "en": "Pain already present before the operation is the most recurrent signal. After cardiac surgery, female sex, pre-existing chronic pain and depression were associated with pain at three, six and twelve months. After total knee replacement, a review of 32 studies also retains anxiety, sleep problems, widespread pain and negative health beliefs."
+      },
+      "action": {
+        "fr": "Avant l’intervention, demander quelles douleurs existent déjà, puis s’enquérir du sommeil, de l’humeur et des craintes. Transmettre ces éléments à l’équipe d’anesthésie et de chirurgie.",
+        "en": "Before the procedure, ask which pains already exist, then about sleep, mood and fears. Pass this on to the anaesthesia and surgical teams."
+      },
+      "caution": {
+        "fr": "Ce sont des associations : elles ne prédisent pas ce qui arrivera à une personne donnée et ne justifient pas à elles seules de refuser une opération. Les tests de sensibilité à la douleur sont peu liés à la douleur postopératoire, avec des corrélations de 0,15 à 0,28.",
+        "en": "These are associations: they do not predict what will happen to a given person and do not alone justify refusing surgery. Pain sensitivity tests are only weakly related to postoperative pain, with correlations of 0.15 to 0.28."
+      },
+      "sources": [
+        {
+          "title": "Anesthesiology · 10.1097/ALN.0000000000004621",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37192204/",
+          "locator": {
+            "fr": "Résultats et conclusions · facteurs associés aux trois dates",
+            "en": "Results and conclusions · factors associated at all three time points"
+          }
+        },
+        {
+          "title": "J Orthop Surg Res · 10.1186/s13018-024-04778-w",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38811979/",
+          "locator": {
+            "fr": "Résultats · dix facteurs fortement associés",
+            "en": "Results · ten strongly associated factors"
+          }
+        },
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2024.05.010",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38879440/",
+          "locator": {
+            "fr": "Résultats · corrélations des tests de sensibilité",
+            "en": "Results · sensitivity test correlations"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "742656ad47d0ce031d0419f89ad02c8c15ba8352e3f43a6d9bc67b8b4fc85c0a"
+    },
+    {
+      "id": "chronic-pain-postoperative-nerve-signs",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Dans les jours suivant une opération, quels signes font craindre une douleur neuropathique durable ?",
+        "en": "In the days after an operation, which signs raise concern about lasting neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Une douleur forte, des caractères neuropathiques précoces et une zone étendue de sensibilité exagérée autour de la plaie. Chez 82 personnes suivies après prélèvement osseux sur la hanche, 23 % avaient une douleur neuropathique à trois mois. Deux éléments la prédisaient : l’étendue de cette zone sensible à 48 heures et le score DN4. L’étendue de la perte de sensibilité, elle, ne distinguait pas les deux groupes.",
+        "en": "Severe pain, early neuropathic features and a wide area of heightened sensitivity around the wound. Among 82 people followed after bone harvest from the hip, 23% had neuropathic pain at three months. Two elements predicted it: the extent of that sensitive area at 48 hours and the DN4 score. The extent of sensory loss did not separate the two groups."
+      },
+      "action": {
+        "fr": "Si la douleur reste forte ou change de nature, utiliser le DN4 et examiner la sensibilité autour de la cicatrice. Prévoir une réévaluation dans les semaines qui suivent, même si la sortie s’est bien passée.",
+        "en": "If pain stays severe or changes in nature, use the DN4 and examine sensation around the scar. Plan a reassessment in the following weeks, even if discharge went well."
+      },
+      "caution": {
+        "fr": "Ces études sont petites et portent sur des opérations particulières. Après ouverture du thorax, une douleur spontanée était présente chez 40 % des personnes à la sortie et 59 % à six semaines : une sortie peu douloureuse n’exclut donc pas une douleur ultérieure.",
+        "en": "These studies are small and cover particular operations. After opening of the chest, spontaneous pain was present in 40% at discharge and 59% at six weeks: a comfortable discharge therefore does not rule out later pain."
+      },
+      "sources": [
+        {
+          "title": "Pain · 10.1016/j.pain.2012.04.004",
+          "edition": "2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22560289/",
+          "locator": {
+            "fr": "Résumé · 82 patients, deux facteurs prédictifs",
+            "en": "Abstract · 82 patients, two predictors"
+          }
+        },
+        {
+          "title": "Pain · 10.1097/j.pain.0000000000000286",
+          "edition": "2015",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26164589/",
+          "locator": {
+            "fr": "Résumé · facteurs cliniques plutôt que biologiques",
+            "en": "Abstract · clinical rather than biological predictors"
+          }
+        },
+        {
+          "title": "Clin J Pain · 10.1097/AJP.0b013e31820e12d4",
+          "edition": "2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21368665/",
+          "locator": {
+            "fr": "Résultats · douleur à la sortie et à six semaines",
+            "en": "Results · pain at discharge and at six weeks"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "5f31ad871bfc1a9d161540b2411701ef646d83cb206ec5d3715a57a11eaba3c4"
+    },
+    {
+      "id": "chronic-pain-postoperative-regional",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Une anesthésie régionale réduit-elle le risque de douleur chronique après une opération ?",
+        "en": "Does regional anaesthesia reduce the risk of chronic pain after an operation?"
+      },
+      "answer": {
+        "fr": "Probablement un peu, avec une certitude faible. Une revue de 158 essais et 18 794 personnes trouve un risque réduit d’environ un quart par rapport à l’absence de bloc, avec un risque relatif de 0,73 (0,67 à 0,80). L’effet est retrouvé jusqu’à douze mois, notamment après mastectomie, chirurgie du thorax et prothèse de genou. La consommation prolongée d’opioïdes, elle, n’est pas significativement réduite.",
+        "en": "Probably a little, with low certainty. A review of 158 trials and 18,794 people finds a risk about one quarter lower than without a block, with a relative risk of 0.73 (0.67 to 0.80). The effect is seen up to twelve months, notably after mastectomy, chest surgery and knee replacement. Long-term opioid use is not significantly reduced."
+      },
+      "action": {
+        "fr": "Inviter la personne à en parler lors de la consultation d’anesthésie, surtout si elle a déjà mal avant l’opération. Le choix de la technique revient à l’anesthésiste.",
+        "en": "Encourage the person to raise it at the anaesthesia consultation, especially if already in pain before surgery. The choice of technique belongs to the anaesthetist."
+      },
+      "caution": {
+        "fr": "Les résultats ne sont pas unanimes. Une comparaison rétrospective de 179 personnes opérées d’un cancer du sein n’a trouvé aucune différence vingt à vingt-deux mois après, mais ses auteurs précisent qu’elle manquait de puissance pour trancher.",
+        "en": "Results are not unanimous. A retrospective comparison of 179 people operated on for breast cancer found no difference twenty to twenty-two months later, but its authors state it lacked the power to settle the question."
+      },
+      "sources": [
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2026.04.082",
+          "edition": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42425794/",
+          "locator": {
+            "fr": "Résultats · 158 essais, risque relatif et certitude",
+            "en": "Results · 158 trials, relative risk and certainty"
+          }
+        },
+        {
+          "title": "Can J Anaesth · 10.1007/s12630-022-02374-2",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36526921/",
+          "locator": {
+            "fr": "Texte intégral · comparaison de trois stratégies, 179 patientes",
+            "en": "Full text · comparison of three strategies, 179 patients"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "f29519ebd68feb4b00269a3a97ad39bfc81ece401d2ad2b7c616201befb12a9d"
+    },
+    {
+      "id": "chronic-pain-postoperative-preventive-drugs",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Lidocaïne, kétamine ou gabapentinoïdes pendant l’opération évitent-ils une douleur chronique ?",
+        "en": "Do lidocaine, ketamine or gabapentinoids around surgery prevent chronic pain?"
+      },
+      "answer": {
+        "fr": "Ce n’est pas établi. Une méta-analyse en réseau de 132 essais suggère moins de douleur chronique dans les six mois avec la lidocaïne intraveineuse, la kétamine et les gabapentinoïdes, mais ses auteurs jugent la confiance faible. Après chirurgie du cancer du sein, une revue de treize essais conclut au contraire que la perfusion de lidocaïne ne réduit pas ce risque à trois et six mois.",
+        "en": "This is not established. A network meta-analysis of 132 trials suggests less chronic pain within six months with intravenous lidocaine, ketamine and gabapentinoids, but its authors rate confidence as low. After breast cancer surgery, a review of thirteen trials concludes instead that lidocaine infusion does not reduce this risk at three and six months."
+      },
+      "action": {
+        "fr": "Ne pas prescrire un gabapentinoïde avant l’opération dans ce seul but sans l’avis de l’équipe d’anesthésie. Lui signaler les traitements en cours et les antécédents.",
+        "en": "Do not prescribe a gabapentinoid before surgery for this purpose alone without the anaesthesia team’s advice. Tell them about current treatments and history."
+      },
+      "caution": {
+        "fr": "Les résultats varient selon l’opération. Après ouverture du thorax, un essai sur 86 personnes a montré que la kétamine soulageait la douleur immédiate sans réduire la douleur neuropathique à quatre mois. Peu de données existent au-delà de six mois et sur les effets indésirables graves.",
+        "en": "Results vary with the operation. After opening of the chest, a trial in 86 people showed ketamine relieved immediate pain without reducing neuropathic pain at four months. Few data exist beyond six months or on serious adverse effects."
+      },
+      "sources": [
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2023.02.041",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37059625/",
+          "locator": {
+            "fr": "Résultats · classement des médicaments et confiance faible",
+            "en": "Results · drug ranking and low confidence"
+          }
+        },
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2023.12.005",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38199928/",
+          "locator": {
+            "fr": "Résultats et conclusions · absence d’effet à 3 et 6 mois",
+            "en": "Results and conclusions · no effect at 3 and 6 months"
+          }
+        },
+        {
+          "title": "Eur J Pain · 10.1016/j.ejpain.2008.06.013",
+          "edition": "2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18783971/",
+          "locator": {
+            "fr": "Résumé · kétamine, suivi à quatre mois",
+            "en": "Abstract · ketamine, four-month follow-up"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "06d21924bdccdd1e63676abed516f1a1e6ee8ed3ffc6ea8e00e760fab36d00d2"
+    },
+    {
+      "id": "chronic-pain-postoperative-ketamine-acute",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La kétamine donnée autour d’une opération soulage-t-elle vraiment la douleur postopératoire des premiers jours ?",
+        "en": "Does ketamine given around an operation really relieve postoperative pain in the first days?"
+      },
+      "answer": {
+        "fr": "Oui, mais l’effet est modeste. La revue Cochrane de 2018, sur 130 études et 8 341 adultes, trouve une douleur au repos plus basse de 5 points sur 100 à 24 et à 48 heures. La consommation d’opioïdes baisse de 8 mg d’équivalent morphine sur 24 heures, soit 19 %.",
+        "en": "Yes, but the effect is modest. The 2018 Cochrane review, covering 130 studies and 8,341 adults, finds pain at rest 5 points out of 100 lower at 24 and 48 hours. Opioid consumption falls by 8 mg of morphine equivalent over 24 hours, or 19%."
+      },
+      "action": {
+        "fr": "Expliquer que la kétamine s’ajoute aux autres antalgiques et que sa prescription relève de l’anesthésiste. Ne pas présenter cet effet des premiers jours comme une prévention de la douleur chronique.",
+        "en": "Explain that ketamine is added to other painkillers and that prescribing it is up to the anaesthetist. Do not present this effect over the first days as prevention of chronic pain."
+      },
+      "caution": {
+        "fr": "La plupart des essais comptaient moins de cinquante personnes par groupe. Les effets indésirables neurologiques et psychiques touchaient 5 % des personnes sous kétamine et 4 % des témoins. Ces données concernent des adultes opérés sous anesthésie générale.",
+        "en": "Most trials had fewer than fifty people per group. Central nervous system adverse effects affected 5% of people on ketamine and 4% of controls. These data concern adults operated on under general anaesthesia."
+      },
+      "sources": [
+        {
+          "title": "Cochrane · CD012033",
+          "edition": "2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30570761/",
+          "locator": {
+            "fr": "Résultats principaux · douleur, opioïdes et effets indésirables",
+            "en": "Main results · pain, opioids and adverse events"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "eb8bd7e358b17e4baa5cdc5cd0db587b79e136ded45190f908a215e3eb8dd092"
+    },
+    {
+      "id": "chronic-pain-postoperative-opioid-persistence",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après une opération, chez qui surveiller de près l’arrêt des opioïdes ?",
+        "en": "After an operation, in whom should stopping opioids be followed closely?"
+      },
+      "answer": {
+        "fr": "Chez les personnes ayant déjà une douleur chronique, un trouble psychique ou un antécédent d’usage problématique de substances. Ces facteurs sont associés à une prise prolongée après chirurgie orthopédique. Après hystérectomie pour une maladie bénigne, environ 5 % des femmes prenaient encore des opioïdes à distance ; l’alcool, le tabac, le mal de dos et la fibromyalgie étaient associés à ce risque.",
+        "en": "In people who already have chronic pain, a mental health condition or a history of problematic substance use. These factors are associated with prolonged use after orthopaedic surgery. After hysterectomy for a benign condition, about 5% of women were still taking opioids later on; alcohol, tobacco, back pain and fibromyalgia were associated with this risk."
+      },
+      "action": {
+        "fr": "Dès la prescription, fixer une durée courte et une date de réévaluation. Si la prise se prolonge, rechercher la cause de la douleur et organiser une diminution progressive, sans arrêt brutal.",
+        "en": "From the first prescription, set a short duration and a review date. If use continues, look for the cause of the pain and arrange a gradual reduction, without abrupt stopping."
+      },
+      "caution": {
+        "fr": "Ces études observent des associations, avec des définitions variables de la prise prolongée. Elles ne mesurent pas l’effet des conseils donnés ici. Un facteur de risque ne doit pas priver une personne d’un soulagement nécessaire.",
+        "en": "These studies observe associations, with varying definitions of prolonged use. They do not measure the effect of the advice given here. A risk factor must not deprive a person of necessary relief."
+      },
+      "sources": [
+        {
+          "title": "JBJS Rev · 10.2106/JBJS.RVW.19.00154",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33006460/",
+          "locator": {
+            "fr": "Résultats et conclusions · facteurs associés en orthopédie",
+            "en": "Results and conclusions · associated factors in orthopaedics"
+          }
+        },
+        {
+          "title": "Am J Obstet Gynecol · 10.1016/j.ajog.2022.12.015",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36539027/",
+          "locator": {
+            "fr": "Résultats · prise persistante et facteurs associés",
+            "en": "Results · persistent use and associated factors"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "ebf6063a21d88e78f749f133cbd43d094f0839bd7e4168bb1d0fab7d7f9371db"
+    },
+    {
+      "id": "chronic-pain-postoperative-child",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Un adolescent a encore mal plusieurs mois après une opération importante. Est-ce inhabituel ?",
+        "en": "A teenager still has pain months after major surgery. Is this unusual?"
+      },
+      "answer": {
+        "fr": "Non. Une revue de 2025 estime que 28 % des enfants et adolescents gardent une douleur plus de trois mois après une opération, le plus souvent majeure, et 31 % après une fusion des vertèbres. La douleur présente avant l’opération est le seul facteur de risque confirmé par l’analyse groupée.",
+        "en": "No. A 2025 review estimates that 28% of children and adolescents still have pain more than three months after surgery, mostly major, and 31% after spinal fusion. Pain present before the operation is the only risk factor confirmed by the pooled analysis."
+      },
+      "action": {
+        "fr": "Prendre la plainte au sérieux, rechercher une complication avec l’équipe chirurgicale et demander l’effet sur l’école, le sommeil et les activités. Orienter vers une équipe de douleur pédiatrique si la gêne persiste.",
+        "en": "Take the complaint seriously, look for a complication with the surgical team and ask about school, sleep and activities. Refer to a paediatric pain team if the impact persists."
+      },
+      "caution": {
+        "fr": "Les revues divergent sur l’anxiété : celle de 2017 la retenait comme facteur prédictif, celle de 2025 ne trouve pas d’association significative. La certitude est modérée, et les études mesurent souvent l’intensité de la douleur sans son retentissement.",
+        "en": "Reviews disagree on anxiety: the 2017 one retained it as a predictor, the 2025 one finds no significant association. Certainty is moderate, and studies often measure pain intensity without its impact."
+      },
+      "sources": [
+        {
+          "title": "Reg Anesth Pain Med · 10.1136/rapm-2024-105697",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39909546/",
+          "locator": {
+            "fr": "Résultats · fréquence globale et après fusion vertébrale",
+            "en": "Findings · overall frequency and after spinal fusion"
+          }
+        },
+        {
+          "title": "Reg Anesth Pain Med · 10.1136/rapm-2024-105696",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39909544/",
+          "locator": {
+            "fr": "Résultats · douleur préopératoire, anxiété non significative",
+            "en": "Findings · preoperative pain, anxiety not significant"
+          }
+        },
+        {
+          "title": "J Pain · 10.1016/j.jpain.2017.03.007",
+          "edition": "2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28363861/",
+          "locator": {
+            "fr": "Résumé · anxiété retenue en 2017",
+            "en": "Abstract · anxiety retained in 2017"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "b645a120ac214a93862a41e0af60ec1fd6d7ef063382000ad5c48e5d52ef0208"
+    },
+    {
+      "id": "chronic-pain-postoperative-opioid-free",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Un patient souhaite une anesthésie sans opioïdes. Aura-t-il moins de douleur postopératoire ?",
+        "en": "A patient wants opioid-free anaesthesia. Will they have less postoperative pain?"
+      },
+      "answer": {
+        "fr": "Les essais ne montrent pas de différence importante. Une revue de 38 études trouve un écart moyen de 0,39 point sur 10 pour la douleur, sans portée clinique selon ses auteurs, et une consommation d’opioïdes voisine. Les nausées et vomissements sont moins fréquents sans opioïdes, mais le ralentissement du cœur l’est davantage.",
+        "en": "Trials show no important difference. A review of 38 studies finds a mean gap of 0.39 points out of 10 for pain, not clinically relevant according to its authors, and similar opioid consumption. Nausea and vomiting are less frequent without opioids, but slowing of the heart is more frequent."
+      },
+      "action": {
+        "fr": "Demander ce qui motive ce souhait : nausées passées, peur de la dépendance ou traitement en cours. Transmettre ces raisons à l’anesthésiste, qui discutera les options.",
+        "en": "Ask what lies behind the request: past nausea, fear of dependence or current treatment. Pass these reasons on to the anaesthetist, who will discuss the options."
+      },
+      "caution": {
+        "fr": "Les auteurs ne recommandent pas une stratégie plutôt que l’autre. Une seule petite étude portait sur la douleur chronique. L’absence d’opioïdes pendant l’anesthésie ne garantit pas de ne pas en recevoir ensuite.",
+        "en": "The authors do not recommend one strategy over the other. Only one small study addressed chronic pain. Avoiding opioids during anaesthesia does not guarantee that none will be given afterwards."
+      },
+      "sources": [
+        {
+          "title": "J Clin Anesth · 10.1016/j.jclinane.2023.111215",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37515877/",
+          "locator": {
+            "fr": "Résultats et conclusions · 38 études, douleur, nausées, bradycardie",
+            "en": "Results and conclusions · 38 studies, pain, nausea, bradycardia"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "c905edcb0145d9655f5b9a432f937f1c7d6d51787cac060756545588c96a0d03"
+    },
+    {
+      "id": "chronic-pain-postoperative-cannabinoids",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Après une prothèse de genou, les cannabinoïdes soulagent-ils la douleur postopératoire ou épargnent-ils des opioïdes ?",
+        "en": "After knee replacement, do cannabinoids relieve postoperative pain or spare opioids?"
+      },
+      "answer": {
+        "fr": "Les deux essais présents ici ne le montrent pas. Chez 163 personnes, le dronabinol par la bouche n’a réduit ni les opioïdes consommés à deux semaines, ni la douleur, par rapport au placebo. Chez 80 personnes, le cannabidiol appliqué autour du genou n’a réduit ni la douleur ni les opioïdes.",
+        "en": "The two trials included here do not show it. In 163 people, oral dronabinol reduced neither opioids used at two weeks nor pain compared with placebo. In 80 people, cannabidiol applied around the knee reduced neither pain nor opioids."
+      },
+      "action": {
+        "fr": "Ne pas conseiller ces produits pour cette douleur. Demander sans jugement si la personne en consomme déjà et l’inviter à le dire à l’anesthésiste avant l’opération.",
+        "en": "Do not advise these products for this pain. Ask without judgement whether the person already uses them and encourage them to tell the anaesthetist before surgery."
+      },
+      "caution": {
+        "fr": "Ces essais portent sur une seule opération, des produits et des doses précis. Une revue de 2025 sur la douleur aiguë après chirurgie n’a retenu que cinq essais, trop différents pour être regroupés, avec des résultats contradictoires.",
+        "en": "These trials cover one operation and specific products and doses. A 2025 review on acute pain after surgery included only five trials, too different to be pooled, with contradictory results."
+      },
+      "sources": [
+        {
+          "title": "J Arthroplasty · 10.1016/j.arth.2026.02.047",
+          "edition": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41967982/",
+          "locator": {
+            "fr": "Résultats · dronabinol, 163 patients",
+            "en": "Results · dronabinol, 163 patients"
+          }
+        },
+        {
+          "title": "J Arthroplasty · 10.1016/j.arth.2022.03.081",
+          "edition": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35390457/",
+          "locator": {
+            "fr": "Résultats · cannabidiol topique, 80 patients",
+            "en": "Results · topical cannabidiol, 80 patients"
+          }
+        },
+        {
+          "title": "Eur J Pain · 10.1002/ejp.4790",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39878042/",
+          "locator": {
+            "fr": "Résultats et conclusions · cinq essais non regroupables",
+            "en": "Results and conclusions · five trials that could not be pooled"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "333212e9c94995da1ec792007b37d604ee8930acb6a5c4e5d4d7833116ad146b"
     }
   ]
 }

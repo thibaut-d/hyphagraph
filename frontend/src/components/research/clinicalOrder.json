@@ -220,7 +220,11 @@
     "chronic-pain-postherpetic-prevention",
     "chronic-pain-central-post-stroke-pain",
     "chronic-pain-neuromodulation-home-device",
-    "chronic-pain-neuromodulation-pregnancy"
+    "chronic-pain-neuromodulation-pregnancy",
+    "chronic-pain-postoperative-persistent",
+    "chronic-pain-postoperative-risk-before",
+    "chronic-pain-postoperative-opioid-persistence",
+    "chronic-pain-postoperative-child"
   ],
   "focused": [
     "fibromyalgia-exercise-walking",
@@ -494,7 +498,11 @@
     "chronic-pain-neuromodulation-target",
     "chronic-pain-neuromodulation-course",
     "chronic-pain-neuromodulation-direct-current",
-    "chronic-pain-neuromodulation-long-term"
+    "chronic-pain-neuromodulation-long-term",
+    "chronic-pain-postoperative-nerve-signs",
+    "chronic-pain-postoperative-regional",
+    "chronic-pain-postoperative-opioid-free",
+    "chronic-pain-postoperative-cannabinoids"
   ],
   "specialist": [
     "fibromyalgia-exercise-water",
@@ -534,6 +542,8 @@
     "chronic-pain-neuromodulation-motor-cortex-implant",
     "chronic-pain-neuromodulation-deep-brain",
     "chronic-pain-neuromodulation-beyond-neuropathic",
-    "chronic-pain-neuromodulation-peripheral-targets"
+    "chronic-pain-neuromodulation-peripheral-targets",
+    "chronic-pain-postoperative-preventive-drugs",
+    "chronic-pain-postoperative-ketamine-acute"
   ]
 }
