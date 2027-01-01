@@ -6,6 +6,7 @@ from app.models.entity import Entity
 from app.models.entity_revision import EntityRevision
 from app.models.entity_term import EntityTerm
 from app.schemas.search import QueryEquivalent
+from app.services.entity_display_name_service import INTERFACE_LANGUAGES
 
 from .common import QueryPart, fold, made_only_of
 
@@ -23,6 +24,7 @@ def _current(statement):
 async def find_equivalents(db: AsyncSession, query: str) -> list[QueryEquivalent]:
     """Other names of each concept named in full, longest name first.
 
+    Names are kept in the interface languages, or without a language (drug names, codes).
     Abbreviations are left out in both directions, and so is a name shared by several
     concepts: either could bring in an unrelated subject.
     """
@@ -73,27 +75,37 @@ async def find_equivalents(db: AsyncSession, query: str) -> list[QueryEquivalent
             )
         ).all()
     )
-    terms: dict[object, list[tuple[str, str]]] = {}
-    for entity_id, term, kind in (
+    terms: dict[object, list[tuple[str, str, str | None]]] = {}
+    for entity_id, term, kind, language in (
         await db.execute(
-            select(EntityTerm.entity_id, EntityTerm.term, EntityTerm.term_kind)
+            select(EntityTerm.entity_id, EntityTerm.term, EntityTerm.term_kind, EntityTerm.language)
             .where(EntityTerm.entity_id.in_(ids))
             .order_by(EntityTerm.display_order.asc().nullslast(), EntityTerm.term)
         )
     ).all():
-        terms.setdefault(entity_id, []).append((term, kind))
+        terms.setdefault(entity_id, []).append((term, kind, language))
 
     result = []
     for span, entity_id in chosen:
         recorded = terms.get(entity_id, [])
-        if any(fold(term) == span and kind == "abbreviation" for term, kind in recorded):
+        if any(fold(term) == span and kind == "abbreviation" for term, kind, _ in recorded):
             continue
         names: dict[str, str] = {}
-        for name in [slugs[entity_id].replace("-", " ")] + [t for t, k in recorded if k != "abbreviation"]:
+        for name in [slugs[entity_id].replace("-", " ")] + [
+            term
+            for term, kind, language in recorded
+            if kind != "abbreviation" and (language is None or language in INTERFACE_LANGUAGES)
+        ]:
             key = fold(name)
             # A name that contains the typed words is already found by them.
-            if len(key) > 3 and span not in key and key not in names:
-                names[key] = name
+            if len(key) > 3 and span not in key:
+                names.setdefault(key, name)
+        # Likewise for a name that contains a shorter one.
+        names = {
+            key: name
+            for key, name in names.items()
+            if not any(other != key and f" {other}" in f" {key}" for other in names)
+        }
         if names:
             result.append(QueryEquivalent(term=span, names=list(names.values())))
     return result
