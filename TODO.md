@@ -3806,6 +3806,41 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   (rechercher une complication, durée courte des opioïdes, orientation) relèvent de la
   prudence clinique sans source citée : à relire en priorité.
   Rédaction par IA, sans relecture clinique humaine. Pas encore en ligne.
+- [x] FA-10-P4 · Phase 4 de FA-10, mesure rejouée le 1er janvier 2027 sur `main`
+  (`cf3a59ab`, 512 cartes) avec le moteur de recherche du site, les mêmes requêtes et
+  les mêmes listes d'entités que le 31 décembre. « Avant » = `main` sans les 33 fiches
+  des phases 1 à 3 ; il redonne les nombres relevés en ligne le 31 décembre.
+
+  | recherche | avant | `main` |
+  |---|---|---|
+  | douleur neuropathique | 18 | 38 |
+  | douleur postopératoire | 1 | 6 |
+  | névralgie post-zostérienne | 0 | 4 |
+  | névralgie trijumeau | 0 | 1 |
+  | emplâtre lidocaïne | 0 | 1 |
+  | stimulation cortex moteur | 1 | 8 |
+  | rTMS | 1 | 4 |
+  | opioïde | 74 | 80 |
+  | MEOPA | 2 | 2 |
+  | arthrose | 19 | 19 |
+
+  Les trois trous ramènent une question ou plus, en français et en anglais. Part de la
+  collection dans le graphe inchangée : neuropathique 73 %, opioïdes 71 %, MEOPA et
+  enfant 50 %, neuromodulation 36 %, arthrose 34 % ; postopératoire 61 %, l'entité
+  `surgical-patients` s'appelant désormais `patients-undergoing-surgery`.
+  Limites : ces volumes comptent les études animales, qui n'appellent pas de question
+  clinique, et un nombre de questions ne dit rien de leur qualité. La base compte
+  6 387 relations actives pour la collection, contre 6 978 écrites plus haut ; écart
+  de définition non élucidé, sans perte : 17 193 liens relation-entité aux deux dates.
+- [ ] FA-10-P4-LIGNE · Majeur · Les 33 fiches ne sont pas en ligne :
+  `demo-20270101-041628` en sert 480, aucune des phases 1 à 3. Cette version contient
+  `fibromyalgia-heredity-genetic-test` (`22fb526c`, branche `claude/genetique-questions`),
+  absente de `main` : un déploiement de `main` seul la retirerait du site. Fusionner les
+  deux avant la mise en ligne, puis rejouer les trois recherches sur le site.
+- [ ] FA-10-P4-RESTE · Mineur · Sujets encore minces au regard de la collection : arthrose
+  de la main (37 relations Analgesia, aucune fiche dédiée), traitement médicamenteux de la
+  névralgie du trijumeau (la seule fiche porte sur la stimulation), MEOPA
+  (2 fiches). Vérifier qu'une source exploitable existe avant de rédiger.
 - [ ] FA-10-TEST-DELAI · Mineur · `ClinicalList.test.tsx:46` échoue aussi sur `main`
   sans ce lot sur une machine chargée : `findByText` attend 1 s alors que la page
   charge encore ses questions. Les mêmes assertions passent avec 20 s. Allonger ce délai.
