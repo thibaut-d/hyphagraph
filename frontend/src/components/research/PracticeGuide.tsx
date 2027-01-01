@@ -186,18 +186,19 @@ const decisionTerms: Record<string, string> = {
   'regional-pain-atypical-onset': 'spontané spontaneous',
   'regional-pain-touch': 'allodynie tactile allodynia',
   'regional-pain-care-while-waiting': 'attente waiting',
-  'migraine-daily-prevention': 'hygiène de vie lifestyle',
+  'migraine-daily-prevention': 'hygiène de vie lifestyle non médicamenteux non drug non pharmacological',
   'migraine-aura-contraception': 'contraception contraceptif birth control',
   'migraine-cycle-pattern': 'cataméniale menstruelle menstrual',
   'migraine-overuse-headache': 'surconsommation abus médicamenteux medication overuse',
   'chronic-pain-medicines-check': 'polymédication polypharmacy',
+  'chronic-pain-care-plan': 'non médicamenteux non drug non pharmacological',
+  'pelvic-period-pain-relief': 'relief non médicamenteux non drug non pharmacological',
   'chronic-pain-care-coordination': 'coordination',
   'chronic-pain-hip-walking': 'arthrose coxarthrose',
   'chronic-pain-knee-weight': 'gonarthrose',
   'chronic-pain-joint-replacement': 'coxarthrose gonarthrose',
   'chronic-pain-nerve-pain-review': 'douleur nerveuse nerve pain',
   'chronic-pain-nerve-pain-stimulation': 'douleur neuropathique neuropathic pain TENS',
-  'pelvic-period-pain-relief': 'relief',
   'pelvic-return-of-pain': 'récidive rechute recurrence flare',
 };
 const topicTerms: Record<string, string> = {
@@ -330,6 +331,8 @@ function matchesWord(token: string, word: string) {
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
+  // “Non médicamenteux” and “non médicamenteuse” are the same search.
+  if (/^medicamenteu(?:x|ses?)$/.test(token)) return /^medicamenteu(?:x|ses?)$/.test(word);
   return word.startsWith(token.length > 3 ? token.replace(/s$/, '') : token);
 }
 

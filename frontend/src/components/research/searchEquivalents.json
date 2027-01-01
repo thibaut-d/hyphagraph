@@ -49,5 +49,10 @@
   {"kind": "meaning", "terms": ["sténose lombaire"], "search": {"fr": "canal lombaire étroit", "en": "lumbar spinal stenosis"}, "lang": "fr"},
   {"kind": "meaning", "terms": ["douleur neurogène", "douleurs neurogènes"], "search": {"fr": "douleur neuropathique", "en": "neuropathic pain"}},
   {"kind": "meaning", "terms": ["électrostimulation"], "search": {"fr": "neurostimulation", "en": "nerve stimulation"}},
-  {"kind": "meaning", "terms": ["slipped disc", "disc herniation"], "search": {"fr": "hernie discale", "en": "herniated disc"}}
+  {"kind": "meaning", "terms": ["slipped disc", "disc herniation"], "search": {"fr": "hernie discale", "en": "herniated disc"}},
+  {"kind": "meaning", "terms": ["BPI"], "search": {"fr": "questionnaire concis de la douleur", "en": "brief pain inventory"}},
+  {"kind": "meaning", "terms": ["réduire les opioïdes", "réduire un opioïde", "réduire l’opioïde", "réduire opioïdes", "réduire opioïde", "diminuer les opioïdes", "diminuer un opioïde", "diminuer l’opioïde", "diminuer opioïdes", "diminuer opioïde", "baisser les opioïdes", "baisser un opioïde", "baisser l’opioïde", "baisser opioïdes", "baisser opioïde"], "search": {"fr": "diminution opioïde", "en": "opioid taper"}, "lang": "fr"},
+  {"kind": "meaning", "terms": ["reduce opioids", "reduce an opioid", "reducing opioids", "opioid reduction", "lower opioids"], "search": {"fr": "diminution opioïde", "en": "opioid taper"}, "lang": "en"},
+  {"kind": "broader", "terms": ["errance diagnostique", "errance de diagnostic", "retard diagnostique", "retard de diagnostic", "diagnostic tardif"], "search": {"fr": "diagnostic incertain", "en": "uncertain diagnosis"}, "lang": "fr"},
+  {"kind": "broader", "terms": ["diagnostic odyssey", "diagnostic delay", "delayed diagnosis", "delay in diagnosis", "late diagnosis"], "search": {"fr": "diagnostic incertain", "en": "uncertain diagnosis"}, "lang": "en"}
 ]
