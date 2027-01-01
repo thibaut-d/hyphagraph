@@ -1,9 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { Box, Button, Divider, Link, Stack, Typography } from '@mui/material';
 import Diagnose from '@mui/icons-material/ManageSearchRounded';
 import Treat from '@mui/icons-material/HealingRounded';
 import Refer from '@mui/icons-material/AltRouteRounded';
 import Follow from '@mui/icons-material/EventRepeatRounded';
-import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useNavigationType, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { listPhysicianExamples, type PhysicianExample } from '../../api/physicianExamples';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
@@ -69,6 +70,18 @@ export function PhysicianPathways({ query = '' }: { query?: string }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const request = useAsyncResource({ deps: [], load: listPhysicianExamples });
+  const pathways = useRef<HTMLElement>(null);
+  const ready = !!request.data;
+  // A link further down the home page opens a card above it. Start from the top, where
+  // the AI notice is, but let the browser handle reload, Back and Forward.
+  const navigation = useNavigationType();
+  const arrived = useRef(params.has('care') && navigation !== 'POP');
+  useEffect(() => {
+    if (!ready || !arrived.current || !pathways.current) return;
+    arrived.current = false;
+    pathways.current.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [ready]);
   if (!request.data) return <ReadingState request={request} />;
 
   const cards = matchingExercises(query, request.data);
@@ -90,8 +103,11 @@ export function PhysicianPathways({ query = '' }: { query?: string }) {
       {!cards.length && <Typography>{t('physicianFind.noExercise')}</Typography>}
       <Box
         component="nav"
+        ref={pathways}
+        tabIndex={-1}
         aria-label={t('care.navigation')}
         sx={{
+          outline: 'none',
           display: 'grid',
           gridTemplateColumns: {
             xs: cards.length === 1 ? '1fr' : 'repeat(2, minmax(0, 1fr))',

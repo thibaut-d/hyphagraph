@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, useLocation } from 'react-router-dom';
+import { Link, MemoryRouter, useLocation, useSearchParams } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { ReadingModes } from '../Journeys';
 import { PhysicianPathways } from '../PhysicianPathways';
@@ -54,6 +54,43 @@ function show(extra = '', examples = cards) {
     </MemoryRouter>,
   );
 }
+
+function Home() {
+  const [params] = useSearchParams();
+  return params.has('care') ? (
+    <PhysicianPathways />
+  ) : (
+    <Link to="/?mode=physician&care=referral">Open a case</Link>
+  );
+}
+
+describe('Arriving on a fictional case', () => {
+  const visit = (path: string) => {
+    vi.mocked(listPhysicianExamples).mockResolvedValue(cards);
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <Home />
+      </MemoryRouter>,
+    );
+  };
+
+  it('starts from the top of the page when a link lower on the page opens it', async () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    visit('/?mode=physician');
+    fireEvent.click(screen.getByText('Open a case'));
+    expect(await screen.findByRole('navigation', { name: 'care.navigation' })).toHaveFocus();
+    expect(scroll).toHaveBeenCalledWith(0, 0);
+    scroll.mockRestore();
+  });
+
+  it('leaves the position alone on a direct visit or a reload', async () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    visit('/?mode=physician&care=referral');
+    expect(await screen.findByRole('navigation', { name: 'care.navigation' })).not.toHaveFocus();
+    expect(scroll).not.toHaveBeenCalled();
+    scroll.mockRestore();
+  });
+});
 
 describe('Physician examples', () => {
   const record: PublishedCard = {

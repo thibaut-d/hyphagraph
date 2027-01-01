@@ -25,6 +25,7 @@ import { commonArea, exerciseId, needs, practicePath } from './practiceNav';
 import { practiceSubjects, subjectPath } from './practiceSubjects';
 import type { StudyEntry } from './studyReading';
 import { ConsultationGuide, ConsultationLink } from './ConsultationGuide';
+import { fictionalCases } from './fictionalCases';
 import styles from './DiscoveryGuide.module.css';
 
 const icons = { treatments: Therapy, impact: Trends, risks: Safety, understanding: Insights };
@@ -374,6 +375,24 @@ export function DiscoveryGuide({
                   </Box>
                   {careCard}
                 </div>
+                <nav className={styles.lead} aria-labelledby="fictional-cases">
+                  <Box component="h3" id="fictional-cases" sx={{ pt: 1, pb: 0.5 }}>
+                    {fr ? 'S’exercer sur un cas fictif' : 'Practise on a fictional case'}
+                  </Box>
+                  <Box sx={{ pb: 1.5, fontSize: 14, color: 'text.secondary' }}>
+                    {fr
+                      ? 'Quatre exercices tirés des recommandations de la HAS'
+                      : 'Four exercises based on HAS guidance'}
+                  </Box>
+                  <div className={styles.panel}>
+                    {fictionalCases.map((item) => (
+                      <Link key={item.entry} className={styles.row} to={item.path}>
+                        <span>{item[lang]}</span>
+                        <Next />
+                      </Link>
+                    ))}
+                  </div>
+                </nav>
               </>
             ) : (
               <>
