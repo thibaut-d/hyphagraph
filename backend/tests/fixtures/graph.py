@@ -53,7 +53,8 @@ class Graph:
         await self.db.flush()
         return source.id
 
-    async def relation(self, source_id, roles, directions=("supports",), ages=None, rejected=False, status="confirmed"):
+    async def relation(self, source_id, roles, directions=("supports",), ages=None, rejected=False, status="confirmed",
+                       kind="treats", **fields):
         """One revision per direction; `ages` is the age of each in days."""
         relation = Relation(id=uuid4(), source_id=source_id, is_rejected=rejected)
         self.db.add(relation)
@@ -61,8 +62,8 @@ class Graph:
         ages = ages or [5 * (len(directions) - i) for i in range(len(directions))]
         for i, direction in enumerate(directions):
             revision = RelationRevision(
-                id=uuid4(), relation_id=relation.id, kind="treats", direction=direction, status=status,
-                is_current=i == len(directions) - 1, created_at=NOW - timedelta(days=ages[i]),
+                id=uuid4(), relation_id=relation.id, kind=kind, direction=direction, status=status,
+                is_current=i == len(directions) - 1, created_at=NOW - timedelta(days=ages[i]), **fields,
             )
             self.db.add(revision)
             await self.db.flush()
