@@ -1,5 +1,6 @@
 import { apiFetch } from "./client";
 import { appendOptionalNumber, appendOptionalParam, buildQueryString, createSearchParams } from "./queryString";
+import type { PublicationNotice } from "../types/source";
 
 /** What is new on a subject: see backend/app/services/watch_service.py. */
 export interface WatchSubject {
@@ -35,6 +36,7 @@ export interface WatchSource {
   study_design: string | null;
   /** Day the article entered PubMed; null when only the year is known. */
   pubmed_date: string | null;
+  publication_notice?: PublicationNotice | null;
 }
 
 export interface WatchFinding {

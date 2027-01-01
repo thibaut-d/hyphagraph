@@ -20,6 +20,7 @@ from app.utils.errors import (
     ErrorCode,
     ValidationException,
 )
+from app.utils.publication_notices import notice_from_xml
 from app.utils.pubmed_dates import pubmed_date_from_xml
 
 logger = logging.getLogger(__name__)
@@ -52,6 +53,7 @@ class PubMedArticle:
     full_text: str  # Combined title + abstract for extraction
     publication_types: list[str] = field(default_factory=list)  # PubMed PublicationTypeList
     pubmed_date: str | None = None  # Day the record entered PubMed (YYYY-MM-DD)
+    publication_notice: dict[str, str] | None = None  # Retraction or expression of concern
 
 
 class PubMedFetcher:
@@ -341,6 +343,7 @@ class PubMedFetcher:
                 full_text=full_text,
                 publication_types=publication_types,
                 pubmed_date=pubmed_date_from_xml(article_elem),
+                publication_notice=notice_from_xml(article_elem),
             )
 
         except ET.ParseError:

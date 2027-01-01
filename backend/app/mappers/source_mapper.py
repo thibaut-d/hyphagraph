@@ -3,6 +3,7 @@ from uuid import UUID
 from app.models.source import Source
 from app.models.source_revision import SourceRevision
 from app.schemas.source import SourceWrite, SourceRead, SourceRevisionRead
+from app.utils.publication_notices import publication_notice
 
 
 class SourceRevisionPayload(TypedDict, total=False):
@@ -74,6 +75,7 @@ def source_to_read(
             document_file_name=current_revision.document_file_name,
             document_extracted_at=current_revision.document_extracted_at,
             graph_usage_count=graph_usage_count,
+            publication_notice=publication_notice(current_revision.source_metadata),
         )
     else:
         raise ValueError(f"Source {source.id} has no current revision")

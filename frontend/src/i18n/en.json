@@ -1234,6 +1234,15 @@
     "all_entities": "All Entities",
     "entities_by_category": "Filter by category"
   },
+  "publication_notice": {
+    "retracted": "Retracted study",
+    "retracted_detail": "The journal has retracted this publication. Its findings remain visible for the record but do not count in the computed readings.",
+    "withdrawn": "Withdrawn publication",
+    "withdrawn_detail": "Its publisher has withdrawn this version. Its findings remain visible for the record but do not count in the computed readings.",
+    "concern": "Expression of concern",
+    "concern_detail": "The journal has raised concerns about this publication without retracting it. Its findings still count in the computed readings.",
+    "read": "Read the notice on PubMed"
+  },
   "watch": {
     "description": "Recent publications on your subjects, and what they report.",
     "subjects": "Subjects",
@@ -1261,8 +1270,7 @@
       "review": "Review",
       "trial": "Trial",
       "guideline": "Guideline",
-      "other": "Other study",
-      "withdrawn": "Withdrawn study"
+      "other": "Other study"
     },
     "narrower_one": "Include {{count}} subtype",
     "narrower_other": "Include the {{count}} subtypes",

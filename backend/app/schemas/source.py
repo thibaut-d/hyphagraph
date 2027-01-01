@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Literal, Optional
 from uuid import UUID
 
 from pydantic import Field, field_validator
@@ -66,6 +66,13 @@ class SourceRevisionRead(Schema):
     llm_review_status: Optional[str] = None
 
 
+class PublicationNotice(Schema):
+    """What the journal published about the study since (utils/publication_notices.py)."""
+    status: Literal["retracted", "withdrawn", "concern"]
+    pmid: str | None = None
+    reference: str | None = None
+
+
 class SourceRead(Schema):
     """
     Schema for reading a source with its current revision.
@@ -93,6 +100,7 @@ class SourceRead(Schema):
     document_file_name: Optional[str] = None
     document_extracted_at: Optional[datetime] = None
     graph_usage_count: int = 0
+    publication_notice: PublicationNotice | None = None
 
 
 class SourceWithHistory(SourceRead):

@@ -23,6 +23,7 @@ import { ExtractedFinding } from "../research/ExtractedFinding";
 import { assertionText, publicationUrl, selectionPath, type ReadingTrail } from "../research/readingTrail";
 import type { RelationRead } from "../../types/relation";
 import type { SourceRead } from "../../types/source";
+import { PublicationNoticeAlert } from "./PublicationNoticeAlert";
 import { SourceVerificationSummary } from "./SourceVerificationSummary";
 import { PageHeader, SectionCard } from "../ui";
 
@@ -109,6 +110,8 @@ export function SourceMetadataSection({
           </>
         }
       />
+
+      {source.publication_notice && <Box mb={2}><PublicationNoticeAlert notice={source.publication_notice} /></Box>}
 
       {selected && trail ? (
         <Box mb={2}>

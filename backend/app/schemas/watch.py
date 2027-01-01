@@ -6,6 +6,7 @@ from uuid import UUID
 from pydantic import BeforeValidator, Field
 
 from app.schemas.base import Schema
+from app.schemas.source import PublicationNotice
 
 # A query string holds text, which Literal alone would refuse.
 WatchPeriod = Annotated[Literal[1, 3, 6, 12, 24], BeforeValidator(int)]
@@ -43,6 +44,7 @@ class WatchSource(Schema):
     journal: str | None = None
     study_design: str | None = None
     pubmed_date: date | None = None
+    publication_notice: PublicationNotice | None = None
 
 
 class WatchFinding(Schema):

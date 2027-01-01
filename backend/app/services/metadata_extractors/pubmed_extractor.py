@@ -8,6 +8,7 @@ import logging
 from app.schemas.source import SourceMetadataSuggestion
 from app.services.pubmed_fetcher import PubMedFetcher
 from app.utils.errors import ValidationException
+from app.utils.publication_notices import KEY as PUBLICATION_NOTICE
 from app.utils.pubmed_dates import KEY as PUBMED_DATE
 from app.utils.source_quality import infer_trust_level_from_pubmed_metadata
 
@@ -88,6 +89,7 @@ class PubMedMetadataExtractor:
                 "doi": article.doi,
                 "source": "pubmed",
                 **({PUBMED_DATE: article.pubmed_date} if article.pubmed_date else {}),
+                **({PUBLICATION_NOTICE: article.publication_notice} if article.publication_notice else {}),
             },
         )
 

@@ -88,7 +88,7 @@ function Item({ source, date, lines, shown, moreKey }: {
   const details = [
     date ? watchDate(date).toLocaleDateString(i18n.language, { day: "numeric", month: "long", year: "numeric" }) : source.year,
     source.journal,
-    source.study_design && t(`watch.design.${source.study_design}`, { defaultValue: source.study_design.replace(/_/g, " ") }),
+    source.study_design && source.study_design !== "withdrawn" && t(`watch.design.${source.study_design}`, { defaultValue: source.study_design.replace(/_/g, " ") }),
   ].filter(Boolean).join(" · ");
   const hidden = lines.length - shown;
   return (
@@ -99,13 +99,15 @@ function Item({ source, date, lines, shown, moreKey }: {
       <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700, lineHeight: 1.4 }}>
         <Link component={RouterLink} to={`/sources/${source.id}`}>{source.title}</Link>
       </Typography>
-      <Typography
-        variant="body2"
-        color={source.study_design === "withdrawn" ? "error" : "text.secondary"}
-        sx={{ mt: 0.25 }}
-      >
-        {details}
-      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>{details}</Typography>
+      {source.publication_notice && (
+        <Typography
+          variant="body2"
+          sx={{ mt: 0.25, fontWeight: 700, color: source.publication_notice.status === "concern" ? "warning.dark" : "error.main" }}
+        >
+          {t(`publication_notice.${source.publication_notice.status}`)}
+        </Typography>
+      )}
       {lines.length === 0 ? (
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{t("watch.no_finding", "No finding extracted.")}</Typography>
       ) : (

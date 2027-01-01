@@ -1,5 +1,13 @@
 import type { JsonObject } from "./json";
 
+/** What the journal published about the study since. */
+export interface PublicationNotice {
+  status: "retracted" | "withdrawn" | "concern";
+  /** PubMed record of the notice. */
+  pmid?: string | null;
+  reference?: string | null;
+}
+
 export interface SourceRead {
   id: string;
   created_at: string;
@@ -20,6 +28,7 @@ export interface SourceRead {
   document_file_name?: string | null;
   document_extracted_at?: string | null;
   graph_usage_count?: number;
+  publication_notice?: PublicationNotice | null;
 }
 
 export interface SourceWrite {

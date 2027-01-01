@@ -1234,6 +1234,15 @@
     "all_entities": "Toutes les entités",
     "entities_by_category": "Filtrer par catégorie"
   },
+  "publication_notice": {
+    "retracted": "Étude rétractée",
+    "retracted_detail": "La revue a annulé cette publication. Ses résultats restent visibles pour mémoire, mais ne comptent pas dans les lectures calculées.",
+    "withdrawn": "Publication retirée",
+    "withdrawn_detail": "Cette version a été retirée par son éditeur. Ses résultats restent visibles pour mémoire, mais ne comptent pas dans les lectures calculées.",
+    "concern": "Mise en garde de la revue",
+    "concern_detail": "La revue a signalé des doutes sur cette publication sans l'annuler. Ses résultats comptent toujours dans les lectures calculées.",
+    "read": "Lire l'avis sur PubMed"
+  },
   "watch": {
     "description": "Les publications récentes sur vos sujets, et ce qu’elles rapportent.",
     "subjects": "Sujets",
@@ -1261,8 +1270,7 @@
       "review": "Revue",
       "trial": "Essai",
       "guideline": "Recommandation",
-      "other": "Autre étude",
-      "withdrawn": "Étude retirée"
+      "other": "Autre étude"
     },
     "narrower_one": "Inclure {{count}} sous-sujet",
     "narrower_other": "Inclure les {{count}} sous-sujets",

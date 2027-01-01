@@ -24,6 +24,7 @@ import {
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import EditIcon from "@mui/icons-material/Edit";
 import { formatRoleLabel } from "../utils/relationPresentation";
+import { PublicationNoticeAlert } from "../components/source-detail/PublicationNoticeAlert";
 import { readingTrail, roleKeys, selectionPath } from "../components/research/readingTrail";
 import { ExtractedFinding } from "../components/research/ExtractedFinding";
 import { participantName } from "../utils/claimPresentation";
@@ -215,6 +216,7 @@ export function RelationDetailView() {
         }
       />
 
+      <PublicationNoticeAlert notice={source?.publication_notice} />
       <SectionCard>
         <ExtractedFinding relation={relation} url={source?.url} expanded />
         {source && (

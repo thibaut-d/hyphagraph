@@ -20,6 +20,7 @@ from app.schemas.source import SourceWrite
 from app.services.document_extraction_processing import build_extraction_preview
 from app.services.pubmed_fetcher import PubMedArticle, PubMedFetcher
 from app.services.source_service import SourceService
+from app.utils.publication_notices import KEY as PUBLICATION_NOTICE
 from app.utils.pubmed_dates import KEY as PUBMED_DATE
 from app.utils.study_design import design_from_publication_types
 
@@ -291,6 +292,8 @@ async def create_source_from_pubmed_article(
         metadata["study_design"] = design
     if article.pubmed_date:
         metadata[PUBMED_DATE] = article.pubmed_date
+    if article.publication_notice:
+        metadata[PUBLICATION_NOTICE] = article.publication_notice
     if extra_metadata:
         metadata.update(extra_metadata)
     source_data = SourceWrite(

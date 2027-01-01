@@ -60,7 +60,7 @@ describe("WatchView", () => {
         finding("m", { supports: 2, contradicts: 1 }), finding("s", { neutral: 1 }, "measures"), finding("h", { supports: 1 }, "prevents"),
       ] },
       { source: source("B", "2026-11-02"), findings: [] },
-      { source: source("C", null, { study_design: "withdrawn" }), findings: [finding("c", { supports: 1 })] },
+      { source: source("C", null, { study_design: "withdrawn", publication_notice: { status: "retracted" } }), findings: [finding("c", { supports: 1 })] },
     ]));
     vi.mocked(watchApi.listWatchReadings).mockResolvedValue({
       ...noReading, total: 1, change_total: 1,
@@ -88,7 +88,8 @@ describe("WatchView", () => {
     fireEvent.click(within(first).getByRole("button", { name: "Voir 1 autre résultat" }));
     expect(within(first).getByText("cannabidiol · prévention de : fibromyalgie")).toBeInTheDocument();
     expect(screen.getByText("Aucun résultat extrait.")).toBeInTheDocument();
-    expect(screen.getByText("2026 · Pain · Étude retirée")).toBeInTheDocument();
+    expect(screen.getByText("2026 · Pain")).toBeInTheDocument();
+    expect(screen.getByText("Étude rétractée")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("Invalid Date");
   });
 

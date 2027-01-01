@@ -41,6 +41,21 @@ describe("SourceDetailView rendering", () => {
       expect(mockNavigate).toHaveBeenCalledWith("/?prepare=&publication=" + mockSource.id);
     });
 
+    it("warns about a retraction before the findings and links to the notice", async () => {
+      getSource.mockResolvedValue({ ...mockSource, publication_notice: { status: "retracted", pmid: "41317699" } });
+      renderSourceDetailView(mockSource.id);
+      const note = await screen.findByRole("note");
+      expect(note).toHaveTextContent("publication_notice.retracted_detail");
+      expect(screen.getByRole("link", { name: "publication_notice.read" }))
+        .toHaveAttribute("href", "https://pubmed.ncbi.nlm.nih.gov/41317699/");
+    });
+
+    it("says nothing when the study carries no notice", async () => {
+      renderSourceDetailView(mockSource.id);
+      await screen.findByRole("heading", { name: mockSource.title! });
+      expect(screen.queryByRole("note")).not.toBeInTheDocument();
+    });
+
     it("displays source title", async () => {
       renderSourceDetailView(mockSource.id);
 

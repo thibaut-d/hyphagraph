@@ -47,6 +47,7 @@ from app.services.entity_service import EntityService
 from app.services.entity_subsumption_service import EntitySubsumptionService
 from app.services.inference.read_models import load_display_names, resolve_entity_slugs
 from app.services.query_predicates import canonical_entity_predicate, canonical_relation_predicate
+from app.utils.publication_notices import publication_notice
 from app.utils.pubmed_dates import KEY as PUBMED_DATE
 
 # What a treatment is compared with is not what the finding is about.
@@ -131,6 +132,7 @@ def _source_read(revision: SourceRevision) -> WatchSource:
     return WatchSource(
         id=revision.source_id, title=revision.title, year=revision.year, journal=revision.origin,
         study_design=metadata.get("study_design"), pubmed_date=metadata.get(PUBMED_DATE),
+        publication_notice=publication_notice(metadata),
     )
 
 

@@ -112,6 +112,7 @@ describe("RelationDetailView", () => {
       document_format: null,
       document_file_name: null,
       document_extracted_at: null,
+      publication_notice: { status: "concern", pmid: "32139370" },
     });
 
     render(
@@ -126,6 +127,7 @@ describe("RelationDetailView", () => {
       expect(screen.getByRole("heading", { name: "Extraction details" })).toBeInTheDocument();
     });
 
+    expect(screen.getByRole("note")).toHaveTextContent("publication_notice.concern");
     expect(screen.getByText("aspirin • headache")).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: "Aspirin for headache relief" }).length,
