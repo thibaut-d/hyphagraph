@@ -20,6 +20,7 @@ from app.utils.errors import (
     ErrorCode,
     ValidationException,
 )
+from app.utils.pubmed_dates import pubmed_date_from_xml
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +51,7 @@ class PubMedArticle:
     url: str
     full_text: str  # Combined title + abstract for extraction
     publication_types: list[str] = field(default_factory=list)  # PubMed PublicationTypeList
+    pubmed_date: str | None = None  # Day the record entered PubMed (YYYY-MM-DD)
 
 
 class PubMedFetcher:
@@ -338,6 +340,7 @@ class PubMedFetcher:
                 url=url,
                 full_text=full_text,
                 publication_types=publication_types,
+                pubmed_date=pubmed_date_from_xml(article_elem),
             )
 
         except ET.ParseError:

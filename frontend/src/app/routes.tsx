@@ -41,6 +41,7 @@ import { ReviewQueueView } from "../views/ReviewQueueView";
 import { ImportEntitiesView } from "../views/ImportEntitiesView";
 import { ImportSourcesView } from "../views/ImportSourcesView";
 import { BatchCreateRelationsView } from "../views/BatchCreateRelationsView";
+import { WatchView } from "../views/WatchView";
 import { ContactView } from "../views/ContactView";
 import { AboutLayout } from "../views/about/AboutLayout";
 import { AboutWhyView } from "../views/about/AboutWhyView";
@@ -115,6 +116,8 @@ export const router = createBrowserRouter([
       { path: "reset-password", element: <ResetPasswordView /> },
       { path: "verify-email", element: <VerifyEmailView /> },
       { path: "resend-verification", element: <ResendVerificationView /> },
+
+      { path: "watch", element: <WatchView /> },
 
       { path: "relations", element: <RelationsView /> },
       { path: "relations/new", element: <ProtectedRoute><CreateRelationView /></ProtectedRoute> },

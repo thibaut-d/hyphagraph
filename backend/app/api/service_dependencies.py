@@ -29,6 +29,7 @@ from app.services.reviewer_checks import ReviewerChecks
 from app.services.search_service import SearchService
 from app.services.source_service import SourceService
 from app.services.typedb_export_service import TypeDBExportService
+from app.services.watch_service import WatchService
 from app.utils.errors import LLMServiceUnavailableException
 
 
@@ -129,3 +130,8 @@ async def get_extraction_service(db: AsyncSession = Depends(get_db)) -> Extracti
             details="LLM service is not configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY."
         )
     return ExtractionService(db=db)
+
+
+def get_watch_service(db: AsyncSession = Depends(get_db)) -> WatchService:
+    """Return a WatchService bound to the current request's database session."""
+    return WatchService(db)

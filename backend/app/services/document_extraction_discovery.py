@@ -20,6 +20,7 @@ from app.schemas.source import SourceWrite
 from app.services.document_extraction_processing import build_extraction_preview
 from app.services.pubmed_fetcher import PubMedArticle, PubMedFetcher
 from app.services.source_service import SourceService
+from app.utils.pubmed_dates import KEY as PUBMED_DATE
 from app.utils.study_design import design_from_publication_types
 
 TrustLevelResolver = Callable[
@@ -288,6 +289,8 @@ async def create_source_from_pubmed_article(
     if design:
         metadata["publication_types"] = article.publication_types
         metadata["study_design"] = design
+    if article.pubmed_date:
+        metadata[PUBMED_DATE] = article.pubmed_date
     if extra_metadata:
         metadata.update(extra_metadata)
     source_data = SourceWrite(

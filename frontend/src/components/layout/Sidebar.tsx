@@ -120,6 +120,7 @@ export function Sidebar({ user, categories, onNavigate, onReportBug, openReports
   );
   const [collapsed, setCollapsed] = useState<Record<NavSection["id"], boolean>>({
     explore: false,
+    workshop: false,
     contribute: active?.section.id !== "contribute",
     admin: false,
   });

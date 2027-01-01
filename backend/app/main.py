@@ -28,6 +28,7 @@ from app.api import (
     search,
     sources,
     users,
+    watch,
 )
 from app.config import settings
 from app.database import AsyncSessionLocal
@@ -186,6 +187,7 @@ app.include_router(graph_cleaning.router, prefix="/api/admin/graph-cleaning", ta
 app.include_router(extraction_review.router, prefix="/api")
 app.include_router(import_routes.router, prefix="/api")
 app.include_router(long_running_jobs.router, prefix="/api")
+app.include_router(watch.router, prefix="/api/watch", tags=["watch"])
 
 # --- Test Helpers (only in testing mode) ---
 if settings.TESTING:

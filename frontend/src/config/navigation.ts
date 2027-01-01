@@ -16,6 +16,7 @@ import AddLinkRoundedIcon from "@mui/icons-material/AddLinkRounded";
 import PlaylistAddRoundedIcon from "@mui/icons-material/PlaylistAddRounded";
 import RateReviewRoundedIcon from "@mui/icons-material/RateReviewRounded";
 import AdminPanelSettingsRoundedIcon from "@mui/icons-material/AdminPanelSettingsRounded";
+import NewReleasesRoundedIcon from "@mui/icons-material/NewReleasesRounded";
 import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
 
 import type { UserRead } from "../types/auth";
@@ -34,7 +35,7 @@ export interface NavItem {
 }
 
 export interface NavSection {
-  id: "explore" | "contribute" | "admin";
+  id: "explore" | "workshop" | "contribute" | "admin";
   labelKey: string;
   labelFallback: string;
   access: NavAccess;
@@ -66,6 +67,17 @@ export const navigationSections: NavSection[] = [
       { labelKey: "nav.relations", labelFallback: "Relations", path: "/relations", icon: HubRoundedIcon },
       { labelKey: "nav.inferences", labelFallback: "Inferences", path: "/inferences", icon: InsightsRoundedIcon },
       { labelKey: "nav.about", labelFallback: "About", path: "/about", icon: InfoRoundedIcon },
+    ],
+  },
+  {
+    // Tools for a question, named by what one does there.
+    id: "workshop",
+    labelKey: "nav.section.workshop",
+    labelFallback: "Workshop",
+    access: "public",
+    collapsible: false,
+    items: [
+      { labelKey: "nav.watch", labelFallback: "Follow what is new", path: "/watch", icon: NewReleasesRoundedIcon },
     ],
   },
   {

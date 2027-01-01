@@ -12,16 +12,16 @@ const user = { id: "u1", email: "a@b.c", is_superuser: false } as UserRead;
 const admin = { ...user, is_superuser: true } as UserRead;
 
 describe("visibleSections", () => {
-  it("shows only Explore to visitors", () => {
-    expect(visibleSections(null).map((s) => s.id)).toEqual(["explore"]);
+  it("shows Explore and the workshop to visitors", () => {
+    expect(visibleSections(null).map((s) => s.id)).toEqual(["explore", "workshop"]);
   });
 
   it("adds Contribute for signed-in users", () => {
-    expect(visibleSections(user).map((s) => s.id)).toEqual(["explore", "contribute"]);
+    expect(visibleSections(user).map((s) => s.id)).toEqual(["explore", "workshop", "contribute"]);
   });
 
   it("adds Administration for superusers", () => {
-    expect(visibleSections(admin).map((s) => s.id)).toEqual(["explore", "contribute", "admin"]);
+    expect(visibleSections(admin).map((s) => s.id)).toEqual(["explore", "workshop", "contribute", "admin"]);
   });
 });
 
