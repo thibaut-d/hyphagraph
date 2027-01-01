@@ -25,10 +25,10 @@ function Line({ badges, children }: { badges: ReactNode; children: ReactNode }) 
   return (
     <Box
       component="li"
-      sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, columnGap: 1.5, rowGap: 0.5, alignItems: { sm: "baseline" } }}
+      sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, columnGap: 1.5, rowGap: 0.5, alignItems: "flex-start" }}
     >
-      <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap", alignItems: "center", flexShrink: 0 }}>{badges}</Stack>
-      <Typography variant="body2" component="div" sx={{ minWidth: 0 }}>{children}</Typography>
+      <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap", alignItems: "center", flexShrink: 0, minHeight: 24 }}>{badges}</Stack>
+      <Typography variant="body2" component="div" sx={{ minWidth: 0, lineHeight: "24px" }}>{children}</Typography>
     </Box>
   );
 }
@@ -64,7 +64,7 @@ function ChangeLine({ change }: { change: WatchChange }) {
     <Line
       badges={(
         <>
-          <Box sx={{ opacity: 0.7 }}><DirectionBadge direction={change.previous_direction} /></Box>
+          <DirectionBadge direction={change.previous_direction} />
           <span aria-hidden>→</span>
           <Box component="span" sx={visuallyHidden}>{t("watch.becomes", "becomes")}</Box>
           <DirectionBadge direction={change.direction} />
