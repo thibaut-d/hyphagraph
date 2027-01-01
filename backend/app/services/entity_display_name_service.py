@@ -28,14 +28,21 @@ _CREATED = "entities_awaiting_a_name"  # key in AsyncSession.info
 
 SYSTEM_PROMPT = """You name biomedical entities for a clinical knowledge base.
 For each entity give the preferred display name in each requested language: the standard
-term a clinician would use, short (at most 6 words), sentence case for common nouns, generic
-(international non-proprietary) drug names, usual abbreviations kept when they are the common
-name in that language (SSRIs in English, ISRS in French). Never invent a meaning: base the name
-on the slug and the source wording."""
+term a clinician would use, short (at most 6 words), generic (international non-proprietary)
+drug names, usual abbreviations kept when they are the common name in that language (SSRIs in
+English, ISRS in French). Start every name with a capital letter and keep the rest in sentence
+case ("Mechanical hyperalgesia", "Hyperalgésie mécanique"), except symbols whose case matters
+("miR-21", "pH").
+
+The slug defines the entity. The source wording comes from one study among many: use it only
+to understand an ambiguous slug or abbreviation. Never add to the name an instrument, threshold,
+dose, rate, population or other detail that the slug does not carry: "fatigue-severity" found as
+"FSS score" is "Fatigue severity", not "Fatigue severity (FSS)". Keep every detail the slug does
+carry. Never invent a meaning."""
 
 PROMPT = """Languages: {languages}
 
-Entities (slug, then the wording found in the source when available):
+Entities (slug, then the wording of one study when available):
 {entities}
 
 Respond with JSON: {{"names": {{"<slug>": {{"<language>": "<display name>", ...}}, ...}}}}"""
