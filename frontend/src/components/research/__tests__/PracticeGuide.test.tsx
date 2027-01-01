@@ -743,11 +743,33 @@ describe('Clinical decisions', () => {
   });
   it.each(['fr', 'en'] as const)('finds both brain stimulation methods in %s', (lang) => {
     const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
-    for (const theme of ['', 'fibromyalgia']) {
-      for (const term of ['rTMS', 'tDCS', topic + ' rtms', topic + ' tdcs']) {
-        expect(searchIds(term, lang, theme)).toEqual(['fibromyalgia-brain-stimulation-referral']);
-      }
+    // Under the fibromyalgia theme the referral stays the only answer. Without a
+    // theme the FA-10 neuromodulation decisions join it, reached by acronym.
+    for (const term of ['rTMS', 'tDCS', topic + ' rtms', topic + ' tdcs']) {
+      expect(searchIds(term, lang, 'fibromyalgia')).toEqual([
+        'fibromyalgia-brain-stimulation-referral',
+      ]);
     }
+    expect(searchIds('rTMS', lang)).toEqual([
+      'fibromyalgia-brain-stimulation-referral',
+      'chronic-pain-neuromodulation-target',
+      'chronic-pain-neuromodulation-course',
+      'chronic-pain-neuromodulation-beyond-neuropathic',
+    ]);
+    expect(searchIds('tDCS', lang)).toEqual([
+      'chronic-pain-neuromodulation-direct-current',
+      'fibromyalgia-brain-stimulation-referral',
+      'chronic-pain-neuromodulation-home-device',
+    ]);
+    expect(searchIds(topic + ' rtms', lang)).toEqual([
+      'fibromyalgia-brain-stimulation-referral',
+      'chronic-pain-neuromodulation-beyond-neuropathic',
+    ]);
+    expect(searchIds(topic + ' tdcs', lang)).toEqual([
+      'fibromyalgia-brain-stimulation-referral',
+      'chronic-pain-neuromodulation-home-device',
+      'chronic-pain-neuromodulation-direct-current',
+    ]);
   });
   it('distinguishes AINS from ainsi and preserves NSAID searches', () => {
     for (const theme of ['', 'fibromyalgia']) {
@@ -1523,6 +1545,8 @@ describe('Clinical decisions', () => {
     expect(searchIds('TENS', lang)).toEqual([
       'chronic-pain-nerve-pain-stimulation',
       'chronic-pain-child-tens-trial',
+      // The focal neuropathic decision weighs a lidocaine plaster against TENS.
+      'chronic-pain-neuropathic-focal-topical',
       'fibromyalgia-local-pain-tens',
       'fibromyalgia-vagus-nerve-stimulation',
     ]);
@@ -1659,6 +1683,8 @@ describe('Clinical decisions', () => {
       ...lumbar,
       'chronic-pain-opioids-start',
       'chronic-pain-self-hypnosis-audio',
+      // The long-term neurostimulation decision names non-surgical low back pain.
+      'chronic-pain-neuromodulation-long-term',
     ]);
     expect(searchIds('low back pain opioids', 'en')).toEqual(['chronic-pain-opioids-start']);
     expect(searchIds('knee low intensity exercise', 'en')).toContain('chronic-pain-knee-exercise');
