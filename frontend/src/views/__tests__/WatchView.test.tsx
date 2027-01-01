@@ -55,7 +55,7 @@ describe("WatchView", () => {
     vi.clearAllMocks();
     vi.mocked(watchApi.listWatchPublications).mockResolvedValue(page([
       { source: source("A", "2026-12-30"), findings: [
-        finding("m", { supports: 2, contradicts: 1 }), finding("s", { neutral: 1 }, "causes"), finding("h", { supports: 1 }, "prevents"),
+        finding("m", { supports: 2, contradicts: 1 }), finding("s", { neutral: 1 }, "measures"), finding("h", { supports: 1 }, "prevents"),
       ] },
       { source: source("B", "2026-11-02"), findings: [] },
       { source: source("C", null, { study_design: "withdrawn" }), findings: [finding("c", { supports: 1 })] },
@@ -81,7 +81,7 @@ describe("WatchView", () => {
     expect(within(first).getByText("Soutient")).toBeInTheDocument();
     expect(within(first).getByText("× 2")).toBeInTheDocument();
     expect(within(first).getByText("Contredit")).toBeInTheDocument();
-    expect(within(first).getByRole("link", { name: "cannabidiol · cause de\u00a0: fibromyalgie" })).toHaveAttribute("href", "/relations/s-00");
+    expect(within(first).getByRole("link", { name: "cannabidiol · mesure de\u00a0: fibromyalgie" })).toHaveAttribute("href", "/relations/s-00");
     expect(within(first).queryByText("cannabidiol · prévention de : fibromyalgie")).not.toBeInTheDocument();
     fireEvent.click(within(first).getByRole("button", { name: "Voir 1 autre résultat" }));
     expect(within(first).getByText("cannabidiol · prévention de : fibromyalgie")).toBeInTheDocument();
