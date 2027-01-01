@@ -78,6 +78,8 @@ export function relationContext(relation: RelationRead, t: Translate, language: 
     const parts = key.split(".").slice(1);
     const detail = parts[parts.length - 1];
     const row = rowOf(parts[0], detail);
+    // "local genetic correlation" adds nothing to "Local genetic correlation (rho), LAVA".
+    if (row === "analysis" && rows.get("outcome_measure")!.some((measure) => ` ${words(measure)}`.includes(` ${words(value)}`))) continue;
     // "subgroup.analysis" is already a sentence; other details need their name.
     add(row, row !== "analysis" || detail === "analysis" ? value : formatQualifier({ key: detail, value }, t));
   }

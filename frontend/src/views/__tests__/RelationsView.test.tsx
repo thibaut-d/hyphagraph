@@ -72,7 +72,7 @@ describe("RelationsView", () => {
   it("states each relation in words, with its context and source", async () => {
     renderView();
 
-    const link = await screen.findByRole("link", { name: "prégabaline · effet étudié sur douleur chronique" });
+    const link = await screen.findByRole("link", { name: "prégabaline · effet étudié sur\u00a0: douleur chronique" });
     expect(link).toHaveAttribute("href", "/relations/rel-1");
     expect(screen.getByText("Arnold 2008; Pregabalin 300 mg/day ; sévérité: grave")).toBeInTheDocument();
     expect(screen.getByText("Placebo or sham")).toBeInTheDocument();
@@ -99,6 +99,26 @@ describe("RelationsView", () => {
 
     expect(await screen.findByText("usual care")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Relation sans titre" })).toHaveAttribute("href", "/relations/r2");
+  });
+
+  it("names what is linked when no agent is recorded", async () => {
+    vi.mocked(relationsApi.listRelations).mockResolvedValue({
+      items: [{
+        id: "r3", source_id: "s", kind: "associated_with", direction: "neutral", confidence: 0.4,
+        created_at: "", updated_at: "", status: "confirmed",
+        scope: { outcome_measure: "Local genetic correlation (rho), LAVA", "subgroup.outcome.measure": "local genetic correlation", "subgroup.outcome.locus": "chr6" },
+        roles: [
+          { id: "a", entity_id: "e1", role_type: "condition", entity_slug: "fibromyalgia", display_names: { fr: "Fibromyalgie" } },
+          { id: "b", entity_id: "e2", role_type: "target", entity_slug: "cannabis-use-disorder", display_names: { fr: "Trouble de l'usage du cannabis" } },
+        ],
+      }],
+      total: 1, limit: 50, offset: 0,
+    } as never);
+    renderView();
+
+    expect(await screen.findByRole("link", { name: "Fibromyalgie · association avec\u00a0: Trouble de l'usage du cannabis" })).toBeInTheDocument();
+    expect(screen.getByText("La source ne tranche pas")).toBeInTheDocument();
+    expect(screen.getByText("locus: chr6")).toBeInTheDocument();
   });
 
   it("loads the following page and keeps the rows already read", async () => {

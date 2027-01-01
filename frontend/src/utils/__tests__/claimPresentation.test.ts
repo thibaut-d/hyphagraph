@@ -70,6 +70,32 @@ describe("claim presentation", () => {
   });
 });
 
+describe("statements recorded without an agent", () => {
+  const says = (kind: string, ...roles: [string, string][]) => formatClaimStatement({
+    kind, qualifiers: [],
+    participants: roles.map(([role_type, entity_slug]) => ({ role_type, entity_id: entity_slug, entity_slug })),
+  }, t);
+
+  it.each([
+    ["associated_with", [["condition", "fibromyalgia"], ["target", "depression"]], "fibromyalgia associated with depression"],
+    ["associated_with", [["target", "adverse-events"], ["population", "female-sex"]], "female sex associated with adverse events"],
+    ["associated_with", [["biomarker", "crp"], ["condition", "fibromyalgia"]], "crp associated with fibromyalgia"],
+    ["increases_risk", [["target", "stroke"], ["condition", "endometriosis"]], "endometriosis increases risk stroke"],
+    ["prevalence_in", [["condition", "chronic-pain"], ["target", "weak-opioids"]], "weak opioids prevalence in chronic pain"],
+    ["prevalence_in", [["condition", "ibs"], ["target", "nausea"], ["study_group", "placebo"]], "nausea prevalence in placebo — in ibs"],
+    ["affects_population", [["population", "women"], ["condition", "fibromyalgia"]], "fibromyalgia affects population women"],
+    ["mechanism", [["condition", "fibromyalgia"], ["mechanism", "sensitization"]], "sensitization mechanism fibromyalgia"],
+    ["associated_with", [["target", "depression"]], "depression (associated with)"],
+  ] as [string, [string, string][], string][])("%s %j", (kind, roles, expected) => {
+    expect(says(kind, ...roles)).toBe(expected);
+  });
+
+  it("keeps the measure apart from what is studied", () => {
+    expect(says("associated_with", ["condition", "fibromyalgia"], ["outcome", "genetic-correlation"], ["target", "cannabis-use-disorder"]))
+      .toBe("fibromyalgia associated with cannabis use disorder — genetic correlation");
+  });
+});
+
 describe("participantName", () => {
   const p = { role_type: "agent", entity_id: "id", entity_slug: "ssris", display_names: { en: "SSRIs", fr: "ISRS" } };
 

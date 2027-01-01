@@ -10,13 +10,13 @@ import { StatusBadge } from "./StatusBadge";
  * Direction of a piece of evidence. Contradictions use the error tone and a
  * distinct icon so they stay visible without relying on colour.
  */
-export function DirectionBadge({ direction }: { direction: string | null | undefined }) {
+export function DirectionBadge({ direction, label }: { direction: string | null | undefined; label?: string }) {
   const { t } = useTranslation();
   if (direction === "supports") {
-    return <StatusBadge tone="success" icon={ThumbUpAltRoundedIcon} label={t("evidence.supports", "Supports")} />;
+    return <StatusBadge tone="success" icon={ThumbUpAltRoundedIcon} label={label ?? t("evidence.supports", "Supports")} />;
   }
   if (direction === "contradicts") {
-    return <StatusBadge tone="error" icon={ThumbDownAltRoundedIcon} label={t("evidence.contradicts", "Contradicts")} />;
+    return <StatusBadge tone="error" icon={ThumbDownAltRoundedIcon} label={label ?? t("evidence.contradicts", "Contradicts")} />;
   }
   if (!direction) {
     return null;
@@ -25,7 +25,7 @@ export function DirectionBadge({ direction }: { direction: string | null | undef
     <StatusBadge
       tone="pending"
       icon={RemoveCircleRoundedIcon}
-      label={formatDirectionLabel(direction, t)}
+      label={label ?? formatDirectionLabel(direction, t)}
     />
   );
 }
