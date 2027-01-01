@@ -279,6 +279,30 @@ describe("ExtractionCard", () => {
     expect(screen.getByText("duplicate_entity")).toBeInTheDocument();
   });
 
+  it.each([
+    ["observational_study", 1],
+    [undefined, 0],
+  ])("shows a study design wording the backend could not map (%s)", (wording, count) => {
+    renderCard(makeExtraction({
+      extraction_type: "relation",
+      extraction_data: {
+        relation_type: "treats",
+        roles: [
+          { entity_slug: "ketamine", role_type: "agent" },
+          { entity_slug: "pain", role_type: "target" },
+        ],
+        confidence: "low",
+        text_span: "ketamine reduced pain",
+        evidence_context: {
+          statement_kind: "finding",
+          study_design: "unknown",
+          study_design_unrecognised: wording,
+        },
+      } as unknown as StagedExtractionRead["extraction_data"],
+    }));
+    expect(screen.queryAllByText("extraction_card.study_design_unrecognised")).toHaveLength(count);
+  });
+
   it("reflects checked state via checkbox", () => {
     renderCard(makeExtraction(), { isSelected: true });
     const checkbox = screen.getByRole("checkbox") as HTMLInputElement;

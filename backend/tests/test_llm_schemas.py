@@ -776,6 +776,35 @@ def test_unrecognised_study_design_is_recorded_as_unknown():
     assert _normalize_study_design("network meta-analysis") == "meta_analysis"
 
 
+@pytest.mark.parametrize(
+    ("wording", "design", "kept"),
+    [
+        ("observational_study", "unknown", "observational_study"),
+        (" Mendelian randomisation ", "unknown", "Mendelian randomisation"),
+        ("x" * 300, "unknown", "x" * 200),
+        ("unknown", "unknown", None),
+        ("Unknown", "unknown", None),
+        ("null", None, None),
+        (None, None, None),
+        ("prospective observational study", "cohort_study", None),
+        ("network meta-analysis", "meta_analysis", None),
+        ("case_series", "case_series", None),
+    ],
+)
+def test_unrecognised_study_design_wording_is_kept(wording, design, kept):
+    from app.llm.schemas import ExtractedRelationEvidenceContext
+
+    raw = {"statement_kind": "finding", "study_design": wording}
+    context = ExtractedRelationEvidenceContext.model_validate(raw)
+
+    assert context.study_design == design
+    assert context.study_design_unrecognised == kept
+    assert raw == {"statement_kind": "finding", "study_design": wording}
+    # Staged data is parsed again at review time: the wording must survive.
+    again = ExtractedRelationEvidenceContext.model_validate(context.model_dump())
+    assert again == context
+
+
 def test_treats_with_only_a_condition_treats_that_condition():
     from app.llm.schemas import _promote_outcome_to_missing_target
 

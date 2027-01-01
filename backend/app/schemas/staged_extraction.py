@@ -62,6 +62,7 @@ class StagedExtractedRelationEvidenceContextRead(Schema):
     finding_polarity: str | None = None
     evidence_strength: str | None = None
     study_design: str | None = None
+    study_design_unrecognised: str | None = None
     sample_size: int | None = None
     sample_size_text: str | None = None
     assertion_text: str | None = None

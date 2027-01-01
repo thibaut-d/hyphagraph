@@ -2297,6 +2297,7 @@
     "linked_roles": "Captured roles:",
     "role_value": "{{role}}: {{entity}}",
     "study_design": "Study design: {{studyDesign}}",
+    "study_design_unrecognised": "Study design not recognised: {{wording}}",
     "sample_size": "Sample: {{sampleSize}}",
     "relation_summary_help": "Review the structured roles below to confirm what this relation is claiming.",
     "no_structured_roles": "No structured roles were captured for this relation.",

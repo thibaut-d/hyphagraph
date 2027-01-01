@@ -515,8 +515,9 @@ def _normalize_study_design(value: object) -> object:
     if any(word in v for word in ("prospective", "retrospective", "longitudinal", "registry")):
         return "cohort_study"
 
-    # Unrecognised design wording must not discard the relation it qualifies.
-    logger.info("Unrecognised study design %r recorded as unknown", value)
+    # Unrecognised design wording must not discard the relation it qualifies. The evidence
+    # context keeps the wording in study_design_unrecognised, and validation flags it.
+    logger.warning("Unrecognised study design %r recorded as unknown", value)
     return "unknown"
 
 
@@ -597,6 +598,19 @@ class ComputedRiskDifference(BaseModel):
 class ExtractedRelationEvidenceContext(BaseModel):
     """Structured context describing the evidentiary status of an extracted relation."""
 
+    @model_validator(mode="before")
+    @classmethod
+    def capture_unrecognised_study_design(cls, data: object) -> object:
+        """Before field validation: keep a design wording that is about to become "unknown"."""
+        if not isinstance(data, dict):
+            return data
+        raw = _null_like_to_none(data.get("study_design"))
+        if not isinstance(raw, str) or not raw.strip() or raw.strip().lower() == "unknown":
+            return data
+        if _normalize_study_design(raw) == "unknown":
+            data = {**data, "study_design_unrecognised": raw.strip()[:200]}
+        return data
+
     @field_validator("statement_kind", mode="before")
     @classmethod
     def normalize_statement_kind(cls, value: object) -> object:
@@ -655,6 +669,11 @@ class ExtractedRelationEvidenceContext(BaseModel):
     study_design: StudyDesign | None = Field(
         None,
         description="Study design explicitly stated or directly signaled by the source text",
+    )
+    study_design_unrecognised: str | None = Field(
+        None,
+        max_length=200,
+        description="Set by the backend: study design wording it could not map, recorded as unknown",
     )
     sample_size: int | None = Field(
         None,

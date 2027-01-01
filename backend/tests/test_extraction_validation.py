@@ -1130,3 +1130,34 @@ class TestComparatorAttribution:
         result = validator.validate_relation(relation, source, entity_lookup=lookup)
 
         assert "effect_may_belong_to_comparator" in result.flags
+
+
+@pytest.mark.parametrize(
+    ("design", "flags", "eligible"),
+    [
+        ("observational_study", ["unrecognised_study_design"], False),
+        ("unknown", [], True),
+        ("cohort_study", [], True),
+    ],
+)
+def test_unrecognised_study_design_holds_the_relation(design, flags, eligible):
+    from app.services.extraction_review.auto_commit import check_auto_commit_eligible
+
+    span = "Duloxetine is an FDA-approved medication for fibromyalgia."
+    relation = ExtractedRelation(
+        relation_type="treats",
+        roles=[
+            {"entity_slug": "duloxetine", "role_type": "agent"},
+            {"entity_slug": "fibromyalgia", "role_type": "target"},
+        ],
+        confidence="high",
+        text_span=span,
+        evidence_context={"statement_kind": "finding", "study_design": design},
+    )
+
+    result = TextSpanValidator(validation_level="strict").validate_relation(relation, SAMPLE_SOURCE)
+
+    assert result.is_valid is True
+    assert result.validation_score == 1.0
+    assert result.flags == flags
+    assert check_auto_commit_eligible(result, True, 0.9, require_no_flags=True) is eligible

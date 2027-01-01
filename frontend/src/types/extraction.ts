@@ -131,6 +131,8 @@ export interface ExtractedRelationEvidenceContext {
   finding_polarity?: FindingPolarity | null;
   evidence_strength?: EvidenceStrength | null;
   study_design?: StudyDesign | null;
+  /** Set by the backend: design wording it could not map, recorded as "unknown". */
+  study_design_unrecognised?: string | null;
   sample_size?: number | null;
   sample_size_text?: string | null;
   assertion_text?: string | null;

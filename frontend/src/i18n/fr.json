@@ -2270,6 +2270,7 @@
     "linked_roles": "Rôles capturés :",
     "role_value": "{{role}} : {{entity}}",
     "study_design": "Plan d'étude : {{studyDesign}}",
+    "study_design_unrecognised": "Plan d'étude non reconnu : {{wording}}",
     "sample_size": "Échantillon : {{sampleSize}}",
     "relation_summary_help": "Vérifiez les rôles structurés ci-dessous pour confirmer ce que cette relation affirme.",
     "no_structured_roles": "Aucun rôle structuré n'a été capturé pour cette relation.",

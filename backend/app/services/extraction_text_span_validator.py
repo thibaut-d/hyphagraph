@@ -10,7 +10,7 @@ Validation strategies:
 3. Confidence scoring - Degrade confidence for questionable extractions
 """
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from app.services.extraction_comparator_attribution import (
@@ -72,6 +72,9 @@ def _canonical_typography(text: str) -> str:
 # Qualifiers outside the claim's identity: when the source never names them they are
 # dropped from the relation instead of rejecting it.
 DROPPABLE_QUALIFIER_ROLES = {"population"}
+
+# The study design wording has no equivalent in StudyDesign: a person decides what it is.
+UNRECOGNISED_DESIGN_FLAG = "unrecognised_study_design"
 
 
 @dataclass
@@ -171,6 +174,25 @@ class TextSpanValidator:
             )
 
     def validate_relation(
+        self,
+        relation: ExtractedRelation,
+        source_text: str,
+        *,
+        entity_lookup: dict[str, ExtractedEntity] | None = None,
+    ) -> ValidationResult:
+        """
+        Validate a relation against its source, and flag a study design that was not understood.
+
+        The flag leaves the score alone (the passage is grounded) but keeps the relation out
+        of auto-commit.
+        """
+        result = self._validate_relation_span(relation, source_text, entity_lookup=entity_lookup)
+        context = relation.evidence_context
+        if context and context.study_design_unrecognised:
+            return replace(result, flags=[*result.flags, UNRECOGNISED_DESIGN_FLAG])
+        return result
+
+    def _validate_relation_span(
         self,
         relation: ExtractedRelation,
         source_text: str,

@@ -339,6 +339,16 @@ export function ExtractionCard({
                         variant="outlined"
                       />
                     )}
+                    {relationEvidenceContext?.study_design_unrecognised && (
+                      <Chip
+                        label={t("extraction_card.study_design_unrecognised", {
+                          wording: relationEvidenceContext.study_design_unrecognised,
+                        })}
+                        size="small"
+                        color="warning"
+                        variant="outlined"
+                      />
+                    )}
                     {relationEvidenceContext?.sample_size_text && (
                       <Chip
                         label={t("extraction_card.sample_size", {
