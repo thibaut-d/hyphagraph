@@ -272,6 +272,7 @@ Key fields:
 - `Source`: `id`, `created_at`
 - `SourceRevision`: `source_id`, `kind`, `title`, `authors`, `year`, `origin`, `url`, `trust_level`, `summary`, `metadata`, `created_with_llm`, `created_by_user_id`, `created_at`, `is_current`
   - `metadata.pubmed_date` is the day PubMed created the record (`YYYY-MM-DD`). Imports store it; `scripts/fill_pubmed_dates.py` adds it to earlier sources. `/api/watch` orders recent publications by it, because `year` is too coarse.
+  - `metadata.publication_notice` is a retraction PubMed links to the record (`status`, and the notice's `pmid` and `reference`). Imports store it; `scripts/check_publication_notices.py` checks every source again, reports by default, and sets `study_design` to `withdrawn` on a new retraction. Expressions of concern are only reported, because PubMed keeps the link after a journal rescinds one.
 
 ### Relation
 
