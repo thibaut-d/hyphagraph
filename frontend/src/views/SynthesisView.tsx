@@ -43,6 +43,7 @@ import { SynthesisStatsSection } from "../components/synthesis/SynthesisStatsSec
 import type { RelationRead } from "../types/relation";
 import { useEntityInferenceDetail } from "../hooks/useEntityInferenceDetail";
 import { entityPath, entitySubpath } from "../utils/entityPath";
+import { entityName } from "../utils/claimPresentation";
 
 /**
  * SynthesisView Component
@@ -56,7 +57,7 @@ import { entityPath, entitySubpath } from "../utils/entityPath";
  */
 export function SynthesisView() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useEntityNavigation();
   const { data, error, loading } = useEntityInferenceDetail(id, "Failed to load synthesis");
   const entity = data?.entity ?? null;
@@ -97,7 +98,7 @@ export function SynthesisView() {
     );
   }
 
-  const entityLabel = entity.slug;
+  const entityLabel = entityName(entity, inference?.entity_names, i18n.language);
   const canonicalEntityPath = entityPath(entity);
 
   // Calculate synthesis statistics

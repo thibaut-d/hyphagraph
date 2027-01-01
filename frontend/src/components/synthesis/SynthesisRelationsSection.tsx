@@ -18,6 +18,7 @@ import type { RelationKindSummaryRead } from "../../types/inference";
 import type { RelationRead } from "../../types/relation";
 import {
   formatDirectionLabel,
+  formatRelationKind,
   formatRelationStatement,
   formatRelationContext,
 } from "../../utils/relationPresentation";
@@ -79,7 +80,7 @@ export function SynthesisRelationsSection({
               <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                 <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: { xs: 1, sm: 2 }, width: "100%" }}>
                   <Typography variant="subtitle1" sx={{ flexGrow: 1, overflowWrap: "anywhere" }}>
-                    {summary.kind}
+                    {formatRelationKind(summary.kind, t)}
                   </Typography>
                   <Chip
                     label={`${summary.relation_count} relation${summary.relation_count !== 1 ? "s" : ""}`}
@@ -145,9 +146,9 @@ export function SynthesisRelationsSection({
 
                 <List dense>
                   {examples.map((relation) => {
-                    const contextParts = formatRelationContext(relation, i18n.language);
+                    const contextParts = formatRelationContext(relation, t, i18n.language);
                     const secondaryParts = [
-                      formatDirectionLabel(relation.direction),
+                      formatDirectionLabel(relation.direction, t),
                       relation.confidence != null
                         ? t("synthesis.relation.confidence", {
                             defaultValue: "Confidence: {{value}}%",
@@ -160,7 +161,7 @@ export function SynthesisRelationsSection({
                     return (
                       <ListItem key={relation.id} disablePadding sx={{ py: 0.5 }}>
                         <ListItemText
-                          primary={formatRelationStatement(relation, summary.kind)}
+                          primary={formatRelationStatement(relation, t, i18n.language, summary.kind)}
                           secondary={secondaryParts.join(" • ")}
                         />
                       </ListItem>

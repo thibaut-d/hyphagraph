@@ -2596,6 +2596,8 @@
     "comparator_unspecified": "comparator not stated",
     "comparator_one_group": "result within one group",
     "qualifier": {
+      "outcome_measure": "outcome measure",
+      "condition": "condition",
       "timeframe": "timeframe",
       "population": "population",
       "severity": "severity",

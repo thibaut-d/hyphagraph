@@ -22,6 +22,18 @@ export function participantName(p: ClaimParticipant, language?: string): string 
     (slug ? humanize(slug) : p.entity_id);
 }
 
+/** The entity's name as its reading gives it; its slug in words when it has none. */
+export function entityName(
+  entity: { id: string; slug: string },
+  names: Record<string, Record<string, string>> | undefined,
+  language?: string,
+): string {
+  return participantName(
+    { role_type: "", entity_id: entity.id, entity_slug: entity.slug, display_names: names?.[entity.id] },
+    language,
+  );
+}
+
 function humanize(value: string): string {
   return value.replace(/[_-]+/g, " ");
 }

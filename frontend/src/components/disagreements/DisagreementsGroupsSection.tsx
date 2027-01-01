@@ -27,9 +27,9 @@ import ThumbUpIcon from "@mui/icons-material/ThumbUp";
 import type { DisagreementGroupRead } from "../../types/inference";
 import type { RelationRead } from "../../types/relation";
 import {
+  formatRelationKind,
   formatRelationStatement,
   formatRelationContext,
-  formatScopeFilterLabel,
 } from "../../utils/relationPresentation";
 
 export type DisagreementGroup = DisagreementGroupRead;
@@ -79,37 +79,26 @@ function EvidenceTable({
               </TableHead>
               <TableBody>
                 {relations.map((relation) => {
-                  const contextParts = formatRelationContext(relation, i18n.language);
-                  const scopeLabels =
-                    relation.scope && Object.keys(relation.scope).length > 0
-                      ? Object.entries(relation.scope).map(([key, value]) =>
-                          formatScopeFilterLabel(key, String(value))
-                        )
-                      : [];
+                  const contextParts = formatRelationContext(relation, t, i18n.language);
 
                   return (
                     <TableRow key={relation.id}>
                       <TableCell sx={{ minWidth: 220 }}>
                         <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                          {formatRelationStatement(relation, fallbackKind)}
+                          {formatRelationStatement(relation, t, i18n.language, fallbackKind)}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
-                          {relation.kind || fallbackKind}
+                          {formatRelationKind(relation.kind || fallbackKind, t)}
                         </Typography>
                       </TableCell>
                       <TableCell sx={{ minWidth: 180 }}>
                         <Stack spacing={0.5}>
-                          {scopeLabels.slice(0, 2).map((label) => (
-                            <Typography key={label} variant="caption" color="text.secondary">
-                              {label}
-                            </Typography>
-                          ))}
                           {contextParts.map((part) => (
                             <Typography key={part} variant="caption" color="text.secondary">
                               {part}
                             </Typography>
                           ))}
-                          {scopeLabels.length === 0 && contextParts.length === 0 && (
+                          {contextParts.length === 0 && (
                             <Typography variant="caption" color="text.secondary">
                               {t("disagreements.table.no_context", "No extra context")}
                             </Typography>
@@ -166,7 +155,7 @@ export function DisagreementsGroupsSection({
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
               <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: { xs: 1, sm: 2 }, width: "100%" }}>
                 <Typography variant="h6" sx={{ flexGrow: 1, overflowWrap: "anywhere" }}>
-                  {group.kind}
+                  {formatRelationKind(group.kind, t)}
                 </Typography>
                 <Chip
                   icon={<ThumbUpIcon />}

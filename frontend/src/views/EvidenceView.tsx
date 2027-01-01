@@ -34,7 +34,7 @@ import {
 import { useEntityInferenceDetail } from "../hooks/useEntityInferenceDetail";
 import { useEvidenceRelations } from "../hooks/useEvidenceRelations";
 import type { EvidenceItemRead } from "../types/inference";
-import { claimPath, formatClaimStatement } from "../utils/claimPresentation";
+import { claimPath, entityName, formatClaimStatement } from "../utils/claimPresentation";
 
 /**
  * EvidenceView Component
@@ -136,7 +136,7 @@ export function EvidenceView() {
     );
   }
 
-  const entityLabel = entity.slug;
+  const entityLabel = entityName(entity, inference?.entity_names, i18n.language);
 
   return (
     <Stack spacing={3}>
@@ -153,8 +153,6 @@ export function EvidenceView() {
       />
 
       <EvidenceTableSection
-        entityId={entity.id}
-        entityLabel={entityLabel}
         language={i18n.language}
         filtered={Boolean(claimId)}
         relations={sortedRelations}

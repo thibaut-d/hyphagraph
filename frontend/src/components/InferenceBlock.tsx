@@ -19,6 +19,7 @@ import type { ClaimInference, InferenceRead } from "../types/inference";
 import type { RelationRead } from "../types/relation";
 import {
   formatDirectionLabel,
+  formatRelationKind,
   formatRelationStatement,
   formatRelationContext,
   normalizeRelationDirection,
@@ -103,13 +104,13 @@ function ScoreBar({ score }: { score: number | null }) {
 function RelationDisplay({ relation, kind }: { relation: RelationRead; kind: string }) {
   const { t, i18n } = useTranslation();
   const direction = normalizeRelationDirection(relation.direction);
-  const contextParts = formatRelationContext(relation, i18n.language);
+  const contextParts = formatRelationContext(relation, t, i18n.language);
 
   return (
     <Box sx={{ p: 1.5, bgcolor: "background.default", borderRadius: 1 }}>
       <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" mb={0.75}>
         <Chip
-          label={formatDirectionLabel(relation.direction)}
+          label={formatDirectionLabel(relation.direction, t)}
           size="small"
           color={
             direction === "supports"
@@ -129,7 +130,7 @@ function RelationDisplay({ relation, kind }: { relation: RelationRead; kind: str
         />
       </Stack>
       <Typography variant="body2" sx={{ fontWeight: 600 }}>
-        {formatRelationStatement(relation, kind)}
+        {formatRelationStatement(relation, t, i18n.language, kind)}
       </Typography>
       {contextParts.length > 0 && (
         <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
@@ -355,12 +356,13 @@ function ShowMoreButton({ remaining, step, onClick }: { remaining: number; step:
 }
 
 function RelationKindCard({ kind, relations }: { kind: string; relations: RelationRead[] }) {
+  const { t } = useTranslation();
   const { shown, remaining, showMore } = useProgressiveList(relations, RELATION_PAGE);
   return (
     <Card variant="outlined">
       <CardContent>
         <Typography variant="h6">
-          {kind} <Typography component="span" color="text.secondary">({relations.length})</Typography>
+          {formatRelationKind(kind, t)} <Typography component="span" color="text.secondary">({relations.length})</Typography>
         </Typography>
         <Stack spacing={1} mt={1}>
           {shown.map((relation) => (

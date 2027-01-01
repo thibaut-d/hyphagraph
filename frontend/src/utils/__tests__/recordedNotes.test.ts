@@ -63,7 +63,7 @@ describe("readableNotes", () => {
 
 describe("formatRelationContext", () => {
   it("summarises the note in one language instead of joining both", () => {
-    expect(formatRelationContext({ scope: null, notes }, "fr")).toEqual([notes.fr]);
-    expect(formatRelationContext({ scope: null, notes }, "en")).toEqual([notes.en]);
+    expect(formatRelationContext({ kind: "causes", roles: [], scope: null, notes }, (key) => key, "fr")).toEqual([notes.fr]);
+    expect(formatRelationContext({ kind: "causes", roles: [], scope: null, notes }, (key) => key, "en")).toEqual([notes.en]);
   });
 });

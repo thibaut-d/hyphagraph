@@ -1,3 +1,4 @@
+import { formatDirectionLabel } from "../../utils/relationPresentation";
 import { useTranslation } from "react-i18next";
 import ThumbUpAltRoundedIcon from "@mui/icons-material/ThumbUpAltRounded";
 import ThumbDownAltRoundedIcon from "@mui/icons-material/ThumbDownAltRounded";
@@ -24,7 +25,7 @@ export function DirectionBadge({ direction }: { direction: string | null | undef
     <StatusBadge
       tone="pending"
       icon={RemoveCircleRoundedIcon}
-      label={direction === "neutral" ? t("evidence.neutral", "Neutral") : direction.replace(/[_-]+/g, " ")}
+      label={formatDirectionLabel(direction, t)}
     />
   );
 }

@@ -1,27 +1,17 @@
-import type { RelationRead, RoleRead } from "../types/relation";
+import type { RelationRead } from "../types/relation";
+import { formatClaimStatement, formatQualifier, participantName } from "./claimPresentation";
+import { isComparator } from "./relationContext";
 import { readableNotes } from "./recordedNotes";
 
-const DIRECTION_LABELS: Record<string, string> = {
-  supports: "Supports",
-  positive: "Supports",
-  contradicts: "Contradicts",
-  negative: "Contradicts",
-  neutral: "Mixed or neutral",
-  mixed: "Mixed or neutral",
-};
+type Translate = (key: string, options?: Record<string, unknown>) => string;
 
 export const SCOPE_FILTER_SUGGESTIONS = [
-  { key: "population", label: "Population", example: "Adults" },
-  { key: "condition", label: "Condition", example: "Migraine" },
-  { key: "dosage", label: "Dosage", example: "Low dose" },
-  { key: "tissue", label: "Tissue", example: "Liver" },
-  { key: "timeframe", label: "Timeframe", example: "12 weeks" },
+  { key: "population", example: "Adults" },
+  { key: "condition", example: "Migraine" },
+  { key: "dosage", example: "Low dose" },
+  { key: "tissue", example: "Liver" },
+  { key: "timeframe", example: "12 weeks" },
 ];
-
-function sortRolesForDisplay(roles: RoleRead[]): RoleRead[] {
-  const roleOrder: Record<string, number> = { subject: 0, object: 1 };
-  return [...roles].sort((a, b) => (roleOrder[a.role_type] ?? 2) - (roleOrder[b.role_type] ?? 2));
-}
 
 function humanizeToken(value: string): string {
   return value
@@ -29,10 +19,6 @@ function humanizeToken(value: string): string {
     .replace(/\s+/g, " ")
     .trim()
     .replace(/^\w/, (char) => char.toUpperCase());
-}
-
-function formatRoleSummary(role: RoleRead): string {
-  return `${role.entity_slug || role.entity_id} (${humanizeToken(role.role_type)})`;
 }
 
 export function normalizeRelationDirection(direction?: string | null): "supports" | "contradicts" | "neutral" {
@@ -45,53 +31,52 @@ export function normalizeRelationDirection(direction?: string | null): "supports
   return "neutral";
 }
 
-export function formatDirectionLabel(direction?: string | null): string {
-  return DIRECTION_LABELS[direction || "neutral"] || humanizeToken(direction || "neutral");
+/** The direction in the reader's language; values kept from older imports included. */
+export function formatDirectionLabel(direction: string | null | undefined, t: Translate): string {
+  const value = ({ positive: "supports", negative: "contradicts" } as Record<string, string>)[direction ?? ""]
+    ?? (direction || "neutral");
+  return t(`extraction_preview.relation.findingPolarity.${value}`, { defaultValue: humanizeToken(value) });
 }
 
-export function formatRelationStatement(relation: RelationRead, fallbackKind: string): string {
-  const sortedRoles = sortRolesForDisplay(relation.roles);
-  const subject = sortedRoles.find((role) => role.role_type === "subject");
-  const object = sortedRoles.find((role) => role.role_type === "object");
+export function formatRelationKind(kind: string, t: Translate): string {
+  if (kind === "other") return t("sources.other_relation_kind", { defaultValue: "Statement" });
+  return t(`extraction_preview.relation.relationType.${kind}`, { defaultValue: kind });
+}
+
+export function formatRoleLabel(roleType: string, t: Translate): string {
+  return t(`sources.role_labels.${roleType}`, { defaultValue: humanizeToken(roleType) });
+}
+
+/** The relation in words. Comparators belong to its context, not to the statement. */
+export function formatRelationStatement(
+  relation: Pick<RelationRead, "kind" | "roles">,
+  t: Translate,
+  language: string,
+  fallbackKind = "other",
+): string {
+  const participants = relation.roles.filter((role) => !isComparator(role));
   const kind = relation.kind || fallbackKind;
-  const kindLower = kind.toLowerCase();
-
-  if (subject?.entity_slug && object?.entity_slug) {
-    if (kindLower.includes("treat")) {
-      return `${subject.entity_slug} treats ${object.entity_slug}`;
-    }
-    if (kindLower.includes("biomarker")) {
-      return `${subject.entity_slug} is a biomarker for ${object.entity_slug}`;
-    }
-    if (kindLower.includes("affect") || kindLower.includes("population")) {
-      return `${subject.entity_slug} affects ${object.entity_slug}`;
-    }
-    if (kindLower.includes("cause")) {
-      return `${subject.entity_slug} causes ${object.entity_slug}`;
-    }
-    if (kindLower.includes("correlate")) {
-      return `${subject.entity_slug} correlates with ${object.entity_slug}`;
-    }
-    return `${subject.entity_slug} ${kind} ${object.entity_slug}`;
-  }
-
-  if (sortedRoles.length > 0) {
-    return sortedRoles.map(formatRoleSummary).join(" -> ");
-  }
-
-  return humanizeToken(kind);
+  return participants.length > 0
+    ? formatClaimStatement({ kind, participants, qualifiers: [] }, t, language)
+    : formatRelationKind(kind, t);
 }
 
+/** What the statement leaves out: comparator, population and other recorded roles, then scope and note. */
 export function formatRelationContext(
-  relation: Pick<RelationRead, "scope" | "notes">,
+  relation: Pick<RelationRead, "kind" | "roles" | "scope" | "notes">,
+  t: Translate,
   language: string,
 ): string[] {
-  const parts: string[] = [];
+  const statement = formatRelationStatement(relation, t, language);
+  const parts = relation.roles
+    .map((role) => ({ role, name: participantName(role, language) }))
+    .filter(({ role, name }) => isComparator(role) || !statement.includes(name))
+    .map(({ role, name }) => `${formatRoleLabel(role.role_type, t)}: ${name}`);
 
   if (relation.scope && Object.keys(relation.scope).length > 0) {
     const scopeSummary = Object.entries(relation.scope)
       .slice(0, 2)
-      .map(([key, value]) => `${humanizeToken(key)}: ${String(value)}`)
+      .map(([key, value]) => formatScopeFilterLabel(key, String(value), t))
       .join(" • ");
     parts.push(scopeSummary);
   }
@@ -104,11 +89,15 @@ export function formatRelationContext(
   return parts;
 }
 
-export function formatScopeFilterLabel(key: string, value: string): string {
-  return `${humanizeToken(key)}: ${value}`;
+function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-export function formatScopeFilterOptionLabel(key: string): string {
-  const suggestion = SCOPE_FILTER_SUGGESTIONS.find((item) => item.key === key);
-  return suggestion?.label || humanizeToken(key);
+/** "subgroup.agent.dosage" reads as "Dose": the last part names the detail. */
+export function formatScopeFilterLabel(key: string, value: string, t: Translate): string {
+  return capitalize(formatQualifier({ key: key.split(".").pop() || key, value }, t));
+}
+
+export function formatScopeFilterOptionLabel(key: string, t: Translate): string {
+  return capitalize(t(`claim.qualifier.${key}`, { defaultValue: humanizeToken(key) }));
 }

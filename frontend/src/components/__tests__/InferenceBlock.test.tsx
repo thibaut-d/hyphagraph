@@ -66,8 +66,8 @@ describe("InferenceBlock", () => {
             notes: "Observed in adult migraine cohorts",
             scope: { population: "adults" },
             roles: [
-              { id: "role-1", relation_revision_id: "rev-1", entity_id: "drug-1", entity_slug: "aspirin", role_type: "subject" },
-              { id: "role-2", relation_revision_id: "rev-1", entity_id: "condition-1", entity_slug: "migraine", role_type: "object" },
+              { id: "role-1", relation_revision_id: "rev-1", entity_id: "drug-1", entity_slug: "aspirin", role_type: "agent" },
+              { id: "role-2", relation_revision_id: "rev-1", entity_id: "condition-1", entity_slug: "migraine", role_type: "target" },
             ],
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -138,8 +138,8 @@ describe("InferenceBlock", () => {
             scope: { population: "adults" },
             notes: "Pain reduction observed within 24 hours",
             roles: [
-              { id: "role-1", relation_revision_id: "rev-1", entity_id: "drug-1", entity_slug: "aspirin", role_type: "subject" },
-              { id: "role-2", relation_revision_id: "rev-1", entity_id: "outcome-1", entity_slug: "pain relief", role_type: "object" },
+              { id: "role-1", relation_revision_id: "rev-1", entity_id: "drug-1", entity_slug: "aspirin", role_type: "agent" },
+              { id: "role-2", relation_revision_id: "rev-1", entity_id: "outcome-1", entity_slug: "pain relief", role_type: "target" },
             ],
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
