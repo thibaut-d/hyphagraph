@@ -67,7 +67,8 @@ async def fetch_notices(pmids: list[str]) -> tuple[dict[str, dict], dict[str, li
 
 def with_notice(metadata: dict, notice: dict, run: str | None) -> dict:
     updated = {**metadata, KEY: notice, RUN: run}
-    updated[PREVIOUS] = {k: metadata[k] for k in CHANGED if k in metadata}
+    # As text: source pages refuse metadata nested this deep (schemas/common_types.py).
+    updated[PREVIOUS] = json.dumps({k: metadata[k] for k in CHANGED if k in metadata}, ensure_ascii=False)
     types = list(metadata.get("publication_types") or [])
     updated["publication_types"] = types if RETRACTED_TYPE in types else [*types, RETRACTED_TYPE]
     updated["study_design"] = "withdrawn"
@@ -118,7 +119,7 @@ async def undo(db: AsyncSession, run: str) -> dict:
     for revision in revisions:
         metadata = revision.source_metadata
         revision.source_metadata = {
-            **{k: v for k, v in metadata.items() if k not in CHANGED}, **metadata.get(PREVIOUS, {}),
+            **{k: v for k, v in metadata.items() if k not in CHANGED}, **json.loads(metadata[PREVIOUS]),
         }
     await db.flush()
     return {"undone": len(revisions), "run": run}

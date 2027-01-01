@@ -105,6 +105,8 @@ async def test_check_marks_new_notices_once_and_undo_restores(db_session):
     assert (await check(db_session, True, "r", fetch))["written"] == 1
     trial = await _metadata(db_session, ids["trial"])
     assert trial["study_design"] == "withdrawn" and "Retracted Publication" in trial["publication_types"]
+    read = await SourceService(db_session).get(ids["trial"])  # the page must still open
+    assert read.publication_notice.pmid == "9"
     assert await _metadata(db_session, ids["review"]) == before["review"]
     assert await _metadata(db_session, ids["clean"]) == before["clean"]
     assert (await check(db_session, True, "r2", fetch))["new"] == []
@@ -126,5 +128,6 @@ async def test_undo_of_a_later_run_gives_back_the_earlier_notice(db_session):
     await check(db_session, True, "a", fetch({"status": "retracted"}))
     first = await _metadata(db_session, source)
     await check(db_session, True, "b", fetch({"status": "retracted", "pmid": "9"}))
+    assert (await SourceService(db_session).get(source)).publication_notice.pmid == "9"
     await undo(db_session, "b")
     assert await _metadata(db_session, source) == first
