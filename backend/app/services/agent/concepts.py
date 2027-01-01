@@ -7,6 +7,7 @@ which words it used and which it did not.
 import asyncio
 import difflib
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from uuid import UUID
 
@@ -111,17 +112,27 @@ async def _index(db: AsyncSession) -> _Index:
         return index
 
 
+def _distinct(concepts: list[AgentConcept]) -> list[AgentConcept]:
+    """Concepts offered together: those sharing their displayed name also show their slug."""
+    count = Counter(plain(c.name) for c in concepts)
+    return [
+        c.model_copy(update={"name": f"{c.name} ({c.slug.replace('-', ' ')})"}) if count[plain(c.name)] > 1 else c
+        for c in concepts
+    ]
+
+
 def _singular(key: str) -> str:
     return " ".join(w[:-1] if len(w) > 3 and w[-1] in "sx" else w for w in key.split())
 
 
-def _find(index: _Index, words: list[str]) -> set[UUID]:
+def _find(index: _Index, words: list[str], shouted: bool) -> set[UUID]:
     written = " ".join(words)
     key = _key(written)
     found = set()
     if len(words) > 1 or key not in STOP_WORDS:
         found |= index.names.get(key, set())
-    if written.isupper():
+    # In a question all in capitals, "AS" is more likely the word than the disease.
+    if written.isupper() and not (shouted and key in STOP_WORDS):
         found |= index.acronyms.get(key, set())
     if not found and key not in STOP_WORDS:
         found |= index.names.get(_singular(key), set())
@@ -131,6 +142,7 @@ def _find(index: _Index, words: list[str]) -> set[UUID]:
 async def recognise(db: AsyncSession, question: str, lang: str) -> Recognition:
     index = await _index(db)
     words = _TOKEN.findall(question)
+    shouted = len(words) > 1 and question.isupper()
     concepts: dict[UUID, AgentConcept] = {}
     ambiguous: dict[str, AmbiguousTerm] = {}
     ignored: dict[str, str] = {}
@@ -147,7 +159,7 @@ async def recognise(db: AsyncSession, question: str, lang: str) -> Recognition:
             continue
         for length in range(min(MAX_WORDS, len(words) - start), 0, -1):
             part = words[start:start + length]
-            found = _find(index, part)
+            found = _find(index, part, shouted)
             if found:
                 matched = " ".join(part)
                 if len(found) == 1:
@@ -156,7 +168,7 @@ async def recognise(db: AsyncSession, question: str, lang: str) -> Recognition:
                 else:
                     candidates = [index.concept(entity_id, lang, matched) for entity_id in found]
                     candidates.sort(key=lambda c: c.slug)
-                    ambiguous.setdefault(_key(matched), AmbiguousTerm(matched=matched, candidates=candidates))
+                    ambiguous.setdefault(_key(matched), AmbiguousTerm(matched=matched, candidates=_distinct(candidates)))
                 start += length
                 break
         else:
@@ -170,9 +182,13 @@ async def recognise(db: AsyncSession, question: str, lang: str) -> Recognition:
 
 
 async def nearby_terms(db: AsyncSession, words: list[str], lang: str, limit: int = 5) -> list[AgentConcept]:
-    """Concepts whose name is spelt almost like an unrecognised word."""
+    """Concepts whose name is spelt almost like an unrecognised word, or whose acronym is
+    that word in capitals: "ains" is suggested, since small letters can be another word."""
     index = await _index(db)
     near: dict[UUID, AgentConcept] = {}
+    for word in words:
+        for entity_id in sorted(index.acronyms.get(_key(word), ()), key=str):
+            near.setdefault(entity_id, index.concept(entity_id, lang, word))
     for word in [w for w in words if len(w) > ACRONYM_LENGTH][:NEARBY_WORDS]:
         # In a thread: the single process serves the whole site.
         for name in await asyncio.to_thread(
@@ -180,4 +196,4 @@ async def nearby_terms(db: AsyncSession, words: list[str], lang: str, limit: int
         ):
             for entity_id in sorted(index.names[name], key=str):
                 near.setdefault(entity_id, index.concept(entity_id, lang, word))
-    return list(near.values())[:limit]
+    return _distinct(list(near.values())[:limit])

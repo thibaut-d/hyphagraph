@@ -46,7 +46,7 @@ from app.services.agent.render import (
     clip,
     dossier_markdown,
     link_item,
-    paginate,
+    page_of,
     study_markdown,
 )
 from app.services.entity_service import EntityService
@@ -103,17 +103,28 @@ class AgentService:
     def _site() -> str:
         return settings.FRONTEND_URL.rstrip("/")
 
-    def _query(self, lang: str, fmt: Format, page: int = 1) -> str:
-        return f"lang={lang}" + ("&format=json" if fmt == "json" else "") + (f"&page={page}" if page > 1 else "")
+    def _query(self, lang: str, fmt: Format, page: int = 1, version: int | None = None) -> str:
+        """`version` is the state of the base: the next page says when it has changed."""
+        return (
+            f"lang={lang}" + ("&format=json" if fmt == "json" else "") + (f"&page={page}" if page > 1 else "")
+            + (f"&version={version}" if version is not None else "")
+        )
 
-    def _dossier_url(self, question: str, lang: str, fmt: Format, page: int = 1) -> str:
-        return f"{self._site()}/api/agent/dossier?q={quote(question, safe='')}&{self._query(lang, fmt, page)}"
+    async def _version(self, asked: int | None) -> tuple[int | None, bool]:
+        """The state of the base, and whether it differs from the one asked for."""
+        now = await graph_stamp(self.db)
+        return now, asked is not None and now is not None and asked != now
 
-    def _claim_url(self, slug: str, claim_id: str, lang: str, fmt: Format, page: int = 1) -> str:
-        return f"{self._site()}/api/agent/claims/{quote(slug, safe='')}/{claim_id}?{self._query(lang, fmt, page)}"
+    def _dossier_url(self, question: str, lang: str, fmt: Format, page: int = 1, version: int | None = None) -> str:
+        return f"{self._site()}/api/agent/dossier?q={quote(question, safe='')}&{self._query(lang, fmt, page, version)}"
 
-    def _study_url(self, source_id: UUID, lang: str, fmt: Format, page: int = 1) -> str:
-        return f"{self._site()}/api/agent/studies/{source_id}?{self._query(lang, fmt, page)}"
+    def _claim_url(
+        self, slug: str, claim_id: str, lang: str, fmt: Format, page: int = 1, version: int | None = None,
+    ) -> str:
+        return f"{self._site()}/api/agent/claims/{quote(slug, safe='')}/{claim_id}?{self._query(lang, fmt, page, version)}"
+
+    def _study_url(self, source_id: UUID, lang: str, fmt: Format, page: int = 1, version: int | None = None) -> str:
+        return f"{self._site()}/api/agent/studies/{source_id}?{self._query(lang, fmt, page, version)}"
 
     def _claim_page(self, slug: str, claim_id: str) -> str:
         return f"{self._site()}/entities/{quote(slug, safe='')}/claims/{claim_id}"
@@ -129,11 +140,16 @@ class AgentService:
         found = self._limited(await recognise(self.db, question, lang))
         return ConceptsRead(**found.model_dump(), nearby=await self._nearby(found, lang))
 
-    async def dossier(self, question: str, lang: str, page: int = 1, fmt: Format = "md") -> DossierRead:
+    async def dossier(
+        self, question: str, lang: str, page: int = 1, fmt: Format = "md", version: int | None = None,
+    ) -> DossierRead:
         async with _TURNS:
-            return await self._dossier(question, lang, page, fmt)
+            return await self._dossier(question, lang, page, fmt, version)
 
-    async def _dossier(self, question: str, lang: str, page: int, fmt: Format) -> DossierRead:
+    async def _dossier(
+        self, question: str, lang: str, page: int, fmt: Format, version: int | None,
+    ) -> DossierRead:
+        now, changed = await self._version(version)
         found = self._limited(await recognise(self.db, question, lang))
         slugs = {c.entity_id: c.slug for c in found.concepts}
         ids = list(slugs)
@@ -195,14 +211,21 @@ class AgentService:
                 page_url=self._claim_page(slug, claim.claim_id),
             )
 
-        items: list[tuple[str, AgentClaimRead | ClaimLink]] = [
-            *(("claims", read(slug, c)) for slug, c in own),
-            *(("elsewhere", link(c)) for c in other),
-            *(("rollups", read(slugs[ids[0]], c)) for c in rollups),
+        # (section, reading entity, claim). Addresses are added only to the items of the page.
+        items: list[tuple[str, str, AgentClaim]] = [
+            *(("claims", slug, c) for slug, c in own),
+            *(("elsewhere", "", c) for c in other),
+            *(("rollups", slugs[ids[0]], c) for c in rollups),
         ]
+
+        def complete(item: tuple[str, str, AgentClaim]) -> AgentClaimRead | ClaimLink:
+            section, slug, claim = item
+            return link(claim) if section == "elsewhere" else read(slug, claim)
+
         children = await EntitySubsumptionService(self.db).children(ids[0]) if len(ids) == 1 else []
         names = await load_display_names(self.db, {c.entity_id for c in children[:MAX_SUBTYPES]})
         shell = DossierRead(
+            restart_url=self._dossier_url(question, lang, fmt) if changed else None,
             question=clip(question, 500) or "", lang=lang, date=_today(), recognition=recognition, nearby=nearby,
             subtypes=[
                 linked(AgentConcept(
@@ -216,33 +239,35 @@ class AgentService:
             elsewhere_total=len(other), rollups_total=len(rollups), total=len(items),
         )
 
-        def text(item: tuple[str, AgentClaimRead | ClaimLink]) -> str:
-            value = item[1]
+        def text(item: tuple[str, str, AgentClaim]) -> str:
+            value = complete(item)
             return claim_item(value, lang) if isinstance(value, AgentClaimRead) else link_item(value, lang)
 
         chosen, next_url = self._page(
-            items, page, fmt, shell, dossier_markdown, text, lambda item: item[1],
-            lambda n: self._dossier_url(question, lang, fmt, n),
+            items, page, fmt, shell, dossier_markdown, text, complete,
+            lambda n: self._dossier_url(question, lang, fmt, n, now),
         )
         return shell.model_copy(update={
             "page": page, "next_url": next_url,
-            **{field: [value for kind, value in chosen if kind == field]
+            **{field: [complete(item) for item in chosen if item[0] == field]
                for field in ("claims", "elsewhere", "rollups")},
         })
 
     async def claim(
-        self, entity_ref: str, claim_id: str, lang: str, page: int = 1, fmt: Format = "md",
+        self, entity_ref: str, claim_id: str, lang: str, page: int = 1, fmt: Format = "md", version: int | None = None,
     ) -> ClaimRead:
         async with _TURNS:
-            return await self._claim(entity_ref, claim_id, lang, page, fmt)
+            return await self._claim(entity_ref, claim_id, lang, page, fmt, version)
 
     async def _claim(
-        self, entity_ref: str, claim_id: str, lang: str, page: int, fmt: Format,
+        self, entity_ref: str, claim_id: str, lang: str, page: int, fmt: Format, version: int | None,
     ) -> ClaimRead:
+        now, changed = await self._version(version)
         entity = await EntityService(self.db).get_by_ref(entity_ref)
         explanation = await self._explanation(entity.id, claim_id)
         claim = explanation.claim
         shell = ClaimRead(
+            restart_url=self._claim_url(entity.slug, claim_id, lang, fmt) if changed else None,
             lang=lang, date=_today(), total=len(explanation.source_chain),
             claim=AgentClaimRead(
                 **compact(claim, []).model_dump(),
@@ -272,19 +297,25 @@ class AgentService:
         chosen, next_url = self._page(
             rows, page, fmt, shell, claim_markdown,
             lambda row: claim_markdown(shell.model_copy(update={"sources": [row]})), lambda row: row,
-            lambda n: self._claim_url(entity.slug, claim_id, lang, fmt, n), whole=True,
+            lambda n: self._claim_url(entity.slug, claim_id, lang, fmt, n, now), whole=True,
         )
         return shell.model_copy(update={"sources": chosen, "page": page, "next_url": next_url})
 
-    async def study(self, source_id: UUID, lang: str, page: int = 1, fmt: Format = "md") -> StudyRead:
+    async def study(
+        self, source_id: UUID, lang: str, page: int = 1, fmt: Format = "md", version: int | None = None,
+    ) -> StudyRead:
         async with _TURNS:
-            return await self._study(source_id, lang, page, fmt)
+            return await self._study(source_id, lang, page, fmt, version)
 
-    async def _study(self, source_id: UUID, lang: str, page: int, fmt: Format) -> StudyRead:
+    async def _study(
+        self, source_id: UUID, lang: str, page: int, fmt: Format, version: int | None,
+    ) -> StudyRead:
+        now, changed = await self._version(version)
         source = await SourceService(self.db).get(source_id)
         relations = await RelationService(self.db).list_by_source(source_id)
         names = await load_display_names(self.db, {role.entity_id for r in relations for role in r.roles})
         shell = StudyRead(
+            restart_url=self._study_url(source_id, lang, fmt) if changed else None,
             lang=lang, date=_today(), source_id=source.id, title=clip(source.title, 300) or "?",
             authors=_authors(source.authors), year=source.year, journal=clip(source.origin, 200),
             publication_url=source.url or "", publication_notice=source.publication_notice,
@@ -313,7 +344,7 @@ class AgentService:
         chosen, next_url = self._page(
             rows, page, fmt, shell, study_markdown,
             lambda row: study_markdown(shell.model_copy(update={"findings": [row]})), lambda row: row,
-            lambda n: self._study_url(source_id, lang, fmt, n), whole=True,
+            lambda n: self._study_url(source_id, lang, fmt, n, now), whole=True,
         )
         return shell.model_copy(update={"findings": chosen, "page": page, "next_url": next_url})
 
@@ -399,10 +430,10 @@ class AgentService:
                 return len(value(item).model_dump_json().encode()) + 1
             return len(text(item).encode()) - bare + 2
 
-        pages = paginate(items, size, empty)
-        if page > len(pages):
-            raise _not_found("No such page", pages=str(len(pages)))
-        return pages[page - 1], url(page + 1) if page < len(pages) else None
+        chosen, more, pages = page_of(items, size, empty, page)
+        if chosen is None:
+            raise _not_found("No such page", pages=str(pages))
+        return chosen, url(page + 1) if more else None
 
 
 def _today():

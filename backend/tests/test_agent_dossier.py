@@ -375,3 +375,27 @@ async def test_a_retracted_study_is_announced_wherever_it_is_cited(graph):
     assert study_markdown(study).count(warning) == 1
     assert claim_markdown(claim).count(warning) == 1
     assert "RETRACTED STUDY" in study_markdown(await service.study(source_id, "en"))
+
+
+@pytest.mark.asyncio
+async def test_a_change_between_two_pages_is_announced(graph, monkeypatch):
+    stamps = {"now": 7}
+
+    async def stamp(db):
+        return stamps["now"]
+
+    monkeypatch.setattr(agent_service, "graph_stamp", stamp)
+    monkeypatch.setattr(agent_service.AgentService, "_page", staticmethod(lambda items, page, fmt, shell, *a, **k: (items, a[3](page + 1))))
+    service = AgentService(graph.db)
+    first = await service.dossier("duloxetine fibromyalgie", "fr")
+    assert first.next_url.endswith("&page=2&version=7") and first.restart_url is None
+    assert (await service.dossier("duloxetine fibromyalgie", "fr", 2, version=7)).restart_url is None
+    stamps["now"] = 8
+    claim = first.claims[0]
+    for read, render in (
+        (await service.dossier("duloxetine fibromyalgie", "fr", 2, version=7), dossier_markdown),
+        (await service.claim("fibromyalgia", claim.claim_id, "fr", 2, version=7), claim_markdown),
+        (await service.study(graph.sources["Trial A"], "fr", 2, version=7), study_markdown),
+    ):
+        assert read.restart_url and "page=" not in read.restart_url
+        assert "La base a changé depuis la page précédente" in render(read) and read.restart_url in render(read)

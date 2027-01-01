@@ -43,11 +43,25 @@ it("opens once from the link an assistant gives, then leaves a plain address", (
   expect(open).toHaveBeenCalledOnce();
   expect(open).toHaveBeenCalledWith(subject, "ai_assisted");
   expect(screen.getByRole("status")).toHaveTextContent("/sources/r1?relation=x");
-  // A report opened by hand afterwards is the reader's own.
+  // Closed by mistake and reopened with the button: still the assistant's text.
   fireEvent.click(screen.getByRole("button", { name: "Report an error" }));
-  expect(open).toHaveBeenLastCalledWith(subject);
+  expect(open).toHaveBeenCalledTimes(2);
+  expect(open).toHaveBeenLastCalledWith(subject, "ai_assisted");
 });
 
 it.each(["/sources/r1", "/sources/r1?report=other"])("does not open by itself at %s", (address) => {
   expect(visit(address)).not.toHaveBeenCalled();
+});
+
+it("forgets the assistant on another reading", () => {
+  const open = vi.fn();
+  const page = (id: string) => (
+    <MemoryRouter initialEntries={["/sources/r1?report=ai"]}>
+      <ReportContext.Provider value={open}><LinkedReport {...subject} id={id} /></ReportContext.Provider>
+    </MemoryRouter>
+  );
+  const { rerender } = render(page("r1"));
+  rerender(page("r2"));
+  fireEvent.click(screen.getByRole("button", { name: "Report an error" }));
+  expect(open).toHaveBeenLastCalledWith({ ...subject, id: "r2" });
 });

@@ -85,6 +85,7 @@ T = {
             "withdrawn": "PUBLICATION RETIRÉE par son éditeur : ne pas la citer comme preuve.",
         },
         "weight": "poids", "no_weight": "ne compte pas dans le score",
+        "changed": "La base a changé depuis la page précédente : des éléments peuvent manquer ou se répéter. Reprenez ici :",
         "set_aside": "Études plus anciennes que les revues ({reviews}), hors du score : {n}.",
         "wider": "Ce dossier ne tient pas compte de ces mots : il est plus large que la question.",
         "assessments": {
@@ -131,6 +132,7 @@ T = {
             "withdrawn": "PUBLICATION WITHDRAWN by its publisher: do not cite it as evidence.",
         },
         "weight": "weight", "no_weight": "not counted in the score",
+        "changed": "The base has changed since the previous page: items may be missing or repeated. Start again here:",
         "set_aside": "Studies older than the reviews ({reviews}), left out of the score: {n}.",
         "wider": "This file does not take these words into account: it is wider than the question.",
         "assessments": {
@@ -240,13 +242,17 @@ def _header(title: str, day, lang: str) -> list[str]:
     ]
 
 
+def _restart(url: str | None, lang: str) -> list[str]:
+    return [f"**{T[lang]['changed']}** {url}", ""] if url else []
+
+
 def _footer(next_url: str | None, lang: str) -> str:
     return f"{T[lang]['next']}{T[lang][':']}{next_url}" if next_url else T[lang]["last"]
 
 
 def dossier_markdown(d: DossierRead) -> str:
     lang, t, found = d.lang, T[d.lang], d.recognition
-    lines = _header(t["file"], d.date, lang)
+    lines = [*_header(t["file"], d.date, lang), *_restart(d.restart_url, lang)]
     lines.append(f"{t['asked']}{t[':']}{safe(d.question)}")
     if found.concepts:
         lines.append(f"{t['concepts']}{t[':']}".rstrip())
@@ -311,7 +317,7 @@ def _notice(notice: PublicationNotice | None, lang: str) -> list[str]:
 
 def claim_markdown(c: ClaimRead) -> str:
     lang, t = c.lang, T[c.lang]
-    lines = _header(t["claim_title"], c.date, lang)
+    lines = [*_header(t["claim_title"], c.date, lang), *_restart(c.restart_url, lang)]
     if c.partial_reading:
         lines += [t["partial_reading"], ""]
     lines += [claim_item(c.claim, lang), f"{t['report']}{t[':']}{c.report_url}", "", f"## {t['sources'].format(total=c.total)}"]
@@ -337,7 +343,7 @@ def claim_markdown(c: ClaimRead) -> str:
 
 def study_markdown(s: StudyRead) -> str:
     lang, t = s.lang, T[s.lang]
-    lines = _header(t["study"], s.date, lang)
+    lines = [*_header(t["study"], s.date, lang), *_restart(s.restart_url, lang)]
     lines += [
         f"**{safe(s.title)}**", *_notice(s.publication_notice, lang), f"{safe(s.authors)} · {safe(s.journal)} · {s.year or '?'}",
         f"{t['publication']}{t[':']}{address(s.publication_url)}", f"{t['page']}{t[':']}{s.page_url}",
@@ -359,19 +365,24 @@ def study_markdown(s: StudyRead) -> str:
     return "\n".join([*lines, "", _footer(s.next_url, lang), ""])
 
 
-def paginate(items: Sequence[Item], size_of: Callable[[Item], int], empty_size: int) -> list[list[Item]]:
-    """Consecutive items filling each page up to MAX_BYTES. An item is never cut or dropped."""
+def page_of(
+    items: Sequence[Item], size_of: Callable[[Item], int], empty_size: int, page: int,
+) -> tuple[list[Item] | None, bool, int]:
+    """One page of consecutive items filled up to MAX_BYTES, whether another follows, and the
+    pages seen. None when there is no such page. An item is never cut or dropped, and those
+    after the page are not read: a large concept has thousands."""
     room = MAX_BYTES - HEADINGS_MARGIN - empty_size
-    pages: list[list[Item]] = [[]]
-    used = 0
+    current: list[Item] = []
+    number, used = 1, 0
     for item in items:
         size = size_of(item)
-        if pages[-1] and used + size > room:
-            pages.append([])
-            used = 0
-        pages[-1].append(item)
+        if current and used + size > room:
+            if number == page:
+                return current, True, number
+            current, used, number = [], 0, number + 1
+        current.append(item)
         used += size
-    return pages
+    return (current if number == page else None), False, number
 
 
 _GUIDE = {

@@ -381,7 +381,7 @@ describe("ClaimDetailView", () => {
     );
     await waitFor(() => expect(open).toHaveBeenCalledOnce());
     expect(open).toHaveBeenCalledWith(
-      { type: "finding", id: "paracetamol/claim-1", title: expect.stringMatching(/paracetamol/i) },
+      { type: "claim", id: "paracetamol/claim-1", title: expect.stringMatching(/paracetamol/i) },
       "ai_assisted",
     );
     expect(window.location.search).toBe("");

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Box, Button, Link, Stack, TextField, Typography } from "@mui/material";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
@@ -33,10 +33,10 @@ function Preview({ question, language }: { question: string; language: AgentLang
     return () => { active = false; clearTimeout(timer); };
   }, [question, language]);
 
+  const checking = question.length >= MIN_LENGTH && answer?.question !== question;
   let lines: string[] = [];
-  if (question.length >= MIN_LENGTH) {
-    if (answer?.question !== question) lines = [t("chat.checking")];
-    else if (!answer.found) lines = [t("chat.preview_failed")];
+  if (question.length >= MIN_LENGTH && answer && !checking) {
+    if (!answer.found) lines = [t("chat.preview_failed")];
     else {
       const { concepts, ambiguous, ignored, nearby } = answer.found;
       if (concepts.length) lines.push(t("chat.recognised", { names: names(concepts) }));
@@ -49,8 +49,12 @@ function Preview({ question, language }: { question: string; language: AgentLang
     }
   }
   return (
-    <Box role="status" sx={{ minHeight: 24 }}>
-      {lines.map((line) => <Typography key={line} variant="body2" sx={{ overflowWrap: "anywhere" }}>{line}</Typography>)}
+    <Box sx={{ minHeight: 24 }}>
+      {/* Outside the status: a screen reader would say it at each pause in typing. */}
+      {checking && <Typography variant="body2">{t("chat.checking")}</Typography>}
+      <Box role="status">
+        {lines.map((line) => <Typography key={line} variant="body2" sx={{ overflowWrap: "anywhere" }}>{line}</Typography>)}
+      </Box>
     </Box>
   );
 }
@@ -62,10 +66,15 @@ export function ChatView() {
   const { showSuccess, showError } = useNotification();
   const [text, setText] = useState("");
   const [refused, setRefused] = useState(false);
+  const promptField = useRef<HTMLTextAreaElement>(null);
   const question = text.trim();
   const prompt = agentPrompt(question, language);
 
   const mcpAddress = `${window.location.origin}/api/mcp`;
+
+  useEffect(() => {
+    if (refused) promptField.current?.focus();
+  }, [refused]);
 
   const copy = async () => {
     try {
@@ -108,6 +117,7 @@ export function ChatView() {
             {refused && (
               <TextField
                 fullWidth multiline maxRows={12} label={t("chat.prompt")} value={prompt}
+                inputRef={promptField}
                 onFocus={(event) => event.target.select()} slotProps={{ htmlInput: { readOnly: true } }}
               />
             )}

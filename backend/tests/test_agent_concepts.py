@@ -152,3 +152,28 @@ async def test_names_are_loaded_once_for_simultaneous_questions(graph, monkeypat
     monkeypatch.setattr(concepts, "_cached", None)
     await asyncio.gather(*(concepts._index(graph.db) for _ in range(5)))
     assert len(loads) == 1
+
+
+@pytest.mark.asyncio
+async def test_concepts_sharing_their_name_are_told_apart(graph):
+    await graph.entity("nsaids", {"fr": "AINS"})
+    await graph.entity("non-steroidal-drugs", {"fr": "AINS"})
+    (term,) = (await recognise(graph.db, "Les AINS", "fr")).ambiguous
+    assert [c.name for c in term.candidates] == ["AINS (non steroidal drugs)", "AINS (nsaids)"]
+
+
+@pytest.mark.asyncio
+async def test_a_lower_case_acronym_is_suggested_not_assumed(graph):
+    await graph.entity("nsaids", {"fr": "AINS"})
+    found = await recognise(graph.db, "les ains", "fr")
+    assert found.concepts == [] and found.ignored == ["ains"]
+    assert [c.slug for c in await nearby_terms(graph.db, found.ignored, "fr")] == ["nsaids"]
+
+
+@pytest.mark.asyncio
+async def test_capitals_say_nothing_in_a_question_written_in_capitals(graph):
+    await graph.entity("nsaids", {"fr": "AINS"})
+    shouted = await recognise(graph.db, "IS DULOXETINE AS EFFECTIVE AS AINS", "en")
+    assert {c.slug for c in shouted.concepts} == {"duloxetine", "nsaids"}
+    assert [c.slug for c in (await recognise(graph.db, "AS", "en")).concepts] == ["ankylosing-spondylitis"]
+    assert "ankylosing-spondylitis" in [c.slug for c in (await recognise(graph.db, "duloxetine in AS", "en")).concepts]

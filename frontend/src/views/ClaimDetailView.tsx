@@ -280,7 +280,7 @@ export function ClaimDetailView() {
         actions={
           <>
             <LinkedReport
-              type="finding"
+              type="claim"
               id={`${entity.slug || entity.id}/${claimId}`}
               title={statement.slice(0, 500)}
             />

@@ -21,7 +21,7 @@ class CaptchaChallenge(Schema):
 class ReportSubject(Schema):
     """The exact content a reader was looking at."""
 
-    type: Literal["consultation", "synthesis", "finding", "study"]
+    type: Literal["consultation", "synthesis", "finding", "claim", "study"]
     id: str = Field(..., min_length=1, max_length=255)
     version: Optional[str] = Field(None, max_length=255)
     title: str = Field(..., min_length=1, max_length=500)

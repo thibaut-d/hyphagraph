@@ -7,7 +7,7 @@ export type ReportStatus = "new" | "in_progress" | "fixed" | "declined";
 
 /** The exact reading a report is about. */
 export interface ReportSubject {
-  type: "consultation" | "synthesis" | "finding" | "study";
+  type: "consultation" | "synthesis" | "finding" | "claim" | "study";
   id: string;
   version?: string;
   title: string;

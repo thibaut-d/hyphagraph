@@ -416,3 +416,11 @@ def test_wiping_the_graph_keeps_reports():
 
     assert "bug_reports" in KEEP_TABLES
     assert "bug_reports" not in WIPE_TABLES
+
+
+@pytest.mark.asyncio
+async def test_a_report_about_a_claim_has_its_own_type(client):
+    claim = {"type": "claim", "id": "fibromyalgia/9e2906d0304ebc2e", "title": "Duloxetine"}
+    sent = await client.post(URL, json=await anonymous(client, kind="content", subject=claim))
+    assert sent.status_code == 201, sent.text
+    assert sent.json()["subject_type"] == "claim"

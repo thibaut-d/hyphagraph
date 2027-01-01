@@ -72,6 +72,14 @@ describe("ChatView", () => {
     expect(screen.getByText("Nom proche : Fibromyalgie")).toBeInTheDocument();
   });
 
+  it("announces the answer, not each search", async () => {
+    await ask("duloxétine", 0);
+    expect(screen.getByText("Recherche des concepts…")).toBeVisible();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await ask("duloxétine");
+    expect(screen.getByRole("status")).toHaveTextContent("Aucun concept reconnu");
+  });
+
   it("drops the answer to a former question", async () => {
     let answer: (value: Concepts) => void = () => undefined;
     vi.mocked(readConcepts).mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }));
@@ -101,6 +109,9 @@ describe("ChatView", () => {
     await ask("duloxétine");
     await act(async () => { fireEvent.click(copyButton()); });
     expect((screen.getByLabelText("Prompt") as HTMLTextAreaElement).value).toContain("« duloxétine »");
+    const field = screen.getByLabelText<HTMLTextAreaElement>("Prompt");
+    expect(field).toHaveFocus();
+    expect(field.selectionEnd - field.selectionStart).toBe(field.value.length);
     expect(notify.showError).toHaveBeenCalled();
   });
 

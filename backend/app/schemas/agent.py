@@ -101,6 +101,7 @@ class DossierRead(Schema):
     total: int = 0
     page: int = 1
     next_url: str | None = None
+    restart_url: str | None = None  # the base changed since the previous page
 
 
 class AgentEvidence(Schema):
@@ -132,6 +133,7 @@ class ClaimRead(Schema):
     total: int = 0
     page: int = 1
     next_url: str | None = None
+    restart_url: str | None = None  # the base changed since the previous page
 
 
 class AgentFinding(Schema):
@@ -165,3 +167,4 @@ class StudyRead(Schema):
     total: int = 0
     page: int = 1
     next_url: str | None = None
+    restart_url: str | None = None  # the base changed since the previous page

@@ -34,6 +34,7 @@ CALLS = parse(AGENT_READS)
 
 Lang = Annotated[Literal["fr", "en"], Field(description="Language of the answer")]
 Page = Annotated[int, Field(ge=1, description="Page, when the previous answer announces a next one")]
+Version = Annotated[int | None, Field(description="The version in the next-page link, if any")]
 
 mcp = MCPServer("AlgiaGraph", instructions=guide("en"))
 
@@ -61,12 +62,12 @@ def _tool(title: str):
 @_tool("Search AlgiaGraph")
 async def dossier(
     question: Annotated[str, Field(min_length=2, max_length=500, description="Question or concept names, in French or English")],
-    lang: Lang = "fr", page: Page = 1,
+    lang: Lang = "fr", page: Page = 1, version: Version = None,
 ) -> str:
     """What AlgiaGraph holds on a question about pain: the concepts it recognised, the claims
     joining them with their results for and against, and links to the studies. Start here."""
     async def read(service: AgentService) -> str:
-        return dossier_markdown(await service.dossier(question, lang, page))
+        return dossier_markdown(await service.dossier(question, lang, page, version=version))
 
     return await _answer(read)
 
@@ -75,11 +76,11 @@ async def dossier(
 async def claim(
     entity: Annotated[str, Field(description="Concept slug, as in the claim link: duloxetine")],
     claim_id: Annotated[str, Field(description="Claim identifier, as in the claim link")],
-    lang: Lang = "fr", page: Page = 1,
+    lang: Lang = "fr", page: Page = 1, version: Version = None,
 ) -> str:
     """Every recorded result behind a claim, opposing ones first, with its study and population."""
     async def read(service: AgentService) -> str:
-        return claim_markdown(await service.claim(entity, claim_id, lang, page))
+        return claim_markdown(await service.claim(entity, claim_id, lang, page, version=version))
 
     return await _answer(read)
 
@@ -87,11 +88,11 @@ async def claim(
 @_tool("Read a study")
 async def study(
     source_id: Annotated[UUID, Field(description="Study identifier, as in the study link")],
-    lang: Lang = "fr", page: Page = 1,
+    lang: Lang = "fr", page: Page = 1, version: Version = None,
 ) -> str:
     """A study and all the results recorded from it, with the located passages."""
     async def read(service: AgentService) -> str:
-        return study_markdown(await service.study(source_id, lang, page))
+        return study_markdown(await service.study(source_id, lang, page, version=version))
 
     return await _answer(read)
 

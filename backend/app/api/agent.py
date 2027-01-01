@@ -17,6 +17,7 @@ Service = Annotated[AgentService, Depends(get_agent_service)]
 Question = Annotated[str, Query(min_length=2, max_length=500, description="The question, in French or English")]
 Lang = Annotated[Literal["fr", "en"], Query()]
 Page = Annotated[int, Query(ge=1)]
+Version = Annotated[int | None, Query(description="Set by the next-page links")]
 Fmt = Annotated[Format, Query(alias="format", description="md or json, same structure")]
 
 
@@ -53,10 +54,10 @@ async def read_concepts(request: Request, service: Service, q: Question, lang: L
 @limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_dossier(
     request: Request, service: Service, q: Question,
-    lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1,
+    lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1, version: Version = None,
 ):
     """What the base holds on a question: recognised concepts, claims, disagreements."""
-    return _read(request, await service.dossier(q, lang, page, fmt), dossier_markdown, fmt)
+    return _read(request, await service.dossier(q, lang, page, fmt, version), dossier_markdown, fmt)
 
 
 @router.head("/claims/{entity_ref}/{claim_id}", include_in_schema=False)
@@ -64,10 +65,10 @@ async def read_dossier(
 @limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_claim(
     request: Request, service: Service, entity_ref: str, claim_id: str,
-    lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1,
+    lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1, version: Version = None,
 ):
     """Every recorded result behind a claim, for and against."""
-    return _read(request, await service.claim(entity_ref, claim_id, lang, page, fmt), claim_markdown, fmt)
+    return _read(request, await service.claim(entity_ref, claim_id, lang, page, fmt, version), claim_markdown, fmt)
 
 
 @router.head("/studies/{source_id}", include_in_schema=False)
@@ -75,7 +76,7 @@ async def read_claim(
 @limiter.shared_limit(AGENT_READS, scope=AGENT_SCOPE)
 async def read_study(
     request: Request, service: Service, source_id: UUID,
-    lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1,
+    lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1, version: Version = None,
 ):
     """A study and the results recorded from it."""
-    return _read(request, await service.study(source_id, lang, page, fmt), study_markdown, fmt)
+    return _read(request, await service.study(source_id, lang, page, fmt, version), study_markdown, fmt)
