@@ -31,7 +31,7 @@ class EntityExportItem(BaseModel):
     # metadata fields (present when include_metadata=True)
     created_at: Optional[str] = None
     revision_created_at: Optional[str] = None
-    created_with_llm: Optional[bool] = None
+    created_with_llm: Optional[str] = None
     created_by_user_id: Optional[str] = None
     llm_review_status: Optional[str] = None
 
@@ -49,8 +49,8 @@ class RelationExportItem(BaseModel):
     created_at: Optional[str] = None
     revision_created_at: Optional[str] = None
     scope: Optional[dict] = None
-    notes: Optional[str] = None
-    created_with_llm: Optional[bool] = None
+    notes: Optional[dict[str, str]] = None
+    created_with_llm: Optional[str] = None
     created_by_user_id: Optional[str] = None
     llm_review_status: Optional[str] = None
 
@@ -72,6 +72,6 @@ class SourceExportItem(BaseModel):
     created_at: Optional[str] = None
     revision_created_at: Optional[str] = None
     created_by_user_id: Optional[str] = None
-    created_with_llm: Optional[bool] = None
+    created_with_llm: Optional[str] = None
     llm_review_status: Optional[str] = None
     source_metadata: Optional[dict] = None

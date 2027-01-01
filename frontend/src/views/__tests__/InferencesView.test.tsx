@@ -1,6 +1,6 @@
 import type { ClaimInference } from "../../types/inference";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 
@@ -85,6 +85,15 @@ describe("InferencesView", () => {
       limit: 20,
       offset: 0,
     });
+  });
+
+  it("shows loading instead of zero counts until the first readings arrive", async () => {
+    vi.mocked(inferencesApi.getInferenceForEntity).mockReturnValue(new Promise(() => {}));
+    renderView();
+    expect(await screen.findByText("Loading entity index...")).toBeInTheDocument();
+    const summary = screen.getByRole("region", { name: "Index summary" });
+    expect(within(summary).getAllByText("…")).toHaveLength(4);
+    expect(screen.queryByText(/rows built/)).toBeNull();
   });
 
   it("renders a dense inference index with explicit columns and detail links", async () => {

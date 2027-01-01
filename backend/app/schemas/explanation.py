@@ -31,9 +31,13 @@ class SourceContribution(BaseModel):
     relation_direction: str
     relation_confidence: float
     relation_scope: Optional[ScopeFilter] = None
+    relation_assertion: Optional[str] = Field(
+        None,
+        description="The assertion recorded from the source (evidence_context.assertion_text)",
+    )
     relation_notes: Optional[dict[str, str]] = Field(
         None,
-        description="Source-grounded statement or passage that made this relation relevant (i18n keyed)",
+        description="Extraction notes on the relation (i18n keyed): method, caveats",
     )
 
     # Contribution analysis

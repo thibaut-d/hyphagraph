@@ -11,6 +11,7 @@ import csv
 from io import StringIO
 from datetime import datetime
 from typing import Any, List, Literal
+from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from collections import defaultdict
 
@@ -27,16 +28,24 @@ from app.models.relation_role_revision import RelationRoleRevision
 from app.models.ui_category import UiCategory
 from app.schemas.filters import SourceFilters
 from app.schemas.export import EntityExportItem, RelationExportItem, RelationRoleExportItem, SourceExportItem
-from app.services.query_predicates import canonical_relation_predicate
+from app.services.query_predicates import canonical_relation_predicate, relation_filter_conditions
 from app.services.source_service import DOMAIN_KEYWORDS
 
 
 ExportFormat = Literal["json", "csv", "rdf"]
 
+# PostgreSQL accepts 32,767 parameters per query; a full export has more relations than that.
+ROLE_LOOKUP_BATCH_SIZE = 10_000
+
 
 def _escape_turtle_string(s: str) -> str:
     """Escape a string for use as an RDF/Turtle string literal."""
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r")
+
+
+def _turtle_literal(value: str) -> str:
+    """Write a text as a Turtle literal."""
+    return f'"{_escape_turtle_string(value)}"'
 
 
 class ExportService:
@@ -268,14 +277,17 @@ class ExportService:
         *,
         include_metadata: bool,
         filters: SourceFilters,
+        entity_id: UUID | None = None,
+        relation_kind: str | None = None,
     ) -> list[RelationExportItem]:
         filtered_sources = self._build_filtered_source_query(filters).subquery()
         stmt = (
-            select(Relation, RelationRevision, SourceRevision)
+            select(Relation, RelationRevision, SourceRevision.title)
             .join(RelationRevision, Relation.id == RelationRevision.relation_id)
             .join(filtered_sources, Relation.source_id == filtered_sources.c.id)
             .join(SourceRevision, SourceRevision.source_id == Relation.source_id)
             .where(canonical_relation_predicate())
+            .where(*relation_filter_conditions(entity_id=entity_id, kind=relation_kind))
             .where(SourceRevision.is_current == True)
             .where(SourceRevision.status == "confirmed")
         )
@@ -286,7 +298,7 @@ class ExportService:
         roles_by_revision_id = await self._load_relation_roles_by_revision_id(relation_revision_ids)
 
         items: list[RelationExportItem] = []
-        for relation, rel_revision, source_revision in relation_rows:
+        for relation, rel_revision, source_title in relation_rows:
             item = RelationExportItem(
                 id=str(relation.id),
                 kind=rel_revision.kind,
@@ -294,7 +306,7 @@ class ExportService:
                 confidence=rel_revision.confidence,
                 status=rel_revision.status,
                 source_id=str(relation.source_id),
-                source_title=source_revision.title,
+                source_title=source_title,
                 roles=roles_by_revision_id.get(rel_revision.id, []),
             )
             if include_metadata:
@@ -317,27 +329,33 @@ class ExportService:
         relation_revision_ids: list[object],
     ) -> dict[object, list[RelationRoleExportItem]]:
         roles_by_revision_id: dict[object, list[RelationRoleExportItem]] = defaultdict(list)
-        if not relation_revision_ids:
-            return roles_by_revision_id
-
-        roles_stmt = (
-            select(RelationRoleRevision, EntityRevision)
-            .join(EntityRevision, RelationRoleRevision.entity_id == EntityRevision.entity_id)
-            .where(RelationRoleRevision.relation_revision_id.in_(relation_revision_ids))
-            .where(EntityRevision.is_current == True)
-            .where(EntityRevision.status == "confirmed")
-        )
-        roles_result = await self.db.execute(roles_stmt)
-        for role_rev, entity_rev in roles_result:
-            roles_by_revision_id[role_rev.relation_revision_id].append(
-                RelationRoleExportItem(
-                    entity_slug=entity_rev.slug,
-                    entity_id=str(role_rev.entity_id),
-                    role_type=role_rev.role_type,
-                    weight=role_rev.weight,
-                    coverage=role_rev.coverage,
+        for start in range(0, len(relation_revision_ids), ROLE_LOOKUP_BATCH_SIZE):
+            batch = relation_revision_ids[start:start + ROLE_LOOKUP_BATCH_SIZE]
+            roles_stmt = (
+                select(
+                    RelationRoleRevision.relation_revision_id,
+                    RelationRoleRevision.entity_id,
+                    RelationRoleRevision.role_type,
+                    RelationRoleRevision.weight,
+                    RelationRoleRevision.coverage,
+                    EntityRevision.slug,
                 )
+                .join(EntityRevision, RelationRoleRevision.entity_id == EntityRevision.entity_id)
+                .where(RelationRoleRevision.relation_revision_id.in_(batch))
+                .where(EntityRevision.is_current == True)
+                .where(EntityRevision.status == "confirmed")
             )
+            roles_result = await self.db.execute(roles_stmt)
+            for role in roles_result:
+                roles_by_revision_id[role.relation_revision_id].append(
+                    RelationRoleExportItem(
+                        entity_slug=role.slug,
+                        entity_id=str(role.entity_id),
+                        role_type=role.role_type,
+                        weight=role.weight,
+                        coverage=role.coverage,
+                    )
+                )
 
         return roles_by_revision_id
 
@@ -459,8 +477,10 @@ class ExportService:
         search: str | None = None,
         domain: list[str] | None = None,
         role: list[str] | None = None,
+        entity_id: UUID | None = None,
+        relation_kind: str | None = None,
     ) -> str:
-        """Export all relations with their roles."""
+        """Export relations with their roles; `kind` is the source's, `relation_kind` the relation's."""
         filters = SourceFilters(
             kind=kind,
             year_min=year_min,
@@ -474,6 +494,8 @@ class ExportService:
         relations_data = await self._load_relation_export_items(
             include_metadata=include_metadata,
             filters=filters,
+            entity_id=entity_id,
+            relation_kind=relation_kind,
         )
 
         # Format output
@@ -527,27 +549,60 @@ class ExportService:
         return output.getvalue()
 
     def _export_relations_rdf(self, relations: List[RelationExportItem]) -> str:
-        """Export relations as RDF Turtle format."""
+        """
+        Export relations as RDF Turtle format.
+
+        A relation links any number of entities, so it is a node of its own and each
+        role is a nested node. Entity IRIs are those of the entities export.
+        """
         lines = [
             "@prefix hypha: <http://hyphagraph.org/> .",
-            "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .",
-            "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
+            "@prefix entity: <http://hyphagraph.org/entity/> .",
+            "@prefix relation: <http://hyphagraph.org/relation/> .",
+            "@prefix source: <http://hyphagraph.org/source/> .",
+            "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
             "@prefix dc: <http://purl.org/dc/terms/> .",
             "",
         ]
 
-        for relation in relations:
-            subject = next((r for r in relation.roles if r.role_type == 'subject'), None)
-            obj = next((r for r in relation.roles if r.role_type == 'object'), None)
+        source_titles = {relation.source_id: relation.source_title for relation in relations}
+        for source_id, title in source_titles.items():
+            lines.append(f"source:{source_id} a hypha:Source ;")
+            if title:
+                lines.append(f"    dc:title {_turtle_literal(title)} ;")
+            lines.append("    .")
+            lines.append("")
 
-            if subject and obj:
-                lines.append(f"hypha:{subject.entity_slug} hypha:{relation.kind} hypha:{obj.entity_slug} ;")
-                lines.append(f'    dc:relation "{_escape_turtle_string(relation.id)}" ;')
-                lines.append(f'    hypha:direction "{_escape_turtle_string(relation.direction or "")}" ;')
-                lines.append(f'    hypha:confidence {relation.confidence} ;')
-                lines.append(f'    dc:source hypha:source/{relation.source_id} ;')
-                lines.append("    .")
-                lines.append("")
+        for relation in relations:
+            lines.append(f"relation:{relation.id} a hypha:Relation ;")
+            for predicate, value in (
+                ("hypha:kind", relation.kind),
+                ("hypha:direction", relation.direction),
+                ("hypha:status", relation.status),
+                ("hypha:createdWithLlm", relation.created_with_llm),
+                ("hypha:llmReviewStatus", relation.llm_review_status),
+            ):
+                if value:
+                    lines.append(f"    {predicate} {_turtle_literal(value)} ;")
+            if relation.confidence is not None:
+                lines.append(f"    hypha:confidence {relation.confidence} ;")
+            if relation.scope:
+                scope = json.dumps(relation.scope, ensure_ascii=False)
+                lines.append(f"    hypha:scope {_turtle_literal(scope)} ;")
+            for language, note in (relation.notes or {}).items():
+                lines.append(f"    hypha:note {_turtle_literal(note)}@{language} ;")
+            if relation.created_at:
+                lines.append(f"    dc:created {_turtle_literal(relation.created_at)}^^xsd:dateTime ;")
+            lines.append(f"    dc:source source:{relation.source_id} ;")
+            for role in relation.roles:
+                fields = [f"hypha:roleType {_turtle_literal(role.role_type)}", f"hypha:entity entity:{role.entity_slug}"]
+                if role.weight is not None:
+                    fields.append(f"hypha:weight {role.weight}")
+                if role.coverage is not None:
+                    fields.append(f"hypha:coverage {role.coverage}")
+                lines.append(f"    hypha:role [ {' ; '.join(fields)} ] ;")
+            lines.append("    .")
+            lines.append("")
 
         return "\n".join(lines)
 

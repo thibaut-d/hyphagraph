@@ -114,7 +114,7 @@ export function SourceEvidenceSection({
                       <Stack spacing={1}>
                         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
                           <Chip label={statement.relationKind} size="small" />
-                          <Chip label={statement.direction} size="small" variant="outlined" />
+                          <Chip label={t(`evidence_trace.direction.${statement.direction}`, statement.direction)} size="small" variant="outlined" />
                         </Box>
                         <Typography variant="body2">
                           {statement.text}

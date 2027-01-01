@@ -98,3 +98,31 @@ async def test_export_typedb_full_uses_typedb_service_dependency() -> None:
         "database": "typedb",
         "version": "3.0",
     }
+
+
+@pytest.mark.asyncio
+async def test_export_relations_forwards_the_list_filters() -> None:
+    received = {}
+
+    class StubExportService:
+        async def export_relations(self, export_format, include_metadata, **kwargs):
+            received.update(kwargs)
+            return "{}"
+
+    entity_id = "e5e0ebae-ac31-4ccf-b472-fb5adeb86968"
+    app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(email="test@example.com")
+    app.dependency_overrides[get_export_service] = lambda: StubExportService()
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.get(
+                "/api/export/relations", params={"entity_id": entity_id, "relation_kind": "causes"}
+            )
+            refused = await client.get("/api/export/relations", params={"entity_id": "pregabalin"})
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    assert str(received["entity_id"]) == entity_id
+    assert received["relation_kind"] == "causes"
+    assert received["kind"] is None
+    assert refused.status_code == 422

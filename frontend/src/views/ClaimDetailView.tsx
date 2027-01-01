@@ -33,6 +33,7 @@ import {
   formatClaimComparators,
   formatClaimStatement,
   independentSourceCount,
+  participantName,
   reviewOverlapSummary,
 } from "../utils/claimPresentation";
 import { getEntity } from "../api/entities";
@@ -96,8 +97,13 @@ export function ClaimDetailView() {
     return <Alert severity="error">{error || t("common.error", "An error occurred")}</Alert>;
   }
 
-  const entityLabel = entity.slug;
   const claim = explanation.claim;
+  // The breadcrumb names the concept as the reading does, not by its slug.
+  const entityLabel = participantName(
+    claim.participants.find((p) => p.entity_id === entity.id) ??
+      { role_type: "", entity_id: entity.id, entity_slug: entity.slug },
+    i18n?.language,
+  );
   const singleVote = claim.counted_studies === 1;
   const statement = formatClaimStatement(claim, t, i18n?.language);
   const comparators = formatClaimComparators(claim, t, i18n?.language);

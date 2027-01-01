@@ -53,6 +53,20 @@ describe('EvidenceTrace', () => {
     },
   ];
 
+  it('shows the recorded assertion rather than the extraction notes', () => {
+    renderWithRouter(
+      <EvidenceTrace
+        sourceChain={[{
+          ...mockSourceChain[0],
+          relation_assertion: 'Aspirin reduced pain versus placebo.',
+          relation_notes: { en: 'Random-effects model; CINeMA low.' },
+        }]}
+      />,
+    );
+    expect(screen.getByText('"Aspirin reduced pain versus placebo."')).toBeInTheDocument();
+    expect(screen.queryByText(/CINeMA/)).toBeNull();
+  });
+
   it('renders empty message when no sources', () => {
     renderWithRouter(<EvidenceTrace sourceChain={[]} />);
     expect(screen.getByText(/no source evidence available/i)).toBeInTheDocument();

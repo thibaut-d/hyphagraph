@@ -312,7 +312,7 @@ export default function InferencesView() {
               "Scan computed role-level readings across entities in one index. Each row shows the role, score direction, confidence, disagreement, and evidence count behind that reading."
             )}
             <Box component="span" sx={{ display: "block", mt: 0.5 }}>
-              {total > 0
+              {total > 0 && !awaitingFirstRows
                 ? t("inferences.showing", {
                     defaultValue: "{{rows}} rows built from {{entities}} loaded entities out of {{total}} total entities.",
                     rows: filteredRows.length,
