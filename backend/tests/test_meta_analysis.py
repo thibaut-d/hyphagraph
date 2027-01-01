@@ -158,3 +158,28 @@ def test_extreme_figures_still_answer():
         intervention={"mean": 1e9, "spread": 1e-9, "size": 2}, comparator={"mean": -1e9, "spread": 1e-9, "size": 2},
     )
     assert result(dossier).combined is not None
+
+
+def test_impossible_figures_name_their_study_instead_of_failing():
+    dossier = pool_dossier()
+    dossier["studies"] = dossier["studies"][:3]
+    bad = dossier["studies"][0]
+    bad["figures"].update(
+        intervention={"mean": 1000, "spread": 1e-7, "size": 20}, comparator={"mean": 5, "spread": 1e-7, "size": 20},
+        spread_kind="sd",
+    )
+    computed = result(dossier)
+    assert [(row.key, row.reason) for row in computed.left_out] == [(bad["key"], "implausible")]
+    assert computed.combined.studies == 2
+
+
+@pytest.mark.parametrize("sizes", [(2, 2), (1_000_000, 1_000_000)])
+def test_the_largest_accepted_difference_still_combines(sizes):
+    dossier = pool_dossier()
+    dossier["studies"] = dossier["studies"][:2]
+    for item, mean, size in zip(dossier["studies"], (99, 0), sizes):
+        item["figures"].update(
+            intervention={"mean": mean, "spread": 1, "size": size}, comparator={"mean": 0, "spread": 1, "size": size},
+            spread_kind="sd",
+        )
+    assert result(dossier).combined.studies == 2

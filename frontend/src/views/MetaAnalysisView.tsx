@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Alert, Box, Button, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 
+import { DraftsContext, forgetDrafts } from "../components/workshop/drafts";
 import { FiguresStep } from "../components/workshop/FiguresStep";
 import { QuestionStep } from "../components/workshop/QuestionStep";
 import { ResultStep } from "../components/workshop/ResultStep";
@@ -12,7 +13,8 @@ import { StudiesStep } from "../components/workshop/StudiesStep";
 import { PageHeader } from "../components/ui";
 import { useDossier } from "../hooks/useDossier";
 import { useNotification } from "../notifications/NotificationContext";
-import { dossierFilename } from "../utils/dossierFile";
+import type { Dossier } from "../api/workshop";
+import { dossierFilename, MAX_FILE_BYTES } from "../utils/dossierFile";
 import { downloadText } from "../utils/downloadText";
 
 const STEPS = ["question", "studies", "figures", "result"] as const;
@@ -28,7 +30,15 @@ export function MetaAnalysisView() {
   const { dossier, unsaved, storageRefused, change, open, exported, startOver } = useDossier();
   const [problem, setProblem] = useState<string | null>(null);
   const [opened, setOpened] = useState(0); // remounts the fields when another dossier takes the place
+  const [drafts] = useState(() => new Map<string, string>());
   const file = useRef<HTMLInputElement>(null);
+
+  const replaced = () => { drafts.clear(); setOpened((n) => n + 1); };
+  const deleteAndChange = (next: Dossier) => {
+    const keys = new Set(next.studies.map((study) => study.key));
+    forgetDrafts(drafts, (owner) => !keys.has(owner) && !/^search-\d+$/.test(owner));
+    change(next);
+  };
 
   const go = (next: Step) => {
     setParams(next === "question" ? {} : { step: next });
@@ -38,13 +48,17 @@ export function MetaAnalysisView() {
 
   const openFile = async (chosen: File) => {
     setProblem(null);
+    if (chosen.size > MAX_FILE_BYTES) {
+      setProblem(t("metaAnalysis.problem.too_large"));
+      return;
+    }
     // A file that moved or cannot be read is reported like an unreadable one.
     const failure = await open(await chosen.text().catch(() => ""));
     if (failure) {
       setProblem(t(`metaAnalysis.problem.${failure}`));
       return;
     }
-    setOpened((n) => n + 1);
+    replaced();
     showSuccess(t("metaAnalysis.opened"));
   };
 
@@ -57,7 +71,7 @@ export function MetaAnalysisView() {
           <>
             <Button
               size="small"
-              onClick={() => { if (mayReplace()) { startOver(); setProblem(null); setOpened((n) => n + 1); go("question"); } }}
+              onClick={() => { if (mayReplace()) { startOver(); setProblem(null); replaced(); go("question"); } }}
             >
               {t("metaAnalysis.new")}
             </Button>
@@ -103,12 +117,14 @@ export function MetaAnalysisView() {
           <Tab key={name} value={name} id={`meta-tab-${name}`} aria-controls="meta-panel" label={`${i + 1}. ${t(`metaAnalysis.step.${name}`)}`} />
         ))}
       </Tabs>
-      <Box id="meta-panel" role="tabpanel" aria-labelledby={`meta-tab-${step}`} key={opened}>
-        {step === "question" && <QuestionStep dossier={dossier} onChange={change} />}
-        {step === "studies" && <StudiesStep dossier={dossier} onChange={change} />}
-        {step === "figures" && <FiguresStep dossier={dossier} onChange={change} onGo={go} />}
-        {step === "result" && <ResultStep dossier={dossier} onChange={change} onGo={go} />}
-      </Box>
+      <DraftsContext.Provider value={drafts}>
+        <Box id="meta-panel" role="tabpanel" aria-labelledby={`meta-tab-${step}`} key={opened}>
+          {step === "question" && <QuestionStep dossier={dossier} onChange={change} />}
+          {step === "studies" && <StudiesStep dossier={dossier} onChange={deleteAndChange} />}
+          {step === "figures" && <FiguresStep dossier={dossier} onChange={change} onGo={go} />}
+          {step === "result" && <ResultStep dossier={dossier} onChange={change} onGo={go} />}
+        </Box>
+      </DraftsContext.Provider>
       <Stack direction="row" justifyContent="space-between" sx={{ mt: 3 }}>
         {index > 0 ? <Button onClick={() => go(STEPS[index - 1])}>{t("metaAnalysis.previous")}</Button> : <span />}
         {index < STEPS.length - 1 && (

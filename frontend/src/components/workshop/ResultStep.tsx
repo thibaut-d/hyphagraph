@@ -79,7 +79,9 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
   const excluded = dossier.studies.filter((study) => study.decision === "excluded");
   const counted = new Set(result.effects.map((effect) => effect.key));
   const repeats = [...possibleRepeats(dossier, counted)];
-  const gaps = new Map(result.effects.map((effect) => [effect.key, effect.start_gap]));
+  const without = new Map(result.without.map((row) => [row.key, row.combined]));
+  // Taking one of two studies out leaves nothing to combine: only the difference before treatment remains to show.
+  const compare = combined !== null && combined.studies > 2;
   // Studies taken out by hand stay in the table, with their box unticked.
   const incomplete = result.left_out.filter(({ reason }) => reason !== "removed");
   const count = (key: string, wanted: boolean) => {
@@ -179,8 +181,11 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
           </Box>
         </SectionCard>
       )}
-      {combined && combined.studies > 2 && (
-        <SectionCard flush title={t("metaAnalysis.result.without")} subtitle={t("metaAnalysis.result.without_help")}>
+      {(compare || result.effects.some((effect) => effect.start_gap !== null)) && (
+        <SectionCard
+          flush title={t(`metaAnalysis.result.${compare ? "without" : "start_gap"}`)}
+          subtitle={compare ? t("metaAnalysis.result.without_help") : undefined}
+        >
           <Box sx={{ overflowX: "auto" }}>
             <Box
               component="table"
@@ -188,19 +193,19 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
             >
               <thead>
                 <tr>
-                  <th scope="col">{t("metaAnalysis.result.without_study")}</th>
-                  <th scope="col">{t("metaAnalysis.result.without_value")}</th>
+                  <th scope="col">{t(`metaAnalysis.result.${compare ? "without_study" : "study"}`)}</th>
+                  {compare && <th scope="col">{t("metaAnalysis.result.without_value")}</th>}
                   <th scope="col">{t("metaAnalysis.result.start_gap")}</th>
                 </tr>
               </thead>
               <tbody>
-                {result.without.map(({ key, combined: rest }) => {
-                  const gap = gaps.get(key);
+                {result.effects.map(({ key, start_gap: gap }) => {
+                  const rest = without.get(key);
                   return (
                     <tr key={key}>
                       <th scope="row">{label(key)}</th>
-                      <td>{rest && `${show(rest.value)} ${interval(rest.cautious_low, rest.cautious_high)}`}</td>
-                      <td>{gap == null ? t("metaAnalysis.unspecified") : show(gap)}</td>
+                      {compare && <td>{rest && `${show(rest.value)} ${interval(rest.cautious_low, rest.cautious_high)}`}</td>}
+                      <td>{gap === null ? t("metaAnalysis.unspecified") : show(gap)}</td>
                     </tr>
                   );
                 })}

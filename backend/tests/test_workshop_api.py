@@ -52,3 +52,18 @@ async def test_nothing_is_written(client):
 
     (route,) = router.routes
     assert route.dependant.dependencies == []
+
+
+async def test_oversized_body_is_refused_before_it_is_read(client):
+    sent = 0
+
+    async def body():
+        nonlocal sent
+        for _ in range(50):
+            sent += 1_000_000
+            yield b" " * 1_000_000
+
+    for content in (b" " * 10_000_001, body()):
+        response = await client.post(URL, content=content, headers={"Content-Type": "application/json"})
+        assert response.status_code == 413
+        assert response.json()["error"]["code"] == "DOCUMENT_TOO_LARGE"

@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { Box, Button, IconButton, Stack, TextField, Typography } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
@@ -6,12 +7,14 @@ import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { QUESTION_FIELDS } from "../../api/workshop";
 import type { LiteratureSearch } from "../../api/workshop";
 import { SectionCard } from "../ui";
+import { DraftsContext, shiftSearchDrafts } from "./drafts";
 import { NumberField } from "./NumberField";
 import { today } from "./shared";
 import type { StepProps } from "./shared";
 
 export function QuestionStep({ dossier, onChange }: StepProps) {
   const { t } = useTranslation();
+  const drafts = useContext(DraftsContext);
   const { question, searches } = dossier;
   const changeSearch = (index: number, change: Partial<LiteratureSearch>) => onChange({
     ...dossier, searches: searches.map((search, i) => (i === index ? { ...search, ...change } : search)),
@@ -59,12 +62,16 @@ export function QuestionStep({ dossier, onChange }: StepProps) {
                 slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: "9999-12-31" } }}
               />
               <NumberField
+                key={`results-${searches.length}-${index}`} draft={`search-${index}:results`}
                 label={t("metaAnalysis.search.results")} value={search.results} min={0} max={1e8} whole
                 onChange={(results) => changeSearch(index, { results })}
               />
               <IconButton
                 aria-label={t("metaAnalysis.search.delete", { number: index + 1 })} sx={{ justifySelf: "end" }}
-                onClick={() => onChange({ ...dossier, searches: searches.filter((_, i) => i !== index) })}
+                onClick={() => {
+                  shiftSearchDrafts(drafts, index);
+                  onChange({ ...dossier, searches: searches.filter((_, i) => i !== index) });
+                }}
               >
                 <DeleteOutlineRoundedIcon />
               </IconButton>

@@ -3,6 +3,8 @@ import type { Dossier, MetaResult } from "../api/workshop";
 
 const FORMAT = "algiagraph-dossier";
 const VERSION = 1;
+/** The server refuses larger dossiers too. */
+export const MAX_FILE_BYTES = 10_000_000;
 
 export function emptyDossier(): Dossier {
   return {

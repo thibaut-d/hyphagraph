@@ -1253,6 +1253,7 @@
     "replace": "Le dossier ouvert n’a pas été exporté. Le remplacer et perdre ces changements ?",
     "opened": "Dossier ouvert",
     "problem": {
+      "too_large": "Ce fichier est trop volumineux (10 Mo au plus). Le dossier ouvert n’a pas changé.",
       "not_json": "Ce fichier est illisible. Le dossier ouvert n’a pas changé.",
       "not_a_dossier": "Ce fichier n’est pas un dossier de méta-analyse. Le dossier ouvert n’a pas changé.",
       "newer_version": "Ce dossier vient d’une version plus récente de l’outil. Le dossier ouvert n’a pas changé.",
@@ -1450,6 +1451,7 @@
       "unknown_unit": "Nombre de mesures par personne à préciser",
       "several_per_person": "Plusieurs mesures par personne : ce calcul ne le permet pas",
       "zero_variance": "Dispersion nulle dans les deux groupes",
+      "implausible": "Écart de plus de 100 écarts-types : vérifiez les moyennes et les dispersions",
       "removed": "Retirée par vous"
     },
     "combined": {

@@ -17,13 +17,14 @@ import type { StepProps } from "./shared";
 const EMPTY_START: Start = { mean: null, sd: null };
 
 interface FiguresFormProps {
+  studyKey: string;
   figures: Figures;
   /** Names of the two groups. */
   names: [string, string];
   onChange: (figures: Figures) => void;
 }
 
-function FiguresForm({ figures, names, onChange }: FiguresFormProps) {
+function FiguresForm({ studyKey, figures, names, onChange }: FiguresFormProps) {
   const { t } = useTranslation();
   const label = (name: string) => t(`metaAnalysis.figures.${name}`);
   const change = (part: Partial<Figures>) => onChange({ ...figures, ...part });
@@ -57,15 +58,15 @@ function FiguresForm({ figures, names, onChange }: FiguresFormProps) {
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>{names[index]}</Typography>
                 <Box sx={{ ...row, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
                   <NumberField
-                    label={label("mean")} name={named("field", "mean", names[index])}
+                    draft={`${studyKey}:${group}-mean`} label={label("mean")} name={named("field", "mean", names[index])}
                     value={figures[group].mean} onChange={(mean) => set({ mean })}
                   />
                   <NumberField
-                    label={label("spread")} name={named("field", "spread", names[index])} min={0}
+                    draft={`${studyKey}:${group}-spread`} label={label("spread")} name={named("field", "spread", names[index])} min={0}
                     value={figures[group].spread} onChange={(spread) => set({ spread })}
                   />
                   <NumberField
-                    label={label("size")} name={named("field", "size", names[index])} min={1} max={1e6} whole
+                    draft={`${studyKey}:${group}-size`} label={label("size")} name={named("field", "size", names[index])} min={1} max={1e6} whole
                     value={figures[group].size} onChange={(size) => set({ size })}
                   />
                 </Box>
@@ -105,11 +106,11 @@ function FiguresForm({ figures, names, onChange }: FiguresFormProps) {
               <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>{names[index]}</Typography>
               <Box sx={{ ...row, gridTemplateColumns: "1fr 1fr" }}>
                 <NumberField
-                  label={label("mean")} name={named("start_field", "mean", names[index])}
+                  draft={`${studyKey}:start-${index}-mean`} label={label("mean")} name={named("start_field", "mean", names[index])}
                   value={figures.start?.[index].mean ?? null} onChange={(mean) => changeStart(index, { mean })}
                 />
                 <NumberField
-                  label={label("sd")} name={named("start_field", "sd", names[index])} min={0}
+                  draft={`${studyKey}:start-${index}-sd`} label={label("sd")} name={named("start_field", "sd", names[index])} min={0}
                   value={figures.start?.[index].sd ?? null} onChange={(sd) => changeStart(index, { sd })}
                 />
               </Box>
@@ -159,7 +160,7 @@ export function FiguresStep({ dossier, onChange, onGo }: StepProps & { onGo: (st
           </AccordionSummary>
           <AccordionDetails sx={{ px: { xs: 2, sm: 3 }, pt: 1.5, pb: 3 }}>
             <FiguresForm
-              figures={study.figures ?? emptyFigures()} names={names}
+              studyKey={study.key} figures={study.figures ?? emptyFigures()} names={names}
               onChange={(figures) => onChange(changeStudy(dossier, study.key, { figures }))}
             />
           </AccordionDetails>

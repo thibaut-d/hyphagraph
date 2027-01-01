@@ -118,6 +118,60 @@ describe("MetaAnalysisView", () => {
     expect(kept().studies[0].figures?.intervention.mean).toBeNull();
   });
 
+  it("gives back an unreadable entry after leaving the step, until another dossier takes the place", () => {
+    show("figures", twoStudies({ figures: null }), false);
+    const field = () => screen.getByLabelText(`Moyenne, ${words.figures.group_a}`);
+    fireEvent.change(field(), { target: { value: "2,5 (1,2)" } });
+    fireEvent.click(screen.getByText(words.previous));
+    fireEvent.click(screen.getByText(words.next));
+    expect(field()).toHaveValue("2,5 (1,2)");
+    expect(screen.getByText(words.number.unreadable)).toBeInTheDocument();
+    fireEvent.change(field(), { target: { value: "2,5" } });
+    fireEvent.click(screen.getByText(words.previous));
+    fireEvent.click(screen.getByText(words.next));
+    expect(field()).toHaveValue("2,5");
+  });
+
+  it("forgets an unreadable entry with its study", () => {
+    show("figures", twoStudies({ figures: null }));
+    fireEvent.change(screen.getByLabelText(`Moyenne, ${words.figures.group_a}`), { target: { value: "2,5 (1,2)" } });
+    fireEvent.click(screen.getByText(words.previous));
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    const card = within(screen.getByRole("article", { name: "Lund 2008" }));
+    fireEvent.click(card.getByText(words.studies.details));
+    fireEvent.click(card.getByText(words.studies.delete));
+    fireEvent.change(screen.getByLabelText(words.studies.by_hand), { target: { value: "Lund 2008" } });
+    fireEvent.click(screen.getByText(words.studies.add));
+    fireEvent.click(within(screen.getByRole("article", { name: "Lund 2008" })).getByRole("button", { name: words.decision.included }));
+    fireEvent.click(screen.getByText(words.next));
+    expect(screen.getByLabelText(`Moyenne, ${words.figures.group_a}`)).toHaveValue("");
+  });
+
+  it("keeps an unreadable count with its own search when another one is deleted", () => {
+    const search = { database: "PubMed", query: "", day: "2026-12-31", results: null };
+    show("question", { ...twoStudies(), searches: [search, { ...search, database: "Embase" }] });
+    fireEvent.change(screen.getAllByLabelText(words.search.results)[1], { target: { value: "env. 12" } });
+    fireEvent.click(screen.getAllByRole("button", { name: /1/ }).find((b) => b.getAttribute("aria-label")?.includes("1"))!);
+    expect(screen.getAllByLabelText(words.search.results).map((field) => (field as HTMLInputElement).value)).toEqual(["env. 12"]);
+  });
+
+  it("shows the difference before treatment even with two studies", async () => {
+    show("result", twoStudies());
+    expect(await screen.findByRole("heading", { name: words.result.start_gap })).toBeInTheDocument();
+    expect(screen.getAllByText("0,25")).toHaveLength(2);
+    expect(screen.queryByText(words.result.without)).toBeNull();
+  });
+
+  it("refuses a file that is too large without reading it", async () => {
+    show("question", twoStudies(), false);
+    const text = vi.fn();
+    await act(async () => {
+      fireEvent.change(screen.getByTestId("dossier-file"), { target: { files: [{ name: "x.json", size: 10_000_001, text }] } });
+    });
+    expect(text).not.toHaveBeenCalled();
+    expect(screen.getByText(/Ce fichier est trop volumineux/)).toBeInTheDocument();
+  });
+
   it("shows the result, both intervals and the imposed warning", async () => {
     show("result", twoStudies());
     expect(await screen.findByTestId("combined")).toHaveTextContent("−0,32");

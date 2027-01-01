@@ -3,11 +3,12 @@
 A person carries it in a file. It never feeds relations or inferences, and it holds
 what was read, never what was computed.
 """
+import re
 from datetime import date
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AfterValidator, Field, model_validator
+from pydantic import AfterValidator, BeforeValidator, Field, StrictBool, model_validator
 
 from app.schemas.base import Schema
 
@@ -25,6 +26,16 @@ def _usable_spread(value: float) -> float:
 
 
 Spread = Annotated[Number, Field(ge=0), AfterValidator(_usable_spread)]
+
+
+def _plain_day(value: object) -> object:
+    """A number or a time would otherwise be turned into some other day."""
+    if isinstance(value, str) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) or isinstance(value, (int, float)):
+        raise ValueError("A day is written YYYY-MM-DD")
+    return value
+
+
+Day = Annotated[date, BeforeValidator(_plain_day)]
 
 
 class Group(Schema):
@@ -45,7 +56,7 @@ class Figures(Schema):
     spread_kind: Literal["sd", "se", "unknown"]
     high_means: Literal["better", "worse", "unknown"]
     counted: Literal["one_per_person", "several_per_person", "unknown"]
-    adjusted: bool | None
+    adjusted: StrictBool | None
     measure: Text
     timepoint: Text
     document: Text
@@ -78,7 +89,7 @@ class Study(Schema):
 class Search(Schema):
     database: Name
     query: Annotated[str, Field(max_length=5000)]
-    day: date
+    day: Day
     results: Annotated[int, Field(strict=True, ge=0, le=100_000_000)] | None
 
 

@@ -80,3 +80,20 @@ def test_limit_is_200_studies():
     Dossier.model_validate(dossier)
     dossier["studies"].append({**model, "key": "one-more"})
     refused(dossier, "studies")
+
+
+@pytest.mark.parametrize("value", ["no", "false", 0, 1])
+def test_adjusted_is_never_coerced(value):
+    dossier = pool_dossier()
+    study(dossier, "lund-2008")["figures"]["adjusted"] = value
+    refused(dossier, "adjusted")
+
+
+@pytest.mark.parametrize("day", [1700006400, "1700006400", "2026-12-31T00:00:00", "31/12/2026", "2026-02-30"])
+def test_day_is_a_plain_date(day):
+    dossier = pool_dossier()
+    dossier["searches"] = [{"database": "PubMed", "query": "", "day": day, "results": None}]
+    refused(dossier, "day")
+    dossier["searches"][0]["day"] = "2026-12-31"
+    accepted = Dossier.model_validate(dossier)
+    assert Dossier.model_validate(accepted.model_dump()) == accepted

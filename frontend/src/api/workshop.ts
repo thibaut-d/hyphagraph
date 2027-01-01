@@ -77,7 +77,8 @@ export interface Dossier {
 
 export const LEFT_OUT_REASONS = [
   "no_figures", "missing_value", "missing_size", "missing_spread", "unknown_spread_kind",
-  "unknown_direction", "unknown_unit", "several_per_person", "zero_variance", "removed",
+  "unknown_direction", "unknown_unit", "several_per_person", "zero_variance",
+  "implausible", "removed",
 ] as const;
 export type LeftOutReason = (typeof LEFT_OUT_REASONS)[number];
 

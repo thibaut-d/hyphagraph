@@ -19,6 +19,9 @@ from app.schemas.meta_analysis import (
 from app.schemas.workshop import Dossier, Figures
 
 Z = 1.959964
+# In common standard deviations. Beyond it the figures were misread; rounding would also
+# break the pooling, whose weights would differ by too much.
+LARGEST_EFFECT = 100
 
 
 def standardized_difference(
@@ -130,6 +133,8 @@ def _read(key: str, figures: Figures | None) -> _Row | LeftOutReason:
     value = standardized_difference(a.mean, sd_a, n, b.mean, sd_b, m, corrected=True)
     if value is None:
         return "zero_variance"
+    if abs(value) > LARGEST_EFFECT:
+        return "implausible"
     gap = None
     if figures.start:
         x, y = figures.start

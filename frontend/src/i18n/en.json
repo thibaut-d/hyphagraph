@@ -1253,6 +1253,7 @@
     "replace": "The open file has not been exported. Replace it and lose these changes?",
     "opened": "File opened",
     "problem": {
+      "too_large": "This file is too large (10 MB at most). The open one has not changed.",
       "not_json": "This file cannot be read. The open one has not changed.",
       "not_a_dossier": "This is not a meta-analysis file. The open one has not changed.",
       "newer_version": "This file comes from a newer version of the tool. The open one has not changed.",
@@ -1450,6 +1451,7 @@
       "unknown_unit": "Measurements per person to be specified",
       "several_per_person": "Several measurements per person: this calculation does not allow it",
       "zero_variance": "No spread in either group",
+      "implausible": "Difference of more than 100 standard deviations: check the means and spreads",
       "removed": "Removed by you"
     },
     "combined": {

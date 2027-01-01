@@ -5,7 +5,8 @@ from app.schemas.base import Schema
 
 LeftOutReason = Literal[
     "no_figures", "missing_value", "missing_size", "missing_spread", "unknown_spread_kind",
-    "unknown_direction", "unknown_unit", "several_per_person", "zero_variance", "removed",
+    "unknown_direction", "unknown_unit", "several_per_person", "zero_variance",
+    "implausible", "removed",
 ]
 
 
