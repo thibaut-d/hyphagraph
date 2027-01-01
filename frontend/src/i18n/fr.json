@@ -3083,7 +3083,7 @@
       "notice": "Ce bandeau reste visible sans attestation personnelle et habilitation en cours pour cette version. Une relecture du texte ne constitue pas une validation clinique.",
       "reuse": "Décisionnaires · Vérifier avant de réutiliser",
       "check": "Dans Orienter, ouvrez « Comment cette fiche a été construite ? ». Comparez l’ajout de l’IA au passage original et à la correction. Les six essais portent sur un seul passage. Ils ne mesurent pas la fiabilité générale du modèle.",
-      "scope": "Sur une fiche publiée, vérifiez les limites, la version et les résultats laissés de côté. Votre équipe décide de reprendre, adapter ou écarter chaque proposition selon ses propres critères. Aucun transfert automatique vers DoloClic n’est prévu dans cet écran.",
+      "scope": "Sur une fiche publiée, vérifiez les limites, la version et les résultats laissés de côté. Votre équipe décide de reprendre, adapter ou écarter chaque proposition selon ses propres critères. Rien n’est transmis automatiquement à un autre outil.",
       "contribute": "Contributeurs · Préparer et publier",
       "start": "Dans Préparer, ouvrez Recommandations HAS. Choisissez un document et recherchez jusqu’à huit passages par numéro ou mot-clé. Vérifiez-les dans le PDF et posez une question sans données personnelles. Le brouillon reste privé jusqu’à votre confirmation. Pour publier, choisissez l’une des quatre entrées médecin et confirmez. Dans Préparer, vous pouvez retirer la fiche ou demander une relecture facultative. Le relecteur et l’administrateur indépendant retrouvent la version dans Relire. Vous pouvez aussi partir d’un graphe enregistré ou d’une autre publication. Si la source est vide, joignez le PDF ou le texte original. Vérifiez les extraits proposés par l’IA avant de les ajouter au graphe partagé.",
       "verify": "Comparez chaque phrase à son extrait. Faites relire la sélection du graphe, corrigez le texte et enregistrez une version privée. Après accord sur la sélection, choisissez l’entrée proposée ou changez-la, puis confirmez la publication.",
@@ -3304,6 +3304,8 @@
     "project": {
       "title": "HyphaGraph est le moteur, {{site}} sa première application.",
       "lead": "Un prototype open source. Prochaine étape : un pilote avec une équipe de recherche, sur une question bien délimitée.",
+      "owner_title": "Qui porte {{site}} ?",
+      "owner_text": "{{site}} est un projet individuel. Il n’a pas de lien avec des institutions pour le moment.",
       "engine_alt": "Le moteur HyphaGraph alimente {{site}}, son application aux douleurs chroniques, et pourra servir d’autres domaines plus tard.",
       "engine_live": "douleur chronique · en ligne",
       "engine_other": "Autres domaines",

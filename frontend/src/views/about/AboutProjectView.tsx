@@ -169,6 +169,21 @@ export function AboutProjectView() {
         </Paper>
       </Box>
 
+      {site === "AlgiaGraph" && (
+        // True of this instance only: another deployment has its own owner.
+        <Box component="section" aria-labelledby="about-project-owner">
+          <SectionTitle id="about-project-owner">
+            {t("about.project.owner_title", { defaultValue: "Who is behind {{site}}?", site })}
+          </SectionTitle>
+          <Typography sx={{ fontSize: 17, maxWidth: "42em" }}>
+            {t("about.project.owner_text", {
+              defaultValue: "{{site}} is an individual project. It has no ties to any institution at this time.",
+              site,
+            })}
+          </Typography>
+        </Box>
+      )}
+
       <Box component="section" aria-labelledby="about-project-uses">
         <SectionTitle id="about-project-uses">{t("about.project.uses_title", "Three uses for research")}</SectionTitle>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "repeat(3, minmax(0,1fr))" }, gap: 3, mt: 2 }}>
