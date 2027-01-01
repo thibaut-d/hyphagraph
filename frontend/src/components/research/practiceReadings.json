@@ -25927,8 +25927,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "fd78e856d4b4d13c72c2be5c8cf77613029fe7e8f976929c923a6c31d5ea9808"
+      "revision": "f454441b7d60a9dedf70d335db71521a12ae81c211925119f7f20946ceae6926"
     },
     {
       "id": "chronic-pain-neuropathic-focal-topical",
@@ -25980,8 +25981,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "cf5f7b10608bdf8f4f3c36e92206e414b6ec0802d1858774f54d34aa896347a3"
+      "revision": "726fc04f23a6e6503310706b85456d650168a19b3c4f66d41a72a780fd764e8c"
     },
     {
       "id": "chronic-pain-neuropathic-pregabalin-line",
@@ -26033,8 +26035,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "1e5df11d491a3153321d46f08b2344cb4028a49116334a8b657ae79fb12d252f"
+      "revision": "96bdcee81adb74696cf2fa9af8c3552ea9d0d80f004d6a830083510bc0c22001"
     },
     {
       "id": "chronic-pain-neuropathic-second-line",
@@ -26077,8 +26080,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "085707ccd316e5e8fea2632e5e191ef82566fe761fb33e2f53d029f5fba42b77"
+      "revision": "47de4b7305dd143258a709e87d65f8a21f3897a22bf87881cb41253dfd77aac8"
     },
     {
       "id": "chronic-pain-neuropathic-capsaicin",
@@ -26121,8 +26125,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "98b799fe0772f296cb67f1aa58f0d0e5fe7660d063ad6047657f31dee42dc274"
+      "revision": "81184bd2286fa09b369b4c1998b4f0f5a7cfc85bd1af51b43223dba8766c930c"
     },
     {
       "id": "chronic-pain-neuropathic-botulinum",
@@ -26165,8 +26170,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "728752560f1d1744b49e3e1904edd5cf54b4407ba8de1bb4f1ba36f7996b726d"
+      "revision": "1d4e214c29ae208dbc04460d82ad30aa54786d47a9a3554309522c3556ffc15a"
     },
     {
       "id": "chronic-pain-neuropathic-third-line",
@@ -26220,8 +26226,9 @@
       "studies": [
         "strong-opioids"
       ],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "dc892b53cd81382bb3e764b327e8e43d422af4e3bb5971339dca5e7778c2384e"
+      "revision": "4a17435775dd36529d13d47e3a34cfecf57e73f1c3b75741f000b974c9335e7b"
     },
     {
       "id": "chronic-pain-neuropathic-expected-benefit",
@@ -26264,8 +26271,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "5046cc7fc97563ce7894b410ebdb0bdc26ab116a83fb90d54cbf18a944723ec7"
+      "revision": "44cfda7c4a0c83a70d4581344784f1a30493f9ab839777c244a7a4953fdaf8c5"
     },
     {
       "id": "chronic-pain-neuropathic-rtms-when",
@@ -26317,8 +26325,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "d12a667f7423fc467040e7b0da323c6825142082b4656cbec628b3a71906711e"
+      "revision": "a982d858d6e53dd00a447d44d48316f2af7b32199bd069dd57e239b4c1bd53ef"
     },
     {
       "id": "chronic-pain-neuropathic-scs-indications",
@@ -26361,8 +26370,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "7c7f2db7d41c45373424a38874814ce3a4145f4c41ebffb13d29a3489581f934"
+      "revision": "c56ca1a61c166b0f15b3c590df44dd00abbbf5154cbbe0547502a48137a1c47d"
     },
     {
       "id": "chronic-pain-postherpetic-neuralgia",
@@ -26396,8 +26406,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "d70722598a0b2a2a2b90767b6f120283bfb58debf5ac21bf27d9f6c0ca58cc37"
+      "revision": "fa752e56f86b9576f65073d7d1eca0f0e1066c1cad3d68a65004eaae12cc53fc"
     },
     {
       "id": "chronic-pain-postherpetic-prevention",
@@ -26431,8 +26442,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "01857eb565129c99eb2a0eeb00c8df9db309ea99910f89f4cd1a6ba06650219c"
+      "revision": "ddb4c4b08f4d09c034a79f7b56ca5e9c6b7a69c77334af97b53768e0afdbc22d"
     },
     {
       "id": "chronic-pain-central-post-stroke-pain",
@@ -26466,8 +26478,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2026-12-31",
-      "revision": "311296707a7e18440d879fddd52ea726a8f973721a75387b78dd86a3c84684f6"
+      "revision": "30fc49d05cc4a970d1312de370d4712e318683d1cbf81b294272b7ec57c1bedb"
     },
     {
       "id": "chronic-pain-neuromodulation-target",
@@ -26519,8 +26532,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "04bf2cd2cb300fd80162e10fa3dba321828ad2985fedc99b6250040d4296d9db"
+      "revision": "f78b6dab969e2a5d73d30c71c2214a10c440e63376beb86512a3ec7a2d0de0e4"
     },
     {
       "id": "chronic-pain-neuromodulation-course",
@@ -26572,8 +26586,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "1b342a16555b526aaea2f6b30c2042f45fc7a5e6fc332c4f72375d0529000dfb"
+      "revision": "8cf524b457821f910e45793c7ef38161ad8031fa8ee5b54b45a4f3cd8c8c2cdf"
     },
     {
       "id": "chronic-pain-neuromodulation-direct-current",
@@ -26625,8 +26640,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "9edab4867d7040a9a80063774e35cb558441ad7f577814c8f09d8f2d38af8158"
+      "revision": "ad2d631cdde35b37e13c72777ea8e1d62b533118e8f4a0cb225fc507588c5b6c"
     },
     {
       "id": "chronic-pain-neuromodulation-home-device",
@@ -26669,8 +26685,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "adf78e9f76b64e2aab091dfc01dcf14008c42ce037949ea46c8a0ba208e24826"
+      "revision": "129e3d8c3a4dd100c61eefe802491361aa6c8ae7023ea3b44d9b7c5428ba6c74"
     },
     {
       "id": "chronic-pain-neuromodulation-motor-cortex-implant",
@@ -26722,8 +26739,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "6a6e2afbe81dc8056e96f61fd971c7db161e90d68f6471c58f0cca219edc2db0"
+      "revision": "aba108385b352ea75b6f2b9a9b4346c994026bfee8e6ddb2c9574ccd7ff29552"
     },
     {
       "id": "chronic-pain-neuromodulation-deep-brain",
@@ -26775,8 +26793,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "e60387b4bb88f829e27aa3093ade0292403b3ab47458b3a3ce0d1f3a06d65cb8"
+      "revision": "42c5cceb5f163d5739b2ff1ef8c5be291848104842233361965f6d8881bc0b84"
     },
     {
       "id": "chronic-pain-neuromodulation-beyond-neuropathic",
@@ -26819,8 +26838,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "22d6eda7383a1d515717960258403f036d3f19fc6cc0ac4c1749df0ecdc31058"
+      "revision": "602562ea013065dac03b5926fc136274e2bec78c1c095a9ab508b28b2c8705f5"
     },
     {
       "id": "chronic-pain-neuromodulation-long-term",
@@ -26863,8 +26883,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "3276dec8df52faa23c703f8380698e023867472c4c04dca787c78704a254d44a"
+      "revision": "d25b228cd5e44f18ebf0620293b2bdcb912c535a3577c4d00c7e10a96121cffc"
     },
     {
       "id": "chronic-pain-neuromodulation-peripheral-targets",
@@ -26907,8 +26928,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "9f9f2042a14244cb480333ca8c054efc0dff898a1b97ea77fa17ec5177ddc0d1"
+      "revision": "3e239e5f904b4846e697f3988563ce696c880ee323418a41e1b17f5adfdb7711"
     },
     {
       "id": "chronic-pain-neuromodulation-pregnancy",
@@ -26942,8 +26964,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "426ccd9d3799f6e8ca406995aaaea07d42e720cba4564e098bb64f9904984e1d"
+      "revision": "c7a48745e8bd344b8ebb37482d80ef3814e7894b5301b7dcc5c3819e4c5d23e2"
     },
     {
       "id": "chronic-pain-postoperative-persistent",
@@ -26986,8 +27009,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "c1e3c871578b953255c924110a78c489c9c831c08bde8fe9e731df19e092bacf"
+      "revision": "95fb04b752e26ceedf5eb1d161a240aaf758e9691c6573d337bdf4ee14c734a1"
     },
     {
       "id": "chronic-pain-postoperative-risk-before",
@@ -27039,8 +27063,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "742656ad47d0ce031d0419f89ad02c8c15ba8352e3f43a6d9bc67b8b4fc85c0a"
+      "revision": "1a6788a3f633b7dd256fb0117f3437fa5dcd5153b1250ad53bf359d2ad058c8a"
     },
     {
       "id": "chronic-pain-postoperative-nerve-signs",
@@ -27092,8 +27117,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "5f31ad871bfc1a9d161540b2411701ef646d83cb206ec5d3715a57a11eaba3c4"
+      "revision": "3a19532a1164eb944bfed4aac7947e07f53f1507c421d6ea198a2b7cc0d57d59"
     },
     {
       "id": "chronic-pain-postoperative-regional",
@@ -27136,8 +27162,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "f29519ebd68feb4b00269a3a97ad39bfc81ece401d2ad2b7c616201befb12a9d"
+      "revision": "798c9e7e00ec68978ea7c365d31330c8e8bfaf0436a5ddfbda2ce37e755ddb69"
     },
     {
       "id": "chronic-pain-postoperative-preventive-drugs",
@@ -27189,8 +27216,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "06d21924bdccdd1e63676abed516f1a1e6ee8ed3ffc6ea8e00e760fab36d00d2"
+      "revision": "e881a81d41f5eda47a03d38353d8a80a5d24d5514febb86245aaca835b9a4002"
     },
     {
       "id": "chronic-pain-postoperative-ketamine-acute",
@@ -27224,8 +27252,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "eb8bd7e358b17e4baa5cdc5cd0db587b79e136ded45190f908a215e3eb8dd092"
+      "revision": "74f58bef0c920c4826b98feb477980b330208690df409fb83102081ebb3bc9be"
     },
     {
       "id": "chronic-pain-postoperative-opioid-persistence",
@@ -27268,8 +27297,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "ebf6063a21d88e78f749f133cbd43d094f0839bd7e4168bb1d0fab7d7f9371db"
+      "revision": "ee4c2037da997fbe4d93138f20802a1b1908772d9b6ac1585ec6fcf9c5902541"
     },
     {
       "id": "chronic-pain-postoperative-child",
@@ -27321,8 +27351,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "b645a120ac214a93862a41e0af60ec1fd6d7ef063382000ad5c48e5d52ef0208"
+      "revision": "97cb5fa80c6503aaf0814c34347c4b2294f04e3ebb64cbf34d8c9e1ae68de428"
     },
     {
       "id": "chronic-pain-postoperative-opioid-free",
@@ -27356,8 +27387,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "c905edcb0145d9655f5b9a432f937f1c7d6d51787cac060756545588c96a0d03"
+      "revision": "761a95e9a4838f452a948d618657fd85594dfc5007b014ff880227dcd74649dd"
     },
     {
       "id": "chronic-pain-postoperative-cannabinoids",
@@ -27409,8 +27441,9 @@
         }
       ],
       "studies": [],
+      "author": "Claude · IA / AI",
       "date": "2027-01-01",
-      "revision": "333212e9c94995da1ec792007b37d604ee8930acb6a5c4e5d4d7833116ad146b"
+      "revision": "41b27103a238898ecbf8a60c982fa3a8dd0e30a42141e7dade26127e7364d031"
     }
   ]
 }

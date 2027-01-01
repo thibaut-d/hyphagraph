@@ -6,6 +6,11 @@ import fr from "./fr.json";
 
 const LANG_KEY = "hyphagraph_lang";
 
+// Screen readers choose their voice from the language declared on the page.
+i18n.on("languageChanged", (lng) => {
+  document.documentElement.lang = lng;
+});
+
 i18n
   .use(initReactI18next)
   .init({

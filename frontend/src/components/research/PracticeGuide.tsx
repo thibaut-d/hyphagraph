@@ -877,11 +877,20 @@ function CardText({ card, lang, origin }: { card: Card; lang: Language; origin?:
   );
 }
 
-function PreviousVersion({ id, lang }: { id: string; lang: Language }) {
+// Tells a reader that a card's signature was corrected, not its clinical content.
+function sameText(old: Card, current: Card) {
+  const text = (card: Card) =>
+    JSON.stringify({ ...practiceRecord(card, data.date).content, author: undefined });
+  return text(old) === text(current);
+}
+
+function PreviousVersion({ card, lang }: { card: Card; lang: Language }) {
+  const { id } = card;
   const [expanded, setExpanded] = useState(false);
   const old = archive.readings.find((item) => item.id === id);
   if (!old) return null;
   const { date, revision } = practiceRecord(old, archive.date);
+  const signatureOnly = sameText(old, card);
   const fr = lang === 'fr';
   return (
     <>
@@ -897,9 +906,13 @@ function PreviousVersion({ id, lang }: { id: string; lang: Language }) {
       {expanded && (
         <div data-previous={id}>
           <p>
-            {fr
-              ? 'Ancienne rédaction à comparer à la réponse actuelle. Sans validation clinique.'
-              : 'Earlier wording for comparison with the current answer. No clinical validation.'}
+            {signatureOnly
+              ? fr
+                ? 'Même texte et mêmes références. Seule la signature a été corrigée. Sans validation clinique.'
+                : 'Same text and references. Only the signature was corrected. No clinical validation.'
+              : fr
+                ? 'Ancienne rédaction à comparer à la réponse actuelle. Sans validation clinique.'
+                : 'Earlier wording for comparison with the current answer. No clinical validation.'}
           </p>
           <h3>{old.question[lang]}</h3>
           <CardText card={old} lang={lang} />
@@ -932,7 +945,7 @@ function Answer({ card, lang, origin }: { card: Card; lang: Language; origin: Qu
           · SHA-256
         </div>
         <code>{card.revision}</code>
-        <PreviousVersion id={card.id} lang={lang} />
+        <PreviousVersion card={card} lang={lang} />
       </details>
       <ReportContent
         type="consultation"

@@ -85,6 +85,25 @@ describe('Clinical reading dates', () => {
     }
   });
 
+  it.each([
+    ['fr', 'Seule la signature a été corrigée'],
+    ['en', 'Only the signature was corrected'],
+  ] as const)('shows who wrote a card and its first signature in %s', async (lang, notice) => {
+    const id = 'chronic-pain-neuropathic-first-line';
+    const item = readings.find((card) => card.id === id)!;
+    const old = archive.readings.find((card) => card.id === id)!;
+    const { container } = visit(practicePath('chronic-pain', id), lang);
+    await screen.findByText(item.answer[lang]);
+    const history = container.querySelector('[data-practice] details')!;
+    expect(history).toHaveTextContent('Claude · IA / AI');
+    fireEvent.click(history.querySelector('button[aria-expanded]')!);
+    const previous = history.querySelector('[data-previous]')!;
+    expect(previous).toHaveTextContent(notice);
+    expect(previous).toHaveTextContent(archive.author);
+    expect(previous).toHaveTextContent(old.revision);
+    expect(previous).toHaveTextContent(visibleText(old.answer[lang]));
+  });
+
   it.each(['fr', 'en'] as const)('shows the date of the individual summary in %s', async (lang) => {
     for (const [id, expected] of [
       ['migraine-acute-treatment', '2026-12-28'],
@@ -536,30 +555,31 @@ describe('Clinical decisions', () => {
     expect(searchIds('CBD', lang)).toContain('fibromyalgia-cannabis-cbd');
   });
 
-  it.each(['fr', 'en'] as const)('opens current and archived versions by exact former title in %s', async (lang) => {
-    for (const old of archive.readings) {
-      const current = readings.find((c) => c.id === old.id)!;
-      for (const theme of ['', current.area])
-        expect(searchIds(old.question[lang], lang, theme)[0]).toBe(current.id);
-      const { container, unmount } = visit(practicePath(current.area, current.id), lang);
-      await screen.findByText(visibleText(current.answer[lang]));
-      const history = container.querySelector('[data-practice] details')!;
-      fireEvent.click(history.querySelector('summary')!);
-      const toggle = history.querySelector('button')!;
-      expect(toggle).toHaveTextContent(practiceRecord(old, archive.date).date);
-      expect(history.querySelector('[data-previous]')).toBeNull();
-      fireEvent.click(toggle);
-      const previous = history.querySelector('[data-previous]')!;
-      expect(previous).toHaveTextContent(visibleText(old.answer[lang]));
-      expect(previous).toHaveTextContent(old.revision);
-      expect(history.querySelector('code')).toHaveTextContent(current.revision);
-      expect(Array.from(previous.querySelectorAll('a'), (link) => link.getAttribute('href'))).toEqual(
-        old.sources.map((s) => s.url),
-      );
-      fireEvent.click(toggle);
-      expect(history.querySelector('[data-previous]')).toBeNull();
-      unmount();
-    }
+  it.each(
+    archive.readings.flatMap((old) => (['fr', 'en'] as const).map((lang) => [old.id, lang] as const)),
+  )('opens current and archived versions of %s by exact former title in %s', async (id, lang) => {
+    const old = archive.readings.find((c) => c.id === id)!;
+    const current = readings.find((c) => c.id === old.id)!;
+    for (const theme of ['', current.area])
+      expect(searchIds(old.question[lang], lang, theme)[0]).toBe(current.id);
+    const { container, unmount } = visit(practicePath(current.area, current.id), lang);
+    await screen.findByText(visibleText(current.answer[lang]));
+    const history = container.querySelector('[data-practice] details')!;
+    fireEvent.click(history.querySelector('summary')!);
+    const toggle = history.querySelector('button')!;
+    expect(toggle).toHaveTextContent(practiceRecord(old, archive.date).date);
+    expect(history.querySelector('[data-previous]')).toBeNull();
+    fireEvent.click(toggle);
+    const previous = history.querySelector('[data-previous]')!;
+    expect(previous).toHaveTextContent(visibleText(old.answer[lang]));
+    expect(previous).toHaveTextContent(old.revision);
+    expect(history.querySelector('code')).toHaveTextContent(current.revision);
+    expect(Array.from(previous.querySelectorAll('a'), (link) => link.getAttribute('href'))).toEqual(
+      old.sources.map((s) => s.url),
+    );
+    fireEvent.click(toggle);
+    expect(history.querySelector('[data-previous]')).toBeNull();
+    unmount();
   });
   it.each(['fr', 'en'] as const)('keeps cannabis formulation and condition qualifiers in %s', (lang) => {
     const fr = lang === 'fr';

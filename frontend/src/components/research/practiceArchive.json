@@ -220,6 +220,1541 @@
       "studies": [],
       "date": "2026-12-30",
       "revision": "0d5b7fcda3e68bbcbd96499219fa5a3ba3c2f294469a91c7de29ea852ae55d7b"
+    },
+    {
+      "id": "chronic-pain-neuropathic-first-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur neuropathique chronique de l’adulte, quels traitements les recommandations françaises placent-elles en première ligne ?",
+        "en": "Chronic neuropathic pain in adults: which treatments do the French recommendations place first line?"
+      },
+      "answer": {
+        "fr": "Trois familles. Les inhibiteurs de la recapture de la sérotonine et de la noradrénaline, duloxétine et venlafaxine. La gabapentine. Les antidépresseurs tricycliques. La revue systématique française de 2020 leur accorde, selon le GRADE, une recommandation d’usage allant de faible à forte, et les propose en première intention. La mise à jour de 2021 et le commentaire de 2024 maintiennent cet algorithme.",
+        "en": "Three families. Serotonin and noradrenaline reuptake inhibitors, duloxetine and venlafaxine. Gabapentin. Tricyclic antidepressants. The 2020 French systematic review gives them a weak-to-strong GRADE recommendation for use and proposes them as first line. The 2021 update and the 2024 commentary keep that algorithm."
+      },
+      "action": {
+        "fr": "Choisir dans ces trois familles selon les autres troubles de la personne, son sommeil, son humeur et les médicaments qu’elle prend déjà. Expliquer que l’effet s’évalue sur plusieurs semaines, pas sur quelques jours.",
+        "en": "Choose within these three families according to the person's other conditions, sleep, mood and current medicines. Explain that the effect is judged over several weeks, not a few days."
+      },
+      "caution": {
+        "fr": "La revue française n’a retenu que des essais publiés avant janvier 2018, en double insu pour les médicaments, d’au moins trois semaines et d’au moins dix patients par groupe. Les recommandations internationales de 2025, fondées sur une recherche arrêtée en février 2024, placent en première ligne, avec une recommandation forte, les tricycliques, les inhibiteurs de la recapture et les ligands alpha2delta, famille à laquelle appartient la gabapentine. Les deux textes ne se recouvrent donc ni par la période ni par la force de la recommandation.",
+        "en": "The French review included only trials published before January 2018, double blind for drugs, at least three weeks long and with at least ten patients per group. The 2025 international recommendations, from a search closed in February 2024, place first line, with a strong recommendation, tricyclics, reuptake inhibitors and alpha2delta ligands, the family gabapentin belongs to. The two texts match neither in period nor in strength."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandations de première ligne et système GRADE",
+            "en": "Abstract · first-line recommendations and GRADE"
+          }
+        },
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · première ligne de l’algorithme",
+            "en": "Abstract · first line of the algorithm"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · recommandation forte de première ligne",
+            "en": "Findings · strong first-line recommendation"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "fd78e856d4b4d13c72c2be5c8cf77613029fe7e8f976929c923a6c31d5ea9808"
+    },
+    {
+      "id": "chronic-pain-neuropathic-focal-topical",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur neuropathique limitée à un territoire : emplâtre de lidocaïne ou neurostimulation transcutanée TENS avant d’augmenter les traitements par la bouche ?",
+        "en": "Neuropathic pain confined to one territory: lidocaine plaster or transcutaneous electrical nerve stimulation TENS before stepping up oral treatment?"
+      },
+      "answer": {
+        "fr": "Deux options de première ligne, réservées à la douleur neuropathique périphérique focale : la lidocaïne topique et la neurostimulation électrique transcutanée. Les recommandations françaises les placent au même rang que les traitements par la bouche, mais seulement dans cette situation focale et périphérique.",
+        "en": "Two first-line options, reserved for focal peripheral neuropathic pain: topical lidocaine and transcutaneous electrical nerve stimulation. The French recommendations rank them with the oral treatments, but only in that focal peripheral situation."
+      },
+      "action": {
+        "fr": "Vérifier d’abord que la douleur est bien périphérique et bien limitée à un territoire. Dans ce cas, un traitement local peut être essayé seul ou en complément, en expliquant qu’il agit là où il est appliqué.",
+        "en": "First check that the pain really is peripheral and really is confined to one territory. There a local treatment can be tried alone or as an add-on, explaining that it works where it is applied."
+      },
+      "caution": {
+        "fr": "Le niveau de preuve diverge selon le texte. Les recommandations internationales de 2025 placent les emplâtres de lidocaïne à 5 % en deuxième ligne, avec un nombre de sujets à traiter de 14,5 (7,8 à 108,2) et une certitude jugée très faible. Hors d’une douleur focale périphérique, aucune de ces deux options n’est recommandée.",
+        "en": "The level of evidence differs between texts. The 2025 international recommendations place 5% lidocaine plasters second line, with a number needed to treat of 14.5 (7.8 to 108.2) and very low certainty. Outside focal peripheral pain neither option is recommended."
+      },
+      "sources": [
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · lidocaïne topique et TENS dans la douleur périphérique focale",
+            "en": "Abstract · topical lidocaine and TENS in focal peripheral pain"
+          }
+        },
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · première ligne spécifique à la douleur périphérique",
+            "en": "Abstract · first line specific to peripheral pain"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · emplâtres de lidocaïne à 5 %, NNT et certitude",
+            "en": "Findings · 5% lidocaine plasters, NNT and certainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "cf5f7b10608bdf8f4f3c36e92206e414b6ec0802d1858774f54d34aa896347a3"
+    },
+    {
+      "id": "chronic-pain-neuropathic-pregabalin-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La prégabaline est-elle un traitement de première ou de deuxième ligne de la douleur neuropathique ?",
+        "en": "Is pregabalin a first-line or a second-line treatment for neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Les deux réponses coexistent, et elles ne portent pas sur les mêmes textes. Les recommandations internationales la classent en première ligne. Les recommandations françaises, plus récentes, la classent en deuxième ligne, pour deux motifs énoncés : une efficacité moindre dans les études récentes et un risque de mésusage.",
+        "en": "Both answers stand, and they come from different texts. International recommendations place it first line. The more recent French recommendations place it second line, for two stated reasons: lower efficacy in recent studies and a risk of misuse."
+      },
+      "action": {
+        "fr": "En France, réserver la prégabaline à la deuxième intention, après un essai correctement conduit de première ligne. Si elle est déjà prescrite, ne pas l’arrêter brutalement et interroger le bénéfice obtenu.",
+        "en": "In France, keep pregabalin for second line, after a properly conducted first-line trial. If it is already prescribed, do not stop it abruptly and ask what benefit it has brought."
+      },
+      "caution": {
+        "fr": "La divergence est réelle et ne se tranche pas ici. Les recommandations internationales de 2025 placent les ligands de la sous-unité alpha2delta, famille à laquelle appartient la prégabaline, en première ligne avec recommandation forte, pour un nombre de sujets à traiter de 8,9 (7,4 à 11,10) et un nombre de sujets à traiter pour nuire de 26,2 (20,4 à 36,5). Le classement français tient compte d’un élément que ces chiffres ne portent pas : le mésusage.",
+        "en": "The divergence is real and is not settled here. The 2025 international recommendations place alpha2delta ligands, the family pregabalin belongs to, first line with a strong recommendation, with a number needed to treat of 8.9 (7.4 to 11.10) and a number needed to harm of 26.2 (20.4 to 36.5). The French ranking weighs something those figures do not carry: misuse."
+      },
+      "sources": [
+        {
+          "title": "Presse Med · 10.1016/j.lpm.2024.104232",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38641202/",
+          "locator": {
+            "fr": "Résumé · prégabaline, première ligne internationale et deuxième ligne française",
+            "en": "Abstract · pregabalin, first line internationally and second line in France"
+          }
+        },
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandation faible de deuxième ligne",
+            "en": "Abstract · weak second-line recommendation"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · ligands alpha2delta, NNT, NNH et recommandation forte",
+            "en": "Findings · alpha2delta ligands, NNT, NNH and strong recommendation"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "1e5df11d491a3153321d46f08b2344cb4028a49116334a8b657ae79fb12d252f"
+    },
+    {
+      "id": "chronic-pain-neuropathic-second-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La première ligne ne suffit pas pour une douleur neuropathique. Que propose la deuxième ligne ?",
+        "en": "First line is not enough for neuropathic pain. What does second line offer?"
+      },
+      "answer": {
+        "fr": "Quatre possibilités, toutes avec une recommandation d’usage faible : la prégabaline, le tramadol, l’association d’un antidépresseur et d’un gabapentinoïde, et la psychothérapie en complément des autres traitements. La thérapie cognitivo-comportementale et la pleine conscience sont nommées.",
+        "en": "Four options, all with a weak recommendation for use: pregabalin, tramadol, an antidepressant combined with a gabapentinoid, and psychotherapy as an add-on to other treatments. Cognitive behavioural therapy and mindfulness are named."
+      },
+      "action": {
+        "fr": "Avant de passer à la deuxième ligne, vérifier que la première a été menée à dose et à durée suffisantes. L’association d’un antidépresseur et d’un gabapentinoïde est une option à part entière, et non un échec de l’une des deux.",
+        "en": "Before moving to second line, check that first line was given at an adequate dose and for long enough. Combining an antidepressant with a gabapentinoid is an option in its own right, not a failure of either."
+      },
+      "caution": {
+        "fr": "La psychothérapie est recommandée en complément, jamais en remplacement d’un traitement qui soulage. La recommandation est faible pour les quatre options : elle traduit une efficacité modeste et une incertitude qui demeure.",
+        "en": "Psychotherapy is recommended as an add-on, never as a replacement for a treatment that relieves. The recommendation is weak for all four: it reflects modest efficacy and remaining uncertainty."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandations de deuxième ligne et psychothérapie en complément",
+            "en": "Abstract · second-line recommendations and add-on psychotherapy"
+          }
+        },
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · deuxième ligne de l’algorithme",
+            "en": "Abstract · second line of the algorithm"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "085707ccd316e5e8fea2632e5e191ef82566fe761fb33e2f53d029f5fba42b77"
+    },
+    {
+      "id": "chronic-pain-neuropathic-capsaicin",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Les patchs de capsaïcine à haute concentration, pour qui et avec quel bénéfice attendu ?",
+        "en": "High-concentration capsaicin patches: for whom and with what expected benefit?"
+      },
+      "answer": {
+        "fr": "Pour la douleur neuropathique périphérique seulement, en deuxième ligne, avec une recommandation faible dans les recommandations françaises. Les recommandations internationales de 2025 donnent un nombre de sujets à traiter de 13,2 (7,6 à 50,8) pour les patchs à 8 %, et un nombre de sujets à traiter pour nuire de 1 129,3, avec une certitude modérée.",
+        "en": "For peripheral neuropathic pain only, second line, with a weak recommendation in the French guidance. The 2025 international recommendations give a number needed to treat of 13.2 (7.6 to 50.8) for 8% patches and a number needed to harm of 1129.3, with moderate certainty."
+      },
+      "action": {
+        "fr": "Réserver à une douleur bien périphérique. Annoncer le chiffre : il faut traiter environ treize personnes pour qu’une réponde, mais les arrêts pour effet indésirable sont très rares.",
+        "en": "Keep it for clearly peripheral pain. State the figure: about thirteen people need treatment for one to respond, but withdrawal for an adverse effect is very rare."
+      },
+      "caution": {
+        "fr": "La crème de capsaïcine est un produit différent, avec un nombre de sujets à traiter de 6,1 dont la borne haute est infinie et une certitude très faible : ce chiffre apparemment meilleur ne permet aucune conclusion. L’application d’un patch à haute concentration relève d’une structure équipée.",
+        "en": "Capsaicin cream is a different product, with a number needed to treat of 6.1 whose upper bound is infinite and very low certainty: that apparently better figure supports no conclusion. Applying a high-concentration patch belongs in an equipped service."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · capsaïcine haute concentration, deuxième ligne périphérique",
+            "en": "Abstract · high-concentration capsaicin, second line peripheral"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · patchs de capsaïcine à 8 % et crème, NNT et certitude",
+            "en": "Findings · 8% capsaicin patches and cream, NNT and certainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "98b799fe0772f296cb67f1aa58f0d0e5fe7660d063ad6047657f31dee42dc274"
+    },
+    {
+      "id": "chronic-pain-neuropathic-botulinum",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La toxine botulique A a-t-elle une place dans la douleur neuropathique ?",
+        "en": "Does botulinum toxin A have a place in neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Oui, mais à des rangs différents selon le texte. Les recommandations françaises la proposent en deuxième ligne, spécifiquement pour la douleur neuropathique périphérique. Les recommandations internationales de 2025 la placent en troisième ligne avec une recommandation faible, tout en lui donnant le meilleur nombre de sujets à traiter de toute leur revue : 2,7 (1,8 à 9,61), pour un nombre de sujets à traiter pour nuire de 216,3.",
+        "en": "Yes, but at different ranks depending on the text. The French recommendations propose it second line, specifically for peripheral neuropathic pain. The 2025 international recommendations place it third line with a weak recommendation, while giving it the best number needed to treat in their whole review: 2.7 (1.8 to 9.61), with a number needed to harm of 216.3."
+      },
+      "action": {
+        "fr": "Y penser pour une douleur périphérique bien limitée qui résiste aux traitements par la bouche, et adresser à une équipe qui pratique ces injections.",
+        "en": "Consider it for well-delimited peripheral pain that resists oral treatment, and refer to a team that performs these injections."
+      },
+      "caution": {
+        "fr": "Le nombre de sujets à traiter de 2,7 a un intervalle qui monte jusqu’à 9,61 et une certitude seulement modérée : il ne justifie pas de remonter ce traitement dans l’algorithme. Le classement en troisième ligne malgré ce chiffre tient à l’accessibilité et au coût, que la revue de 2025 déclare avoir pris en compte.",
+        "en": "The number needed to treat of 2.7 has an interval reaching 9.61 and only moderate certainty: it does not justify moving this treatment up the algorithm. Its third-line rank despite that figure reflects accessibility and cost, which the 2025 review states it weighed."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · toxine botulique A, deuxième ligne périphérique",
+            "en": "Abstract · botulinum toxin A, second line peripheral"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · toxine botulique, NNT, NNH et troisième ligne",
+            "en": "Findings · botulinum toxin, NNT, NNH and third line"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "728752560f1d1744b49e3e1904edd5cf54b4407ba8de1bb4f1ba36f7996b726d"
+    },
+    {
+      "id": "chronic-pain-neuropathic-third-line",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur neuropathique résistante aux deux premières lignes : stimulation ou opioïdes forts, que reste-t-il ?",
+        "en": "Neuropathic pain resistant to the first two lines: stimulation or strong opioids, what is left?"
+      },
+      "answer": {
+        "fr": "Trois options de troisième ligne, toutes avec une recommandation faible : la stimulation magnétique transcrânienne répétitive à haute fréquence du cortex moteur, la stimulation médullaire, et les opioïdes forts en l’absence d’alternative. La formulation des recommandations françaises est explicite sur ce dernier point : les opioïdes forts n’arrivent qu’en l’absence d’autre solution.",
+        "en": "Three third-line options, all weakly recommended: high-frequency repetitive transcranial magnetic stimulation of the motor cortex, spinal cord stimulation, and strong opioids in the absence of an alternative. The French wording is explicit on the last point: strong opioids come only when nothing else is available."
+      },
+      "action": {
+        "fr": "À ce stade, adresser à une structure douleur plutôt que de poursuivre seul. Les deux techniques de stimulation ne s’engagent pas en ville.",
+        "en": "At this stage refer to a pain service rather than continue alone. Neither stimulation technique is started in primary care."
+      },
+      "caution": {
+        "fr": "Les opioïdes forts figurent en troisième ligne avec une recommandation faible, et la revue internationale de 2025 leur attribue un nombre de sujets à traiter de 5,9 (4,1 à 10,7) pour un nombre de sujets à traiter pour nuire de 15,4 (10,8 à 24,0), avec une certitude faible. Le bénéfice et le risque sont donc du même ordre de grandeur.",
+        "en": "Strong opioids sit third line with a weak recommendation, and the 2025 international review gives them a number needed to treat of 5.9 (4.1 to 10.7) against a number needed to harm of 15.4 (10.8 to 24.0), with low certainty. Benefit and harm are of the same order."
+      },
+      "sources": [
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · troisième ligne de l’algorithme",
+            "en": "Abstract · third line of the algorithm"
+          }
+        },
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · recommandation faible de troisième ligne",
+            "en": "Abstract · weak third-line recommendation"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · opioïdes, NNT, NNH et certitude",
+            "en": "Findings · opioids, NNT, NNH and certainty"
+          }
+        }
+      ],
+      "studies": [
+        "strong-opioids"
+      ],
+      "date": "2026-12-31",
+      "revision": "dc892b53cd81382bb3e764b327e8e43d422af4e3bb5971339dca5e7778c2384e"
+    },
+    {
+      "id": "chronic-pain-neuropathic-expected-benefit",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Quel soulagement annoncer à une personne qui commence un traitement de la douleur neuropathique ?",
+        "en": "What relief should be described to someone starting treatment for neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Un soulagement modeste, et pas pour tout le monde. La revue internationale de 2025 a réuni 313 essais et 48 789 participants adultes. Pour une réponse définie par une baisse d’au moins la moitié ou du tiers de la douleur, le nombre de sujets à traiter est de 4,6 pour les tricycliques, 7,4 pour les inhibiteurs de la recapture de la sérotonine et de la noradrénaline, 8,9 pour les ligands alpha2delta. Les auteurs concluent eux-mêmes que les résultats sont modestes.",
+        "en": "Modest relief, and not for everyone. The 2025 international review pooled 313 trials and 48 789 adult participants. For a response defined as at least a half or a third reduction in pain, the number needed to treat is 4.6 for tricyclics, 7.4 for serotonin and noradrenaline reuptake inhibitors and 8.9 for alpha2delta ligands. The authors themselves conclude that outcomes are modest."
+      },
+      "action": {
+        "fr": "Dire le chiffre plutôt qu’une promesse. Fixer avec la personne un objectif de vie quotidienne, sommeil ou marche, et non un retour à zéro sur l’échelle.",
+        "en": "Give the figure rather than a promise. Agree an everyday goal with the person, sleep or walking, not a return to zero on the scale."
+      },
+      "caution": {
+        "fr": "Les arrêts pour effet indésirable sont du même ordre : un nombre de sujets à traiter pour nuire de 17,1 pour les tricycliques, 13,9 pour les inhibiteurs de la recapture, 26,2 pour les ligands alpha2delta. La revue a exclu, entre autres, la lombalgie sans radiculalgie, la fibromyalgie et la douleur orofaciale idiopathique : ces chiffres ne s’y appliquent pas.",
+        "en": "Withdrawals for adverse events are of the same order: a number needed to harm of 17.1 for tricyclics, 13.9 for reuptake inhibitors, 26.2 for alpha2delta ligands. The review excluded, among others, lumbar pain without radicular pain, fibromyalgia and idiopathic orofacial pain: these figures do not apply there."
+      },
+      "sources": [
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · NNT et NNH par famille, 313 essais et 48 789 participants",
+            "en": "Findings · NNT and NNH by family, 313 trials and 48 789 participants"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Interprétation · résultats modestes et incertitude persistante",
+            "en": "Interpretation · modest outcomes and remaining uncertainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "5046cc7fc97563ce7894b410ebdb0bdc26ab116a83fb90d54cbf18a944723ec7"
+    },
+    {
+      "id": "chronic-pain-neuropathic-rtms-when",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Quand envisager une stimulation magnétique transcrânienne répétitive pour une douleur neuropathique ?",
+        "en": "When should repetitive transcranial magnetic stimulation be considered for neuropathic pain?"
+      },
+      "answer": {
+        "fr": "En troisième ligne, quand les traitements par la bouche n’ont pas suffi. C’est la stimulation à haute fréquence du cortex moteur qui est recommandée, avec une recommandation faible. L’EFNS notait dès 2007 qu’une forme de cette technique a une efficacité transitoire dans les douleurs neuropathiques centrales et périphériques, de niveau B.",
+        "en": "Third line, once oral treatments have not been enough. It is high-frequency stimulation of the motor cortex that is recommended, with a weak recommendation. As early as 2007 the EFNS noted that one form of the technique has transient efficacy in central and peripheral neuropathic pain, at level B."
+      },
+      "action": {
+        "fr": "Adresser à un centre qui pratique la technique, en précisant les traitements déjà essayés et leur durée. Expliquer que l’effet est décrit comme transitoire et que des séances répétées sont la règle.",
+        "en": "Refer to a centre that performs it, stating which treatments have already been tried and for how long. Explain that the effect is described as transient and that repeated sessions are the rule."
+      },
+      "caution": {
+        "fr": "La revue internationale de 2025 donne un nombre de sujets à traiter de 4,2, mais avec un intervalle allant de 2,3 à 28,3 et une certitude faible. La technique est non invasive et l’EFNS la présente comme un traitement préliminaire ou d’appoint, non comme un remplacement.",
+        "en": "The 2025 international review gives a number needed to treat of 4.2, but with an interval from 2.3 to 28.3 and low certainty. The technique is non-invasive and the EFNS presents it as a preliminary or add-on treatment, not a replacement."
+      },
+      "sources": [
+        {
+          "title": "Rev Neurol · 10.1016/j.neurol.2021.07.004",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34332778/",
+          "locator": {
+            "fr": "Résumé · rTMS haute fréquence du cortex moteur en troisième ligne",
+            "en": "Abstract · high-frequency motor cortex rTMS third line"
+          }
+        },
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · rTMS, efficacité transitoire, niveau B",
+            "en": "Abstract · rTMS, transient efficacy, level B"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · rTMS, NNT et certitude",
+            "en": "Findings · rTMS, NNT and certainty"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "d12a667f7423fc467040e7b0da323c6825142082b4656cbec628b3a71906711e"
+    },
+    {
+      "id": "chronic-pain-neuropathic-scs-indications",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Dans quelles douleurs neuropathiques la stimulation médullaire a-t-elle été recommandée ?",
+        "en": "In which neuropathic pains has spinal cord stimulation been recommended?"
+      },
+      "answer": {
+        "fr": "Les recommandations françaises la placent en troisième ligne et nomment deux situations : la douleur persistante après chirurgie du dos et la polyneuropathie diabétique douloureuse. L’EFNS, en 2007, la jugeait elle aussi efficace dans la douleur persistante après chirurgie du dos, au niveau B.",
+        "en": "The French recommendations place it third line and name two situations: persistent pain after back surgery and painful diabetic polyneuropathy. In 2007 the EFNS likewise judged it effective in persistent pain after back surgery, at level B."
+      },
+      "action": {
+        "fr": "Adresser à une structure douleur ou à une équipe de neurochirurgie fonctionnelle, avec l’historique des traitements et le détail de la chirurgie antérieure s’il y en a eu une.",
+        "en": "Refer to a pain service or a functional neurosurgery team, with the treatment history and the details of any previous surgery."
+      },
+      "caution": {
+        "fr": "Les deux textes ne nomment pas exactement les mêmes indications, et celui de l’EFNS date de 2007. En dehors de ces situations, l’EFNS appelait lui-même à de nouveaux essais contrôlés. La technique est implantée : la décision revient à une équipe spécialisée.",
+        "en": "The two texts do not name exactly the same indications, and the EFNS one dates from 2007. Outside these situations the EFNS itself called for further controlled trials. The technique is implanted: the decision rests with a specialist team."
+      },
+      "sources": [
+        {
+          "title": "SFETD / Rev Neurol · 10.1016/j.neurol.2020.01.361",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32276788/",
+          "locator": {
+            "fr": "Résumé · stimulation médullaire, troisième ligne, indications nommées",
+            "en": "Abstract · spinal cord stimulation, third line, named indications"
+          }
+        },
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · SCS dans le FBSS et le SDRC de type I, niveau B",
+            "en": "Abstract · SCS in FBSS and CRPS type I, level B"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "7c7f2db7d41c45373424a38874814ce3a4145f4c41ebffb13d29a3489581f934"
+    },
+    {
+      "id": "chronic-pain-postherpetic-neuralgia",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Névralgie post-zostérienne : douleur persistante après un zona, que proposer quand les traitements par la bouche ne suffisent pas ?",
+        "en": "Postherpetic neuralgia: pain persisting after shingles, what can be offered when oral treatments are not enough?"
+      },
+      "answer": {
+        "fr": "Une revue systématique de 2019 consacrée aux traitements interventionnels de la névralgie post-zostérienne conclut qu’aucun ne se détache comme le meilleur. En tenant compte du caractère invasif, du prix et de la sécurité, elle propose d’essayer d’abord l’injection sous-cutanée de toxine botulique A ou de triamcinolone, la neurostimulation électrique transcutanée, la stimulation nerveuse périphérique et le bloc du ganglion stellaire, puis le bloc paravertébral et la radiofréquence pulsée.",
+        "en": "A 2019 systematic review of interventional treatments for postherpetic neuralgia concludes that none stands out as best. Weighing invasiveness, price and safety, it proposes trying first subcutaneous botulinum toxin A or triamcinolone injection, transcutaneous electrical nerve stimulation, peripheral nerve stimulation and stellate ganglion block, then paravertebral block and pulsed radiofrequency."
+      },
+      "action": {
+        "fr": "Poursuivre d’abord l’algorithme de la douleur neuropathique, la névralgie post-zostérienne étant une douleur périphérique focale qui relève aussi des traitements locaux. Adresser à une structure douleur pour les gestes interventionnels.",
+        "en": "First continue the neuropathic pain algorithm: postherpetic neuralgia is a focal peripheral pain and local treatments apply. Refer to a pain service for interventional procedures."
+      },
+      "caution": {
+        "fr": "Le niveau de preuve est faible. La revue classe la plupart de ces gestes au niveau 2 d’Oxford, soit un grade B, et appelle à évaluer le rapport bénéfice-risque avant chaque geste. La destruction du ganglion rachidien dorsal et l’injection intrathécale de méthylprednisolone demandent une prudence particulière.",
+        "en": "The level of evidence is low. The review rates most of these procedures Oxford level 2, grade B, and calls for a benefit-risk assessment before each. Dorsal root ganglion destruction and intrathecal methylprednisolone injection need particular caution."
+      },
+      "sources": [
+        {
+          "title": "Pain Physician · Interventional treatments for postherpetic neuralgia",
+          "edition": "2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31151330/",
+          "locator": {
+            "fr": "Résultats et conclusion · ordre proposé et niveau de preuve",
+            "en": "Results and conclusion · proposed order and level of evidence"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "d70722598a0b2a2a2b90767b6f120283bfb58debf5ac21bf27d9f6c0ca58cc37"
+    },
+    {
+      "id": "chronic-pain-postherpetic-prevention",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Zona : un corticoïde par la bouche prévient-il la névralgie post-zostérienne ?",
+        "en": "Shingles: does an oral corticosteroid prevent postherpetic neuralgia?"
+      },
+      "answer": {
+        "fr": "On ne le sait pas. Une revue Cochrane mise à jour en 2023 a réuni cinq essais randomisés en double insu contre placebo, 787 participants. Sur la prévention de la névralgie post-zostérienne à six mois, le rapport de risque est de 0,95 avec un intervalle de 0,45 à 1,99, sur deux essais et 114 participants seulement, et la certitude est jugée très faible.",
+        "en": "It is not known. A Cochrane review updated in 2023 pooled five randomised double-blind placebo-controlled trials, 787 participants. For preventing postherpetic neuralgia at six months the risk ratio is 0.95 with an interval from 0.45 to 1.99, on two trials and only 114 participants, and certainty is judged very low."
+      },
+      "action": {
+        "fr": "Ne pas présenter le corticoïde comme une prévention de la douleur persistante. S’il est prescrit pour la douleur de la phase aiguë, le dire comme tel.",
+        "en": "Do not present the corticosteroid as prevention of persisting pain. If it is prescribed for acute-phase pain, say so plainly."
+      },
+      "caution": {
+        "fr": "L’intervalle traverse largement l’absence d’effet : il ne permet d’exclure ni un bénéfice ni un effet contraire. Trois des cinq essais n’ont pas pu entrer dans la synthèse faute de données à six mois. Sur les effets indésirables, aucune différence n’a été observée, ni graves avec une certitude très faible, ni non graves avec une certitude faible.",
+        "en": "The interval crosses no effect by a wide margin: it rules out neither benefit nor harm. Three of the five trials could not enter the synthesis for lack of six-month data. For adverse events no difference was observed, neither serious at very low certainty nor non-serious at low certainty."
+      },
+      "sources": [
+        {
+          "title": "Cochrane · CD005582",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38050854/",
+          "locator": {
+            "fr": "Résultats principaux et conclusion des auteurs",
+            "en": "Main results and authors' conclusions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "01857eb565129c99eb2a0eeb00c8df9db309ea99910f89f4cd1a6ba06650219c"
+    },
+    {
+      "id": "chronic-pain-central-post-stroke-pain",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Après un accident vasculaire cérébral AVC, comment distinguer une douleur neuropathique centrale d’une autre douleur ?",
+        "en": "After a stroke, how can central neuropathic pain be told apart from other pain?"
+      },
+      "answer": {
+        "fr": "Par la localisation et par le type de sensation. Une étude contrôlée de 2022 a comparé 39 patients ayant une douleur centrale post-AVC avérée, 32 patients ayant une douleur non neuropathique apparue après l’AVC et 31 patients sans douleur. La douleur centrale siégeait surtout au visage et aux membres, la douleur non neuropathique surtout sur l’axe, au cou, aux épaules et aux genoux.",
+        "en": "By site and by the kind of sensation. A controlled 2022 study compared 39 patients with definite central post-stroke pain, 32 with non-neuropathic pain arising after the stroke and 31 without pain. Central pain was mostly in the face and limbs, non-neuropathic pain mostly axial, in the neck, shoulders and knees."
+      },
+      "action": {
+        "fr": "Rechercher les trois sensations plus fréquentes dans la douleur centrale : la brûlure, retrouvée chez 82 % des patients, les fourmillements chez 67 %, et une douleur déclenchée par le froid chez 64 %. Chercher aussi une hyperpathie et une allodynie thermique ou mécanique.",
+        "en": "Look for the three sensations more common in central pain: burning, found in 82% of patients, tingling in 67%, and pain triggered by cold in 64%. Look also for hyperpathia and thermal or mechanical allodynia."
+      },
+      "caution": {
+        "fr": "Ces proportions viennent d’une seule étude sur 39 patients ayant une douleur centrale, dans un service spécialisé : elles orientent, elles ne diagnostiquent pas. Un patient peut avoir les deux douleurs en même temps. La douleur centrale post-AVC touche jusqu’à 12 % des personnes ayant survécu à un AVC et reste réputée difficile à traiter.",
+        "en": "These proportions come from a single study of 39 patients with central pain in a specialist service: they point, they do not diagnose. A patient can have both pains at once. Central post-stroke pain affects up to 12% of stroke survivors and remains known as hard to treat."
+      },
+      "sources": [
+        {
+          "title": "Brain Commun · 10.1093/braincomms/fcac090",
+          "edition": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35528229/",
+          "locator": {
+            "fr": "Résultats · localisation, sensations et proportions",
+            "en": "Results · site, sensations and proportions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-31",
+      "revision": "311296707a7e18440d879fddd52ea726a8f973721a75387b78dd86a3c84684f6"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-target",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Stimulation magnétique répétitive pour une douleur neuropathique : faut-il viser le cortex moteur ou le cortex préfrontal ?",
+        "en": "Repetitive magnetic stimulation for neuropathic pain: should the motor cortex or the prefrontal cortex be targeted?"
+      },
+      "answer": {
+        "fr": "Le cortex moteur primaire. Un essai français multicentrique en double insu a réparti 152 adultes avec une douleur neuropathique périphérique entre stimulation du cortex moteur, stimulation du cortex préfrontal dorsolatéral et stimulation factice, à raison de quinze séances à 10 Hz et 3 000 impulsions sur vingt-deux semaines. Seule la cible motrice a fait mieux que le placebo sur l’intensité moyenne de la douleur, avec p = 0,01 ; la cible préfrontale n’a rien montré, avec p = 0,9. Les recommandations européennes de 2014 retiennent déjà un niveau A, efficacité certaine, pour l’effet antalgique du rTMS à haute fréquence du cortex moteur controlatéral à la douleur.",
+        "en": "The primary motor cortex. A French multicentre double-blind trial assigned 152 adults with peripheral neuropathic pain to motor cortex stimulation, dorsolateral prefrontal stimulation or sham, with fifteen sessions at 10 Hz and 3,000 pulses over twenty-two weeks. Only the motor target beat placebo on average pain intensity, at p = 0.01; the prefrontal target showed nothing, at p = 0.9. The 2014 European recommendations already give level A, definite efficacy, to the analgesic effect of high-frequency rTMS of the motor cortex contralateral to the pain."
+      },
+      "action": {
+        "fr": "Préciser la cible dans la demande adressée au centre, et le côté de la douleur, puisque la stimulation vise le côté opposé. Dire à la personne que la cible préfrontale, parfois proposée pour l’humeur, n’a pas soulagé la douleur dans cet essai.",
+        "en": "State the target in the referral, and which side the pain is on, since stimulation goes to the opposite side. Tell the person that the prefrontal target, sometimes proposed for mood, did not relieve pain in that trial."
+      },
+      "caution": {
+        "fr": "La cible motrice a aussi fait mieux sur le soulagement, la dimension sensorielle, l’intensité rapportée par la personne, la fatigue et l’impression globale de changement. Mais aucun des trois groupes ne s’est distingué sur la qualité de la douleur, l’humeur, le sommeil ni la qualité de vie : tous se sont améliorés de la même façon. L’essai portait sur des adultes de 18 à 75 ans et sur une douleur neuropathique périphérique, dans quatre centres français.",
+        "en": "The motor target also did better on relief, the sensory dimension, self-reported intensity, fatigue and global impression of change. But none of the three groups stood out on quality of pain, mood, sleep or quality of life: all improved alike. The trial covered adults aged 18 to 75 with peripheral neuropathic pain, in four French centres."
+      },
+      "sources": [
+        {
+          "title": "Brain · rTMS · 10.1093/brain/awab208",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34196698/",
+          "locator": {
+            "fr": "Résultats · M1 supérieur au placebo, DLPFC non",
+            "en": "Results · M1 better than sham, DLPFC not"
+          }
+        },
+        {
+          "title": "Clin Neurophysiol · rTMS · 10.1016/j.clinph.2014.05.021",
+          "edition": "2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25034472/",
+          "locator": {
+            "fr": "Résumé · niveau A, rTMS haute fréquence du M1 controlatéral",
+            "en": "Abstract · level A, high-frequency rTMS of contralateral M1"
+          }
+        },
+        {
+          "title": "EAN / Eur J Neurol · 10.1111/ene.13103",
+          "edition": "2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27511815/",
+          "locator": {
+            "fr": "Résultats · recommandation faible pour le rTMS du M1",
+            "en": "Results · weak recommendation for rTMS of M1"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "04bf2cd2cb300fd80162e10fa3dba321828ad2985fedc99b6250040d4296d9db"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-course",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Combien de séances de stimulation magnétique prévoir, et quels effets indésirables annoncer ?",
+        "en": "How many magnetic stimulation sessions should be planned, and which side effects should be announced?"
+      },
+      "answer": {
+        "fr": "L’essai français de référence a procédé par quinze séances étalées sur vingt-deux semaines, avec une évaluation à vingt-cinq semaines : ce n’est donc pas un traitement de quelques jours. L’effet indésirable le plus fréquent a été le mal de tête, chez 34,7 % des personnes dans le groupe cortex moteur, 44,2 % dans le groupe préfrontal et 27,1 % dans le groupe factice, sans différence significative entre les groupes.",
+        "en": "The reference French trial used fifteen sessions spread over twenty-two weeks, with assessment at twenty-five weeks: this is not a few-days treatment. The commonest side effect was headache, in 34.7% of the motor cortex group, 44.2% of the prefrontal group and 27.1% of the sham group, with no significant difference between groups."
+      },
+      "action": {
+        "fr": "Annoncer le calendrier avant d’adresser, et vérifier que la personne peut se déplacer au centre pendant plusieurs mois. Prévenir du mal de tête, en précisant qu’il est survenu chez plus d’un quart des personnes stimulées à blanc aussi.",
+        "en": "Announce the schedule before referring, and check the person can travel to the centre for several months. Warn about headache, noting it also occurred in more than a quarter of those given sham stimulation."
+      },
+      "caution": {
+        "fr": "L’EFNS présente cette technique comme transitoirement efficace, donc comme un traitement préliminaire ou d’appoint, non comme un remplaçant des traitements en cours. La revue internationale de 2025 donne un nombre de sujets à traiter pour nuire de 651,6, avec un intervalle allant de 34,7 à l’infini : la sécurité paraît bonne, mais l’estimation est très imprécise.",
+        "en": "The EFNS presents the technique as transiently effective, hence a preliminary or add-on treatment, not a replacement for current treatments. The 2025 international review gives a number needed to harm of 651.6, with an interval from 34.7 to infinity: safety looks good, but the estimate is very imprecise."
+      },
+      "sources": [
+        {
+          "title": "Brain · rTMS · 10.1093/brain/awab208",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34196698/",
+          "locator": {
+            "fr": "Méthodes et résultats · 15 séances sur 22 semaines, céphalées par groupe",
+            "en": "Methods and results · 15 sessions over 22 weeks, headache by group"
+          }
+        },
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · efficacité transitoire, traitement préliminaire ou d’appoint",
+            "en": "Abstract · transient efficacy, preliminary or add-on treatment"
+          }
+        },
+        {
+          "title": "NeuPSIG / Lancet Neurol · 10.1016/S1474-4422(25)00068-7",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40252663/",
+          "locator": {
+            "fr": "Résultats · rTMS, nombre de sujets à traiter pour nuire",
+            "en": "Findings · rTMS, number needed to harm"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "1b342a16555b526aaea2f6b30c2042f45fc7a5e6fc332c4f72375d0529000dfb"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-direct-current",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La stimulation transcrânienne par courant continu, ou tDCS, a-t-elle fait ses preuves contre la douleur ?",
+        "en": "Has transcranial direct current stimulation, or tDCS, proved itself against pain?"
+      },
+      "answer": {
+        "fr": "Pas au niveau le plus élevé. Les recommandations européennes de 2017, qui n’ont retenu que des essais à séances répétées avec procédure factice, ne proposent aucune recommandation de niveau A, efficacité certaine, pour aucune indication. Elles retiennent un niveau B, efficacité probable, pour la stimulation anodique du cortex moteur gauche dans la fibromyalgie, et un niveau C, efficacité possible, pour une douleur neuropathique du membre inférieur après lésion de la moelle. Les recommandations européennes de 2016 donnent, elles, une recommandation faible pour cette technique appliquée au cortex moteur dans la douleur neuropathique.",
+        "en": "Not at the highest level. The 2017 European recommendations, which kept only repeated-session trials with a sham procedure, propose no level A recommendation, definite efficacy, for any indication. They give level B, probable efficacy, to anodal stimulation of the left motor cortex in fibromyalgia, and level C, possible efficacy, to lower-limb neuropathic pain after a spinal cord lesion. The 2016 European recommendations give a weak recommendation for the technique applied to the motor cortex in neuropathic pain."
+      },
+      "action": {
+        "fr": "Réserver la discussion aux situations où les traitements établis n’ont pas suffi, et dire que la preuve est plus faible que pour la stimulation magnétique du cortex moteur. Ne pas présenter la technique comme un traitement validé de la douleur.",
+        "en": "Keep the discussion for situations where established treatments have not been enough, and say the evidence is weaker than for magnetic stimulation of the motor cortex. Do not present the technique as a validated pain treatment."
+      },
+      "caution": {
+        "fr": "Les deux textes se contredisent sur la fibromyalgie : niveau B en 2017, mais non concluant en 2016 pour la même cible motrice. Un essai de 2022 chez 130 femmes atteintes de fibromyalgie, comparant trois cibles corticales à une stimulation factice sur quinze séances de vingt minutes à 2 mA, a vu la douleur, la fatigue, le sommeil et la cognition s’améliorer dans tous les groupes sans distinction, et conclut à un effet placebo ; seules l’anxiété et la dépression se sont davantage améliorées sous stimulation active.",
+        "en": "The two texts contradict each other on fibromyalgia: level B in 2017, but inconclusive in 2016 for the same motor target. A 2022 trial in 130 women with fibromyalgia, comparing three cortical targets against sham over fifteen twenty-minute sessions at 2 mA, saw pain, fatigue, sleep and cognition improve in every group alike, and concludes there was a placebo effect; only anxiety and depression improved more under active stimulation."
+      },
+      "sources": [
+        {
+          "title": "Clin Neurophysiol · tDCS · 10.1016/j.clinph.2016.10.087",
+          "edition": "2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27866120/",
+          "locator": {
+            "fr": "Résumé · aucun niveau A, niveau B fibromyalgie, niveau C après lésion médullaire",
+            "en": "Abstract · no level A, level B fibromyalgia, level C after spinal cord lesion"
+          }
+        },
+        {
+          "title": "EAN / Eur J Neurol · 10.1111/ene.13103",
+          "edition": "2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27511815/",
+          "locator": {
+            "fr": "Résultats · tDCS du M1 faible dans la douleur neuropathique, non concluant dans la fibromyalgie",
+            "en": "Results · tDCS of M1 weak in neuropathic pain, inconclusive in fibromyalgia"
+          }
+        },
+        {
+          "title": "Pain · tDCS · 10.1097/j.pain.0000000000002493",
+          "edition": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34561393/",
+          "locator": {
+            "fr": "Résultats · amélioration dans tous les groupes, effet placebo",
+            "en": "Results · improvement in every group, placebo effect"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "9edab4867d7040a9a80063774e35cb558441ad7f577814c8f09d8f2d38af8158"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-home-device",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Un patient veut acheter un appareil de stimulation cérébrale à utiliser chez lui. Que lui répondre ?",
+        "en": "A patient wants to buy a brain stimulation device to use at home. What should they be told?"
+      },
+      "answer": {
+        "fr": "Que la facilité d’emploi et le faible coût de ces appareils rendent l’usage à domicile possible, mais que les auteurs des recommandations européennes de 2017 signalent eux-mêmes le risque de mauvais usage ou d’usage excessif, et demandent une formation rigoureuse des professionnels et une éducation des patients. Un essai de 2024 a testé la stimulation par courant continu à domicile, ajoutée à la méditation de pleine conscience, chez 37 personnes atteintes de fibromyalgie, sur dix séances quotidiennes : tous les résultats cliniques se sont améliorés, sans différence entre stimulation active et stimulation factice.",
+        "en": "That the ease of use and low cost of these devices make home use possible, but that the authors of the 2017 European recommendations themselves flag the risk of misuse or overuse, and call for rigorous training of professionals and education of patients. A 2024 trial tested home direct current stimulation added to mindfulness meditation in 37 people with fibromyalgia, over ten daily sessions: every clinical outcome improved, with no difference between active and sham stimulation."
+      },
+      "action": {
+        "fr": "Ne pas encourager un achat en libre accès. Proposer plutôt un avis spécialisé, qui dira si une technique de stimulation a sa place dans la situation, et laquelle.",
+        "en": "Do not encourage an off-the-shelf purchase. Offer a specialist opinion instead, which will say whether a stimulation technique has a place here, and which one."
+      },
+      "caution": {
+        "fr": "L’essai de 2024 ne portait que sur 37 personnes, toutes déjà formées à la méditation : il dit que la stimulation n’a rien ajouté à la méditation, non que la stimulation est inefficace en toute situation. Les réserves de 2017 sont des réserves éthiques et légales, pas un résultat d’essai.",
+        "en": "The 2024 trial covered only 37 people, all already trained in meditation: it says stimulation added nothing to meditation, not that stimulation is ineffective in every situation. The 2017 reservations are ethical and legal, not a trial result."
+      },
+      "sources": [
+        {
+          "title": "Clin Neurophysiol · tDCS · 10.1016/j.clinph.2016.10.087",
+          "edition": "2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27866120/",
+          "locator": {
+            "fr": "Résumé · usage à domicile, mauvais usage, formation et éducation",
+            "en": "Abstract · home use, misuse, training and education"
+          }
+        },
+        {
+          "title": "Clin Neurophysiol · tDCS · 10.1016/j.clinph.2024.05.018",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38901112/",
+          "locator": {
+            "fr": "Résultats · aucune différence entre stimulation active et factice",
+            "en": "Results · no difference between active and sham"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "adf78e9f76b64e2aab091dfc01dcf14008c42ce037949ea46c8a0ba208e24826"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-motor-cortex-implant",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Quand une stimulation implantée du cortex moteur est-elle discutée, et pour quelles douleurs ?",
+        "en": "When is implanted motor cortex stimulation discussed, and for which pains?"
+      },
+      "answer": {
+        "fr": "Pour des douleurs neuropathiques résistantes, et en particulier la douleur centrale après accident vasculaire cérébral et la douleur faciale : l’EFNS la jugeait efficace dans ces deux situations dès 2007, au niveau C. Les recommandations européennes de 2016 lui donnent une recommandation faible dans la douleur neuropathique. Une revue de 2023 restreinte aux essais randomisés de haute qualité suivis au moins un an la retient pour la douleur neuropathique et la douleur post-AVC.",
+        "en": "For resistant neuropathic pain, and in particular central post-stroke pain and facial pain: the EFNS judged it effective in both as early as 2007, at level C. The 2016 European recommendations give it a weak recommendation in neuropathic pain. A 2023 review restricted to high-quality randomised trials with at least one year of follow-up keeps it for neuropathic pain and post-stroke pain."
+      },
+      "action": {
+        "fr": "Adresser à une équipe de neurochirurgie fonctionnelle, après échec des traitements par la bouche et discussion des techniques non invasives. Dire qu’il s’agit d’une implantation, donc d’une intervention, et non d’un essai réversible comme les séances de stimulation magnétique.",
+        "en": "Refer to a functional neurosurgery team, after oral treatments have failed and non-invasive techniques have been discussed. Say this is an implantation, hence an operation, not a reversible trial like magnetic stimulation sessions."
+      },
+      "caution": {
+        "fr": "Le niveau C de 2007 est le plus bas des trois niveaux de l’échelle utilisée alors, et la recommandation de 2016 reste faible : ces deux textes encouragent explicitement de nouveaux essais contrôlés pour cette technique. La décision revient à une équipe spécialisée.",
+        "en": "The 2007 level C is the lowest of the three levels on the scale then used, and the 2016 recommendation stays weak: both texts explicitly call for further controlled trials of this technique. The decision rests with a specialist team."
+      },
+      "sources": [
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · MCS efficace dans la douleur centrale post-AVC et faciale, niveau C",
+            "en": "Abstract · MCS effective in central post-stroke and facial pain, level C"
+          }
+        },
+        {
+          "title": "EAN / Eur J Neurol · 10.1111/ene.13103",
+          "edition": "2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27511815/",
+          "locator": {
+            "fr": "Résultats · recommandation faible pour la MCS dans la douleur neuropathique",
+            "en": "Results · weak recommendation for MCS in neuropathic pain"
+          }
+        },
+        {
+          "title": "Neuromodulation · 10.1016/j.neurom.2023.05.003",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37436342/",
+          "locator": {
+            "fr": "Résultats · MCS retenue pour la douleur neuropathique et post-AVC",
+            "en": "Results · MCS recommended for neuropathic and post-stroke pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "6a6e2afbe81dc8056e96f61fd971c7db161e90d68f6471c58f0cca219edc2db0"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-deep-brain",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "La stimulation cérébrale profonde a-t-elle une place dans la douleur chronique ?",
+        "en": "Does deep brain stimulation have a place in chronic pain?"
+      },
+      "answer": {
+        "fr": "Une place étroite et mal établie. L’EFNS écrivait en 2007 qu’elle ne devrait être pratiquée que dans des centres expérimentés. Les recommandations européennes de 2016 la jugent non concluante dans la douleur neuropathique, faute de preuves suffisantes. La revue de 2023 des essais suivis au moins un an ne la retient que pour l’algie vasculaire de la face.",
+        "en": "A narrow and poorly established place. The EFNS wrote in 2007 that it should only be performed in experienced centres. The 2016 European recommendations judge it inconclusive in neuropathic pain, for want of sufficient evidence. The 2023 review of trials followed for at least a year keeps it only for cluster headache."
+      },
+      "action": {
+        "fr": "Ne pas la proposer comme une option ordinaire de la douleur chronique. Si la question vient de la personne ou d’un proche, expliquer que les textes européens la réservent à des centres expérimentés et ne concluent pas dans la douleur neuropathique.",
+        "en": "Do not offer it as an ordinary chronic pain option. If the person or a relative raises it, explain that the European texts reserve it for experienced centres and reach no conclusion in neuropathic pain."
+      },
+      "caution": {
+        "fr": "Non concluant ne veut pas dire inefficace : cela veut dire que les essais disponibles ne permettaient pas de trancher. L’indication retenue en 2023 porte sur une céphalée, pas sur la douleur neuropathique dont il est question ici.",
+        "en": "Inconclusive does not mean ineffective: it means the available trials did not allow a verdict. The indication kept in 2023 concerns a headache disorder, not the neuropathic pain at issue here."
+      },
+      "sources": [
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · DBS réservée aux centres expérimentés",
+            "en": "Abstract · DBS only in experienced centres"
+          }
+        },
+        {
+          "title": "EAN / Eur J Neurol · 10.1111/ene.13103",
+          "edition": "2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27511815/",
+          "locator": {
+            "fr": "Résultats · DBS non concluante dans la douleur neuropathique",
+            "en": "Results · DBS inconclusive in neuropathic pain"
+          }
+        },
+        {
+          "title": "Neuromodulation · 10.1016/j.neurom.2023.05.003",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37436342/",
+          "locator": {
+            "fr": "Résultats · DBS retenue pour l’algie vasculaire de la face",
+            "en": "Results · DBS kept for cluster headache"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "e60387b4bb88f829e27aa3093ade0292403b3ab47458b3a3ce0d1f3a06d65cb8"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-beyond-neuropathic",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Les techniques de stimulation ont-elles été évaluées ailleurs que dans la douleur neuropathique ?",
+        "en": "Have stimulation techniques been assessed outside neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Oui. Les recommandations européennes de 2016 ont élargi la recherche à la fibromyalgie, à la douleur chronique du dos et de la jambe après chirurgie et à une quatrième situation douloureuse chronique, que le repère de la source nomme. Elles retiennent, toutes avec une recommandation faible, la stimulation médullaire ajoutée au traitement médical habituel dans la neuropathie diabétique douloureuse et dans la douleur du dos et de la jambe après chirurgie, la stimulation médullaire plutôt qu’une reprise chirurgicale dans cette dernière situation, et la stimulation magnétique du cortex moteur dans la fibromyalgie comme dans la douleur neuropathique.",
+        "en": "Yes. The 2016 European recommendations widened the search to fibromyalgia, to chronic back and leg pain after surgery and to a fourth chronic pain condition, which the source locator names. All with a weak recommendation, they keep spinal cord stimulation added to usual medical management in painful diabetic neuropathy and in back and leg pain after surgery, spinal cord stimulation rather than repeat surgery in that last situation, and magnetic stimulation of the motor cortex in fibromyalgia as well as in neuropathic pain."
+      },
+      "action": {
+        "fr": "Retenir que ces indications ne sont pas toutes de la douleur neuropathique, et que la force de la recommandation reste faible partout. Préciser dans la demande la situation exacte, puisque la preuve n’est pas la même d’une situation à l’autre.",
+        "en": "Remember these indications are not all neuropathic pain, and that the strength of the recommendation stays weak throughout. State the exact situation in the referral, since the evidence differs from one to the next."
+      },
+      "caution": {
+        "fr": "Une méta-analyse de 2021 portant sur 18 essais randomisés et 643 participants trouve, dans la fibromyalgie, une baisse du retentissement mesuré par le questionnaire dédié, de −0,700 en différence moyenne standardisée, avec un intervalle de −1,173 à −0,228, plus marquée chez les personnes âgées. Les auteurs de 2016 jugent eux-mêmes la qualité des preuves faible à modérée et appellent des essais multicentriques de grande taille.",
+        "en": "A 2021 meta-analysis of 18 randomised trials and 643 participants finds, in fibromyalgia, a fall in impact measured by the dedicated questionnaire of −0.700 in standardised mean difference, with an interval of −1.173 to −0.228, larger in older people. The 2016 authors themselves judge the quality of evidence poor to moderate and call for large multicentre trials."
+      },
+      "sources": [
+        {
+          "title": "EAN / Eur J Neurol · 10.1111/ene.13103",
+          "edition": "2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27511815/",
+          "locator": {
+            "fr": "Résultats · fibromyalgie, douleur du dos et de la jambe, syndrome douloureux régional complexe de type I",
+            "en": "Results · fibromyalgia, chronic back and leg pain, complex regional pain syndrome type I"
+          }
+        },
+        {
+          "title": "J Clin Med · rTMS · 10.3390/jcm10204669",
+          "edition": "2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34682790/",
+          "locator": {
+            "fr": "Résultats · 18 essais, 643 participants, différence moyenne standardisée",
+            "en": "Results · 18 trials, 643 participants, standardised mean difference"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "22d6eda7383a1d515717960258403f036d3f19fc6cc0ac4c1749df0ecdc31058"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-long-term",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "L’effet d’une stimulation implantée tient-il au-delà de la première année ?",
+        "en": "Does the effect of an implanted stimulation hold beyond the first year?"
+      },
+      "answer": {
+        "fr": "Une revue de 2023 a retenu, sur 7 119 références examinées, 24 essais randomisés de haute qualité méthodologique suivis au moins un an. Sa conclusion est que la neurostimulation est généralement efficace à long terme, en complément des autres traitements de la douleur chronique et non à leur place. Elle recommande la stimulation médullaire dans la douleur du dos et de la jambe, la lombalgie non chirurgicale, le syndrome douloureux rachidien persistant et la neuropathie diabétique douloureuse.",
+        "en": "A 2023 review kept, out of 7,119 records screened, 24 randomised trials of high methodological quality with at least one year of follow-up. Its conclusion is that neurostimulation is generally effective in the long term, as an addition to the other chronic pain treatments and not in their place. It recommends spinal cord stimulation in back and leg pain, non-surgical low back pain, persistent spinal pain syndrome and painful diabetic neuropathy."
+      },
+      "action": {
+        "fr": "Au suivi d’une personne déjà implantée, garder les autres traitements dans la discussion plutôt que de les arrêter au motif que le dispositif fonctionne. Noter ce que la stimulation a changé, et sur quoi.",
+        "en": "When following someone already implanted, keep the other treatments in the discussion rather than stopping them because the device works. Record what the stimulation changed, and in what respect."
+      },
+      "caution": {
+        "fr": "Cette revue compare aussi des techniques entre elles : elle préfère la stimulation médullaire en boucle fermée à la boucle ouverte pour la douleur du dos et de la jambe, et la stimulation médullaire à la radiofréquence pulsée pour la névralgie post-zostérienne. Ces préférences relèvent du choix du dispositif par l’équipe qui implante, pas de la consultation de ville.",
+        "en": "The review also compares techniques with each other: it prefers closed-loop to open-loop spinal cord stimulation for back and leg pain, and spinal cord stimulation to pulsed radiofrequency for postherpetic neuralgia. Those preferences belong to the implanting team's choice of device, not to primary care."
+      },
+      "sources": [
+        {
+          "title": "Neuromodulation · 10.1016/j.neurom.2023.05.003",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37436342/",
+          "locator": {
+            "fr": "Résultats et conclusions · 24 essais suivis au moins un an, efficacité à long terme en appoint",
+            "en": "Results and conclusions · 24 trials followed at least a year, long-term efficacy as an adjunct"
+          }
+        },
+        {
+          "title": "EAN / Eur J Neurol · 10.1111/ene.13103",
+          "edition": "2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27511815/",
+          "locator": {
+            "fr": "Résultats · stimulation médullaire ajoutée au traitement médical habituel",
+            "en": "Results · spinal cord stimulation added to usual medical management"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "3276dec8df52faa23c703f8380698e023867472c4c04dca787c78704a254d44a"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-peripheral-targets",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "En dehors du cerveau et de la moelle, quelles cibles de stimulation ont été retenues, et pour quelles douleurs ?",
+        "en": "Outside the brain and the spinal cord, which stimulation targets have been retained, and for which pains?"
+      },
+      "answer": {
+        "fr": "La revue de 2023 des essais randomisés de haute qualité suivis au moins un an en retient plusieurs : la radiofréquence pulsée dans la névralgie post-zostérienne, la neurostimulation électrique transcutanée dans la névralgie du trijumeau, la stimulation du ganglion sphéno-palatin dans l’algie vasculaire de la face, la stimulation du nerf occipital dans la migraine, et la stimulation périphérique de champ dans la douleur du dos. Elle retient aussi la stimulation du ganglion de la racine dorsale plutôt que la stimulation médullaire dans une autre douleur chronique que son résumé nomme.",
+        "en": "The 2023 review of high-quality randomised trials with at least a year of follow-up keeps several: pulsed radiofrequency in postherpetic neuralgia, transcutaneous electrical nerve stimulation in trigeminal neuralgia, sphenopalatine ganglion stimulation in cluster headache, occipital nerve stimulation in migraine, and peripheral nerve field stimulation in back pain. It also prefers dorsal root ganglion stimulation to spinal cord stimulation in another chronic pain condition its abstract names."
+      },
+      "action": {
+        "fr": "Retenir que la cible dépend de la douleur, et que le choix appartient à l’équipe qui pose l’indication. Nommer la douleur précisément dans la demande : c’est elle, et non la technique, qui commande.",
+        "en": "Remember that the target depends on the pain, and that the choice belongs to the team setting the indication. Name the pain precisely in the referral: it is the pain, not the technique, that decides."
+      },
+      "caution": {
+        "fr": "L’EFNS jugeait en 2007 que les preuves pour les stimulations périphériques implantées étaient insuffisantes : ce jugement portait sur la littérature de 1968 à 2006, alors que la revue de 2023 va jusqu’en juillet 2022 et n’applique pas les mêmes critères. Plusieurs de ces indications sont des céphalées et relèvent d’équipes spécialisées.",
+        "en": "In 2007 the EFNS judged the evidence for implanted peripheral stimulation inadequate: that judgement covered the 1968 to 2006 literature, whereas the 2023 review runs to July 2022 and applies different criteria. Several of these indications are headache disorders and belong to specialist teams."
+      },
+      "sources": [
+        {
+          "title": "Neuromodulation · 10.1016/j.neurom.2023.05.003",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37436342/",
+          "locator": {
+            "fr": "Résultats · radiofréquence pulsée, nerf occipital, ganglion sphéno-palatin, champ périphérique",
+            "en": "Results · pulsed radiofrequency, occipital nerve, sphenopalatine ganglion, peripheral field"
+          }
+        },
+        {
+          "title": "EFNS · 10.1111/j.1468-1331.2007.01916.x",
+          "edition": "2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17718686/",
+          "locator": {
+            "fr": "Résumé · preuves insuffisantes pour les stimulations périphériques implantées",
+            "en": "Abstract · evidence for implanted peripheral stimulation inadequate"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "9f9f2042a14244cb480333ca8c054efc0dff898a1b97ea77fa17ec5177ddc0d1"
+    },
+    {
+      "id": "chronic-pain-neuromodulation-pregnancy",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Une patiente porteuse d’un stimulateur médullaire envisage une grossesse. Que sait-on ?",
+        "en": "A patient with an implanted spinal cord stimulator is considering pregnancy. What is known?"
+      },
+      "answer": {
+        "fr": "Peu de choses, mais ce peu est rassurant. Une revue systématique avec analyse descriptive groupée a réuni dix-neuf études et trente et une patientes, d’âge moyen 33 ans, toutes implantées avant la grossesse. Les complications liées au dispositif ont été rares, sans infection ni explantation rapportée ; la stimulation est restée efficace dans la plupart des grossesses, avec peu de reprogrammations. L’anesthésie périmédullaire et l’accouchement par voie basse ont été généralement possibles, et les césariennes n’ont pas été attribuées à la position du dispositif.",
+        "en": "Little, but that little is reassuring. A systematic review with descriptive pooled analysis gathered nineteen studies and thirty-one patients, mean age 33, all implanted before pregnancy. Device-related complications were rare, with no reported infection or explantation; stimulation stayed effective in most pregnancies, with little reprogramming. Neuraxial anaesthesia and vaginal delivery were generally feasible, and caesareans were not attributed to the device's position."
+      },
+      "action": {
+        "fr": "Orienter vers l’équipe qui a implanté le dispositif et vers l’équipe obstétricale, ensemble et avant la grossesse si possible, plutôt que de trancher en consultation. Noter que les données concernent des dispositifs posés avant la grossesse.",
+        "en": "Refer to the implanting team and the obstetric team together, and before the pregnancy where possible, rather than deciding in the consultation. Note that the data concern devices implanted before pregnancy."
+      },
+      "caution": {
+        "fr": "Trente et une patientes réparties sur dix-neuf études, sans groupe de comparaison et par analyse descriptive : c’est un faisceau rassurant, pas une démonstration de sécurité. Les issues néonatales rapportées étaient favorables, sans décès, mais sur ces mêmes effectifs.",
+        "en": "Thirty-one patients across nineteen studies, with no comparison group and by descriptive analysis: this is a reassuring set of observations, not a demonstration of safety. Reported neonatal outcomes were favourable, with no deaths, but on those same small numbers."
+      },
+      "sources": [
+        {
+          "title": "J Clin Neurosci · 10.1016/j.jocn.2026.112122",
+          "edition": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42235384/",
+          "locator": {
+            "fr": "Résultats · 19 études, 31 patientes, complications et issues obstétricales",
+            "en": "Results · 19 studies, 31 patients, complications and obstetric outcomes"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "426ccd9d3799f6e8ca406995aaaea07d42e720cba4564e098bb64f9904984e1d"
+    },
+    {
+      "id": "chronic-pain-postoperative-persistent",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Une douleur postopératoire persiste trois mois après l’opération. Est-ce fréquent, et que rechercher ?",
+        "en": "Postoperative pain persists three months after the operation. Is this common, and what should be looked for?"
+      },
+      "answer": {
+        "fr": "Au-delà de trois mois, on parle de douleur chronique postopératoire. Dans une cohorte canadienne suivie après chirurgie cardiaque, 29 % des personnes déclaraient encore une douleur à trois mois, 19 % à six mois et 15 % à un an. Parmi celles qui avaient mal et dont la douleur a été caractérisée, la part compatible avec une douleur neuropathique passait de 34 % à trois mois à 64 % à un an.",
+        "en": "Beyond three months, this is called chronic postsurgical pain. In a Canadian cohort followed after cardiac surgery, 29% still reported pain at three months, 19% at six months and 15% at one year. Among those in pain whose pain was characterised, the share compatible with neuropathic pain rose from 34% at three months to 64% at one year."
+      },
+      "action": {
+        "fr": "Chercher d’abord une complication de l’opération. Puis demander si la douleur brûle, pique ou s’accompagne d’une perte de sensibilité près de la cicatrice, et évaluer son retentissement.",
+        "en": "First look for a complication of the operation. Then ask whether the pain burns, prickles or comes with loss of sensation near the scar, and assess its impact."
+      },
+      "caution": {
+        "fr": "Ces chiffres viennent d’un seul hôpital et comptent toute douleur supérieure à zéro sur dix, même légère. Ils ne se transposent pas aux autres opérations. La recherche d’une complication relève de la prudence clinique et non de cette étude.",
+        "en": "These figures come from one hospital and count any pain above zero out of ten, even mild. They do not carry over to other operations. Looking for a complication is clinical prudence, not a finding of this study."
+      },
+      "sources": [
+        {
+          "title": "Anesthesiology · 10.1097/ALN.0000000000004621",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37192204/",
+          "locator": {
+            "fr": "Résultats · fréquence à 3, 6 et 12 mois et part neuropathique",
+            "en": "Results · frequency at 3, 6 and 12 months and neuropathic share"
+          }
+        },
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2026.04.082",
+          "edition": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42425794/",
+          "locator": {
+            "fr": "Contexte · définition au-delà de trois mois",
+            "en": "Background · definition beyond three months"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "c1e3c871578b953255c924110a78c489c9c831c08bde8fe9e731df19e092bacf"
+    },
+    {
+      "id": "chronic-pain-postoperative-risk-before",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Avant une opération programmée, qui risque le plus de garder une douleur durable ?",
+        "en": "Before planned surgery, who is most at risk of lasting pain?"
+      },
+      "answer": {
+        "fr": "La douleur déjà présente avant l’opération est le signal qui revient le plus. Après chirurgie cardiaque, le sexe féminin, une douleur chronique préexistante et une dépression étaient associés à la douleur à trois, six et douze mois. Après prothèse totale de genou, une revue de 32 études retient aussi l’anxiété, les troubles du sommeil, une douleur diffuse et des croyances négatives sur la santé.",
+        "en": "Pain already present before the operation is the most recurrent signal. After cardiac surgery, female sex, pre-existing chronic pain and depression were associated with pain at three, six and twelve months. After total knee replacement, a review of 32 studies also retains anxiety, sleep problems, widespread pain and negative health beliefs."
+      },
+      "action": {
+        "fr": "Avant l’intervention, demander quelles douleurs existent déjà, puis s’enquérir du sommeil, de l’humeur et des craintes. Transmettre ces éléments à l’équipe d’anesthésie et de chirurgie.",
+        "en": "Before the procedure, ask which pains already exist, then about sleep, mood and fears. Pass this on to the anaesthesia and surgical teams."
+      },
+      "caution": {
+        "fr": "Ce sont des associations : elles ne prédisent pas ce qui arrivera à une personne donnée et ne justifient pas à elles seules de refuser une opération. Les tests de sensibilité à la douleur sont peu liés à la douleur postopératoire, avec des corrélations de 0,15 à 0,28.",
+        "en": "These are associations: they do not predict what will happen to a given person and do not alone justify refusing surgery. Pain sensitivity tests are only weakly related to postoperative pain, with correlations of 0.15 to 0.28."
+      },
+      "sources": [
+        {
+          "title": "Anesthesiology · 10.1097/ALN.0000000000004621",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37192204/",
+          "locator": {
+            "fr": "Résultats et conclusions · facteurs associés aux trois dates",
+            "en": "Results and conclusions · factors associated at all three time points"
+          }
+        },
+        {
+          "title": "J Orthop Surg Res · 10.1186/s13018-024-04778-w",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38811979/",
+          "locator": {
+            "fr": "Résultats · dix facteurs fortement associés",
+            "en": "Results · ten strongly associated factors"
+          }
+        },
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2024.05.010",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38879440/",
+          "locator": {
+            "fr": "Résultats · corrélations des tests de sensibilité",
+            "en": "Results · sensitivity test correlations"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "742656ad47d0ce031d0419f89ad02c8c15ba8352e3f43a6d9bc67b8b4fc85c0a"
+    },
+    {
+      "id": "chronic-pain-postoperative-nerve-signs",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Dans les jours suivant une opération, quels signes font craindre une douleur neuropathique durable ?",
+        "en": "In the days after an operation, which signs raise concern about lasting neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Une douleur forte, des caractères neuropathiques précoces et une zone étendue de sensibilité exagérée autour de la plaie. Chez 82 personnes suivies après prélèvement osseux sur la hanche, 23 % avaient une douleur neuropathique à trois mois. Deux éléments la prédisaient : l’étendue de cette zone sensible à 48 heures et le score DN4. L’étendue de la perte de sensibilité, elle, ne distinguait pas les deux groupes.",
+        "en": "Severe pain, early neuropathic features and a wide area of heightened sensitivity around the wound. Among 82 people followed after bone harvest from the hip, 23% had neuropathic pain at three months. Two elements predicted it: the extent of that sensitive area at 48 hours and the DN4 score. The extent of sensory loss did not separate the two groups."
+      },
+      "action": {
+        "fr": "Si la douleur reste forte ou change de nature, utiliser le DN4 et examiner la sensibilité autour de la cicatrice. Prévoir une réévaluation dans les semaines qui suivent, même si la sortie s’est bien passée.",
+        "en": "If pain stays severe or changes in nature, use the DN4 and examine sensation around the scar. Plan a reassessment in the following weeks, even if discharge went well."
+      },
+      "caution": {
+        "fr": "Ces études sont petites et portent sur des opérations particulières. Après ouverture du thorax, une douleur spontanée était présente chez 40 % des personnes à la sortie et 59 % à six semaines : une sortie peu douloureuse n’exclut donc pas une douleur ultérieure.",
+        "en": "These studies are small and cover particular operations. After opening of the chest, spontaneous pain was present in 40% at discharge and 59% at six weeks: a comfortable discharge therefore does not rule out later pain."
+      },
+      "sources": [
+        {
+          "title": "Pain · 10.1016/j.pain.2012.04.004",
+          "edition": "2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22560289/",
+          "locator": {
+            "fr": "Résumé · 82 patients, deux facteurs prédictifs",
+            "en": "Abstract · 82 patients, two predictors"
+          }
+        },
+        {
+          "title": "Pain · 10.1097/j.pain.0000000000000286",
+          "edition": "2015",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26164589/",
+          "locator": {
+            "fr": "Résumé · facteurs cliniques plutôt que biologiques",
+            "en": "Abstract · clinical rather than biological predictors"
+          }
+        },
+        {
+          "title": "Clin J Pain · 10.1097/AJP.0b013e31820e12d4",
+          "edition": "2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21368665/",
+          "locator": {
+            "fr": "Résultats · douleur à la sortie et à six semaines",
+            "en": "Results · pain at discharge and at six weeks"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "5f31ad871bfc1a9d161540b2411701ef646d83cb206ec5d3715a57a11eaba3c4"
+    },
+    {
+      "id": "chronic-pain-postoperative-regional",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Une anesthésie régionale réduit-elle le risque de douleur chronique après une opération ?",
+        "en": "Does regional anaesthesia reduce the risk of chronic pain after an operation?"
+      },
+      "answer": {
+        "fr": "Probablement un peu, avec une certitude faible. Une revue de 158 essais et 18 794 personnes trouve un risque réduit d’environ un quart par rapport à l’absence de bloc, avec un risque relatif de 0,73 (0,67 à 0,80). L’effet est retrouvé jusqu’à douze mois, notamment après mastectomie, chirurgie du thorax et prothèse de genou. La consommation prolongée d’opioïdes, elle, n’est pas significativement réduite.",
+        "en": "Probably a little, with low certainty. A review of 158 trials and 18,794 people finds a risk about one quarter lower than without a block, with a relative risk of 0.73 (0.67 to 0.80). The effect is seen up to twelve months, notably after mastectomy, chest surgery and knee replacement. Long-term opioid use is not significantly reduced."
+      },
+      "action": {
+        "fr": "Inviter la personne à en parler lors de la consultation d’anesthésie, surtout si elle a déjà mal avant l’opération. Le choix de la technique revient à l’anesthésiste.",
+        "en": "Encourage the person to raise it at the anaesthesia consultation, especially if already in pain before surgery. The choice of technique belongs to the anaesthetist."
+      },
+      "caution": {
+        "fr": "Les résultats ne sont pas unanimes. Une comparaison rétrospective de 179 personnes opérées d’un cancer du sein n’a trouvé aucune différence vingt à vingt-deux mois après, mais ses auteurs précisent qu’elle manquait de puissance pour trancher.",
+        "en": "Results are not unanimous. A retrospective comparison of 179 people operated on for breast cancer found no difference twenty to twenty-two months later, but its authors state it lacked the power to settle the question."
+      },
+      "sources": [
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2026.04.082",
+          "edition": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42425794/",
+          "locator": {
+            "fr": "Résultats · 158 essais, risque relatif et certitude",
+            "en": "Results · 158 trials, relative risk and certainty"
+          }
+        },
+        {
+          "title": "Can J Anaesth · 10.1007/s12630-022-02374-2",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36526921/",
+          "locator": {
+            "fr": "Texte intégral · comparaison de trois stratégies, 179 patientes",
+            "en": "Full text · comparison of three strategies, 179 patients"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "f29519ebd68feb4b00269a3a97ad39bfc81ece401d2ad2b7c616201befb12a9d"
+    },
+    {
+      "id": "chronic-pain-postoperative-preventive-drugs",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Lidocaïne, kétamine ou gabapentinoïdes pendant l’opération évitent-ils une douleur chronique ?",
+        "en": "Do lidocaine, ketamine or gabapentinoids around surgery prevent chronic pain?"
+      },
+      "answer": {
+        "fr": "Ce n’est pas établi. Une méta-analyse en réseau de 132 essais suggère moins de douleur chronique dans les six mois avec la lidocaïne intraveineuse, la kétamine et les gabapentinoïdes, mais ses auteurs jugent la confiance faible. Après chirurgie du cancer du sein, une revue de treize essais conclut au contraire que la perfusion de lidocaïne ne réduit pas ce risque à trois et six mois.",
+        "en": "This is not established. A network meta-analysis of 132 trials suggests less chronic pain within six months with intravenous lidocaine, ketamine and gabapentinoids, but its authors rate confidence as low. After breast cancer surgery, a review of thirteen trials concludes instead that lidocaine infusion does not reduce this risk at three and six months."
+      },
+      "action": {
+        "fr": "Ne pas prescrire un gabapentinoïde avant l’opération dans ce seul but sans l’avis de l’équipe d’anesthésie. Lui signaler les traitements en cours et les antécédents.",
+        "en": "Do not prescribe a gabapentinoid before surgery for this purpose alone without the anaesthesia team’s advice. Tell them about current treatments and history."
+      },
+      "caution": {
+        "fr": "Les résultats varient selon l’opération. Après ouverture du thorax, un essai sur 86 personnes a montré que la kétamine soulageait la douleur immédiate sans réduire la douleur neuropathique à quatre mois. Peu de données existent au-delà de six mois et sur les effets indésirables graves.",
+        "en": "Results vary with the operation. After opening of the chest, a trial in 86 people showed ketamine relieved immediate pain without reducing neuropathic pain at four months. Few data exist beyond six months or on serious adverse effects."
+      },
+      "sources": [
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2023.02.041",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37059625/",
+          "locator": {
+            "fr": "Résultats · classement des médicaments et confiance faible",
+            "en": "Results · drug ranking and low confidence"
+          }
+        },
+        {
+          "title": "Br J Anaesth · 10.1016/j.bja.2023.12.005",
+          "edition": "2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38199928/",
+          "locator": {
+            "fr": "Résultats et conclusions · absence d’effet à 3 et 6 mois",
+            "en": "Results and conclusions · no effect at 3 and 6 months"
+          }
+        },
+        {
+          "title": "Eur J Pain · 10.1016/j.ejpain.2008.06.013",
+          "edition": "2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18783971/",
+          "locator": {
+            "fr": "Résumé · kétamine, suivi à quatre mois",
+            "en": "Abstract · ketamine, four-month follow-up"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "06d21924bdccdd1e63676abed516f1a1e6ee8ed3ffc6ea8e00e760fab36d00d2"
+    },
+    {
+      "id": "chronic-pain-postoperative-ketamine-acute",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "La kétamine donnée autour d’une opération soulage-t-elle vraiment la douleur postopératoire des premiers jours ?",
+        "en": "Does ketamine given around an operation really relieve postoperative pain in the first days?"
+      },
+      "answer": {
+        "fr": "Oui, mais l’effet est modeste. La revue Cochrane de 2018, sur 130 études et 8 341 adultes, trouve une douleur au repos plus basse de 5 points sur 100 à 24 et à 48 heures. La consommation d’opioïdes baisse de 8 mg d’équivalent morphine sur 24 heures, soit 19 %.",
+        "en": "Yes, but the effect is modest. The 2018 Cochrane review, covering 130 studies and 8,341 adults, finds pain at rest 5 points out of 100 lower at 24 and 48 hours. Opioid consumption falls by 8 mg of morphine equivalent over 24 hours, or 19%."
+      },
+      "action": {
+        "fr": "Expliquer que la kétamine s’ajoute aux autres antalgiques et que sa prescription relève de l’anesthésiste. Ne pas présenter cet effet des premiers jours comme une prévention de la douleur chronique.",
+        "en": "Explain that ketamine is added to other painkillers and that prescribing it is up to the anaesthetist. Do not present this effect over the first days as prevention of chronic pain."
+      },
+      "caution": {
+        "fr": "La plupart des essais comptaient moins de cinquante personnes par groupe. Les effets indésirables neurologiques et psychiques touchaient 5 % des personnes sous kétamine et 4 % des témoins. Ces données concernent des adultes opérés sous anesthésie générale.",
+        "en": "Most trials had fewer than fifty people per group. Central nervous system adverse effects affected 5% of people on ketamine and 4% of controls. These data concern adults operated on under general anaesthesia."
+      },
+      "sources": [
+        {
+          "title": "Cochrane · CD012033",
+          "edition": "2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30570761/",
+          "locator": {
+            "fr": "Résultats principaux · douleur, opioïdes et effets indésirables",
+            "en": "Main results · pain, opioids and adverse events"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "eb8bd7e358b17e4baa5cdc5cd0db587b79e136ded45190f908a215e3eb8dd092"
+    },
+    {
+      "id": "chronic-pain-postoperative-opioid-persistence",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après une opération, chez qui surveiller de près l’arrêt des opioïdes ?",
+        "en": "After an operation, in whom should stopping opioids be followed closely?"
+      },
+      "answer": {
+        "fr": "Chez les personnes ayant déjà une douleur chronique, un trouble psychique ou un antécédent d’usage problématique de substances. Ces facteurs sont associés à une prise prolongée après chirurgie orthopédique. Après hystérectomie pour une maladie bénigne, environ 5 % des femmes prenaient encore des opioïdes à distance ; l’alcool, le tabac, le mal de dos et la fibromyalgie étaient associés à ce risque.",
+        "en": "In people who already have chronic pain, a mental health condition or a history of problematic substance use. These factors are associated with prolonged use after orthopaedic surgery. After hysterectomy for a benign condition, about 5% of women were still taking opioids later on; alcohol, tobacco, back pain and fibromyalgia were associated with this risk."
+      },
+      "action": {
+        "fr": "Dès la prescription, fixer une durée courte et une date de réévaluation. Si la prise se prolonge, rechercher la cause de la douleur et organiser une diminution progressive, sans arrêt brutal.",
+        "en": "From the first prescription, set a short duration and a review date. If use continues, look for the cause of the pain and arrange a gradual reduction, without abrupt stopping."
+      },
+      "caution": {
+        "fr": "Ces études observent des associations, avec des définitions variables de la prise prolongée. Elles ne mesurent pas l’effet des conseils donnés ici. Un facteur de risque ne doit pas priver une personne d’un soulagement nécessaire.",
+        "en": "These studies observe associations, with varying definitions of prolonged use. They do not measure the effect of the advice given here. A risk factor must not deprive a person of necessary relief."
+      },
+      "sources": [
+        {
+          "title": "JBJS Rev · 10.2106/JBJS.RVW.19.00154",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33006460/",
+          "locator": {
+            "fr": "Résultats et conclusions · facteurs associés en orthopédie",
+            "en": "Results and conclusions · associated factors in orthopaedics"
+          }
+        },
+        {
+          "title": "Am J Obstet Gynecol · 10.1016/j.ajog.2022.12.015",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36539027/",
+          "locator": {
+            "fr": "Résultats · prise persistante et facteurs associés",
+            "en": "Results · persistent use and associated factors"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "ebf6063a21d88e78f749f133cbd43d094f0839bd7e4168bb1d0fab7d7f9371db"
+    },
+    {
+      "id": "chronic-pain-postoperative-child",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Un adolescent a encore mal plusieurs mois après une opération importante. Est-ce inhabituel ?",
+        "en": "A teenager still has pain months after major surgery. Is this unusual?"
+      },
+      "answer": {
+        "fr": "Non. Une revue de 2025 estime que 28 % des enfants et adolescents gardent une douleur plus de trois mois après une opération, le plus souvent majeure, et 31 % après une fusion des vertèbres. La douleur présente avant l’opération est le seul facteur de risque confirmé par l’analyse groupée.",
+        "en": "No. A 2025 review estimates that 28% of children and adolescents still have pain more than three months after surgery, mostly major, and 31% after spinal fusion. Pain present before the operation is the only risk factor confirmed by the pooled analysis."
+      },
+      "action": {
+        "fr": "Prendre la plainte au sérieux, rechercher une complication avec l’équipe chirurgicale et demander l’effet sur l’école, le sommeil et les activités. Orienter vers une équipe de douleur pédiatrique si la gêne persiste.",
+        "en": "Take the complaint seriously, look for a complication with the surgical team and ask about school, sleep and activities. Refer to a paediatric pain team if the impact persists."
+      },
+      "caution": {
+        "fr": "Les revues divergent sur l’anxiété : celle de 2017 la retenait comme facteur prédictif, celle de 2025 ne trouve pas d’association significative. La certitude est modérée, et les études mesurent souvent l’intensité de la douleur sans son retentissement.",
+        "en": "Reviews disagree on anxiety: the 2017 one retained it as a predictor, the 2025 one finds no significant association. Certainty is moderate, and studies often measure pain intensity without its impact."
+      },
+      "sources": [
+        {
+          "title": "Reg Anesth Pain Med · 10.1136/rapm-2024-105697",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39909546/",
+          "locator": {
+            "fr": "Résultats · fréquence globale et après fusion vertébrale",
+            "en": "Findings · overall frequency and after spinal fusion"
+          }
+        },
+        {
+          "title": "Reg Anesth Pain Med · 10.1136/rapm-2024-105696",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39909544/",
+          "locator": {
+            "fr": "Résultats · douleur préopératoire, anxiété non significative",
+            "en": "Findings · preoperative pain, anxiety not significant"
+          }
+        },
+        {
+          "title": "J Pain · 10.1016/j.jpain.2017.03.007",
+          "edition": "2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28363861/",
+          "locator": {
+            "fr": "Résumé · anxiété retenue en 2017",
+            "en": "Abstract · anxiety retained in 2017"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "b645a120ac214a93862a41e0af60ec1fd6d7ef063382000ad5c48e5d52ef0208"
+    },
+    {
+      "id": "chronic-pain-postoperative-opioid-free",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Un patient souhaite une anesthésie sans opioïdes. Aura-t-il moins de douleur postopératoire ?",
+        "en": "A patient wants opioid-free anaesthesia. Will they have less postoperative pain?"
+      },
+      "answer": {
+        "fr": "Les essais ne montrent pas de différence importante. Une revue de 38 études trouve un écart moyen de 0,39 point sur 10 pour la douleur, sans portée clinique selon ses auteurs, et une consommation d’opioïdes voisine. Les nausées et vomissements sont moins fréquents sans opioïdes, mais le ralentissement du cœur l’est davantage.",
+        "en": "Trials show no important difference. A review of 38 studies finds a mean gap of 0.39 points out of 10 for pain, not clinically relevant according to its authors, and similar opioid consumption. Nausea and vomiting are less frequent without opioids, but slowing of the heart is more frequent."
+      },
+      "action": {
+        "fr": "Demander ce qui motive ce souhait : nausées passées, peur de la dépendance ou traitement en cours. Transmettre ces raisons à l’anesthésiste, qui discutera les options.",
+        "en": "Ask what lies behind the request: past nausea, fear of dependence or current treatment. Pass these reasons on to the anaesthetist, who will discuss the options."
+      },
+      "caution": {
+        "fr": "Les auteurs ne recommandent pas une stratégie plutôt que l’autre. Une seule petite étude portait sur la douleur chronique. L’absence d’opioïdes pendant l’anesthésie ne garantit pas de ne pas en recevoir ensuite.",
+        "en": "The authors do not recommend one strategy over the other. Only one small study addressed chronic pain. Avoiding opioids during anaesthesia does not guarantee that none will be given afterwards."
+      },
+      "sources": [
+        {
+          "title": "J Clin Anesth · 10.1016/j.jclinane.2023.111215",
+          "edition": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37515877/",
+          "locator": {
+            "fr": "Résultats et conclusions · 38 études, douleur, nausées, bradycardie",
+            "en": "Results and conclusions · 38 studies, pain, nausea, bradycardia"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "c905edcb0145d9655f5b9a432f937f1c7d6d51787cac060756545588c96a0d03"
+    },
+    {
+      "id": "chronic-pain-postoperative-cannabinoids",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Après une prothèse de genou, les cannabinoïdes soulagent-ils la douleur postopératoire ou épargnent-ils des opioïdes ?",
+        "en": "After knee replacement, do cannabinoids relieve postoperative pain or spare opioids?"
+      },
+      "answer": {
+        "fr": "Les deux essais présents ici ne le montrent pas. Chez 163 personnes, le dronabinol par la bouche n’a réduit ni les opioïdes consommés à deux semaines, ni la douleur, par rapport au placebo. Chez 80 personnes, le cannabidiol appliqué autour du genou n’a réduit ni la douleur ni les opioïdes.",
+        "en": "The two trials included here do not show it. In 163 people, oral dronabinol reduced neither opioids used at two weeks nor pain compared with placebo. In 80 people, cannabidiol applied around the knee reduced neither pain nor opioids."
+      },
+      "action": {
+        "fr": "Ne pas conseiller ces produits pour cette douleur. Demander sans jugement si la personne en consomme déjà et l’inviter à le dire à l’anesthésiste avant l’opération.",
+        "en": "Do not advise these products for this pain. Ask without judgement whether the person already uses them and encourage them to tell the anaesthetist before surgery."
+      },
+      "caution": {
+        "fr": "Ces essais portent sur une seule opération, des produits et des doses précis. Une revue de 2025 sur la douleur aiguë après chirurgie n’a retenu que cinq essais, trop différents pour être regroupés, avec des résultats contradictoires.",
+        "en": "These trials cover one operation and specific products and doses. A 2025 review on acute pain after surgery included only five trials, too different to be pooled, with contradictory results."
+      },
+      "sources": [
+        {
+          "title": "J Arthroplasty · 10.1016/j.arth.2026.02.047",
+          "edition": "2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41967982/",
+          "locator": {
+            "fr": "Résultats · dronabinol, 163 patients",
+            "en": "Results · dronabinol, 163 patients"
+          }
+        },
+        {
+          "title": "J Arthroplasty · 10.1016/j.arth.2022.03.081",
+          "edition": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35390457/",
+          "locator": {
+            "fr": "Résultats · cannabidiol topique, 80 patients",
+            "en": "Results · topical cannabidiol, 80 patients"
+          }
+        },
+        {
+          "title": "Eur J Pain · 10.1002/ejp.4790",
+          "edition": "2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39878042/",
+          "locator": {
+            "fr": "Résultats et conclusions · cinq essais non regroupables",
+            "en": "Results and conclusions · five trials that could not be pooled"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2027-01-01",
+      "revision": "333212e9c94995da1ec792007b37d604ee8930acb6a5c4e5d4d7833116ad146b"
     }
   ]
 }
