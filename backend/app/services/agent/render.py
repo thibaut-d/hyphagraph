@@ -7,6 +7,7 @@ from urllib.parse import quote
 from app.config import settings
 from app.schemas.agent import AgentClaimRead, ClaimLink, ClaimRead, DossierRead, StudyRead
 from app.schemas.inference import ClaimParticipant
+from app.schemas.source import PublicationNotice
 
 MAX_BYTES = 24_576
 # Section headings and the "next page" notice, absent from the measure of an empty answer.
@@ -79,6 +80,10 @@ T = {
                            "Ces chiffres peuvent être incomplets.",
         "directions": {"supports": "pour", "contradicts": "contre", "neutral": "neutre"},
         "context": "contexte, ne compte pas dans le score", "within": "évolution dans un seul groupe, demi-poids",
+        "notices": {
+            "retracted": "ÉTUDE RÉTRACTÉE par la revue : ne pas la citer comme preuve.",
+            "withdrawn": "PUBLICATION RETIRÉE par son éditeur : ne pas la citer comme preuve.",
+        },
         "weight": "poids", "no_weight": "ne compte pas dans le score",
         "set_aside": "Études plus anciennes que les revues ({reviews}), hors du score : {n}.",
         "wider": "Ce dossier ne tient pas compte de ces mots : il est plus large que la question.",
@@ -121,6 +126,10 @@ T = {
                            "These numbers may be incomplete.",
         "directions": {"supports": "for", "contradicts": "against", "neutral": "neutral"},
         "context": "context, not counted in the score", "within": "change inside one group, half weight",
+        "notices": {
+            "retracted": "RETRACTED STUDY: do not cite it as evidence.",
+            "withdrawn": "PUBLICATION WITHDRAWN by its publisher: do not cite it as evidence.",
+        },
         "weight": "weight", "no_weight": "not counted in the score",
         "set_aside": "Studies older than the reviews ({reviews}), left out of the score: {n}.",
         "wider": "This file does not take these words into account: it is wider than the question.",
@@ -293,6 +302,13 @@ def _details(assertion: str | None, note: str | None, scope: dict[str, str], lan
     return lines
 
 
+def _notice(notice: PublicationNotice | None, lang: str) -> list[str]:
+    if not notice:
+        return []
+    link = f" https://pubmed.ncbi.nlm.nih.gov/{quote(notice.pmid)}/" if notice.pmid else ""
+    return [f"**{T[lang]['notices'][notice.status]}**{link}"]
+
+
 def claim_markdown(c: ClaimRead) -> str:
     lang, t = c.lang, T[c.lang]
     lines = _header(t["claim_title"], c.date, lang)
@@ -311,6 +327,7 @@ def claim_markdown(c: ClaimRead) -> str:
             facts.append(t["within"])
         lines += [
             "", f"- **{facts[0]}** · {safe(s.title)} ({safe(s.authors)}, {s.year or '?'}) · {' · '.join(facts[1:])}",
+            *(f"  {line}" for line in _notice(s.publication_notice, lang)),
             *_details(s.assertion, s.note, s.scope, lang),
             f"  {t['study']}{t[':']}{s.api_url}", f"  {t['page']}{t[':']}{s.page_url}",
             f"  {t['publication']}{t[':']}{address(s.publication_url)}",
@@ -322,7 +339,7 @@ def study_markdown(s: StudyRead) -> str:
     lang, t = s.lang, T[s.lang]
     lines = _header(t["study"], s.date, lang)
     lines += [
-        f"**{safe(s.title)}**", f"{safe(s.authors)} · {safe(s.journal)} · {s.year or '?'}",
+        f"**{safe(s.title)}**", *_notice(s.publication_notice, lang), f"{safe(s.authors)} · {safe(s.journal)} · {s.year or '?'}",
         f"{t['publication']}{t[':']}{address(s.publication_url)}", f"{t['page']}{t[':']}{s.page_url}",
         f"{t['report']}{t[':']}{s.report_url}", "",
         f"## {t['findings'].format(total=s.total)}" if s.total else t["no_finding"],
@@ -333,7 +350,7 @@ def study_markdown(s: StudyRead) -> str:
             *_details(f.assertion, f.note, f.scope, lang),
         ]
         if f.passage:
-            lines.append(f"  {t['passage']}{t[':']}« {safe(f.passage)} » {address(f.passage_url or "")}")
+            lines.append(f"  {t['passage']}{t[':']}« {safe(f.passage)} » {address(f.passage_url or '')}")
             if f.passage_assessment in t["assessments"]:
                 lines.append(f"  **{t['assessments'][f.passage_assessment]}**")
             if f.passage_note:

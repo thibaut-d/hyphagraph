@@ -4,6 +4,7 @@ from uuid import UUID
 
 from app.schemas.base import Schema
 from app.schemas.inference import ClaimParticipant, ClaimQualifier
+from app.schemas.source import PublicationNotice
 
 
 class AgentConcept(Schema):
@@ -109,6 +110,7 @@ class AgentEvidence(Schema):
     authors: str
     year: int | None
     publication_url: str
+    publication_notice: PublicationNotice | None = None  # retracted or withdrawn: never counted
     direction: str
     statement_kind: str  # only "finding" counts in the score
     within_group: bool
@@ -156,6 +158,7 @@ class StudyRead(Schema):
     year: int | None
     journal: str | None
     publication_url: str
+    publication_notice: PublicationNotice | None = None  # retracted or withdrawn: never counted
     page_url: str
     report_url: str
     findings: list[AgentFinding] = []

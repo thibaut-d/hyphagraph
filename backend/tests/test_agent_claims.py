@@ -152,6 +152,7 @@ def test_disputed_claims_come_first():
             claim_id=claim_id, kind="treats", participants=[], comparators=[], comparator_category="placebo",
             comparator_texts=[], qualifiers=[], others=[], score=0.5, confidence=0.5, disagreement=0, supporting_count=results,
             contradicting_count=0, neutral_count=0, source_count=sources, disputed=disputed,
+            counted_studies=0, review_count=0, set_aside_agreeing=0, set_aside_disagreeing=0,
         )
 
     rows = [compact("d", False, 9, 9), compact("c", True, 1, 1), compact("b", False, 9, 12), compact("a", False, 9, 9)]

@@ -9,9 +9,11 @@ from urllib.parse import quote
 from uuid import UUID
 
 from pydantic import BaseModel, TypeAdapter
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
+from app.models.source_revision import SourceRevision
 from app.schemas.agent import (
     AgentClaim,
     AgentClaimRead,
@@ -28,6 +30,7 @@ from app.schemas.agent import (
 )
 from app.schemas.explanation import ExplanationRead
 from app.schemas.inference import ClaimParticipant
+from app.schemas.source import PublicationNotice
 from app.services.agent.claims import (
     about_all,
     compact,
@@ -55,6 +58,7 @@ from app.services.inference.response_cache import READINGS, graph_stamp
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
 from app.utils.errors import AppException, ErrorCode
+from app.utils.publication_notices import publication_notice
 
 Format = Literal["md", "json"]
 
@@ -252,10 +256,12 @@ class AgentService:
             s.statement_kind != "finding", _ORDER.get(s.relation_direction, 2), -s.contribution_percentage,
             str(s.relation_id),
         ))
+        notices = await self._notices({s.source_id for s in chain})
         rows = [
             AgentEvidence(
                 source_id=s.source_id, title=clip(s.source_title, 300) or "?", authors=_authors(s.source_authors),
-                year=s.source_year, publication_url=s.source_url or "", direction=s.relation_direction,
+                year=s.source_year, publication_url=s.source_url or "",
+                publication_notice=notices.get(s.source_id), direction=s.relation_direction,
                 statement_kind=s.statement_kind, within_group=s.within_group,
                 weight_percent=round(s.contribution_percentage, 3), assertion=clip(s.relation_assertion),
                 note=_note(s.relation_notes, lang), scope=_scope(s.relation_scope),
@@ -281,7 +287,8 @@ class AgentService:
         shell = StudyRead(
             lang=lang, date=_today(), source_id=source.id, title=clip(source.title, 300) or "?",
             authors=_authors(source.authors), year=source.year, journal=clip(source.origin, 200),
-            publication_url=source.url or "", page_url=f"{self._site()}/sources/{source.id}",
+            publication_url=source.url or "", publication_notice=source.publication_notice,
+            page_url=f"{self._site()}/sources/{source.id}",
             report_url=self._report_url(f"{self._site()}/sources/{source.id}"),
             total=len(relations),
         )
@@ -350,6 +357,14 @@ class AgentService:
     @staticmethod
     def _name(names: dict[str, str], slug: str, lang: str) -> str:
         return names.get(lang) or names.get("en") or slug.replace("-", " ")
+
+    async def _notices(self, source_ids: set[UUID]) -> dict[UUID, PublicationNotice]:
+        rows = await self.db.execute(
+            select(SourceRevision.source_id, SourceRevision.source_metadata)
+            .where(SourceRevision.source_id.in_(source_ids), SourceRevision.is_current.is_(True))
+        )
+        found = {source_id: publication_notice(metadata) for source_id, metadata in rows}
+        return {source_id: PublicationNotice(**notice) for source_id, notice in found.items() if notice}
 
     async def _explanation(self, entity_id: UUID, claim_id: str) -> ExplanationRead:
         """The explanation shown on the site, from the same cache entry as /api/explain."""

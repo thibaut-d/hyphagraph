@@ -5,7 +5,9 @@ import re
 import pytest
 import pytest_asyncio
 from fixtures.graph import Graph
+from sqlalchemy import select
 
+from app.models.source_revision import SourceRevision
 from app.schemas.passage import PassageRead
 from app.services.agent import service as agent_service
 from app.services.agent.render import (
@@ -355,3 +357,21 @@ async def test_a_file_wider_than_the_question_says_so(graph, lang, expected):
     exact = dossier_markdown(await ask(graph, "duloxetine", lang=lang))
     assert all(text in wide for text in expected)
     assert expected[0] not in exact
+
+
+@pytest.mark.asyncio
+async def test_a_retracted_study_is_announced_wherever_it_is_cited(graph):
+    source_id = graph.sources["Trial A"]
+    found = (await ask(graph, "duloxetine fibromyalgie")).claims[0]
+    revision = (await graph.db.execute(select(SourceRevision).where(SourceRevision.source_id == source_id))).scalar_one()
+    revision.source_metadata = {"study_design": "withdrawn", "publication_notice": {"status": "retracted", "pmid": "41317699"}}
+    await graph.db.flush()
+    service = AgentService(graph.db)
+    study = await service.study(source_id, "fr")
+    claim = await service.claim("fibromyalgia", found.claim_id, "fr")
+    assert study.publication_notice.status == "retracted"
+    assert [s.publication_notice is not None for s in claim.sources].count(True) == 1
+    warning = "ÉTUDE RÉTRACTÉE par la revue : ne pas la citer comme preuve.** https://pubmed.ncbi.nlm.nih.gov/41317699/"
+    assert study_markdown(study).count(warning) == 1
+    assert claim_markdown(claim).count(warning) == 1
+    assert "RETRACTED STUDY" in study_markdown(await service.study(source_id, "en"))
