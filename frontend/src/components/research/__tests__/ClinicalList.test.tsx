@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { DiscoveryGuide } from '../DiscoveryGuide';
+// DiscoveryGuide loads this page lazily. Load it here, outside the timed queries.
+import '../PracticeGuide';
 
 const scrollIntoView = HTMLElement.prototype.scrollIntoView;
 const list = '/?mode=physician&area=migraine&goal=practice&clinicalSort=az';
