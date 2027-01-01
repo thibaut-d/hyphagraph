@@ -1,0 +1,106 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+
+import { ChatView } from "../ChatView";
+import { readConcepts } from "../../api/agent";
+import type { Concepts } from "../../api/agent";
+
+const notify = vi.hoisted(() => ({ showSuccess: vi.fn(), showError: vi.fn() }));
+vi.mock("../../notifications/NotificationContext", () => ({ useNotification: () => notify }));
+vi.mock("../../api/agent", () => ({ readConcepts: vi.fn() }));
+vi.mock("react-i18next", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("react-i18next")>();
+  const { default: fr } = await import("../../i18n/fr.json");
+  const instance = actual.getI18n?.() ?? (await import("i18next")).default.createInstance();
+  await instance.init({ lng: "fr", resources: { fr: { translation: fr } }, interpolation: { escapeValue: false } });
+  const t = instance.getFixedT("fr");
+  return { ...actual, useTranslation: () => ({ t, i18n: instance }) };
+});
+
+const concept = (name: string) => ({ slug: name.toLowerCase(), name });
+const none: Concepts = { concepts: [], ambiguous: [], ignored: [], nearby: [] };
+const writeText = vi.fn();
+
+const ask = async (question: string, wait = 600) => {
+  fireEvent.change(screen.getByLabelText("Votre question"), { target: { value: question } });
+  await act(async () => { await vi.advanceTimersByTimeAsync(wait); });
+};
+const copyButton = () => screen.getByRole("button", { name: "Copier le prompt" });
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.clearAllMocks();
+  vi.mocked(readConcepts).mockResolvedValue(none);
+  writeText.mockResolvedValue(undefined);
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+  render(<MemoryRouter><ChatView /></MemoryRouter>);
+  return () => vi.useRealTimers();
+});
+
+describe("ChatView", () => {
+  it("has exactly one prompt button, unusable under two characters", async () => {
+    expect(screen.getAllByRole("button", { name: /copier/i })).toHaveLength(1);
+    expect(copyButton()).toBeDisabled();
+    await ask("a");
+    expect(copyButton()).toBeDisabled();
+    expect(readConcepts).not.toHaveBeenCalled();
+    await ask("ains");
+    expect(copyButton()).toBeEnabled();
+  });
+
+  it("copies the prompt with the question", async () => {
+    await ask("duloxétine et fibromyalgie");
+    await act(async () => { fireEvent.click(copyButton()); });
+    expect(writeText.mock.calls[0][0]).toContain("« duloxétine et fibromyalgie »");
+    expect(notify.showSuccess).toHaveBeenCalledWith("Prompt copié. Collez-le dans votre assistant.");
+  });
+
+  it("shows recognised, ambiguous and unused words after a pause in typing", async () => {
+    vi.mocked(readConcepts).mockResolvedValue({
+      concepts: [concept("Duloxétine")],
+      ambiguous: [{ matched: "lombalgie", candidates: [concept("Mal de dos"), concept("Lombalgie basse")] }],
+      ignored: ["fibromialgie"], nearby: [concept("Fibromyalgie")],
+    });
+    await ask("duloxétine", 300);
+    expect(readConcepts).not.toHaveBeenCalled();
+    await ask("duloxétine lombalgie fibromialgie");
+    expect(readConcepts).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Reconnu : Duloxétine")).toBeInTheDocument();
+    expect(screen.getByText(/« lombalgie » peut désigner : Mal de dos, Lombalgie basse/)).toBeInTheDocument();
+    expect(screen.getByText("Non utilisé : fibromialgie")).toBeInTheDocument();
+    expect(screen.getByText("Nom proche : Fibromyalgie")).toBeInTheDocument();
+  });
+
+  it("drops the answer to a former question", async () => {
+    let answer: (value: Concepts) => void = () => undefined;
+    vi.mocked(readConcepts).mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }));
+    await ask("duloxétine");
+    vi.mocked(readConcepts).mockResolvedValue({ ...none, concepts: [concept("Migraine")] });
+    await ask("migraine");
+    await act(async () => { answer({ ...none, concepts: [concept("Duloxétine")] }); });
+    expect(screen.getByText("Reconnu : Migraine")).toBeInTheDocument();
+    expect(screen.queryByText("Reconnu : Duloxétine")).not.toBeInTheDocument();
+  });
+
+  it("says when nothing is recognised", async () => {
+    await ask("capitale du Portugal");
+    expect(screen.getByText(/Aucun concept reconnu/)).toBeInTheDocument();
+  });
+
+  it("still copies when the preview fails", async () => {
+    vi.mocked(readConcepts).mockRejectedValue(new Error("down"));
+    await ask("duloxétine");
+    expect(screen.getByText(/L’aperçu est indisponible/)).toBeInTheDocument();
+    await act(async () => { fireEvent.click(copyButton()); });
+    expect(writeText).toHaveBeenCalled();
+  });
+
+  it("shows the prompt for manual copy when the clipboard is refused", async () => {
+    writeText.mockRejectedValue(new Error("denied"));
+    await ask("duloxétine");
+    await act(async () => { fireEvent.click(copyButton()); });
+    expect((screen.getByLabelText("Prompt") as HTMLTextAreaElement).value).toContain("« duloxétine »");
+    expect(notify.showError).toHaveBeenCalled();
+  });
+});

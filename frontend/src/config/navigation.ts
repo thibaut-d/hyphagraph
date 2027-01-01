@@ -16,6 +16,7 @@ import AddLinkRoundedIcon from "@mui/icons-material/AddLinkRounded";
 import PlaylistAddRoundedIcon from "@mui/icons-material/PlaylistAddRounded";
 import RateReviewRoundedIcon from "@mui/icons-material/RateReviewRounded";
 import AdminPanelSettingsRoundedIcon from "@mui/icons-material/AdminPanelSettingsRounded";
+import ForumRoundedIcon from "@mui/icons-material/ForumRounded";
 import NewReleasesRoundedIcon from "@mui/icons-material/NewReleasesRounded";
 import CalculateRoundedIcon from "@mui/icons-material/CalculateRounded";
 import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
@@ -78,6 +79,7 @@ export const navigationSections: NavSection[] = [
     access: "public",
     collapsible: false,
     items: [
+      { labelKey: "nav.chat", labelFallback: "Chat", path: "/chat", icon: ForumRoundedIcon },
       { labelKey: "nav.watch", labelFallback: "Follow what is new", path: "/watch", icon: NewReleasesRoundedIcon },
       { labelKey: "nav.meta_analysis", labelFallback: "Prepare a meta-analysis", path: "/meta-analysis", icon: CalculateRoundedIcon },
     ],

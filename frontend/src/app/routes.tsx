@@ -3,6 +3,7 @@ import { Layout } from "../components/Layout";
 import { ProtectedRoute } from "../components/ProtectedRoute";
 import { SuperuserRoute } from "../components/SuperuserRoute";
 
+import { ChatView } from "../views/ChatView";
 import { HomeView } from "../views/HomeView";
 import { EntitiesView } from "../views/EntitiesView";
 import { EntityDetailView } from "../views/EntityDetailView";
@@ -118,6 +119,7 @@ export const router = createBrowserRouter([
       { path: "verify-email", element: <VerifyEmailView /> },
       { path: "resend-verification", element: <ResendVerificationView /> },
 
+      { path: "chat", element: <ChatView /> },
       { path: "watch", element: <WatchView /> },
       { path: "meta-analysis", element: <MetaAnalysisView /> },
 

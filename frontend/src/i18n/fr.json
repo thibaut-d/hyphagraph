@@ -1565,6 +1565,29 @@
     "copy_failed": "Le lien n’a pas pu être copié. Il est dans la barre d’adresse.",
     "unknown_subject": "Le sujet « {{name}} » n’existe plus. Retirez-le pour voir les autres."
   },
+  "chat": {
+    "title": "Discuter avec AlgiaGraph",
+    "description": "Posez votre question à votre propre IA. Elle lira nos données et citera les études.",
+    "question": "Votre question",
+    "placeholder": "La duloxétine est-elle efficace dans la fibromyalgie ?",
+    "privacy": "N’indiquez aucune information personnelle. Sans usage clinique.",
+    "checking": "Recherche des concepts…",
+    "recognised": "Reconnu : {{names}}",
+    "ambiguous": "« {{term}} » peut désigner : {{names}}. Votre IA recevra ces choix.",
+    "unused": "Non utilisé : {{words}}",
+    "nearby": "Nom proche : {{names}}",
+    "none": "Aucun concept reconnu. Essayez le nom d’un traitement, d’une maladie ou d’un symptôme.",
+    "preview_failed": "L’aperçu est indisponible. Vous pouvez quand même copier le prompt.",
+    "copy": "Copier le prompt",
+    "copied": "Prompt copié. Collez-le dans votre assistant.",
+    "copy_failed": "La copie a échoué. Sélectionnez le texte ci-dessous.",
+    "prompt": "Prompt",
+    "how": "Comment ça marche",
+    "step_copy": "Copiez le prompt.",
+    "step_paste": "Collez-le dans Claude, ChatGPT, Mistral ou un autre assistant capable d’ouvrir une adresse web.",
+    "step_check": "Vérifiez les liens de sa réponse : elle vient de votre IA, pas d’AlgiaGraph.",
+    "guide": "Mode d’emploi pour les assistants"
+  },
   "nav": {
     "section": {
       "explore": "Explorer",
@@ -1572,6 +1595,7 @@
       "contribute": "Contribuer",
       "admin": "Administration"
     },
+    "chat": "Discuter",
     "watch": "Suivre les nouveautés",
     "meta_analysis": "Préparer une méta-analyse",
     "relations": "Relations",

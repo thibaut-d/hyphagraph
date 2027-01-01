@@ -28,7 +28,7 @@ describe("visibleSections", () => {
 describe("the workshop", () => {
   it("lists its tools from the easiest to the hardest", () => {
     const workshop = navigationSections.find((section) => section.id === "workshop");
-    expect(workshop?.items.map((item) => item.path)).toEqual(["/watch", "/meta-analysis"]);
+    expect(workshop?.items.map((item) => item.path)).toEqual(["/chat", "/watch", "/meta-analysis"]);
   });
 });
 

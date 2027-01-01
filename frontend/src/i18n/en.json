@@ -1565,6 +1565,29 @@
     "copy_failed": "The link could not be copied. It is in the address bar.",
     "unknown_subject": "The subject “{{name}}” no longer exists. Remove it to see the others."
   },
+  "chat": {
+    "title": "Chat with AlgiaGraph",
+    "description": "Ask your own AI. It will read our data and cite the studies.",
+    "question": "Your question",
+    "placeholder": "Does duloxetine work in fibromyalgia?",
+    "privacy": "Do not include personal information. Not for clinical use.",
+    "checking": "Looking for concepts…",
+    "recognised": "Recognised: {{names}}",
+    "ambiguous": "“{{term}}” can mean: {{names}}. Your AI will receive these choices.",
+    "unused": "Not used: {{words}}",
+    "nearby": "Similar name: {{names}}",
+    "none": "No concept recognised. Try the name of a treatment, a disease or a symptom.",
+    "preview_failed": "The preview is unavailable. You can still copy the prompt.",
+    "copy": "Copy the prompt",
+    "copied": "Prompt copied. Paste it into your assistant.",
+    "copy_failed": "Copying failed. Select the text below.",
+    "prompt": "Prompt",
+    "how": "How it works",
+    "step_copy": "Copy the prompt.",
+    "step_paste": "Paste it into Claude, ChatGPT, Mistral or another assistant able to open a web address.",
+    "step_check": "Check the links in its answer: it comes from your AI, not from AlgiaGraph.",
+    "guide": "Guide for assistants"
+  },
   "nav": {
     "section": {
       "explore": "Explore",
@@ -1572,6 +1595,7 @@
       "contribute": "Contribute",
       "admin": "Administration"
     },
+    "chat": "Chat",
     "watch": "Follow what is new",
     "meta_analysis": "Prepare a meta-analysis",
     "relations": "Relations",
