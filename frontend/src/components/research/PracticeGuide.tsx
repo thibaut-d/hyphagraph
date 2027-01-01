@@ -19,7 +19,7 @@ import {
   areaLabel as label,
   tasksFor,
 } from './practiceNav';
-import { practiceSubject, subjectOf, subjectPath } from './practiceSubjects';
+import { practiceSubject, practiceSubjects, subjectOf, subjectPath } from './practiceSubjects';
 import { studyTopics, type StudyEntry } from './studyReading';
 import consultations from './consultationReadings.json';
 import data from './practiceReadings.json';
@@ -996,6 +996,8 @@ export default function PracticeGuide({
   const topic = home
     ? { to: subjectPath(home), title: home[lang] }
     : { to: clinicalAreaPath(area), title: label(area, lang) };
+  const parentPath =
+    parent && (home ? subjectPath(home, parent.id) : practicePath(area, parent.id));
   const crumb = (to: string, title: string, list?: QuestionOrigin['list']) => (
     <span>
       <Link to={to} state={list}>{title}</Link>
@@ -1017,9 +1019,7 @@ export default function PracticeGuide({
           {area && need && crumb(practicePath('', need.id), need[lang])}
           {parent && crumb(practicePath('', parent.id), parent[lang])}
           {card &&
-            (parent
-              ? crumb(practicePath(area, parent.id), label(area, lang))
-              : crumb(topic.to, topic.title))}
+            crumb(parentPath ?? topic.to, topic.title)}
           {card &&
             exercisePart(card) &&
             crumb(
@@ -1100,25 +1100,24 @@ export default function PracticeGuide({
           </Link>
         </>
       ) : !area && need ? (
-        <>
-          <div className={styles.panel}>
-            {Object.keys(areas)
-              .filter((a) => a !== commonArea && needTopics.has(a))
-              .map((a) => (
-                <Link key={a} to={practicePath(a, need.id)} className={styles.row}>
-                  <span>{label(a, lang)}</span>
-                  <Next />
-                </Link>
-              ))}
-          </div>
-          {needTopics.has(commonArea) && (
-            <ClinicalList
-              lang={lang}
-              items={list.filter((c) => c.area === commonArea)}
-              title={label(commonArea, lang)}
-            />
-          )}
-        </>
+        <div className={styles.panel}>
+          {practiceSubjects
+            .filter((s) => list.some((c) => s.questions.includes(c.id)))
+            .map((s) => (
+              <Link key={s.id} to={subjectPath(s, need.id)} className={styles.row}>
+                <span>{s[lang]}</span>
+                <Next />
+              </Link>
+            ))}
+          {Object.keys(areas)
+            .filter((a) => a !== commonArea && needTopics.has(a))
+            .map((a) => (
+              <Link key={a} to={practicePath(a, need.id)} className={styles.row}>
+                <span>{label(a, lang)}</span>
+                <Next />
+              </Link>
+            ))}
+        </div>
       ) : (
         <>
           <ClinicalList
@@ -1132,7 +1131,10 @@ export default function PracticeGuide({
             }
           />
           {need && (
-            <Link className={styles.all} to={clinicalAreaPath(area)}>
+            <Link
+              className={styles.all}
+              to={selected ? subjectPath(selected) : clinicalAreaPath(area)}
+            >
               {fr ? 'Toutes les questions du thème' : 'All questions on this topic'}
               <Next />
             </Link>
