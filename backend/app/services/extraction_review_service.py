@@ -31,6 +31,7 @@ from app.schemas.staged_extraction import (
     ReviewStats,
     MaterializationResult,
 )
+from app.services.entity_display_name_service import name_created_entities
 from app.services.extraction_canonicalizer import claim_key, claim_key_from_data
 from app.services.extraction_validation_service import ValidationResult, validate_relation_structure
 from app.services.extraction_review.auto_commit import check_auto_commit_eligible, run_auto_commit
@@ -267,8 +268,10 @@ class ExtractionReviewService:
         reviewer_id: UUID,
         notes: str | None = None,
         auto_materialize: bool = True,
+        name_entities: bool = True,
     ) -> MaterializationResult:
-        """Approve a staged extraction and optionally materialize it."""
+        """Approve a staged extraction and optionally materialize it. A batch passes
+        `name_entities=False` and names everything it created in one go."""
         staged = await load_staged_extraction(self.db, extraction_id)
 
         if not staged:
@@ -323,6 +326,8 @@ class ExtractionReviewService:
                 staged.reviewed_by = None
                 staged.reviewed_at = None
                 staged.review_notes = None
+            elif name_entities:
+                result.unnamed_entities = await name_created_entities(self.db)
             return result
 
         apply_review_metadata(staged, reviewer_id, notes, approved=True)
@@ -392,7 +397,7 @@ class ExtractionReviewService:
             try:
                 if decision == "approve":
                     result = await self.approve_extraction(
-                        extraction_id, reviewer_id, notes, auto_materialize=True
+                        extraction_id, reviewer_id, notes, auto_materialize=True, name_entities=False
                     )
                     if result.success:
                         succeeded += 1
@@ -419,6 +424,7 @@ class ExtractionReviewService:
             failed_ids=failed,
             materialized_entities=materialized_entities,
             materialized_relations=materialized_relations,
+            unnamed_entities=await name_created_entities(self.db),
         )
 
     # =========================================================================
@@ -762,24 +768,7 @@ class ExtractionReviewService:
                 auto_committed=0,
                 message="Auto-commit is disabled",
             )
-        result = await run_auto_commit(self.db, self.auto_commit_threshold)
-        if result.auto_committed:
-            await self._name_new_entities()
-        return result
-
-    async def _name_new_entities(self) -> None:
-        """Give newly created entities a display name per interface language. Best effort:
-        a missing LLM or a failure leaves the slug as the fallback name."""
-        from app.llm.client import get_prefill_llm_provider, is_llm_available
-        from app.services.entity_display_name_service import fill_missing_display_names
-
-        if not is_llm_available():
-            return
-        try:
-            await fill_missing_display_names(self.db, get_prefill_llm_provider())
-        except Exception:  # never fail the commit for a cosmetic name
-            logger.exception("Display-name fill failed")
-            await self.db.rollback()
+        return await run_auto_commit(self.db, self.auto_commit_threshold)
 
     async def _mark_materialized_revision_confirmed(
         self,

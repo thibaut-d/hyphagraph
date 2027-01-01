@@ -17,6 +17,7 @@ from app.models.staged_extraction import StagedExtraction
 from app.models.ui_category import UiCategory
 from app.utils.confidence import CONFIDENCE_FLOAT
 from app.utils.outcome_concepts import outcome_base_candidates
+from app.services.entity_display_name_service import remember_created_entity
 from app.services.extraction_review.compound_resolution import apply_qualifiers, resolve_compound
 from app.utils.slug_number import number_variants
 from app.utils.relation_context import build_relation_context_payload
@@ -220,6 +221,7 @@ async def materialize_entity(
         set_as_current=True,
     )
 
+    remember_created_entity(db, entity.id)
     logger.info("Materialized entity %s from staged extraction %s", entity.id, staged.id)
     return entity.id
 

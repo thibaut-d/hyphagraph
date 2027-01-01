@@ -131,7 +131,8 @@ plans are in `backend/cleanup-plans/`).
 - `merge_synonyms.py`: merges strict synonyms (light LLM proposes, main model verifies each pair).
 - `merge_number_duplicates.py`, `normalize_outcomes.py`: rule-based merges (number, hyphenation,
   word order; measured outcomes to their concept).
-- `fill_display_names.py`: en/fr display names for entities lacking one.
+- `fill_display_names.py`: en/fr display names for entities lacking one. Imports name the entities they
+  create and report the rest as `unnamed_entities`; this script is for that remainder and the older backlog.
 
 ### Files outside the repository
 

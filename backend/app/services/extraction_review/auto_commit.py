@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.staged_extraction import ExtractionStatus, ExtractionType, StagedExtraction
 from app.schemas.staged_extraction import AutoCommitResponse
+from app.services.entity_display_name_service import name_created_entities
 from app.services.extraction_review.materialization import (
     materialize_entity,
     materialize_relation,
@@ -41,6 +42,7 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
     entities of its own source for participants that do not exist yet. A relation whose
     participant is neither in the graph nor eligible stays pending. Entity items that no
     relation needs stay pending too, so the graph does not fill up with isolated concepts.
+    Created entities are then named; `unnamed_entities` lists those that could not be.
     """
     result = await db.execute(
         select(StagedExtraction)
@@ -113,6 +115,7 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
         auto_committed=materialized_count,
         failed=failed_count,
         total_eligible=len(eligible),
+        unnamed_entities=await name_created_entities(db),
     )
 
 

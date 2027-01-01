@@ -31,8 +31,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.database import AsyncSessionLocal  # noqa: E402
 from app.services.document_extraction_processing import build_extraction_preview  # noqa: E402
-from app.llm.client import get_prefill_llm_provider  # noqa: E402
-from app.services.entity_display_name_service import fill_missing_display_names  # noqa: E402
 from app.services.extraction_review.auto_commit import run_auto_commit  # noqa: E402
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
@@ -123,9 +121,7 @@ async def main(args):
         await db.commit()
         after = await snapshot(db)
     print(f"Deleted {deleted_entities} orphan LLM entities.")
-    async with AsyncSessionLocal() as db:
-        named = await fill_missing_display_names(db, get_prefill_llm_provider())
-    print(f"Stored {named} display names.")
+    print(f"New entities without a display name: {committed.unnamed_entities or 'none'}")
 
     report = {
         "before": before,

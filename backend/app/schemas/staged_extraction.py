@@ -239,6 +239,9 @@ class BatchReviewResponse(Schema):
     materialized_relations: list[UUID] = Field(
         default_factory=list, description="Relation IDs created from approved extractions"
     )
+    unnamed_entities: list[str] = Field(
+        default_factory=list, description="Slugs of created entities left without a display name"
+    )
 
 
 class AutoCommitResponse(Schema):
@@ -249,6 +252,9 @@ class AutoCommitResponse(Schema):
     failed: int = 0
     total_eligible: int = 0
     message: str | None = None
+    unnamed_entities: list[str] = Field(
+        default_factory=list, description="Slugs of created entities left without a display name"
+    )
 
 
 class AutoCommitConfigRequest(Schema):
@@ -272,6 +278,9 @@ class MaterializationResult(Schema):
     materialized_entity_id: UUID | None = None
     materialized_relation_id: UUID | None = None
     error: str | None = None
+    unnamed_entities: list[str] = Field(
+        default_factory=list, description="Slugs of created entities left without a display name"
+    )
 
 
 # =============================================================================

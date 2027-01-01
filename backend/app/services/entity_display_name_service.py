@@ -14,6 +14,7 @@ from sqlalchemy import and_, exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.llm.base import LLMError, LLMProvider
+from app.llm.client import get_prefill_llm_provider, is_llm_available
 from app.models.entity import Entity
 from app.models.entity_revision import EntityRevision
 from app.models.entity_term import EntityTerm
@@ -23,6 +24,7 @@ logger = logging.getLogger(__name__)
 
 INTERFACE_LANGUAGES = ("en", "fr")
 MAX_NAME_LENGTH = 80
+_CREATED = "entities_awaiting_a_name"  # key in AsyncSession.info
 
 SYSTEM_PROMPT = """You name biomedical entities for a clinical knowledge base.
 For each entity give the preferred display name in each requested language: the standard
@@ -39,7 +41,9 @@ Entities (slug, then the wording found in the source when available):
 Respond with JSON: {{"names": {{"<slug>": {{"<language>": "<display name>", ...}}, ...}}}}"""
 
 
-async def _entities_missing_names(db: AsyncSession, languages: tuple[str, ...], limit: int | None):
+async def _entities_missing_names(
+    db: AsyncSession, languages: tuple[str, ...], limit: int | None, entity_ids: set[UUID] | None = None
+):
     named_in_all = [
         exists().where(
             EntityTerm.entity_id == Entity.id,
@@ -55,6 +59,8 @@ async def _entities_missing_names(db: AsyncSession, languages: tuple[str, ...], 
         .where(~and_(*named_in_all))
         .order_by(EntityRevision.slug)
     )
+    if entity_ids is not None:
+        query = query.where(Entity.id.in_(entity_ids))
     if limit:
         query = query.limit(limit)
     return (await db.execute(query)).all()
@@ -98,10 +104,11 @@ async def fill_missing_display_names(
     languages: tuple[str, ...] = INTERFACE_LANGUAGES,
     batch_size: int = 40,
     limit: int | None = None,
+    entity_ids: set[UUID] | None = None,
 ) -> int:
-    """Name active entities lacking a display name in one of `languages`. Returns the number
-    of display names stored. LLM errors skip the batch (names stay missing, nothing breaks)."""
-    missing = await _entities_missing_names(db, languages, limit)
+    """Name active entities lacking a display name in one of `languages`, all of them or only
+    `entity_ids`. Returns the number of display names stored. LLM errors skip the batch (names stay missing, nothing breaks)."""
+    missing = await _entities_missing_names(db, languages, limit, entity_ids)
     stored = 0
     for start in range(0, len(missing), batch_size):
         batch = missing[start:start + batch_size]
@@ -131,3 +138,23 @@ async def fill_missing_display_names(
         await db.commit()
     logger.info("Stored %d display names for %d entities", stored, len(missing))
     return stored
+
+
+def remember_created_entity(db: AsyncSession, entity_id: UUID) -> None:
+    """Called wherever extraction creates an entity, so the import can name it once committed."""
+    db.info.setdefault(_CREATED, set()).add(entity_id)
+
+
+async def name_created_entities(db: AsyncSession) -> list[str]:
+    """Name the entities this session created, and only those: the older backlog is a separate,
+    deliberate run of scripts/fill_display_names.py. Returns the slugs still lacking a name, for
+    the import to report. The entities themselves are kept either way."""
+    created = db.info.pop(_CREATED, set())
+    if not created:
+        return []
+    if is_llm_available():
+        await fill_missing_display_names(db, get_prefill_llm_provider(), entity_ids=created)
+    unnamed = [slug for _, slug in await _entities_missing_names(db, INTERFACE_LANGUAGES, None, created)]
+    if unnamed:
+        logger.error("%d new entities have no display name: %s", len(unnamed), ", ".join(unnamed))
+    return unnamed

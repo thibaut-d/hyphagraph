@@ -12,6 +12,7 @@ tests_dir = Path(__file__).parent
 if str(tests_dir) not in sys.path:
     sys.path.insert(0, str(tests_dir))
 
+import pytest
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -102,6 +103,12 @@ def _set_sqlite_pragma(target, connection, **kw):
     """Enable foreign keys in SQLite."""
     if connection.dialect.name == "sqlite":
         connection.execute(sql_text("PRAGMA foreign_keys=ON"))
+
+
+@pytest.fixture(autouse=True)
+def _no_paid_naming(monkeypatch):
+    """Imports name the entities they create: never call a real model from a developer's key."""
+    monkeypatch.setattr("app.services.entity_display_name_service.is_llm_available", lambda: False)
 
 
 @pytest_asyncio.fixture(autouse=True)

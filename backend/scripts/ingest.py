@@ -37,7 +37,6 @@ from app.database import AsyncSessionLocal, engine  # noqa: E402
 from app.llm.client import get_llm_provider, get_prefill_llm_provider  # noqa: E402
 from app.services.document_extraction_discovery import create_source_from_pubmed_article  # noqa: E402
 from app.services.document_extraction_processing import build_extraction_preview  # noqa: E402
-from app.services.entity_display_name_service import fill_missing_display_names  # noqa: E402
 from app.services.extraction_review.auto_commit import run_auto_commit  # noqa: E402
 from app.services.pubmed_fetcher import PubMedFetcher  # noqa: E402
 from app.services.synonym_resolution import resolve_new_synonyms  # noqa: E402
@@ -218,12 +217,6 @@ async def run_batch(args) -> dict:
         committed = await run_auto_commit(db, auto_commit_threshold=0.9)
     synonyms = await merge_new_synonyms(created_after)
     async with AsyncSessionLocal() as db:
-        try:
-            named = await fill_missing_display_names(db, get_prefill_llm_provider())
-        except Exception as exc:
-            log.warning("Display names skipped: %s", exc)
-            named = 0
-    async with AsyncSessionLocal() as db:
         rows = (await db.execute(sql(BATCH_OUTCOME), {"ids": to_extract})).all() if to_extract else []
         coverage = dict((await db.execute(sql(COVERAGE))).all())
 
@@ -235,7 +228,7 @@ async def run_batch(args) -> dict:
         "auto_committed": committed.auto_committed,
         "outcome": {str(kind.value if hasattr(kind, "value") else kind).lower(): {"staged": s, "committed": c} for kind, s, c in rows},
         "synonyms": synonyms,
-        "display_names": named,
+        "unnamed_entities": committed.unnamed_entities,
         "coverage": coverage,
         "seconds": round(time.time() - started),
     }
