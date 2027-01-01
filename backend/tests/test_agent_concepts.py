@@ -105,3 +105,11 @@ async def test_index_follows_a_new_term(graph):
 async def test_nearby_terms_suggest_a_misspelling(graph):
     assert [c.slug for c in await nearby_terms(graph.db, ["fibromialgie"], "fr")] == ["fibromyalgia"]
     assert await nearby_terms(graph.db, ["portugal"], "fr") == []
+
+
+@pytest.mark.asyncio
+async def test_an_exact_concept_can_be_asked_for(graph):
+    found = await recognise(graph.db, "concept:low-back-pain duloxetine concept:unknown-thing", "fr")
+    assert slugs(found) == ["low-back-pain", "duloxetine"]
+    assert found.ambiguous == []
+    assert found.ignored == ["concept:unknown-thing"]

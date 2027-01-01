@@ -25,6 +25,9 @@ ACRONYM_LENGTH = 4
 NEARBY_CUTOFF = 0.8
 
 _WORD = re.compile(r"[^\W_]+")
+# "concept:back-pain" designates one entity by its slug, for the links that settle an ambiguity.
+_TOKEN = re.compile(r"concept:[\w-]+|[^\W_]+")
+_EXACT = "concept:"
 
 # Words that carry no subject. Everything else that names nothing is reported to the reader.
 STOP_WORDS = frozenset("""
@@ -47,6 +50,7 @@ class _Index:
     names: dict[str, set[UUID]] = field(default_factory=dict)
     acronyms: dict[str, set[UUID]] = field(default_factory=dict)  # short capitals: "AS"
     slugs: dict[UUID, str] = field(default_factory=dict)
+    by_slug: dict[str, UUID] = field(default_factory=dict)
     display: dict[UUID, dict[str | None, str]] = field(default_factory=dict)
 
     def concept(self, entity_id: UUID, lang: str, matched: str) -> AgentConcept:
@@ -72,6 +76,7 @@ async def _load(db: AsyncSession) -> _Index:
     )
     for entity_id, slug in rows:
         index.slugs[entity_id] = slug
+        index.by_slug[slug] = entity_id
         # A short slug is often a lower-case acronym; its recorded names say how it is written.
         if len(slug) > ACRONYM_LENGTH:
             index.names.setdefault(_key(slug), set()).add(entity_id)
@@ -121,12 +126,21 @@ def _find(index: _Index, words: list[str]) -> set[UUID]:
 
 async def recognise(db: AsyncSession, question: str, lang: str) -> Recognition:
     index = await _index(db)
-    words = _WORD.findall(question)
+    words = _TOKEN.findall(question)
     concepts: dict[UUID, AgentConcept] = {}
     ambiguous: dict[str, AmbiguousTerm] = {}
     ignored: dict[str, str] = {}
     start = 0
     while start < len(words):
+        if words[start].startswith(_EXACT):
+            slug = words[start].removeprefix(_EXACT)
+            exact = index.by_slug.get(slug)
+            if exact:
+                concepts.setdefault(exact, index.concept(exact, lang, slug))
+            else:
+                ignored.setdefault(words[start], words[start])
+            start += 1
+            continue
         for length in range(min(MAX_WORDS, len(words) - start), 0, -1):
             part = words[start:start + length]
             found = _find(index, part)
