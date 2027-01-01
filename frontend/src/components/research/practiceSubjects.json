@@ -36,7 +36,13 @@
       "consultation-04",
       "consultation-05",
       "consultation-06",
-      "consultation-07"
+      "consultation-07",
+      "chronic-pain-neuromodulation-home-device",
+      "chronic-pain-neuromodulation-deep-brain",
+      "chronic-pain-neuromodulation-long-term",
+      "chronic-pain-neuromodulation-peripheral-targets",
+      "chronic-pain-neuromodulation-pregnancy",
+      "chronic-pain-neuromodulation-beyond-neuropathic"
     ]
   },
   {
@@ -154,7 +160,12 @@
       "chronic-pain-neuropathic-scs-indications",
       "chronic-pain-postherpetic-neuralgia",
       "chronic-pain-postherpetic-prevention",
-      "chronic-pain-central-post-stroke-pain"
+      "chronic-pain-central-post-stroke-pain",
+      "chronic-pain-neuromodulation-target",
+      "chronic-pain-neuromodulation-course",
+      "chronic-pain-neuromodulation-direct-current",
+      "chronic-pain-neuromodulation-motor-cortex-implant",
+      "chronic-pain-neuromodulation-deep-brain"
     ]
   },
   {
