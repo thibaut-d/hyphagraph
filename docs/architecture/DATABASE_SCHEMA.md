@@ -4,6 +4,14 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Joining the workbench and the research schema (066)
+
+`066_join_workbench_reviews` joins `065_join_field_checks` and
+`039_workbench_reviews`, which both descend from 035. It changes no table or
+row: a database on either side gains the other side's tables. The published
+site runs `066_feedback_context` and `067_report_followup`, not yet on `main`.
+Bringing them here needs another join.
+
 ## Joining field checks and HAS publications (065)
 
 `065_join_field_checks` joins `064_fields_has` and `060_field_checks` without

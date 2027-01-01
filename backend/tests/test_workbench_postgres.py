@@ -37,7 +37,9 @@ BASE = "035_entity_outcome_domains"
 PROJECTS = "036_workbench_projects"
 EXTRACTION = "037_workbench_extraction"
 POLICIES = "038_workbench_policies"
-HEAD = "039_workbench_reviews"
+REVIEWS = "039_workbench_reviews"
+PUBLISHED = "065_join_field_checks"
+HEAD = "066_join_workbench_reviews"
 
 
 def migrate(url: str, action: str, revision: str) -> None:
@@ -139,6 +141,26 @@ async def test_empty_upgrade() -> None:
         await db.close()
 
 
+@pytest.mark.parametrize("start", [REVIEWS, PUBLISHED])
+async def test_join_keeps_either_side(start: str) -> None:
+    url = await new_database()
+    migrate(url, "upgrade", start)
+    db = await asyncpg.connect(url.replace("+asyncpg", ""))
+    try:
+        user_id = uuid4()
+        await db.execute(
+            "INSERT INTO users(id, email, hashed_password) VALUES ($1, 'kept@example.org', 'x')",
+            user_id,
+        )
+        migrate(url, "upgrade", "head")
+        assert await db.fetch("SELECT version_num FROM alembic_version") == [(HEAD,)]
+        assert await db.fetchval("SELECT id FROM users") == user_id
+        for table in ("work_reviews", "has_publications"):
+            assert await db.fetchval("SELECT to_regclass($1)", table) is not None
+    finally:
+        await db.close()
+
+
 async def test_populated_upgrade_isolation_concurrency_and_rollback(
     health: Domain, referral: Draft
 ) -> None:
@@ -210,7 +232,7 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
             async with engine.begin() as conn:
                 await conn.execute(text("DELETE FROM work_policies"))
         await engine.dispose()
-        migrate(url, "upgrade", HEAD)
+        migrate(url, "upgrade", REVIEWS)
         await check_review(run)
         await engine.dispose()
         migrate(url, "downgrade", POLICIES)
@@ -227,7 +249,7 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
         assert await db.fetchval("SELECT version_num FROM alembic_version") == BASE
         assert await db.fetchval("SELECT to_regclass('work_projects')") is None
         assert await graph(db) == before
-        migrate(url, "upgrade", HEAD)
+        migrate(url, "upgrade", REVIEWS)
         assert await graph(db) == before
     finally:
         await engine.dispose()
