@@ -1,0 +1,82 @@
+"""The dossier a person carries in a file: what is accepted, what is refused."""
+import pytest
+from pydantic import ValidationError
+
+from app.schemas.workshop import Dossier
+from workshop_cases import pool_dossier, study
+
+
+def refused(dossier: dict, match: str) -> None:
+    with pytest.raises(ValidationError, match=match):
+        Dossier.model_validate(dossier)
+
+
+def test_reference_case_is_accepted():
+    dossier = Dossier.model_validate(pool_dossier())
+    assert Dossier.model_validate_json(dossier.model_dump_json()) == dossier
+
+
+def test_excluded_study_needs_a_reason():
+    dossier = pool_dossier()
+    study(dossier, "lund-2008").update(decision="excluded", reason="  ")
+    refused(dossier, "reason")
+
+
+def test_keys_are_unique():
+    dossier = pool_dossier()
+    dossier["studies"].append(study(pool_dossier(), "lund-2008"))
+    refused(dossier, "same key")
+
+
+@pytest.mark.parametrize("other", ["unknown", "lund-2008"])
+def test_same_trial_must_point_to_another_study(other):
+    dossier = pool_dossier()
+    study(dossier, "lund-2008")["same_trial_as"] = other
+    refused(dossier, "another study")
+
+
+def test_removed_must_name_included_studies():
+    dossier = pool_dossier()
+    dossier["removed"] = ["unknown"]
+    refused(dossier, "included")
+    dossier["removed"] = ["lund-2008"]
+    Dossier.model_validate(dossier)
+    study(dossier, "lund-2008")["decision"] = "pending"
+    refused(dossier, "included")
+
+
+@pytest.mark.parametrize("value", ["12", True, float("nan"), float("inf"), 1e12])
+def test_number_is_never_coerced(value):
+    dossier = pool_dossier()
+    study(dossier, "lund-2008")["figures"]["intervention"]["mean"] = value
+    refused(dossier, "mean")
+
+
+@pytest.mark.parametrize("field,value", [("spread", -1), ("size", 0), ("size", 12.5), ("size", "12"), ("size", True)])
+def test_impossible_spread_or_size_is_refused(field, value):
+    dossier = pool_dossier()
+    study(dossier, "lund-2008")["figures"]["comparator"][field] = value
+    refused(dossier, field)
+
+
+def test_empty_boxes_are_accepted():
+    dossier = pool_dossier()
+    figures = study(dossier, "lund-2008")["figures"]
+    figures["intervention"] = {"mean": None, "spread": None, "size": None}
+    figures["start"] = None
+    study(dossier, "assar-2020")["figures"] = None
+    Dossier.model_validate(dossier)
+
+
+def test_unknown_field_or_version_is_refused():
+    refused({**pool_dossier(), "extra": 1}, "extra")
+    refused({**pool_dossier(), "version": 2}, "version")
+
+
+def test_limit_is_200_studies():
+    dossier = pool_dossier()
+    model = dossier["studies"][0]
+    dossier["studies"] = [{**model, "key": f"s{i}"} for i in range(200)]
+    Dossier.model_validate(dossier)
+    dossier["studies"].append({**model, "key": "one-more"})
+    refused(dossier, "studies")
