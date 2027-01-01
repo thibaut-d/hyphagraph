@@ -110,8 +110,9 @@ function Months<Item>({ items, dateOf, children }: {
     const name = date
       ? watchDate(date).toLocaleDateString(i18n.language, { month: "long", year: "numeric" })
       : t("watch.unknown_date", "Exact date unknown");
-    if (groups.at(-1)?.name !== name) groups.push({ name, items: [] });
-    groups.at(-1)!.items.push(item);
+    const last = groups[groups.length - 1];
+    if (last?.name === name) last.items.push(item);
+    else groups.push({ name, items: [item] });
   }
   return groups.map((group) => (
     <Box key={group.name} sx={{ mb: 3 }}>

@@ -64,7 +64,10 @@ export function SubjectPicker({ value, onChange }: SubjectPickerProps) {
       value={value as Option[]}
       onChange={(_, chosen) => onChange(chosen.map(({ slug, label }) => ({ slug, label })))}
       inputValue={input}
-      onInputChange={(_, text) => setInput(text)}
+      onInputChange={(_, text, reason) => {
+        // "reset" only says that `value` is a new array, as when names arrive: keep what is typed.
+        if (reason !== "reset") setInput(text);
+      }}
       // The server already matched and ranked the names.
       filterOptions={(choices) => choices}
       filterSelectedOptions

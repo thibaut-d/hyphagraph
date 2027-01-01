@@ -48,7 +48,7 @@ function Address() {
 function renderView(at = "/watch?subjects=fibromyalgia") {
   return render(<MemoryRouter initialEntries={[at]}><WatchView /><Address /></MemoryRouter>);
 }
-const filtersOf = (mock: unknown) => vi.mocked(mock as typeof watchApi.listWatchPublications).mock.calls.at(-1)![0];
+const filtersOf = (mock: unknown) => vi.mocked(mock as typeof watchApi.listWatchPublications).mock.lastCall![0];
 
 describe("WatchView", () => {
   beforeEach(() => {
@@ -81,10 +81,10 @@ describe("WatchView", () => {
     expect(within(first).getByText("Soutient")).toBeInTheDocument();
     expect(within(first).getByText("× 2")).toBeInTheDocument();
     expect(within(first).getByText("Contredit")).toBeInTheDocument();
-    expect(within(first).getByRole("link", { name: "cannabidiol cause fibromyalgie" })).toHaveAttribute("href", "/relations/s-00");
-    expect(within(first).queryByText("cannabidiol prévient fibromyalgie")).not.toBeInTheDocument();
+    expect(within(first).getByRole("link", { name: "cannabidiol · cause de\u00a0: fibromyalgie" })).toHaveAttribute("href", "/relations/s-00");
+    expect(within(first).queryByText("cannabidiol · prévention de : fibromyalgie")).not.toBeInTheDocument();
     fireEvent.click(within(first).getByRole("button", { name: "Voir 1 autre résultat" }));
-    expect(within(first).getByText("cannabidiol prévient fibromyalgie")).toBeInTheDocument();
+    expect(within(first).getByText("cannabidiol · prévention de : fibromyalgie")).toBeInTheDocument();
     expect(screen.getByText("Aucun résultat extrait.")).toBeInTheDocument();
     expect(screen.getByText("2026 · Pain · Étude retirée")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("Invalid Date");
@@ -100,7 +100,7 @@ describe("WatchView", () => {
     expect(screen.getByRole("radio", { name: "Reliés dans un même résultat" })).toBeChecked();
     expect(screen.getByRole("tab", { name: "Lectures modifiées 1" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Publications 3" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "cannabidiol · effet étudié sur fibromyalgie" })).toHaveAttribute("href", "/relations/r1");
+    expect(screen.getByRole("link", { name: "cannabidiol · effet étudié sur\u00a0: fibromyalgie" })).toHaveAttribute("href", "/relations/r1");
   });
 
   it("ignores values the address cannot hold", async () => {
@@ -127,6 +127,18 @@ describe("WatchView", () => {
     await waitFor(() => expect(address).toContain("link=all"));
     fireEvent.keyDown(input, { key: "Backspace" });
     await waitFor(() => expect(address).toBe("/watch?subjects=fibromyalgia"));
+  });
+
+  it("keeps what is typed when the list arrives meanwhile", async () => {
+    let arrive: (value: ReturnType<typeof page>) => void = () => undefined;
+    vi.mocked(watchApi.listWatchPublications).mockReturnValue(new Promise((resolve) => { arrive = resolve; }));
+    renderView();
+    const input = screen.getByRole("combobox", { name: "Sujets" });
+    act(() => input.focus());
+    fireEvent.change(input, { target: { value: "migr" } });
+    await act(async () => arrive(page([{ source: source("A", "2026-12-30"), findings: [] }])));
+    await screen.findByRole("link", { name: "Étude A" });
+    expect(input).toHaveValue("migr");
   });
 
   it("shares the address with one button", async () => {

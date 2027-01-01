@@ -5,14 +5,14 @@ import type { WatchFilters, WatchPage } from "../api/watch";
 const PAGE_SIZE = 20;
 
 /** A list loaded page by page; changing the filters starts it over. */
-export function useWatchPages<Item extends { source: { id: string } }, Page extends WatchPage<Item>>(
-  load: (filters: WatchFilters, limit: number, offset: number) => Promise<Page>,
+export function useWatchPages<Item extends { source: { id: string } }, Extra = unknown>(
+  load: (filters: WatchFilters, limit: number, offset: number) => Promise<WatchPage<Item> & Extra>,
   filters: WatchFilters,
 ) {
   const key = JSON.stringify(filters);
   const latest = useRef(0);
   const [items, setItems] = useState<Item[]>([]);
-  const [page, setPage] = useState<Page | null>(null);
+  const [page, setPage] = useState<(WatchPage<Item> & Extra) | null>(null);
   const [next, setNext] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
