@@ -21,14 +21,14 @@ import HelpIcon from "@mui/icons-material/Help";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import type { EnrichedRelation } from "../../hooks/useEvidenceRelations";
+import { participantName } from "../../utils/claimPresentation";
+import { formatRelationKind, formatRoleLabel } from "../../utils/relationPresentation";
 import { DataTableCard } from "../ui";
 
 export type SortField = "kind" | "direction" | "confidence" | "source" | "trust";
 export type SortOrder = "asc" | "desc";
 
 interface EvidenceTableSectionProps {
-  entityId: string;
-  entityLabel: string;
   language: string;
   filtered?: boolean;
   relations: EnrichedRelation[];
@@ -74,20 +74,7 @@ function getDirectionChip(direction: string, t: (key: string, fallback: string) 
   }
 }
 
-function formatRoleTypeLabel(
-  roleType: string,
-  t: (key: string, options?: { defaultValue?: string; [key: string]: unknown }) => string,
-): string {
-  const defaultLabel = roleType
-    .split("_")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-  return t(`evidence.roles.${roleType}`, { defaultValue: defaultLabel });
-}
-
 export function EvidenceTableSection({
-  entityId,
-  entityLabel,
   language,
   filtered = false,
   relations,
@@ -163,7 +150,7 @@ export function EvidenceTableSection({
               <TableRow key={relation.id} hover>
                 <TableCell>
                   <Typography variant="body2" fontWeight={500}>
-                    {relation.kind || "-"}
+                    {relation.kind ? formatRelationKind(relation.kind, t) : "-"}
                   </Typography>
                 </TableCell>
 
@@ -182,7 +169,7 @@ export function EvidenceTableSection({
                     {relation.roles.map((role, index) => (
                       <Box key={index} sx={{ display: "flex", gap: 0.5, alignItems: "center" }}>
                         <Typography variant="caption" color="text.secondary">
-                          {formatRoleTypeLabel(role.role_type, t)}:
+                          {formatRoleLabel(role.role_type, t)}:
                         </Typography>
                         <Link
                           component={RouterLink}
@@ -190,9 +177,7 @@ export function EvidenceTableSection({
                           variant="caption"
                           underline="hover"
                         >
-                          {role.entity_id === entityId
-                            ? entityLabel
-                            : role.entity_slug || role.entity_id}
+                          {participantName(role, language)}
                         </Link>
                       </Box>
                     ))}

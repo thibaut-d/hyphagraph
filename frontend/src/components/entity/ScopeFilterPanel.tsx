@@ -112,7 +112,7 @@ export function ScopeFilterPanel({
                 {Object.entries(scopeFilter).map(([key, value]) => (
                   <Chip
                     key={key}
-                    label={formatScopeFilterLabel(key, String(value))}
+                    label={formatScopeFilterLabel(key, String(value), t)}
                     onDelete={() => onRemoveFilter(key)}
                     size="small"
                     color="primary"
@@ -139,7 +139,7 @@ export function ScopeFilterPanel({
                 </MenuItem>
                 {SCOPE_FILTER_SUGGESTIONS.map((suggestion) => (
                   <MenuItem key={suggestion.key} value={suggestion.key}>
-                    {formatScopeFilterOptionLabel(suggestion.key)}
+                    {formatScopeFilterOptionLabel(suggestion.key, t)}
                   </MenuItem>
                 ))}
                 <MenuItem value={CUSTOM_FILTER_KEY}>
@@ -189,7 +189,7 @@ export function ScopeFilterPanel({
               {SCOPE_FILTER_SUGGESTIONS.map((suggestion) => (
                 <Chip
                   key={suggestion.key}
-                  label={`${formatScopeFilterOptionLabel(suggestion.key)}: ${suggestion.example}`}
+                  label={`${formatScopeFilterOptionLabel(suggestion.key, t)}: ${suggestion.example}`}
                   variant="outlined"
                   onClick={() => handleSelectorChange(suggestion.key)}
                 />

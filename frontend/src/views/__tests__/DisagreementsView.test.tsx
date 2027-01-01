@@ -89,8 +89,8 @@ describe("DisagreementsView", () => {
     updated_at: "2025-01-01T00:00:00Z",
     status: "confirmed" as const,
     roles: [
-      { id: "role-1", relation_revision_id: "rev-1", entity_id: "drug-1", entity_slug: "paracetamol", role_type: "subject" },
-      { id: "role-2", relation_revision_id: "rev-1", entity_id: "condition-1", entity_slug: "fever", role_type: "object" },
+      { id: "role-1", relation_revision_id: "rev-1", entity_id: "drug-1", entity_slug: "paracetamol", role_type: "agent" },
+      { id: "role-2", relation_revision_id: "rev-1", entity_id: "condition-1", entity_slug: "fever", role_type: "target" },
     ],
     ...overrides,
   });
@@ -242,7 +242,7 @@ describe("DisagreementsView", () => {
       await waitFor(() => {
         expect(screen.getAllByText("Relation").length).toBeGreaterThan(0);
         expect(screen.getAllByText("Context").length).toBeGreaterThan(0);
-        expect(screen.getAllByText("paracetamol therapeutic_use fever").length).toBeGreaterThan(0);
+        expect(screen.getAllByText("paracetamol therapeutic use fever").length).toBeGreaterThan(0);
         expect(screen.getAllByText(/Population: adults/i).length).toBeGreaterThan(0);
         expect(screen.getAllByText(/Observed in randomized trial/i).length).toBeGreaterThan(0);
       });

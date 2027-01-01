@@ -23,6 +23,7 @@ import {
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import EditIcon from "@mui/icons-material/Edit";
+import { formatRoleLabel } from "../utils/relationPresentation";
 import { readingTrail, roleKeys, selectionPath } from "../components/research/readingTrail";
 import { ExtractedFinding } from "../components/research/ExtractedFinding";
 import { participantName } from "../utils/claimPresentation";
@@ -256,7 +257,7 @@ export function RelationDetailView() {
                   >
                     <Box>
                       <Typography variant="subtitle2" color="text.secondary">
-                        {roleKeys[role.role_type] ? t("research." + roleKeys[role.role_type]) : role.role_type}
+                        {roleKeys[role.role_type] ? t("research." + roleKeys[role.role_type]) : formatRoleLabel(role.role_type, t)}
                       </Typography>
                       <Link
                         component={RouterLink}

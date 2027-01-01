@@ -154,6 +154,7 @@ async def build_inference_read(
     return InferenceRead(
         entity_id=entity_id,
         relations_by_kind=dict(grouped),
+        entity_names=await load_display_names(db, {role.entity_id for r in reads for role in r.roles}),
         claim_inferences=await attach_display_names(db, compute_claim_inferences(reads, source_trust, designs)),
     )
 
