@@ -12,7 +12,6 @@ A subject brings its subtypes (active entity_subsumptions), as the roll-ups of i
 from __future__ import annotations
 
 import re
-import unicodedata
 from calendar import monthrange
 from collections import defaultdict
 from datetime import date, datetime, time, timezone
@@ -49,6 +48,7 @@ from app.services.inference.read_models import load_display_names, resolve_entit
 from app.services.query_predicates import canonical_entity_predicate, canonical_relation_predicate
 from app.utils.publication_notices import publication_notice
 from app.utils.pubmed_dates import KEY as PUBMED_DATE
+from app.utils.text_match import plain
 
 # What a treatment is compared with is not what the finding is about.
 COMPARATOR_ROLES = ("control_group", "comparator", "comparison_group", "control")
@@ -70,22 +70,16 @@ def _today() -> date:
     return datetime.now(timezone.utc).date()
 
 
-def _plain(text: str) -> str:
-    if not text.isascii():
-        text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
-    return re.sub(r"[-_\s]+", " ", text).strip().lower()
-
-
 def _match(name: str, wanted: str) -> int | None:
     """0 exact, 1 start of the name, 2 start of a word, 3 inside a word."""
-    plain = _plain(name)
-    if plain == wanted:
+    known = plain(name)
+    if known == wanted:
         return 0
-    if plain.startswith(wanted):
+    if known.startswith(wanted):
         return 1
-    if f" {wanted}" in plain:
+    if f" {wanted}" in known:
         return 2
-    return 3 if len(wanted) > 2 and wanted in plain else None
+    return 3 if len(wanted) > 2 and wanted in known else None
 
 
 def _published_since(since: date):
@@ -143,7 +137,7 @@ class WatchService:
     async def search_subjects(self, query: str, limit: int = 12) -> list[WatchSubjectOption]:
         """Entities by any of their names, best match then most recent publications. Without
         a query, the diseases and treatments most published on."""
-        wanted = _plain(query)
+        wanted = plain(query)
         best: dict[UUID, tuple[int, str | None]] = {}
         if wanted:
             # A superset in SQL, where accents and separators match any character; _match decides.
