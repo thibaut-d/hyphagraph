@@ -36,7 +36,7 @@ export function OutcomeSummary({
         ? t('outcomes.cause')
         : row.kind === 'increases_risk'
           ? t('outcomes.risk')
-          : t('claim.kind.' + row.kind, { defaultValue: row.kind });
+          : t('relations.kinds.' + row.kind, { defaultValue: row.kind });
     return row.kind === 'treats' ? label : label + ' · ' + kind;
   };
   const counts = (row: OutcomeRow) =>

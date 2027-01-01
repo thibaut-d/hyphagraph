@@ -44,35 +44,53 @@ export function qualifiedName(claim: Statement, p: ClaimParticipant, t: Translat
   return `${name} (${detail})`;
 }
 
-function names(claim: Statement, roles: string[], t: Translate, language?: string): string {
-  return claim.participants
-    .filter((p) => roles.includes(p.role_type))
-    .map((p) => qualifiedName(claim, p, t, language))
-    .join(", ");
+/** Who the statement is about, and what it says it about, when no agent is recorded. */
+function partiesWithoutAgent(claim: Statement): [ClaimParticipant[], ClaimParticipant[]] {
+  const first = (roles: string[], except: ClaimParticipant[] = []) => {
+    const role = roles.find((r) => claim.participants.some((p) => p.role_type === r && !except.includes(p)));
+    return claim.participants.filter((p) => p.role_type === role);
+  };
+  if (claim.kind === "prevalence_in") {
+    const found = first(OBJECT_ROLES);
+    return [found, first(["study_group", "population", "condition"], found)];
+  }
+  if (claim.kind === "affects_population") {
+    return [first(["condition", "target"]), first(["population", "study_group"])];
+  }
+  const subject = first(["subject", "mechanism", "condition", "study_group", "population"]);
+  return [subject, first([...OBJECT_ROLES, "mechanism", "condition", "population"], subject)];
 }
 
 /** "ssris treats pain — in fibromyalgia" (localised verb and connector). */
 export function formatClaimStatement(claim: Statement, t: Translate, language?: string): string {
-  const subject = names(claim, SUBJECT_ROLES, t, language);
-  const object = names(claim, OBJECT_ROLES, t, language);
-  const condition = names(claim, CONTEXT_ROLES, t, language);
+  const withRole = (roles: string[]) => claim.participants.filter((p) => roles.includes(p.role_type));
+  const names = (participants: ClaimParticipant[]) =>
+    participants.map((p) => qualifiedName(claim, p, t, language)).join(", ");
+
+  let subject = withRole(SUBJECT_ROLES);
+  let object = withRole(OBJECT_ROLES);
+  let rest: ClaimParticipant[] = [];
+  if (subject.length && !object.length) {
+    object = withRole(["mechanism"]);
+    if (!object.length) object = withRole(CONTEXT_ROLES);
+    if (!object.length) object = withRole(["population"]);
+  } else if (!subject.length) {
+    [subject, object] = partiesWithoutAgent(claim);
+    rest = claim.participants.filter((p) =>
+      !subject.includes(p) && !object.includes(p) && !CONTEXT_ROLES.includes(p.role_type));
+  }
+
+  if (!subject.length || !object.length) {
+    const kind = t(`relations.kinds.${claim.kind}`, { defaultValue: humanize(claim.kind) });
+    return `${names(claim.participants)} (${kind})`;
+  }
+
   const verb = t(`claim.kind.${claim.kind}`, { defaultValue: humanize(claim.kind) });
-
-  let statement: string;
-  if (subject && object) {
-    statement = `${subject} ${verb} ${object}`;
-  } else {
-    const others = claim.participants
-      .filter((p) => !CONTEXT_ROLES.includes(p.role_type) || !object)
-      .map((p) => qualifiedName(claim, p, t, language))
-      .join(", ");
-    statement = `${verb}: ${others}`;
-  }
-
-  if (condition && !statement.includes(condition)) {
-    statement += ` — ${t("claim.in_condition", { defaultValue: "in {{condition}}", condition })}`;
-  }
-  return statement;
+  const parts = [`${names(subject)} ${verb} ${names(object)}`];
+  const condition = names(withRole(CONTEXT_ROLES).filter((p) => !subject.includes(p) && !object.includes(p)));
+  if (condition) parts.push(t("claim.in_condition", { defaultValue: "in {{condition}}", condition }));
+  if (rest.length) parts.push(names(rest));
+  return parts.join(" — ");
 }
 
 /** Every finding is a change inside one group and no comparator is recorded. */
