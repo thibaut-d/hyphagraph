@@ -59,7 +59,11 @@ export function ForestPlot({ dossier, result, names, onCount }: ForestPlotProps)
   const interval = useInterval();
   const { effects, combined } = result;
   const byKey = new Map(effects.map((effect) => [effect.key, effect]));
-  const rows = dossier.studies.filter((study) => byKey.has(study.key) || dossier.removed.includes(study.key));
+  // A study put back keeps its line until its effect arrives.
+  const takenOut = new Set([
+    ...dossier.removed, ...result.left_out.filter(({ reason }) => reason === "removed").map(({ key }) => key),
+  ]);
+  const rows = dossier.studies.filter((study) => byKey.has(study.key) || takenOut.has(study.key));
   const limit = Math.max(1, Math.min(3, ...[Math.max(...effects.flatMap((e) => [Math.abs(e.low), Math.abs(e.high)]))]));
   const show = (value: number) => showNumber(value, i18n.language);
 
@@ -100,7 +104,7 @@ export function ForestPlot({ dossier, result, names, onCount }: ForestPlotProps)
               {effect && <Plot limit={limit} value={effect.value} low={effect.low} high={effect.high} weight={effect.weight} />}
             </Box>
             <Box role="cell" sx={effect ? number : { textAlign: "right", color: "text.secondary" }}>
-              {effect ? `${show(effect.value)} ${interval(effect.low, effect.high)}` : t("metaAnalysis.left_out.removed")}
+              {effect ? `${show(effect.value)} ${interval(effect.low, effect.high)}` : !counted && t("metaAnalysis.left_out.removed")}
             </Box>
             <Box role="cell" sx={{ ...onlyWide, ...number }}>
               {effect?.weight == null ? "" : `${showNumber(effect.weight, i18n.language, 1)} %`}

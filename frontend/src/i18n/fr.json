@@ -1257,6 +1257,7 @@
       "not_a_dossier": "Ce fichier n’est pas un dossier de méta-analyse. Le dossier ouvert n’a pas changé.",
       "newer_version": "Ce dossier vient d’une version plus récente de l’outil. Le dossier ouvert n’a pas changé.",
       "invalid": "Ce dossier contient des valeurs refusées. Le dossier ouvert n’a pas changé.",
+      "changed": "Vous avez modifié le dossier pendant la vérification du fichier. Vos modifications sont gardées. Rouvrez le fichier si vous voulez le remplacer.",
       "unreachable": "Le fichier n’a pas pu être vérifié par le site. Le dossier ouvert n’a pas changé. Réessayez."
     },
     "previous": "Précédent",
@@ -1410,6 +1411,7 @@
       "heterogeneity": "Différences entre études",
       "heterogeneity_value": "I² {{i2}} %, τ² {{tau2}}, Q {{q}}",
       "favours": "En faveur de : {{name}}",
+      "towards_none": "Le résultat combiné ne penche vers aucun des deux groupes.",
       "towards_a": "Le résultat combiné penche vers : {{name}}.",
       "crosses_zero": "L’intervalle prudent contient zéro : ces données n’excluent pas l’absence de différence.",
       "excludes_zero": "L’intervalle prudent ne contient pas zéro.",

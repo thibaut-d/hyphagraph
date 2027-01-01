@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { computeMetaAnalysis } from "../api/workshop";
 import type { Dossier } from "../api/workshop";
@@ -26,7 +26,7 @@ function readTab(): Kept & { refused: boolean } {
   }
 }
 
-export type OpenProblem = FileProblem | "invalid" | "unreachable";
+export type OpenProblem = FileProblem | "invalid" | "unreachable" | "changed";
 
 /**
  * The dossier being prepared. It lives in this tab and survives a reload, not the
@@ -54,19 +54,22 @@ export function useDossier() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [unsaved]);
 
-  const change = useCallback((next: Dossier) => setKept({ dossier: next, unsaved: true }), []);
+  const edits = useRef(0);
+  const change = useCallback((next: Dossier) => { edits.current += 1; setKept({ dossier: next, unsaved: true }); }, []);
   const exported = useCallback(() => setKept((kept) => ({ ...kept, unsaved: false })), []);
-  const startOver = useCallback(() => setKept({ dossier: emptyDossier(), unsaved: false }), []);
+  const startOver = useCallback(() => { edits.current += 1; setKept({ dossier: emptyDossier(), unsaved: false }); }, []);
 
-  /** Replaces the dossier only once the server has accepted the file. */
+  /** Replaces the dossier only once the server has accepted the file, and if nothing was typed meanwhile. */
   const open = useCallback(async (text: string): Promise<OpenProblem | null> => {
     const parsed = parseDossier(text);
     if ("problem" in parsed) return parsed.problem;
+    const before = edits.current;
     try {
       await computeMetaAnalysis(parsed.dossier);
     } catch (failure) {
       return (failure as { code?: string }).code === "VALIDATION_ERROR" ? "invalid" : "unreachable";
     }
+    if (edits.current !== before) return "changed";
     setKept({ dossier: parsed.dossier, unsaved: false });
     return null;
   }, []);

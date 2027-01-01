@@ -62,6 +62,22 @@ describe("the table", () => {
 });
 
 describe("changes to a dossier", () => {
+  it("names the repeated studies in the table", () => {
+    const text = resultCsv(twoStudies(), resultOf({
+      combined: null, refusal: "same_trial_twice", repeated: ["lund-2008", "assar-2020"],
+    }), "fr");
+    expect(text).toContain("Lund 2008, Assar 2020");
+    expect(text).not.toContain("{{");
+  });
+
+  it("finds a repeat behind another one, and through a DOI or PubMed address", () => {
+    const linked = changeStudy(twoStudies({ pmid: "1" }), "assar-2020", { doi: "10.1/a" });
+    const three = addStudy(linked, { label: "C", pmid: "1", doi: "https://doi.org/10.1/A", same_trial_as: "lund-2008" });
+    expect(possibleRepeats(three).get("c")?.key).toBe("assar-2020");
+    const address = changeStudy(twoStudies({ pmid: "1" }), "assar-2020", { pmid: "https://pubmed.ncbi.nlm.nih.gov/1/" });
+    expect(possibleRepeats(address).get("assar-2020")?.key).toBe("lund-2008");
+  });
+
   it("gives every study its own key", () => {
     const dossier = addStudy(twoStudies(), { label: "Lund 2008" });
     expect(dossier.studies.map((study) => study.key)).toEqual(["lund-2008", "assar-2020", "lund-2008-2"]);

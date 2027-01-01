@@ -92,6 +92,15 @@ describe("MetaAnalysisView", () => {
     expect(card.getByLabelText(words.studies.reason)).toHaveValue("Autre comparateur");
   });
 
+  it("records an exclusion whose reason was typed without pressing the button", () => {
+    show("studies", twoStudies());
+    const card = within(screen.getByRole("article", { name: "Lund 2008" }));
+    fireEvent.click(card.getByRole("button", { name: words.decision.excluded }));
+    fireEvent.change(card.getByLabelText(words.studies.reason), { target: { value: "Autre comparateur" } });
+    fireEvent.blur(card.getByLabelText(words.studies.reason));
+    expect(kept().studies[0]).toMatchObject({ decision: "excluded", reason: "Autre comparateur" });
+  });
+
   it("offers to declare two studies with one identifier as the same trial", () => {
     show("studies", changeStudy(twoStudies({ registry: "NCT01" }), "assar-2020", { registry: "NCT01" }));
     fireEvent.click(screen.getByText(words.studies.repeat_confirm));
@@ -144,6 +153,49 @@ describe("MetaAnalysisView", () => {
     expect(screen.getByText(words.left_out.removed)).toBeInTheDocument();
     fireEvent.click(box);
     expect(kept().removed).toEqual([]);
+  });
+
+  it("keeps the line of a study put back while the calculation runs", async () => {
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({
+      effects: resultOf().effects.slice(1), left_out: [{ key: "lund-2008", reason: "removed" }],
+    }));
+    show("result", { ...twoStudies(), removed: ["lund-2008"] });
+    const box = await screen.findByLabelText("Compter Lund 2008 dans le calcul");
+    vi.mocked(computeMetaAnalysis).mockReturnValue(new Promise(() => undefined));
+    fireEvent.click(box);
+    expect(screen.getByLabelText("Compter Lund 2008 dans le calcul")).toBe(box);
+    expect(box).toBeChecked();
+    expect(screen.queryByText(words.left_out.removed)).toBeNull();
+  });
+
+  it("does not compute again when only the name changes", async () => {
+    show("result", twoStudies());
+    await screen.findByTestId("combined");
+    const calls = vi.mocked(computeMetaAnalysis).mock.calls.length;
+    fireEvent.change(screen.getByLabelText(words.name), { target: { value: "Autre nom" } });
+    expect(kept().name).toBe("Autre nom");
+    expect(vi.mocked(computeMetaAnalysis).mock.calls.length).toBe(calls);
+    expect(screen.getByText(words.export_csv)).toBeEnabled();
+  });
+
+  it("favours neither group when the combined difference is zero", async () => {
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({
+      combined: { ...resultOf().combined!, value: 0, cautious_high: 0.5 },
+    }));
+    show("result", twoStudies());
+    await screen.findByTestId("combined");
+    expect(screen.queryByText(/penche vers :/)).toBeNull();
+    expect(screen.getByText(/ne penche vers aucun des deux groupes/)).toBeInTheDocument();
+  });
+
+  it("warns about a repeat between counted studies even when an excluded one comes first", async () => {
+    let dossier = changeStudy(twoStudies({ pmid: "1" }), "lund-2008", { decision: "excluded", reason: "Doublon" });
+    dossier = changeStudy(dossier, "assar-2020", { pmid: "1" });
+    dossier = { ...dossier, studies: [...dossier.studies, { ...dossier.studies[1], key: "third", label: "Troisième" }] };
+    const effect = resultOf().effects[1];
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({ effects: [effect, { ...effect, key: "third" }] }));
+    show("result", dossier);
+    expect(await screen.findByText(/portent le même identifiant : Assar 2020, Troisième/)).toBeInTheDocument();
   });
 
   it("shows an error, not an old result, when the calculation fails", async () => {

@@ -33,9 +33,8 @@ function Exclusion({ study, onExclude }: { study: Study; onExclude: (reason: str
         placeholder={t("metaAnalysis.studies.reason_hint")} onChange={(event) => setReason(event.target.value)}
         helperText={ready ? undefined : t("metaAnalysis.studies.reason_needed")}
         onBlur={() => {
-          if (!excluded) return;
           if (!ready) setReason(study.reason);
-          else if (reason.trim() !== study.reason) onExclude(reason.trim());
+          else if (!excluded || reason.trim() !== study.reason) onExclude(reason.trim());
         }}
         slotProps={{ htmlInput: { maxLength: 2000 } }}
       />

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Box, Button, Stack, Typography } from "@mui/material";
@@ -7,7 +7,7 @@ import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import { computeMetaAnalysis } from "../../api/workshop";
 import type { Dossier, MetaResult } from "../../api/workshop";
 import { possibleRepeats } from "../../utils/dossier";
-import { dossierFilename, resultCsv } from "../../utils/dossierFile";
+import { dossierFilename, emptyDossier, resultCsv } from "../../utils/dossierFile";
 import { downloadText } from "../../utils/downloadText";
 import { showNumber } from "../../utils/numberEntry";
 import { ErrorState, LoadingState, SectionCard } from "../ui";
@@ -16,7 +16,7 @@ import { today, useGroupNames, useInterval } from "./shared";
 import type { StepProps } from "./shared";
 
 interface Answer {
-  dossier: Dossier;
+  asked: Dossier;
   result: MetaResult | null;
   failure: { code?: string; message?: string } | null;
 }
@@ -43,13 +43,17 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [attempt, setAttempt] = useState(0);
 
+  // Only what the calculation reads: renaming the dossier must not compute it again.
+  const { studies, removed } = dossier;
+  const asked = useMemo(() => ({ ...emptyDossier(), studies, removed }), [studies, removed]);
+
   useEffect(() => {
     let active = true;
-    computeMetaAnalysis(dossier)
-      .then((result) => { if (active) setAnswer({ dossier, result, failure: null }); })
-      .catch((failure: Answer["failure"]) => { if (active) setAnswer({ dossier, result: null, failure: failure ?? {} }); });
+    computeMetaAnalysis(asked)
+      .then((result) => { if (active) setAnswer({ asked, result, failure: null }); })
+      .catch((failure: Answer["failure"]) => { if (active) setAnswer({ asked, result: null, failure: failure ?? {} }); });
     return () => { active = false; };
-  }, [dossier, attempt]);
+  }, [asked, attempt]);
 
   const retry = useCallback(() => { setAnswer(null); setAttempt((n) => n + 1); }, []);
 
@@ -68,15 +72,13 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
     );
   }
 
-  const stale = answer.dossier !== dossier;
+  const stale = answer.asked !== asked;
   const label = (key: string) => dossier.studies.find((study) => study.key === key)?.label ?? key;
   const show = (value: number, digits = 2) => showNumber(value, language, digits);
   const { combined } = result;
   const excluded = dossier.studies.filter((study) => study.decision === "excluded");
   const counted = new Set(result.effects.map((effect) => effect.key));
-  const repeats = [...possibleRepeats({
-    ...dossier, studies: dossier.studies.filter((study) => counted.has(study.key) || study.decision !== "included"),
-  })].filter(([key, earlier]) => counted.has(key) && counted.has(earlier.key));
+  const repeats = [...possibleRepeats(dossier, counted)];
   const gaps = new Map(result.effects.map((effect) => [effect.key, effect.start_gap]));
   // Studies taken out by hand stay in the table, with their box unticked.
   const incomplete = result.left_out.filter(({ reason }) => reason !== "removed");
@@ -116,7 +118,9 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
             <Typography variant="h3" component="p" data-testid="combined">{show(combined.value)}</Typography>
             <Typography variant="body2" color="text.secondary">{t("metaAnalysis.result.unit")}</Typography>
             <Typography sx={{ mt: 1.5 }}>
-              {t("metaAnalysis.result.towards_a", { name: names[combined.value <= 0 ? 0 : 1] })}{" "}
+              {Math.abs(combined.value) < 0.005
+                ? t("metaAnalysis.result.towards_none")
+                : t("metaAnalysis.result.towards_a", { name: names[combined.value < 0 ? 0 : 1] })}{" "}
               {t(`metaAnalysis.result.${combined.cautious_low <= 0 && combined.cautious_high >= 0 ? "crosses_zero" : "excludes_zero"}`)}
             </Typography>
             <Box

@@ -55,6 +55,21 @@ describe("useDossier", () => {
     expect([result.current.dossier.name, result.current.unsaved]).toEqual(["Autre", false]);
   });
 
+  it("keeps what was typed while a file was being checked", async () => {
+    const { result } = withWork();
+    let accept: (value: ReturnType<typeof resultOf>) => void = () => undefined;
+    vi.mocked(computeMetaAnalysis).mockReturnValue(new Promise((resolve) => { accept = resolve; }));
+    let answer: unknown;
+    await act(async () => {
+      const opening = result.current.open(JSON.stringify({ ...twoStudies(), name: "Autre" }));
+      result.current.change({ ...twoStudies(), name: "Saisi entre-temps" });
+      accept(resultOf());
+      answer = await opening;
+    });
+    expect(answer).toBe("changed");
+    expect(result.current.dossier.name).toBe("Saisi entre-temps");
+  });
+
   it("warns before closing only while something is not exported", () => {
     const { result } = withWork();
     const leave = () => !window.dispatchEvent(new Event("beforeunload", { cancelable: true }));

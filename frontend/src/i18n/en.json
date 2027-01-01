@@ -1257,6 +1257,7 @@
       "not_a_dossier": "This is not a meta-analysis file. The open one has not changed.",
       "newer_version": "This file comes from a newer version of the tool. The open one has not changed.",
       "invalid": "This file contains values that are not accepted. The open one has not changed.",
+      "changed": "You changed the dossier while the file was being checked. Your changes are kept. Open the file again to replace them.",
       "unreachable": "The site could not check this file. The open one has not changed. Try again."
     },
     "previous": "Previous",
@@ -1410,6 +1411,7 @@
       "heterogeneity": "Differences between studies",
       "heterogeneity_value": "I² {{i2}}%, τ² {{tau2}}, Q {{q}}",
       "favours": "Favours: {{name}}",
+      "towards_none": "The combined result leans towards neither group.",
       "towards_a": "The combined result leans towards: {{name}}.",
       "crosses_zero": "The cautious interval includes zero: these data do not rule out no difference.",
       "excludes_zero": "The cautious interval does not include zero.",

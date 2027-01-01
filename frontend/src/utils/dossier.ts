@@ -54,15 +54,25 @@ function trials(studies: Study[]): Map<string, string> {
   return group;
 }
 
-/** Earlier study with the same PMID, DOI or registration, not yet declared as the same trial. */
-export function possibleRepeats(dossier: Dossier): Map<string, Study> {
+/** An identifier may be pasted as an address: the same publication must still be recognized. */
+function normal(value: string | null): string | null {
+  return value?.trim().toLowerCase()
+    .replace(/^(https?:\/\/)?((dx\.)?doi\.org|(www\.)?pubmed\.ncbi\.nlm\.nih\.gov)\//, "")
+    .replace(/^(doi|pmid)\s*:?\s*/, "").replace(/\/+$/, "") || null;
+}
+
+/**
+ * Earlier study with the same PMID, DOI or registration, not yet declared as the same trial.
+ * With `among`, only these studies are compared.
+ */
+export function possibleRepeats(dossier: Dossier, among?: Set<string>): Map<string, Study> {
   const found = new Map<string, Study>();
   const group = trials(dossier.studies);
-  const normal = (value: string | null) => value?.trim().toLowerCase() || null;
-  dossier.studies.forEach((study, index) => {
-    const earlier = dossier.studies.slice(0, index).find((other) =>
-      (["pmid", "doi", "registry"] as const).some((id) => normal(study[id]) && normal(study[id]) === normal(other[id])));
-    if (earlier && group.get(earlier.key) !== group.get(study.key)) found.set(study.key, earlier);
+  const studies = dossier.studies.filter((study) => !among || among.has(study.key));
+  studies.forEach((study, index) => {
+    const earlier = studies.slice(0, index).find((other) => group.get(other.key) !== group.get(study.key)
+      && (["pmid", "doi", "registry"] as const).some((id) => normal(study[id]) && normal(study[id]) === normal(other[id])));
+    if (earlier) found.set(study.key, earlier);
   });
   return found;
 }

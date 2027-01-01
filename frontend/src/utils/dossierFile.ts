@@ -95,7 +95,9 @@ export function resultCsv(dossier: Dossier, result: MetaResult, language: "fr" |
     ...(combined
       ? (["studies", "people", "value", "low", "high", "cautious_low", "cautious_high", "i2", "tau2", "q"] as const)
         .map((field) => line(t(`metaAnalysis.combined.${field}`), combined[field]))
-      : [line(head("no_result"), t(`metaAnalysis.refusal.${result.refusal}`))]),
+      : [line(head("no_result"), t(`metaAnalysis.refusal.${result.refusal}`, {
+        names: result.repeated.map((key) => labels.get(key) ?? key).join(", "),
+      }))]),
     "",
     line(...(["database", "query", "day", "results"] as const).map((field) => t(`metaAnalysis.search.${field}`))),
     ...dossier.searches.map((search) => line(search.database, search.query, search.day, search.results)),
