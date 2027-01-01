@@ -75,7 +75,13 @@ export const facetNames: Record<string, Label> = facets;
 export type RouteQuestion = Label & { id: string; area: string; slugs: string[] };
 export const routes: RouteQuestion[] = groups;
 
-type Selection = { area?: string; goal?: string; facet?: string; first?: string };
+type Selection = {
+  area?: string;
+  goal?: string;
+  facet?: string;
+  first?: string;
+  subject?: string;
+};
 
 // Historical research links omit the mode. Tracking or language parameters
 // alone do not describe a reading, so the visitor's home setting applies.
@@ -109,7 +115,7 @@ export function discoveryPath(physician: boolean, selection: Selection = {}, top
   const params = new URLSearchParams();
   if (physician) params.set('mode', 'physician');
   if (topic) params.set('topic', topic);
-  for (const key of ['area', 'goal', 'facet', 'first'] as const) {
+  for (const key of ['area', 'goal', 'facet', 'first', 'subject'] as const) {
     const value = selection[key];
     if (value) params.set(key, value);
   }

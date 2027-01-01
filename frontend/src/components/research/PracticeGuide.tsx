@@ -19,6 +19,7 @@ import {
   areaLabel as label,
   tasksFor,
 } from './practiceNav';
+import { practiceSubject, subjectOf, subjectPath } from './practiceSubjects';
 import { studyTopics, type StudyEntry } from './studyReading';
 import consultations from './consultationReadings.json';
 import data from './practiceReadings.json';
@@ -946,6 +947,7 @@ type Props = {
   area: string;
   facet: string;
   first?: string;
+  subject?: string;
   lang: Language;
   renderQuestions: (entries: StudyEntry[]) => ReactNode;
   children?: ReactNode;
@@ -954,6 +956,7 @@ export default function PracticeGuide({
   area,
   facet,
   first,
+  subject,
   lang,
   renderQuestions,
   children,
@@ -968,14 +971,19 @@ export default function PracticeGuide({
   const titleRef = useClinicalTitle(card?.id);
   const parent = first && card ? needs.find((n) => n.id === card.need) : undefined;
   const exercise = card && (exercisePart(card) || card.id === exerciseId);
+  const selected = practiceSubject(subject);
   const list = allQuestions.filter(
-    (c) => (!area || c.area === area) && (!need || tasksFor(c).includes(need.id)),
+    (c) =>
+      (!area || c.area === area) &&
+      (!need || tasksFor(c).includes(need.id)) &&
+      (!selected || selected.questions.includes(c.id)),
   );
   const needTopics = new Set(list.map((c) => c.area));
   if (
     (area && area !== commonArea && !Object.prototype.hasOwnProperty.call(areas, area)) ||
     (facet && !need && !card) ||
-    (need && !needTopics.size)
+    (need && !needTopics.size) ||
+    (subject && (!selected || area !== commonArea || !list.length))
   )
     return (
       <div role="status">
@@ -983,6 +991,11 @@ export default function PracticeGuide({
         <Link to={discoveryPath(true)}>{fr ? 'Accueil' : 'Home'}</Link>
       </div>
     );
+  const home =
+    card?.area === commonArea ? subjectOf(card.id, origin.list?.clinicalList) : undefined;
+  const topic = home
+    ? { to: subjectPath(home), title: home[lang] }
+    : { to: clinicalAreaPath(area), title: label(area, lang) };
   const crumb = (to: string, title: string, list?: QuestionOrigin['list']) => (
     <span>
       <Link to={to} state={list}>{title}</Link>
@@ -1004,10 +1017,9 @@ export default function PracticeGuide({
           {area && need && crumb(practicePath('', need.id), need[lang])}
           {parent && crumb(practicePath('', parent.id), parent[lang])}
           {card &&
-            crumb(
-              parent ? practicePath(area, parent.id) : clinicalAreaPath(area),
-              label(area, lang),
-            )}
+            (parent
+              ? crumb(practicePath(area, parent.id), label(area, lang))
+              : crumb(topic.to, topic.title))}
           {card &&
             exercisePart(card) &&
             crumb(
@@ -1032,6 +1044,7 @@ export default function PracticeGuide({
         )}
         <h2 className={css.heading} ref={titleRef} tabIndex={card ? -1 : undefined}>
           {card?.question[lang] ??
+            selected?.[lang] ??
             (area
               ? label(area, lang)
               : (need?.[lang] ?? (fr ? 'Toutes les questions' : 'All questions')))}
@@ -1080,9 +1093,9 @@ export default function PracticeGuide({
           </div>
           {children ??
             (related.length > 0 && <div className={styles.card}>{renderQuestions(related)}</div>)}
-          <Link to={clinicalAreaPath(area)} className={styles.all}>
+          <Link to={topic.to} className={styles.all}>
             {fr ? 'Toutes les questions de consultation' : 'All clinical questions'} ·{' '}
-            {label(area, lang)}
+            {topic.title}
             <Next />
           </Link>
         </>
