@@ -41,6 +41,7 @@ import { ReviewQueueView } from "../views/ReviewQueueView";
 import { ImportEntitiesView } from "../views/ImportEntitiesView";
 import { ImportSourcesView } from "../views/ImportSourcesView";
 import { BatchCreateRelationsView } from "../views/BatchCreateRelationsView";
+import { ContactView } from "../views/ContactView";
 import { AboutLayout } from "../views/about/AboutLayout";
 import { AboutWhyView } from "../views/about/AboutWhyView";
 import { AboutHowView } from "../views/about/AboutHowView";
@@ -101,6 +102,7 @@ export const router = createBrowserRouter([
         ],
       },
 
+      { path: "contact", element: <ContactView /> },
       { path: "search", element: <SearchView /> },
       { path: "inferences", element: <InferencesView /> },
 

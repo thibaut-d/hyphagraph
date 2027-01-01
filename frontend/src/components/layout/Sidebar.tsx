@@ -19,6 +19,7 @@ import {
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
+import MailOutlinedIcon from "@mui/icons-material/MailOutlined";
 
 import { siteDisplayName } from "../../config/site";
 import { findActiveNavItem, visibleSections } from "../../config/navigation";
@@ -287,6 +288,16 @@ export function Sidebar({ user, categories, onNavigate, onReportBug, openReports
 
       <Divider />
       <Box sx={{ p: 2.5 }}>
+        <Button
+          fullWidth
+          component={RouterLink}
+          to="/contact"
+          onClick={onNavigate}
+          startIcon={<MailOutlinedIcon />}
+          sx={{ justifyContent: "flex-start", color: "text.secondary", pl: 1.5 }}
+        >
+          {t("contact.title", "Write to us")}
+        </Button>
         <Button
           fullWidth
           onClick={onReportBug}

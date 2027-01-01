@@ -1,6 +1,6 @@
 import { apiFetch } from "./client";
 
-export type ReportKind = "bug" | "suggestion" | "content";
+export type ReportKind = "bug" | "suggestion" | "content" | "contact";
 export type ReportStatus = "new" | "in_progress" | "fixed" | "declined";
 
 /** The exact reading a report is about. */

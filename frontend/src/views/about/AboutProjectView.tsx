@@ -283,6 +283,20 @@ export function AboutProjectView() {
           {t("about.project.open_button", "See the code")}
         </Button>
       </Paper>
+
+      <Paper sx={{ p: { xs: 3, md: 4 }, display: "flex", flexWrap: "wrap", gap: 2, alignItems: "center", justifyContent: "space-between" }}>
+        <Box sx={{ minWidth: 0, maxWidth: "40em" }}>
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 800 }}>
+            {t("about.project.contact_title", "Working together")}
+          </Typography>
+          <Typography sx={{ mt: 0.75, color: "text.secondary" }}>
+            {t("about.project.contact_text", "A question, a collaboration or a study to suggest: your message reaches the project directly.")}
+          </Typography>
+        </Box>
+        <Button component={RouterLink} to="/contact" variant="contained">
+          {t("contact.title", "Write to us")}
+        </Button>
+      </Paper>
     </Stack>
   );
 }

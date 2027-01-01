@@ -27,7 +27,7 @@ class BugReport(Base):
         nullable=True,
         index=True,
     )
-    # bug | suggestion | content. NULL for reports received before the kinds existed.
+    # bug | suggestion | content | contact. NULL for reports received before the kinds existed.
     kind: Mapped[str | None] = mapped_column(String(20), nullable=True, index=True)
     # Erased CONTACT_RETENTION after the report is closed
     contact_email: Mapped[str | None] = mapped_column(String(320), nullable=True)

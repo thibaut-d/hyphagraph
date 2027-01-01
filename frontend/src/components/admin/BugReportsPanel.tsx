@@ -28,6 +28,7 @@ const KINDS = {
   bug: "Bug",
   suggestion: "Suggestion",
   content: "Inaccurate content",
+  contact: "Contact",
   unclassified: "Unclassified",
 } as const;
 type Kind = keyof typeof KINDS;

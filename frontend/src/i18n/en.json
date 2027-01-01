@@ -2730,6 +2730,20 @@
     "crash_text": "An unexpected problem prevented the display. Try again, or go back home.",
     "reload": "Try again"
   },
+  "contact": {
+    "title": "Write to us",
+    "intro": "A question about {{site}}, a collaboration, a study to suggest? Write to us.",
+    "email_label": "Your email (so that we can reply)",
+    "email_required": "Enter your email address so that we can reply.",
+    "email_invalid": "Check your email address.",
+    "message_label": "Your message",
+    "message_too_short": "Write a message of at least 10 characters.",
+    "privacy": "{{site}} does not give medical advice. Do not include any information that could identify a patient. Your email address is erased 90 days after your request is closed.",
+    "submit": "Send",
+    "success": "Thank you, your message has arrived. We will reply by email.",
+    "too_many": "Too many messages at once. Try again in a minute.",
+    "error": "Your message could not be sent. Please try again."
+  },
   "bug_report": {
     "content_action": "Report an error",
     "open_count_one": "{{count}} open report",
@@ -3167,6 +3181,8 @@
       "step_paths": "Explore paths between concepts",
       "open_title": "Open source",
       "open_text": "The engine's code, its rules and their tests are public.",
+      "contact_title": "Working together",
+      "contact_text": "A question, a collaboration or a study to suggest: your message reaches the project directly.",
       "open_button": "See the code",
       "test_a_title": "Text passages",
       "test_a_text": "The AI receives excerpts of the articles.",

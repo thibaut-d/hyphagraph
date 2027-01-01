@@ -132,6 +132,11 @@ describe("About — the project", () => {
     expect(screen.getByRole("link", { name: /see the code/i })).toHaveAttribute("href", "https://github.com/thibaut-d/hyphagraph");
   });
 
+  it("invites readers to write", () => {
+    renderAt("/about/project");
+    expect(screen.getByRole("link", { name: "Write to us" })).toHaveAttribute("href", "/contact");
+  });
+
   it("leads to the patients page", () => {
     renderAt("/about/project");
     expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/about/patients");

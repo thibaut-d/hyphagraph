@@ -2815,6 +2815,20 @@
     "crash_text": "Un problème inattendu a empêché l'affichage. Réessayez, ou revenez à l'accueil.",
     "reload": "Réessayer"
   },
+  "contact": {
+    "title": "Nous écrire",
+    "intro": "Une question sur {{site}}, une collaboration, une étude à signaler ? Écrivez-nous.",
+    "email_label": "Votre e-mail (pour vous répondre)",
+    "email_required": "Indiquez votre adresse e-mail pour recevoir une réponse.",
+    "email_invalid": "Vérifiez votre adresse e-mail.",
+    "message_label": "Votre message",
+    "message_too_short": "Écrivez un message d’au moins 10 caractères.",
+    "privacy": "{{site}} ne donne pas d’avis médical. N’indiquez aucune information permettant d’identifier un patient. Votre e-mail est effacé 90 jours après la clôture de votre demande.",
+    "submit": "Envoyer",
+    "success": "Merci, votre message est bien arrivé. Nous vous répondrons par e-mail.",
+    "too_many": "Trop de messages à la fois. Réessayez dans une minute.",
+    "error": "Votre message n’a pas pu être envoyé. Réessayez."
+  },
   "bug_report": {
     "content_action": "Signaler une erreur",
     "open_count_one": "{{count}} signalement ouvert",
@@ -3252,6 +3266,8 @@
       "step_paths": "Explorer des chemins entre concepts",
       "open_title": "Open source",
       "open_text": "Le code du moteur, ses règles et leurs tests sont publics.",
+      "contact_title": "Travailler ensemble",
+      "contact_text": "Une question, une collaboration ou une étude à signaler : votre message arrive directement au projet.",
       "open_button": "Voir le code",
       "test_a_title": "Des passages",
       "test_a_text": "L’IA reçoit des extraits des articles.",

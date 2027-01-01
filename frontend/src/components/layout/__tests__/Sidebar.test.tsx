@@ -38,6 +38,14 @@ describe("Sidebar", () => {
     expect(screen.getByRole("link", { name: siteDisplayName })).toHaveAttribute("href", "/");
   });
 
+  it("offers the contact page to visitors and closes the menu on the way", () => {
+    const { onNavigate } = renderSidebar();
+    const link = screen.getByRole("link", { name: "Write to us" });
+    expect(link).toHaveAttribute("href", "/contact");
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledOnce();
+  });
+
   it("lists the Explore entries for visitors, without search or contribution", () => {
     renderSidebar();
     const links = within(nav()).getAllByRole("link").map((link) => link.textContent);

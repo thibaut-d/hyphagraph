@@ -52,7 +52,7 @@ async def submit_bug_report(
     service: BugReportService = Depends(_get_service),
 ):
     """
-    Submit a report: bug, suggestion or inaccurate content.
+    Submit a report (bug, suggestion, inaccurate content) or a contact message.
 
     - Authenticated users: no CAPTCHA required.
     - Anonymous users: must supply captcha_token + captcha_answer.
@@ -77,7 +77,7 @@ async def submit_bug_report(
 async def list_bug_reports(
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=100),
-    kind: Optional[Literal["bug", "suggestion", "content", "unclassified"]] = None,
+    kind: Optional[Literal["bug", "suggestion", "content", "contact", "unclassified"]] = None,
     report_status: Optional[Literal["open", "new", "in_progress", "fixed", "declined"]] = Query(
         None, alias="status"
     ),

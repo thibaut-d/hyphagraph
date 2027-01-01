@@ -6,7 +6,7 @@ from pydantic import EmailStr, Field, model_validator
 
 from app.schemas.base import Schema
 
-ReportKind = Literal["bug", "suggestion", "content"]
+ReportKind = Literal["bug", "suggestion", "content", "contact"]
 ReportStatus = Literal["new", "in_progress", "fixed", "declined"]
 
 
@@ -41,6 +41,12 @@ class BugReportCreate(Schema):
     # Required only for anonymous submissions
     captcha_token: Optional[str] = None
     captcha_answer: Optional[str] = None
+
+    @model_validator(mode="after")
+    def _contact_can_be_answered(self) -> "BugReportCreate":
+        if self.kind == "contact" and self.contact_email is None:
+            raise ValueError("A contact message needs an email address")
+        return self
 
 
 class BugReportRead(Schema):

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -18,14 +18,14 @@ import {
   Typography,
 } from "@mui/material";
 import {
-  getCaptcha,
   submitBugReport,
-  type CaptchaChallenge,
   type ReportKind,
   type ReportSubject,
 } from "../api/bugReport";
 import { useAuthContext } from "../auth/AuthContext";
 import { ErrorCode, parseError } from "../utils/errorHandler";
+import { CaptchaField } from "./report/CaptchaField";
+import { useCaptcha } from "./report/useCaptcha";
 
 interface BugReportDialogProps {
   open: boolean;
@@ -41,21 +41,9 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
   const [kind, setKind] = useState<ReportKind | "">("");
   const [message, setMessage] = useState("");
   const [contact, setContact] = useState("");
-  const [captcha, setCaptcha] = useState<CaptchaChallenge | null>(null);
-  const [captchaAnswer, setCaptchaAnswer] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-
-  const loadCaptcha = useCallback(() => {
-    setCaptcha(null);
-    setCaptchaAnswer("");
-    getCaptcha()
-      .then(setCaptcha)
-      .catch(() =>
-        setError(t("bug_report.captcha_load_error", "Could not load CAPTCHA. Please try again.")),
-      );
-  }, [t]);
 
   useEffect(() => {
     if (!open) return;
@@ -68,11 +56,7 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
 
   // Separate from the reset: the session can load or expire while a message is being written.
   const anonymous = !user;
-  useEffect(() => {
-    if (open && anonymous) loadCaptcha();
-    // A language change must not replace a calculation being answered.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, anonymous, subject]);
+  const captcha = useCaptcha(open && anonymous, setError, subject);
 
   const handleSubmit = async () => {
     if (!kind) {
@@ -85,7 +69,7 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
       );
       return;
     }
-    if (!user && (!captcha || !captchaAnswer.trim())) {
+    if (!user && (!captcha.challenge || !captcha.answer.trim())) {
       setError(t("bug_report.captcha_required", "Please answer the CAPTCHA."));
       return;
     }
@@ -101,13 +85,17 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
         subject,
         page_url: window.location.href.slice(0, 2048),
         user_agent: navigator.userAgent.slice(0, 512),
-        ...(anonymous && captcha && { captcha_token: captcha.token, captcha_answer: captchaAnswer.trim() }),
+        ...(anonymous &&
+          captcha.challenge && {
+            captcha_token: captcha.challenge.token,
+            captcha_answer: captcha.answer.trim(),
+          }),
       });
       setSuccess(true);
     } catch (err) {
       const { code, field } = parseError(err);
       if (field === "captcha_answer") {
-        loadCaptcha();
+        captcha.reload();
         setError(t("bug_report.captcha_wrong", "Check the calculation, then send again."));
       } else if (field?.endsWith("contact_email")) {
         setError(t("bug_report.contact_invalid", "Check the email address or leave it empty."));
@@ -199,23 +187,7 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
               )}
             />
 
-            {!user &&
-              (captcha ? (
-                <TextField
-                  label={t("bug_report.captcha_question", "What is {{question}}?", {
-                    question: captcha.question,
-                  })}
-                  fullWidth
-                  value={captchaAnswer}
-                  onChange={(e) => setCaptchaAnswer(e.target.value)}
-                  disabled={submitting}
-                  slotProps={{ htmlInput: { inputMode: "numeric" } }}
-                />
-              ) : (
-                <Typography variant="body2" color="text.secondary">
-                  {t("bug_report.loading_captcha", "Loading CAPTCHA…")}
-                </Typography>
-              ))}
+            {!user && <CaptchaField captcha={captcha} disabled={submitting} />}
 
             <Typography variant="body2" color="text.secondary">
               {t(
@@ -235,7 +207,7 @@ export function BugReportDialog({ open, onClose, subject }: BugReportDialogProps
           <Button
             onClick={handleSubmit}
             variant="contained"
-            disabled={submitting || (!user && !captcha)}
+            disabled={submitting || (!user && !captcha.challenge)}
             startIcon={submitting ? <CircularProgress size={16} color="inherit" /> : null}
           >
             {submitting

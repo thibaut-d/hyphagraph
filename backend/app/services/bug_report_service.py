@@ -241,9 +241,13 @@ async def notify_new_report(report: BugReportRead) -> None:
     if not settings.ADMIN_EMAIL:
         logger.error("Report %s: no notification sent, ADMIN_EMAIL is not set", report.id)
         return
-    kind = {"bug": "Bug", "suggestion": "Suggestion", "content": "Contenu inexact"}.get(
-        report.kind or "", "Non classé"
-    )
+    kind = {
+        "bug": "Bug",
+        "suggestion": "Suggestion",
+        "content": "Contenu inexact",
+        "contact": "Contact",
+    }.get(report.kind or "", "Non classé")
+    title = "nouveau message de contact" if report.kind == "contact" else "nouveau signalement"
     url = f"{settings.FRONTEND_URL.rstrip('/')}/admin?tab=reports"
     details = [("Type", kind)]
     if report.subject_title:
@@ -264,7 +268,7 @@ async def notify_new_report(report: BugReportRead) -> None:
         f'<p><a href="{url}">Ouvrir les signalements</a></p>'
     )
     if not await send_email(
-        settings.ADMIN_EMAIL, f"{settings.EMAIL_FROM_NAME} : nouveau signalement", html, text
+        settings.ADMIN_EMAIL, f"{settings.EMAIL_FROM_NAME} : {title}", html, text
     ):
         logger.error("Report %s is saved but its notification was not sent", report.id)
 
