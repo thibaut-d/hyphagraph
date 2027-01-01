@@ -1,5 +1,6 @@
 import type { Language } from './discovery';
 import { publicationUrl } from './readingTrail';
+import { themesOf } from './practiceSubjects';
 
 type Reference = {
   title: string;
@@ -110,7 +111,7 @@ export function selectDocuments(documents: DocumentGroup[], params: URLSearchPar
       if ((site && site !== doc.site) || (kind && kind !== doc.kind)) return [];
       const citations = doc.citations.filter(
         (c) =>
-          (!area || area === c.card.area) &&
+          (!area || area === c.card.area || themesOf(c.card).includes(area)) &&
           (!year || year === c.year) &&
           terms.every((t) => c.text.includes(t)),
       );

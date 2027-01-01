@@ -52,6 +52,13 @@ class SearchFilters(BaseModel):
         json_schema_extra={"example": ["study", "article"]}
     )
 
+    language: Optional[str] = Field(
+        None,
+        description="Reader's language, preferred for snippets. It does not restrict the results.",
+        pattern=r"^[a-z]{2}$",
+        json_schema_extra={"example": "fr"}
+    )
+
     limit: int = Field(
         20,
         description="Maximum number of results per type",
@@ -102,7 +109,10 @@ class SearchResultBase(BaseModel):
     id: UUID = Field(..., description="Unique identifier")
     type: Literal["entity", "source", "relation"] = Field(..., description="Result type")
     title: str = Field(..., description="Display title/label")
-    snippet: Optional[str] = Field(None, description="Text snippet with highlighted matches")
+    snippet: Optional[str] = Field(None, description="Start of the recorded summary or notes")
+    snippet_language: Optional[str] = Field(
+        None, description="Language of the snippet, when it was recorded"
+    )
     relevance_score: Optional[float] = Field(None, description="Relevance score (0-1)")
 
 

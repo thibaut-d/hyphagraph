@@ -19,6 +19,8 @@ export interface SearchFilters {
   types?: SearchResultType[];
   ui_category_id?: string[];
   source_kind?: string[];
+  /** Preferred for snippets. It does not restrict the results. */
+  language?: string;
   limit?: number;
   offset?: number;
 }
@@ -28,6 +30,7 @@ export interface SearchResultBase {
   type: SearchResultType;
   title: string;
   snippet?: string;
+  snippet_language?: string | null;
   relevance_score?: number;
 }
 
@@ -93,6 +96,7 @@ export function search(filters: SearchFilters): Promise<SearchResponse> {
     appendArrayParam(query, "types", filters.types);
     appendArrayParam(query, "ui_category_id", filters.ui_category_id);
     appendArrayParam(query, "source_kind", filters.source_kind);
+    appendOptionalParam(query, "language", filters.language);
     appendOptionalNumber(query, "limit", filters.limit);
     appendOptionalNumber(query, "offset", filters.offset);
   });

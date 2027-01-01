@@ -1357,7 +1357,8 @@
     "empty_title": "Search the knowledge base",
     "helper_text": "Search across entities, publications, and evidence relations. Match strength reflects text similarity, not confidence or study quality.",
     "result_metadata": "Result details",
-    "match_reason": "Why it matched"
+    "match_reason": "Why it matched",
+    "match_reason_in": "Why it matched (in {{language}})"
   },
   "entities": {
     "title": "Entities",

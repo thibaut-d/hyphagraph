@@ -5,6 +5,7 @@ from uuid import uuid4
 import httpx
 import pytest
 from fastapi import FastAPI
+from sqlalchemy import select
 
 from app.api.search import router
 from app.api.service_dependencies import get_search_service
@@ -16,6 +17,7 @@ from app.models.relation_revision import RelationRevision
 from app.models.source import Source
 from app.models.source_revision import SourceRevision
 from app.schemas.search import SearchFilters, SearchSuggestionRequest
+from app.services.search.common import build_snippet
 from app.services.search_service import SearchService
 
 
@@ -197,3 +199,42 @@ async def test_filters_are_read_from_the_address(corpus):
     assert kind.json()["total"] == 0
     assert bad.status_code == 422
     assert {s["type"] for s in typed.json()["suggestions"]} == {"source"}
+
+
+@pytest.mark.parametrize(
+    ("recorded", "language", "expected"),
+    [
+        ({"de": "Schmerz", "en": "Pain", "fr": "Douleur"}, "fr", ("Douleur", "fr")),
+        ({"de": "Schmerz", "en": "Pain"}, "fr", ("Pain", "en")),
+        ({"de": "Schmerz", "en": "Pain"}, None, ("Pain", "en")),
+        ({"de": "Schmerz", "en": " "}, "fr", ("Schmerz", "de")),
+        ({"": "Pain"}, "fr", ("Pain", None)),
+        ({"graph_cleaning": "merged"}, "fr", (None, None)),
+        (None, "fr", (None, None)),
+    ],
+)
+def test_snippet_prefers_the_reader_language(recorded, language, expected):
+    assert tuple(build_snippet(recorded, language).values()) == expected
+
+
+async def test_results_carry_the_snippet_language(db_session):
+    item = await entity(db_session, "fibromyalgia")
+    revision = (
+        await db_session.execute(select(EntityRevision).where(EntityRevision.entity_id == item.id))
+    ).scalar_one()
+    revision.summary = {"de": "Chronische Erkrankung", "en": "Chronic condition", "fr": "Maladie chronique"}
+    origin = await source(db_session, "Fibromyalgia trial")
+    await relation(db_session, origin, "Reduced fibromyalgia pain")
+
+    async def snippets(language):
+        found = await SearchService(db_session).search(
+            SearchFilters(query="fibromyalgia", language=language)
+        )
+        return {r.type: (r.snippet, r.snippet_language) for r in found[0]}
+
+    assert await snippets("fr") == {
+        "entity": ("Maladie chronique", "fr"),
+        "source": (None, None),
+        "relation": ("Reduced fibromyalgia pain", "en"),
+    }
+    assert (await snippets("en"))["entity"] == ("Chronic condition", "en")

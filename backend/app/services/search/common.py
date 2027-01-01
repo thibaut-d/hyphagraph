@@ -1,7 +1,8 @@
+import re
 import unicodedata
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Protocol, TypeVar
+from typing import TypeVar
 
 from sqlalchemy import String, and_, cast, false, func, or_, select, true
 from sqlalchemy.dialects.postgresql import JSONB
@@ -10,10 +11,6 @@ from sqlalchemy.sql import ColumnElement, Select
 
 ResultT = TypeVar("ResultT")
 RowT = TypeVar("RowT")
-
-
-class SupportsStringValues(Protocol):
-    def values(self) -> object: ...
 
 
 _VARIANTS = {
@@ -117,20 +114,29 @@ def in_fields(*fields: ColumnElement[str]):
 
 
 def build_snippet(
-    value: SupportsStringValues | str | None,
+    value: Mapping[str, object] | None,
+    language: str | None = None,
     max_length: int = 150,
-) -> str | None:
-    text: str | None = None
+) -> dict[str, str | None]:
+    """Start of a recorded text and its language, as `snippet` fields of a result.
 
-    if value is not None and hasattr(value, "values"):
-        text = next((item for item in value.values() if isinstance(item, str)), None)
-    elif isinstance(value, str):
-        text = value
-
-    if not text:
-      return None
-
-    return f"{text[:max_length]}..." if len(text) > max_length else text
+    The reader's language comes first, then English, then text recorded without a
+    language, then any other language. Other keys, such as `graph_cleaning`, are not text
+    to read.
+    """
+    texts = {
+        key: text
+        for key, text in (value or {}).items()
+        if re.fullmatch(r"[a-z]{2}|", key) and isinstance(text, str) and text.strip()
+    }
+    key = next((key for key in (language, "en", "", *sorted(texts)) if key in texts), None)
+    if key is None:
+        return {"snippet": None, "snippet_language": None}
+    text = texts[key]
+    return {
+        "snippet": f"{text[:max_length]}..." if len(text) > max_length else text,
+        "snippet_language": key or None,
+    }
 
 
 async def fetch_ranked_page(

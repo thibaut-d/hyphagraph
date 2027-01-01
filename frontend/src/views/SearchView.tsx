@@ -30,7 +30,8 @@ import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 const RESULTS_PER_PAGE = 20;
 
 export function SearchView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = (i18n?.language || "en").split("-")[0];
   const handlePageError = usePageErrorHandler();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -68,6 +69,7 @@ export function SearchView() {
         const response = await search({
           query: searchQuery.trim(),
           types: types.length > 0 ? types : undefined,
+          language,
           limit: RESULTS_PER_PAGE,
           offset: (currentPage - 1) * RESULTS_PER_PAGE,
         });
@@ -92,7 +94,7 @@ export function SearchView() {
         setLoading(false);
       }
     },
-    [handlePageError]
+    [handlePageError, language]
   );
 
   // Search when query changes (debounced 300ms to avoid excess requests)
@@ -328,7 +330,14 @@ export function SearchView() {
                 )}
                 {result.snippet && (
                   <Typography variant="body2" color="text.secondary">
-                    {t("search.match_reason", "Why it matched")}: {result.snippet}
+                    {result.snippet_language && result.snippet_language !== language
+                      ? t("search.match_reason_in", "Why it matched (in {{language}})", {
+                          language: new Intl.DisplayNames([language], { type: "language" }).of(
+                            result.snippet_language,
+                          ),
+                        })
+                      : t("search.match_reason", "Why it matched")}
+                    : <span lang={result.snippet_language ?? undefined}>{result.snippet}</span>
                   </Typography>
                 )}
               </Stack>

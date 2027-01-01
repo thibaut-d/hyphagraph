@@ -1,5 +1,6 @@
 import { areas, goals, type Language } from './discovery';
-import { needs } from './practiceNav';
+import { commonArea, needs } from './practiceNav';
+import { practiceSubject } from './practiceSubjects';
 import clinical from './clinicalOrder.json';
 import studies from './studyOrder.json';
 
@@ -11,6 +12,8 @@ export type Entry<T> = {
   item: T;
   title: string;
   area: string;
+  /** Topics shown and filtered when they are narrower than the area. */
+  themes?: string[];
   needs: string[];
   priority: number;
   level: Level;
@@ -49,7 +52,7 @@ export function readOptions(params: URLSearchParams, kind: ListKind): Preference
     level: levels.find((value) => value === params.get(k.level)) ?? '',
     theme:
       Object.prototype.hasOwnProperty.call(areas, theme) ||
-      (kind === 'clinical' && theme === 'chronic-pain')
+      (kind === 'clinical' && (theme === commonArea || practiceSubject(theme)))
         ? theme
         : '',
     need: tasks.find((t) => t === params.get(k.need)) ?? '',
@@ -67,7 +70,7 @@ export function writeOptions(params: URLSearchParams, kind: ListKind, options: P
 
 export function accepts<T>(row: Entry<T>, options: Preferences) {
   return (
-    (!options.theme || row.area === options.theme) &&
+    (!options.theme || row.area === options.theme || !!row.themes?.includes(options.theme)) &&
     (!options.need || row.needs.includes(options.need)) &&
     (!options.level || row.level === options.level)
   );

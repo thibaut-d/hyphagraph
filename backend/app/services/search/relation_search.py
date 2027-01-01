@@ -70,7 +70,7 @@ async def search_relations(
             id=relation.id,
             type="relation",
             title=revision.kind or "Relation",
-            snippet=build_snippet(revision.notes),
+            **build_snippet(revision.notes, filters.language),
             relevance_score=float(score) if score else 0.5,
             kind=revision.kind,
             source_id=relation.source_id,

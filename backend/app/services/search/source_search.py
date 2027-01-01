@@ -54,7 +54,7 @@ async def search_sources(
             id=source.id,
             type="source",
             title=revision.title,
-            snippet=build_snippet(revision.summary),
+            **build_snippet(revision.summary, filters.language),
             relevance_score=float(score) if score else 0.5,
             kind=revision.kind,
             year=revision.year,

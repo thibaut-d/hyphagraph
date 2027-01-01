@@ -3,11 +3,11 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { DiscoveryGuide } from '../DiscoveryGuide';
 // DiscoveryGuide loads this page lazily. Load it here, outside the timed queries.
-import '../PracticeGuide';
+import { PracticeMatches } from '../PracticeGuide';
 import { areas, discoveryPath, tagged } from '../discovery';
 import { publicReadingParams } from '../discoveryLinks';
 import { commonArea, needs, practicePath, tasksFor } from '../practiceNav';
-import { practiceSubjects, subjectPath } from '../practiceSubjects';
+import { practiceSubjects, subjectOf, subjectPath } from '../practiceSubjects';
 import { readings } from '../practiceReadings.json';
 import consultations from '../consultationReadings.json';
 import { studyTopics } from '../studyReading';
@@ -31,6 +31,18 @@ function visit(path: string, { lang = 'fr' as 'fr' | 'en', physician = true } = 
 }
 const shown = (root: HTMLElement) =>
   Array.from(root.querySelectorAll<HTMLElement>('[data-question]'), (a) => a.dataset.question!);
+
+function matches(theme: string, lang: 'fr' | 'en' = 'fr') {
+  return render(
+    <MemoryRouter initialEntries={['/?mode=physician&clinicalTheme=' + theme]}>
+      <PracticeMatches
+        term={lang === 'fr' ? 'opioïdes' : 'opioids'}
+        lang={lang}
+        onChoose={() => {}}
+      />
+    </MemoryRouter>,
+  );
+}
 
 describe('Physician subjects for the chronic pain theme', () => {
   it('files every question of the theme, and only those, under at least one subject', () => {
@@ -162,6 +174,38 @@ describe('Physician subjects for the chronic pain theme', () => {
     const { container } = visit(practicePath(commonArea, ''));
     await screen.findByRole('heading', { level: 2, name: areas[commonArea].fr });
     expect(shown(container)).toHaveLength(common.length);
+  });
+
+  it.each(['fr', 'en'] as const)('names the subject above each search result in %s', (lang) => {
+    const { container } = matches('', lang);
+    expect(container).not.toHaveTextContent(areas[commonArea][lang]);
+    const row = container.querySelector('[data-question="chronic-pain-opioids-taper"]');
+    expect(row).toHaveTextContent(subject('opioids')[lang]);
+  });
+
+  it('filters search results by subject and keeps the former theme in older links', () => {
+    const ids = (theme: string) => {
+      const { container, unmount } = matches(theme);
+      const found = shown(container);
+      if (theme === 'cancer')
+        for (const row of container.querySelectorAll('[data-question]'))
+          expect(row).toHaveTextContent(subject('cancer').fr);
+      unmount();
+      return found;
+    };
+    const everything = ids(commonArea);
+    const cancer = ids('cancer');
+    expect(cancer.length).toBeGreaterThan(0);
+    expect(new Set(cancer)).toEqual(
+      new Set(everything.filter((id) => subject('cancer').questions.includes(id))),
+    );
+  });
+
+  it('opens a filtered result under the subject the reader chose', () => {
+    const id = subject('cancer').questions.find((q) => subject('opioids').questions.includes(q))!;
+    expect(subjectOf(id, 'mode=physician&q=x&clinicalTheme=cancer')?.id).toBe('cancer');
+    expect(subjectOf(id, 'mode=physician&q=x')?.id).toBe('opioids');
+    expect(Object.keys(areas).filter((area) => practiceSubjects.some((s) => s.id === area))).toEqual([]);
   });
 
   it('rejects an unknown subject or one attached to another theme', async () => {

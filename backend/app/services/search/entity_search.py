@@ -71,7 +71,7 @@ async def search_entities(
             type="entity",
             title=revision.slug,
             slug=revision.slug,
-            snippet=build_snippet(revision.summary),
+            **build_snippet(revision.summary, filters.language),
             relevance_score=float(score) if score else 0.5,
             ui_category_id=revision.ui_category_id,
             summary=revision.summary,

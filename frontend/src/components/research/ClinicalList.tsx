@@ -3,7 +3,8 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import { discoveryPath, type Language } from './discovery';
-import { practicePath, areaLabel, tasksFor, commonArea } from './practiceNav';
+import { practicePath, tasksFor, commonArea } from './practiceNav';
+import { cardThemeLabel, themesOf } from './practiceSubjects';
 import { clinicalPriority } from './questionOrder';
 import { listSelection, publicReadingParams } from './discoveryLinks';
 import { RankedList } from './RankedList';
@@ -101,6 +102,7 @@ export function ClinicalList({
     item: c,
     title: c.question[lang],
     area: c.area,
+    themes: themesOf(c),
     needs: tasksFor(c),
     match: match?.get(c.id),
     ...clinicalPriority(c.id),
@@ -182,7 +184,7 @@ export function ClinicalList({
                     component="small"
                     sx={{ display: 'block', fontSize: 13, color: 'text.secondary', mb: 0.25 }}
                   >
-                    {areaLabel(c.area, lang)}
+                    {cardThemeLabel(c, lang, params.get('clinicalTheme'))}
                   </Typography>
                 )}
                 {c.question[lang]}

@@ -49,6 +49,7 @@ async def search(
     - **types**: Filter by result type (optional, defaults to all types)
     - **ui_category_id**: Filter entities by UI category (optional, OR logic)
     - **source_kind**: Filter sources by kind (optional, OR logic)
+    - **language**: Reader's language, preferred for snippets (optional, filters nothing)
     - **limit**: Maximum results per type (default: 20, max: 100)
     - **offset**: Pagination offset (default: 0)
 

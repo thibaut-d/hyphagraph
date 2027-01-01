@@ -2,10 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { DiscoveryGuide } from '../DiscoveryGuide';
+// DiscoveryGuide loads this page lazily. Load it here, outside the timed queries.
+import '../ClinicalDocuments';
 import { buildDocuments, selectDocuments } from '../documentIndex';
 import practice from '../practiceReadings.json';
 import consultations from '../consultationReadings.json';
-import { needs, tasksFor } from '../practiceNav';
+import { commonArea, needs, tasksFor } from '../practiceNav';
+import { areas } from '../discovery';
+import { practiceSubject } from '../practiceSubjects';
 const cards = [...consultations, ...practice.readings];
 const { documents, invalid } = buildDocuments(cards);
 const select = (filters: string) => selectDocuments(documents, new URLSearchParams(filters));
@@ -53,6 +57,27 @@ describe('Clinical document directory', () => {
     expect(revised.invalid).toBe(1);
     expect(revised.documents.map((d) => d.url)).toEqual(['https://example.org/new']);
     expect(selectDocuments(revised.documents, new URLSearchParams('refYear=2025'))).toHaveLength(0);
+  });
+  it('files documents under the nine subjects and keeps links to the former theme', async () => {
+    const cancer = practiceSubject('cancer')!;
+    const ids = (area: string) =>
+      new Set(select('refArea=' + area).flatMap((d) => d.citations.map((c) => c.card.id)));
+    expect(ids('cancer')).toEqual(new Set(cancer.questions));
+    expect(ids(commonArea)).toEqual(
+      new Set(cards.filter((c) => c.area === commonArea).map((c) => c.id)),
+    );
+    const directory = (query: string) =>
+      render(
+        <MemoryRouter initialEntries={['/?mode=physician&goal=guidance&first=need' + query]}>
+          <DiscoveryGuide physician lang="fr" renderQuestions={() => null} guidance={null} />
+        </MemoryRouter>,
+      );
+      const current = directory('&refArea=cancer');
+      expect(await screen.findByLabelText('Thème')).toHaveValue('cancer');
+      expect(current.container).not.toHaveTextContent(areas[commonArea].fr);
+      current.unmount();
+      directory('&refArea=' + commonArea);
+      expect(await screen.findByLabelText('Thème')).toHaveValue(commonArea);
   });
   it('combines filters on the same reference and separates opinions from recommendations', () => {
     for (const topic of ['fibromyalgia', 'endometriosis']) {

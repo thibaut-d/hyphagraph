@@ -17,7 +17,8 @@ import Close from '@mui/icons-material/CloseRounded';
 import { goals, type Language } from './discovery';
 import { discoveryCopy } from './discoveryCopy';
 import { listSelection } from './discoveryLinks';
-import { needs, practicePath, areaLabel } from './practiceNav';
+import { needs, practicePath } from './practiceNav';
+import { themeLabel } from './practiceSubjects';
 import {
   accepts,
   defaults,
@@ -61,7 +62,7 @@ export function RankedList<T>({ kind, lang, entries, title, start, children, ter
       ? 'Questions de consultation'
       : 'Clinical questions';
   const topics = [
-    ...new Set([...entries.map((e) => e.area), ...(options.theme ? [options.theme] : [])]),
+    ...new Set([...entries.flatMap((e) => e.themes ?? [e.area]), ...(options.theme ? [options.theme] : [])]),
   ];
   const present = new Set(entries.flatMap((e) => e.needs));
   const types = study
@@ -94,7 +95,7 @@ export function RankedList<T>({ kind, lang, entries, title, start, children, ter
       choices: [
         ['', fr ? 'Tous les thèmes' : 'All topics'],
         ...topics
-          .map((id) => [id, areaLabel(id, lang)])
+          .map((id) => [id, themeLabel(id, lang)])
           .sort((a, b) => a[1].localeCompare(b[1], lang)),
       ],
     },

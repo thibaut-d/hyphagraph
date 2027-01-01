@@ -60,6 +60,25 @@ describe("SearchView", () => {
     );
   });
 
+  it("asks for excerpts in the reader's language and names any other language", async () => {
+    const entity = { type: "entity" as const, title: "x", slug: "x" };
+    vi.mocked(searchApi.search).mockResolvedValue({
+      query: "x", total: 2, entity_count: 2, source_count: 0, relation_count: 0, limit: 20, offset: 0,
+      equivalents: [],
+      results: [
+        { ...entity, id: "1", snippet: "Chronic condition", snippet_language: "en" },
+        { ...entity, id: "2", snippet: "Chronische Erkrankung", snippet_language: "de" },
+      ],
+    });
+    render(<MemoryRouter initialEntries={["/search?q=x"]}><SearchView /></MemoryRouter>);
+    const own = await screen.findByText("Chronic condition");
+    expect(own.parentElement).toHaveTextContent("Why it matched: Chronic condition");
+    const other = screen.getByText("Chronische Erkrankung");
+    expect(other).toHaveAttribute("lang", "de");
+    expect(other.parentElement).toHaveTextContent("Why it matched (in {{language}})");
+    expect(searchApi.search).toHaveBeenCalledWith(expect.objectContaining({ language: "en" }));
+  });
+
   it("renders the parsed backend error message inline", async () => {
     vi.spyOn(searchApi, "search").mockRejectedValue({
       code: ErrorCode.RATE_LIMIT_EXCEEDED,

@@ -1357,7 +1357,8 @@
     "empty_title": "Rechercher dans la base de connaissances",
     "helper_text": "Recherche dans les entités, les publications et les relations. La pertinence reflète la proximité du texte, pas la confiance ni la qualité des études.",
     "result_metadata": "Détails du résultat",
-    "match_reason": "Pourquoi ce résultat"
+    "match_reason": "Pourquoi ce résultat",
+    "match_reason_in": "Pourquoi ce résultat (en {{language}})"
   },
   "entities": {
     "title": "Entités",

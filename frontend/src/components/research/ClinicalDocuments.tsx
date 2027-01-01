@@ -4,7 +4,8 @@ import { Link, useLocation, useNavigationType, useSearchParams } from 'react-rou
 import { Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { Favorite } from '../notebook/Favorite';
 import { discoveryPath, type Language } from './discovery';
-import { practicePath, areaLabel } from './practiceNav';
+import { commonArea, practicePath } from './practiceNav';
+import { cardThemeLabel, themeLabel, themesOf } from './practiceSubjects';
 import { buildDocuments, selectDocuments } from './documentIndex';
 import practice from './practiceReadings.json';
 import consultations from './consultationReadings.json';
@@ -15,7 +16,7 @@ const sites = [...new Set(documents.map((d) => d.site))].sort(
     Number(b === 'has-sante.fr') - Number(a === 'has-sante.fr') || host(a).localeCompare(host(b)),
 );
 const citations = documents.flatMap((d) => d.citations);
-const areas = [...new Set(citations.map((c) => c.card.area))];
+const themes = [...new Set(citations.flatMap((c) => themesOf(c.card)))];
 const years = [...new Set(citations.map((c) => c.year).filter(Boolean))].sort().reverse();
 const pageSize = 12;
 function host(site: string) {
@@ -47,6 +48,9 @@ export default function ClinicalDocuments({ lang }: { lang: Language }) {
     if (navigation !== 'REPLACE') pending.current = params;
   }, [navigation, params]);
   const found = useMemo(() => selectDocuments(documents, params), [params]);
+  // Keep the former common theme selectable only while an older link uses it.
+  const theme = params.get('refArea') || '';
+  const themeChoices = theme === commonArea ? [...themes, theme] : themes;
   const limit = Math.max(pageSize, Number(params.get('refLimit')) || 0);
   const kinds = fr
     ? {
@@ -160,7 +164,7 @@ export default function ClinicalDocuments({ lang }: { lang: Language }) {
           gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', lg: '1fr 1fr 1fr 0.6fr' },
         }}
       >
-        {filter('refArea', fr ? 'Thème' : 'Topic', areas, (a) => areaLabel(a, lang))}
+        {filter('refArea', fr ? 'Thème' : 'Topic', themeChoices, (id) => themeLabel(id, lang))}
         {filter('refSite', fr ? 'Organisme ou site' : 'Institution or site', sites, host)}
         {filter(
           'refKind',
@@ -203,7 +207,7 @@ export default function ClinicalDocuments({ lang }: { lang: Language }) {
               {doc.title}
             </Typography>
             <Typography variant="body2">
-              {[...new Set(doc.citations.map((c) => areaLabel(c.card.area, lang)))].join(' · ')}
+              {[...new Set(doc.citations.map((c) => cardThemeLabel(c.card, lang, theme)))].join(' · ')}
             </Typography>
             <Stack
               direction="row"
@@ -233,7 +237,7 @@ export default function ClinicalDocuments({ lang }: { lang: Language }) {
                 return (
                   <Box key={card.id} sx={{ borderTop: 1, borderColor: 'divider', py: 1 }}>
                     <Typography variant="body2" color="text.secondary">
-                      {areaLabel(card.area, lang)}
+                      {cardThemeLabel(card, lang, theme)}
                     </Typography>
                     <Link
                       data-question={card.id}
