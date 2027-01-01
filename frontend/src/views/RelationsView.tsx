@@ -20,6 +20,8 @@ import { isComparator, relationContext } from "../utils/relationContext";
 import { RelationFilters } from "../components/relations/RelationFilters";
 
 const PAGE_SIZE = 50;
+const READINGS = ["supports", "contradicts", "neutral"];
+
 function RelationItem({ relation }: { relation: RelationRead }) {
   const { t, i18n } = useTranslation();
   const language = i18n.language;
@@ -38,7 +40,10 @@ function RelationItem({ relation }: { relation: RelationRead }) {
         {statement}
       </Link>
       <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", alignItems: "center", columnGap: 2, rowGap: 0.5, my: 1 }}>
-        <DirectionBadge direction={relation.direction} />
+        <DirectionBadge
+          direction={relation.direction}
+          label={relation.direction && READINGS.includes(relation.direction) ? t(`relations.reading_${relation.direction}`) : undefined}
+        />
         {relation.confidence != null && (
           <Typography variant="body2" color="text.secondary">
             {t("relations.confidence_value", "Confidence: {{value}}%", { value: Math.round(relation.confidence * 100) })}
@@ -139,7 +144,7 @@ export default function RelationsView() {
       title={t("relations.title", "Relations")}
       subtitle={t(
         "relations.description",
-        "Each entry gives the statement studied, then whether the source supports it, contradicts it or does not settle it."
+        "Each title names the link studied between concepts. The line below says what the source concludes."
       )}
       actions={
         <>
