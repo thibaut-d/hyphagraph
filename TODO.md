@@ -3788,8 +3788,23 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   carte en phase 1, est désormais trouvée en français et en anglais.
   Attentes de recherche étendues dans `PracticeGuide.test.tsx` : rTMS, tDCS, lombalgie.
   Rédaction par IA, sans relecture clinique humaine. Pas encore en ligne.
-  Reste : à l'arrivée de `practiceSubjects.json` sur `main` (ACCUEIL-SUJETS), y
-  classer les 13 cartes de la phase 1 et ces 10 cartes.
+  Classées avec celles de la phase 1 dans `practiceSubjects.json` par ACCUEIL-SUJETS-2.
+- [x] FA-10-P3 · Phase 3 de FA-10, douleur postopératoire. 10 questions de pratique sous
+  `chronic-pain` (502 → 512 cartes) : 4 `general`, 4 `focused`, 2 `specialist`, rangées
+  dans cinq sujets existants de l'accueil Médecin. Douleur persistante, risque avant
+  l'opération, signes neuropathiques, anesthésie régionale, prévention médicamenteuse,
+  kétamine, arrêt des opioïdes, adolescent, anesthésie sans opioïdes, cannabinoïdes.
+  21 sources déjà dans le graphe, lues sur leur résumé PubMed : 37192204, 38811979,
+  38879440, 22560289, 26164589, 21368665, 42425794, 37059625, 38199928, 18783971,
+  30570761, 33006460, 36539027, 39909546, 39909544, 28363861, 37515877, 41967982,
+  35390457, 39878042 ; 36526921, sans résumé, d'après la lecture du texte intégral
+  enregistrée au graphe.
+  Désaccords laissés visibles : anesthésie régionale, lidocaïne, anxiété de l'enfant.
+  Limite : aucune recommandation générale de prise en charge postopératoire trouvée
+  dans le graphe. Les fiches résument des études, et plusieurs conseils pratiques
+  (rechercher une complication, durée courte des opioïdes, orientation) relèvent de la
+  prudence clinique sans source citée : à relire en priorité.
+  Rédaction par IA, sans relecture clinique humaine. Pas encore en ligne.
 - [ ] FA-10-TEST-DELAI · Mineur · `ClinicalList.test.tsx:46` échoue aussi sur `main`
   sans ce lot sur une machine chargée : `findByText` attend 1 s alors que la page
   charge encore ses questions. Les mêmes assertions passent avec 20 s. Allonger ce délai.

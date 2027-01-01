@@ -42,7 +42,12 @@
       "chronic-pain-neuromodulation-long-term",
       "chronic-pain-neuromodulation-peripheral-targets",
       "chronic-pain-neuromodulation-pregnancy",
-      "chronic-pain-neuromodulation-beyond-neuropathic"
+      "chronic-pain-neuromodulation-beyond-neuropathic",
+      "chronic-pain-postoperative-persistent",
+      "chronic-pain-postoperative-risk-before",
+      "chronic-pain-postoperative-regional",
+      "chronic-pain-postoperative-preventive-drugs",
+      "chronic-pain-postoperative-ketamine-acute"
     ]
   },
   {
@@ -112,7 +117,9 @@
       "consultation-opioids-reassessment",
       "consultation-opioids-misuse",
       "consultation-opioids-specialist",
-      "chronic-pain-neuropathic-third-line"
+      "chronic-pain-neuropathic-third-line",
+      "chronic-pain-postoperative-opioid-persistence",
+      "chronic-pain-postoperative-opioid-free"
     ]
   },
   {
@@ -165,7 +172,8 @@
       "chronic-pain-neuromodulation-course",
       "chronic-pain-neuromodulation-direct-current",
       "chronic-pain-neuromodulation-motor-cortex-implant",
-      "chronic-pain-neuromodulation-deep-brain"
+      "chronic-pain-neuromodulation-deep-brain",
+      "chronic-pain-postoperative-nerve-signs"
     ]
   },
   {
@@ -274,7 +282,8 @@
       "chronic-pain-nabilone-dependence",
       "chronic-pain-dronabinol-spasticity",
       "chronic-pain-dronabinol-nausea",
-      "chronic-pain-dronabinol-appetite"
+      "chronic-pain-dronabinol-appetite",
+      "chronic-pain-postoperative-cannabinoids"
     ]
   },
   {
@@ -299,7 +308,8 @@
       "chronic-pain-fentanyl-patch-ingestion",
       "chronic-pain-cannabis-dravet-tolerability",
       "chronic-pain-cannabis-epilepsy-quality",
-      "chronic-pain-cannabis-autism-behaviour"
+      "chronic-pain-cannabis-autism-behaviour",
+      "chronic-pain-postoperative-child"
     ]
   },
   {
