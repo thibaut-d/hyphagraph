@@ -89,7 +89,8 @@ describe('Clinical reading dates', () => {
     ['fr', 'Seule la signature a été corrigée'],
     ['en', 'Only the signature was corrected'],
   ] as const)('shows who wrote a card and its first signature in %s', async (lang, notice) => {
-    const id = 'chronic-pain-neuropathic-first-line';
+    // The only one of the 33 cards whose wording is still the archived one.
+    const id = 'chronic-pain-neuromodulation-deep-brain';
     const item = readings.find((card) => card.id === id)!;
     const old = archive.readings.find((card) => card.id === id)!;
     const { container } = visit(practicePath('chronic-pain', id), lang);
@@ -774,6 +775,7 @@ describe('Clinical decisions', () => {
       'fibromyalgia-brain-stimulation-referral',
       'chronic-pain-neuromodulation-target',
       'chronic-pain-neuromodulation-course',
+      'chronic-pain-neuropathic-rtms-when',
       'chronic-pain-neuromodulation-beyond-neuropathic',
     ]);
     expect(searchIds('tDCS', lang)).toEqual([
