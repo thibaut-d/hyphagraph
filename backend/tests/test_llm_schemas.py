@@ -1,7 +1,7 @@
 import pytest
 
 from app.api.document_extraction_dependencies import raise_internal_api_exception
-from app.llm.schemas import validate_batch_extraction
+from app.llm.schemas import ExtractedRelationEvidenceContext, validate_batch_extraction
 from app.utils.errors import AppException, ErrorCode
 
 
@@ -814,3 +814,12 @@ def test_treats_with_only_a_condition_treats_that_condition():
     ]}
     _promote_outcome_to_missing_target(relation)
     assert relation["roles"][1]["role_type"] == "target"
+
+
+@pytest.mark.parametrize("stated", ["low", "very low", "Very low", "very_low", "very-low"])
+def test_a_low_certainty_rating_is_recorded_as_weak(stated):
+    context = ExtractedRelationEvidenceContext.model_validate(
+        {"statement_kind": "finding", "evidence_strength": stated}
+    )
+
+    assert context.evidence_strength == "weak"

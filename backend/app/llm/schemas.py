@@ -392,10 +392,11 @@ class RelationExtractionResponse(BaseModel):
     )
 
 
+# The certainty the authors state for the result decides. The designs below apply when they state none.
 EvidenceStrength = Literal[
-    "strong",      # RCTs, meta-analyses
-    "moderate",    # Observational studies
-    "weak",        # Case reports, small studies
+    "strong",      # High certainty, or RCTs and meta-analyses
+    "moderate",    # Moderate certainty, or observational studies
+    "weak",        # Low or very low certainty, or small studies
     "anecdotal"    # Individual experiences
 ]
 
@@ -432,6 +433,9 @@ def _normalize_evidence_strength_alias(value: object) -> object:
         "high": "strong",
         "medium": "moderate",
         "low": "weak",
+        "very low": "weak",
+        "very_low": "weak",
+        "very-low": "weak",
     }
     return aliases.get(normalized, normalized)
 

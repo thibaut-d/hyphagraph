@@ -249,3 +249,20 @@ def test_batch_gleaning_prompt_requires_append_only_missed_items():
     assert "include that population as a population" in BATCH_EXTRACTION_GLEANING_PROMPT
     assert '"entities": []' in prompt
     assert '"slug": "aspirin"' in prompt
+
+
+def test_relation_and_batch_prompts_put_the_stated_certainty_before_the_design():
+    """FORCE-PREUVE: a meta-analysis its authors rate as low certainty is not strong evidence."""
+    for raw, label in [
+        (RELATION_EXTRACTION_PROMPT, "relation"),
+        (format_batch_extraction_prompt("text"), "batch"),
+    ]:
+        prompt = " ".join(raw.split())
+        for rule in [
+            "that rating decides, whatever the study design: high → strong, moderate → moderate, low or very low → weak",
+            "A range takes its lower end",
+            "A rating given for another outcome or comparison does not apply",
+            "neither does the quality of the included studies",
+        ]:
+            assert rule in prompt, f"{label}: {rule}"
+        assert prompt.index("that rating decides") < prompt.index("strong → meta-analysis"), label

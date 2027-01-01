@@ -256,6 +256,11 @@ For each relation, provide:
   - finding_polarity: one of supports, contradicts, mixed, neutral, uncertain
   - evidence_strength: one of strong, moderate, weak, anecdotal when support level is stated or directly signaled
     Assignment rule — use the strongest level warranted by the source, never inflate it:
+    When the source rates its own certainty for this result (GRADE, CINeMA, "low-quality evidence"),
+    that rating decides, whatever the study design: high → strong, moderate → moderate,
+    low or very low → weak. A range takes its lower end. A rating given for another outcome or
+    comparison does not apply, and neither does the quality of the included studies.
+    Without such a rating, use the study design:
     strong   → meta-analysis or systematic review with clear outcomes, or RCT with significant result
     moderate → non-randomized trial, cohort study, case-control study, or cross-sectional study
     weak     → case series, small pilot study, animal study, or in-vitro finding
@@ -722,6 +727,11 @@ Extract:
      scope.outcome_measure (e.g. "moderate pain relief"); keep instrument names (FIQ, BPI) as
      measured_by participants
    - evidence_strength assignment — use the strongest level warranted by the source, never inflate it:
+     When the source rates its own certainty for this result (GRADE, CINeMA, "low-quality evidence"),
+     that rating decides, whatever the study design: high → strong, moderate → moderate,
+     low or very low → weak. A range takes its lower end. A rating given for another outcome or
+     comparison does not apply, and neither does the quality of the included studies.
+     Without such a rating, use the study design:
      strong   → meta-analysis or systematic review with clear outcomes, or RCT with significant result
      moderate → non-randomized trial, cohort study, case-control study, or cross-sectional study
      weak     → case series, small pilot study, animal study, or in-vitro finding
