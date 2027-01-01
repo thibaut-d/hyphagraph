@@ -49,7 +49,7 @@ describe("Sidebar", () => {
   it("lists the Explore entries for visitors, without search or contribution", () => {
     renderSidebar();
     const links = within(nav()).getAllByRole("link").map((link) => link.textContent);
-    expect(links).toEqual(["Home", "Entities", "Sources", "Relations", "Inferences", "About", "Follow what is new", "Prepare a meta-analysis"]);
+    expect(links).toEqual(["Home", "Entities", "Sources", "Relations", "Inferences", "About", "Chat", "Follow what is new", "Prepare a meta-analysis"]);
     expect(within(nav()).queryByText("Contribute")).not.toBeInTheDocument();
     expect(within(nav()).queryByText("Review queue")).not.toBeInTheDocument();
   });
