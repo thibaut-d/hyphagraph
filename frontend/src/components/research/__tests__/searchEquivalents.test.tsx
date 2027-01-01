@@ -46,6 +46,33 @@ describe('Search equivalents', () => {
     expect(search(term).ids).toContain(id);
   });
 
+  it.each([
+    ['BPI', 'fr', 'consultation-07'],
+    ['BPI', 'en', 'consultation-07'],
+    ['réduire les opioïdes', 'fr', 'chronic-pain-opioids-taper'],
+    ['baisser l’opioïde', 'fr', 'chronic-pain-opioids-taper'],
+    ['reduce opioids', 'en', 'chronic-pain-opioids-taper'],
+    ['non médicamenteux', 'fr', 'chronic-pain-care-plan'],
+    ['non-pharmacological', 'en', 'chronic-pain-care-plan'],
+  ] as const)('finds the visitor’s words %s in %s', (term, lang, id) => {
+    const { ids } = search(term, lang);
+    expect(ids.slice(0, 2)).toContain(id);
+  });
+
+  it('matches both genders of “non médicamenteux” with a condition', () => {
+    const masculine = search('non médicamenteux fibromyalgie').ids;
+    expect(masculine).toContain('fibromyalgia-unproven-therapy');
+    expect(search('non médicamenteuse fibromyalgie').ids).toEqual(masculine);
+  });
+
+  it('says that no question covers diagnostic delay itself', () => {
+    const { ids, note } = search('errance diagnostique');
+    expect(ids).toContain('consultation-09');
+    expect(note).toBe(
+      '« errance diagnostique », recherché aussi plus largement comme « diagnostic incertain »',
+    );
+  });
+
   it('names the equivalence and says when it is broader', () => {
     expect(search('LYRICA').note).toBe('« Lyrica », recherché aussi comme « prégabaline »');
     expect(search('Valium').note).toBe('« Valium », recherché aussi plus largement comme « benzodiazépine »');
