@@ -14,8 +14,8 @@
  * Navigation: PropertyDetailView -> "View All Related Evidence" -> This View
  */
 
-import { useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { useEntityNavigation } from "../hooks/useEntityNavigation";
 import { useTranslation } from "react-i18next";
 import {
@@ -25,6 +25,8 @@ import {
   Typography,
 } from "@mui/material";
 
+import { getExplanation } from "../api/explanations";
+import { ClaimNotFound } from "../components/entity/ClaimNotFound";
 import { EvidenceHeaderSection } from "../components/evidence/EvidenceHeaderSection";
 import {
   EvidenceTableSection,
@@ -33,8 +35,10 @@ import {
 } from "../components/evidence/EvidenceTableSection";
 import { useEntityInferenceDetail } from "../hooks/useEntityInferenceDetail";
 import { useEvidenceRelations } from "../hooks/useEvidenceRelations";
+import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import type { EvidenceItemRead } from "../types/inference";
 import { claimPath, entityName, formatClaimStatement } from "../utils/claimPresentation";
+import { ErrorCode, parseError } from "../utils/errorHandler";
 
 /**
  * EvidenceView Component
@@ -77,6 +81,39 @@ export function EvidenceView() {
       )
     : fallbackRelations);
 
+  // An id the record does not list may be the former id of a result: ask for the current one.
+  const replaceRoute = useNavigate();
+  const handlePageError = usePageErrorHandler();
+  const unknownClaim = Boolean(claimId && entity && inference && !claim);
+  const [lookup, setLookup] = useState<{
+    claimId: string;
+    missing?: boolean;
+    error?: string;
+  } | null>(null);
+  useEffect(() => {
+    if (!unknownClaim || !entity || !claimId) return;
+    let active = true;
+    getExplanation(entity.id, claimId)
+      .then(({ claim: current }) => {
+        if (!active) return;
+        if (current.claim_id === claimId) {
+          setLookup({ claimId });
+        } else {
+          replaceRoute(`${claimPath(entity.slug || entity.id, current.claim_id)}/evidence`, {
+            replace: true,
+          });
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (parseError(err).code === ErrorCode.NOT_FOUND) setLookup({ claimId, missing: true });
+        else setLookup({ claimId, error: handlePageError(err, "Failed to load evidence").userMessage });
+      });
+    return () => {
+      active = false;
+    };
+  }, [unknownClaim, entity, claimId, replaceRoute, handlePageError]);
+
   const [sortField, setSortField] = useState<SortField>("confidence");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
@@ -115,8 +152,10 @@ export function EvidenceView() {
     return sortOrder === "asc" ? comparison : -comparison;
   });
 
-  // Loading state
-  if (detailLoading) {
+  const claimLookup = unknownClaim && lookup?.claimId === claimId ? lookup : null;
+
+  // Loading state: an unlisted result is still being looked up, not without evidence.
+  if (detailLoading || (unknownClaim && !claimLookup)) {
     return (
       <Stack alignItems="center" mt={4}>
         <CircularProgress />
@@ -128,12 +167,16 @@ export function EvidenceView() {
   }
 
   // Error or no-data state (detailLoading already handled above)
-  if (error || !entity) {
+  if (error || claimLookup?.error || !entity) {
     return (
       <Alert severity="error">
-        {error || t("common.error", "An error occurred")}
+        {error || claimLookup?.error || t("common.error", "An error occurred")}
       </Alert>
     );
+  }
+
+  if (claimLookup?.missing) {
+    return <ClaimNotFound entity={entity} />;
   }
 
   const entityLabel = entityName(entity, inference?.entity_names, i18n.language);

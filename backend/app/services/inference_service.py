@@ -19,6 +19,7 @@ from app.services.inference.claims import (
     load_source_trust,
 )
 from app.services.inference.detail_views import build_inference_detail_read
+from app.services.inference.merged_claims import current_claim_id
 from app.services.inference.read_models import (
     build_domain_read,
     build_inference_read,
@@ -111,6 +112,13 @@ class InferenceService:
             inference=inference,
             source_service=self.source_service,
         )
+
+    async def current_claim_id(
+        self, entity_id: UUID, former_id: str, scope_filter: Optional[ScopeFilter] = None,
+    ) -> str | None:
+        """The id of the entity's claim that had this id before an entity merge."""
+        relations = await self._list_filtered_relations(entity_id, scope_filter)
+        return await current_claim_id(self.db, await relation_reads(self.db, relations), former_id)
 
     async def get_claim(
         self,

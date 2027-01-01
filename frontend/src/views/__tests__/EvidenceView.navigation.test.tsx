@@ -5,6 +5,9 @@ import {
   mockSuccessfulEvidenceData,
   renderEvidenceView,
 } from "./EvidenceView.test-support";
+import * as explanationsApi from "../../api/explanations";
+import type { ExplanationRead } from "../../api/explanations";
+import { ErrorCode, ParsedAppError } from "../../utils/errorHandler";
 
 describe("EvidenceView navigation", () => {
   beforeEach(() => {
@@ -33,5 +36,56 @@ describe("EvidenceView navigation", () => {
     await waitFor(() => {
       expect(screen.getByText(/evidence.audit_note/)).toBeInTheDocument();
     });
+  });
+
+  it("moves an old evidence link to the current result", async () => {
+    const explain = vi
+      .spyOn(explanationsApi, "getExplanation")
+      .mockResolvedValue({ claim: { claim_id: "claim-treats" } } as ExplanationRead);
+    renderEvidenceView("/entities/paracetamol/claims/claim-before-merge/evidence");
+
+    expect(await screen.findByText("Clinical Trial A")).toBeInTheDocument();
+    expect(screen.queryByText("Meta-Analysis B")).not.toBeInTheDocument();
+    expect(explain).toHaveBeenCalledExactlyOnceWith("entity-1", "claim-before-merge");
+  });
+
+  it("offers the record when the result no longer exists", async () => {
+    vi.spyOn(explanationsApi, "getExplanation").mockRejectedValue(
+      new ParsedAppError({
+        userMessage: "Claim not found for this entity",
+        developerMessage: "Claim not found for this entity",
+        code: ErrorCode.NOT_FOUND,
+      }),
+    );
+    renderEvidenceView("/entities/paracetamol/claims/gone/evidence");
+
+    expect(await screen.findByRole("link", { name: "claim.not_found_action" })).toHaveAttribute(
+      "href",
+      "/entities/paracetamol",
+    );
+  });
+
+  it("does not claim there is no evidence while looking for the current result", async () => {
+    const explain = vi
+      .spyOn(explanationsApi, "getExplanation")
+      .mockReturnValue(new Promise<ExplanationRead>(() => {}));
+    renderEvidenceView("/entities/paracetamol/claims/claim-before-merge/evidence");
+
+    await waitFor(() => expect(explain).toHaveBeenCalled());
+    expect(screen.getByText("evidence.loading")).toBeInTheDocument();
+    expect(screen.queryByText("evidence.audit_note")).not.toBeInTheDocument();
+  });
+
+  it("shows the failure when the lookup fails", async () => {
+    vi.spyOn(explanationsApi, "getExplanation").mockRejectedValue(
+      new ParsedAppError({
+        userMessage: "Server unavailable",
+        developerMessage: "503",
+        code: ErrorCode.INTERNAL_SERVER_ERROR,
+      }),
+    );
+    renderEvidenceView("/entities/paracetamol/claims/claim-before-merge/evidence");
+
+    expect(await screen.findByText("Server unavailable")).toBeInTheDocument();
   });
 });

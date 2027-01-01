@@ -2620,6 +2620,8 @@
   },
   "claim": {
     "tabs_label": "Result views",
+    "not_found": "This result no longer exists at this address. The data may have been reorganised since the link was saved.",
+    "not_found_action": "See the current results",
     "loading": "Loading claim details...",
     "in_condition": "in {{condition}}",
     "versus": "vs {{comparators}}",

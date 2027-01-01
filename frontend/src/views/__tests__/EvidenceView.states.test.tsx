@@ -11,6 +11,8 @@ import {
   mockInference,
   renderEvidenceView,
 } from "./EvidenceView.test-support";
+import * as explanationsApi from "../../api/explanations";
+import type { ExplanationRead } from "../../api/explanations";
 
 describe("EvidenceView states", () => {
   beforeEach(() => {
@@ -80,7 +82,10 @@ describe("EvidenceView states", () => {
     });
   });
 
-  it("shows the filtered empty state for an unknown claim", async () => {
+  it("shows the filtered empty state for a known claim the record does not list", async () => {
+    vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue({
+      claim: { claim_id: "nonexistent" },
+    } as ExplanationRead);
     mockEvidenceEntityResolved(mockEntity);
     mockEvidenceInferenceResolved(mockInference);
 

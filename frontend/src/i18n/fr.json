@@ -2620,6 +2620,8 @@
   },
   "claim": {
     "tabs_label": "Vues du résultat",
+    "not_found": "Ce résultat n’existe plus à cette adresse. Les données ont pu être réorganisées depuis l’enregistrement du lien.",
+    "not_found_action": "Voir les résultats actuels",
     "loading": "Chargement de l'affirmation...",
     "in_condition": "contexte : {{condition}}",
     "versus": "vs {{comparators}}",

@@ -61,6 +61,11 @@ class ExplanationService:
             entity_id, claim_id, scope_filter, selection=selection
         )
         if claim is None:
+            # A merge changed the id: serve the current claim; its claim_id tells the caller.
+            current = await self.inference_service.current_claim_id(entity_id, claim_id, scope_filter)
+            if current is not None:
+                claim = await self.inference_service.get_claim(entity_id, current, scope_filter)
+        if claim is None:
             raise ValueError(f"Claim '{claim_id}' not found for this entity")
 
         inference = claim.to_inference()

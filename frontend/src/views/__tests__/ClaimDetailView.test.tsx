@@ -9,6 +9,7 @@ import { NotificationProvider } from "../../notifications/NotificationContext";
 import type { ExplanationRead, SourceContribution } from "../../api/explanations";
 import type { EntityRead } from "../../types/entity";
 import type { ClaimInference } from "../../types/inference";
+import { ErrorCode, ParsedAppError } from "../../utils/errorHandler";
 import * as entitiesApi from "../../api/entities";
 import * as explanationsApi from "../../api/explanations";
 
@@ -194,6 +195,36 @@ describe("ClaimDetailView", () => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
       expect(screen.getByText(/Entity not found/i)).toBeInTheDocument();
     });
+  });
+
+  it("moves an old link to the result's current address", async () => {
+    vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
+    vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(
+      createMockExplanation({ claim: { ...mockClaim, claim_id: "claim-after-merge" } }),
+    );
+    renderWithProviders();
+    await waitFor(() =>
+      expect(mockNavigate).toHaveBeenCalledWith("/entities/paracetamol/claims/claim-after-merge", {
+        replace: true,
+      }),
+    );
+  });
+
+  it("offers the record when the result no longer exists", async () => {
+    vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
+    vi.spyOn(explanationsApi, "getExplanation").mockRejectedValue(
+      new ParsedAppError({
+        userMessage: "Claim not found for this entity",
+        developerMessage: "Claim not found for this entity",
+        code: ErrorCode.NOT_FOUND,
+      }),
+    );
+    renderWithProviders();
+    expect(await screen.findByRole("link", { name: "See the current results" })).toHaveAttribute(
+      "href",
+      "/entities/paracetamol",
+    );
+    expect(screen.queryByText(/Claim not found/)).not.toBeInTheDocument();
   });
 
   it("does not present a single pooled vote as unanimous agreement", async () => {

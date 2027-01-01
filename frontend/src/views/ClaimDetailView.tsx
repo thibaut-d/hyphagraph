@@ -30,6 +30,7 @@ import ErrorIcon from "@mui/icons-material/Error";
 
 import { getExplanation, ExplanationRead, formatExplanationSummary } from "../api/explanations";
 import {
+  claimPath,
   formatClaimComparators,
   formatClaimStatement,
   independentSourceCount,
@@ -42,6 +43,8 @@ import { EvidenceTrace } from "../components/EvidenceTrace";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { entityPath, entitySubpath } from "../utils/entityPath";
 import { EntityPageHeader } from "../components/entity/EntityPageHeader";
+import { ClaimNotFound } from "../components/entity/ClaimNotFound";
+import { ErrorCode, parseError } from "../utils/errorHandler";
 
 export function ClaimDetailView() {
   const { id, claimId } = useParams<{ id: string; claimId: string }>();
@@ -54,6 +57,7 @@ export function ClaimDetailView() {
   const [explanation, setExplanation] = useState<ExplanationRead | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [missingClaimEntity, setMissingClaimEntity] = useState<EntityRead | null>(null);
   useEffect(() => {
     if (!id || !claimId) {
       setError("Missing entity ID or claim ID");
@@ -64,9 +68,23 @@ export function ClaimDetailView() {
 
     setLoading(true);
     setError(null);
+    setMissingClaimEntity(null);
     getEntity(id)
       .then(async (entityData) => {
-        const explanationData = await getExplanation(entityData.id, claimId);
+        let explanationData: ExplanationRead;
+        try {
+          explanationData = await getExplanation(entityData.id, claimId);
+        } catch (err) {
+          if (parseError(err).code !== ErrorCode.NOT_FOUND) throw err;
+          setMissingClaimEntity(entityData);
+          return;
+        }
+        // A merged record gives its results new ids: the server returns the current one.
+        if (explanationData.claim.claim_id !== claimId) {
+          navigate(claimPath(entityData.slug || entityData.id, explanationData.claim.claim_id), {
+            replace: true,
+          });
+        }
         setEntity(entityData);
         setExplanation(explanationData);
       })
@@ -80,7 +98,7 @@ export function ClaimDetailView() {
       .finally(() => {
         setLoading(false);
       });
-  }, [handlePageError, id, claimId]);
+  }, [handlePageError, id, claimId, navigate]);
 
   if (loading) {
     return (
@@ -91,6 +109,10 @@ export function ClaimDetailView() {
         </Typography>
       </Stack>
     );
+  }
+
+  if (missingClaimEntity) {
+    return <ClaimNotFound entity={missingClaimEntity} />;
   }
 
   if (error || !explanation || !entity || !id || !claimId) {
