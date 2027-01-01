@@ -92,3 +92,18 @@ async def test_rate_is_limited_per_address(client, monkeypatch):
     for _ in range(300):
         assert (await client.get("/api/agent")).status_code == 200
     assert (await client.get("/api/agent")).status_code == 429
+
+
+@pytest.mark.asyncio
+async def test_concepts_preview_reads_no_claim(client, graph, monkeypatch):
+    from app.services.inference_service import InferenceService
+
+    async def unexpected(*args, **kwargs):
+        raise AssertionError("the preview must stay light")
+
+    monkeypatch.setattr(InferenceService, "infer_for_entity", unexpected)
+    answer = await client.get("/api/agent/concepts", params={"q": "duloxétine et fibromialgie"})
+    assert answer.status_code == 200
+    assert [c["name"] for c in answer.json()["concepts"]] == ["Duloxétine"]
+    assert answer.json()["ignored"] == ["fibromialgie"]
+    assert [c["name"] for c in answer.json()["nearby"]] == ["Fibromyalgie"]

@@ -48,6 +48,7 @@ ROLES = {
 
 T = {
     "fr": {
+        ":": " : ",
         "warning": "Données de recherche sans validation humaine. Sans usage clinique.",
         "missing": "Les lectures cliniques rédigées du site ne sont pas dans cette API : voir {site}.",
         "guide": "Mode d'emploi",
@@ -60,7 +61,7 @@ T = {
         "related": "Autres dossiers",
         "partial": "Aucune synthèse ne réunit tous ces concepts. Celles-ci en réunissent deux.",
         "nothing": "Aucune synthèse enregistrée ne réunit ces concepts.",
-        "counts": "{claims} synthèses, dont {disputed} contestées. Éléments en tout : {total}. Page {page}.",
+        "counts": "Synthèses : {claims} (contestées : {disputed}). Éléments en tout : {total}. Page {page}.",
         "claims": "Synthèses", "elsewhere": "Concept cité autrement (comparateur, population, mesure)",
         "elsewhere_note": "{n} en tout. Ouvrez le lien pour lire les chiffres.",
         "rollups": "Lectures élargies aux sous-types",
@@ -81,6 +82,7 @@ T = {
         "findings": "Résultats enregistrés ({total})", "no_finding": "Aucun résultat enregistré pour cette étude.",
     },
     "en": {
+        ":": ": ",
         "warning": "Research data without human validation. Not for clinical use.",
         "missing": "The site's written clinical readings are not in this API: see {site}.",
         "guide": "Guide",
@@ -93,7 +95,7 @@ T = {
         "related": "Other files",
         "partial": "No claim joins all these concepts. These join two of them.",
         "nothing": "No recorded claim joins these concepts.",
-        "counts": "{claims} claims, {disputed} of them disputed. Items in all: {total}. Page {page}.",
+        "counts": "Claims: {claims} (disputed: {disputed}). Items in all: {total}. Page {page}.",
         "claims": "Claims", "elsewhere": "Concept cited otherwise (comparator, population, measure)",
         "elsewhere_note": "{n} in all. Open the link to read the numbers.",
         "rollups": "Readings widened to subtypes",
@@ -141,7 +143,7 @@ def name(participant: ClaimParticipant, lang: str) -> str:
 
 def _with_role(participant: ClaimParticipant, lang: str) -> str:
     role = ROLES[lang].get(participant.role_type, participant.role_type.replace("_", " "))
-    return f"{role} : {name(participant, lang)}"
+    return f"{role}{T[lang][':']}{name(participant, lang)}"
 
 
 def statement(kind: str, participants: list[ClaimParticipant], lang: str) -> str:
@@ -158,23 +160,27 @@ def _number(value: float, lang: str) -> str:
     return text.replace(".", ",") if lang == "fr" else text
 
 
+def _listed(names: list[str], limit: int) -> str:
+    """The first names, and how many are left out. The JSON has them all."""
+    rest = len(names) - limit
+    return ", ".join(names[:limit]) + (f" (+{rest})" if rest > 0 else "")
+
+
 def _claim_lines(claim: AgentClaimRead, lang: str) -> list[str]:
     t = T[lang]
     comparators = [name(c, lang) for c in claim.comparators] + [safe(text) for text in claim.comparator_texts]
     category = t["categories"].get(claim.comparator_category, claim.comparator_category)
     lines = [
-        f"{t['comparator']} : {', '.join(comparators) or category} · " + t["results"].format(
+        f"{t['comparator']}{t[':']}{_listed(comparators, 6) or category} · " + t["results"].format(
             s=claim.supporting_count, c=claim.contradicting_count, n=claim.neutral_count, k=claim.source_count),
         t["score"].format(
             score=t["no_score"] if claim.score is None else _number(claim.score, lang),
             confidence=_number(claim.confidence, lang), disagreement=_number(claim.disagreement, lang)),
     ]
     if claim.qualifiers:
-        lines.append(f"{t['subgroup']} : " + ", ".join(f"{safe(q.key)} {safe(q.value)}" for q in claim.qualifiers))
+        lines.append(f"{t['subgroup']}{t[':']}" + ", ".join(f"{safe(q.key)} {safe(q.value)}" for q in claim.qualifiers))
     if claim.others:
-        shown = ", ".join(_with_role(o, lang) for o in claim.others[:8])
-        rest = len(claim.others) - 8
-        lines.append(f"{t['others']} : {shown}" + (f" (+{rest})" if rest > 0 else ""))
+        lines.append(f"{t['others']}{t[':']}{_listed([_with_role(o, lang) for o in claim.others], 6)}")
     return lines
 
 
@@ -183,12 +189,12 @@ def claim_item(claim: AgentClaimRead, lang: str) -> str:
     mark = f"   [{t['disputed']}]" if claim.disputed else ""
     return "\n".join([
         f"### {statement(claim.kind, claim.participants, lang)}{mark}", *_claim_lines(claim, lang),
-        f"{t['studies']} : {claim.api_url}", f"{t['page']} : {claim.page_url}",
+        f"{t['studies']}{t[':']}{claim.api_url}", f"{t['page']}{t[':']}{claim.page_url}",
     ])
 
 
 def link_item(link: ClaimLink, lang: str) -> str:
-    cited = ", ".join(_with_role(p, lang) for p in [*link.comparators, *link.others][:8])
+    cited = _listed([_with_role(p, lang) for p in (*link.comparators, *link.others)], 6)
     return f"- {statement(link.kind, link.participants, lang)} ({cited})\n  {link.api_url}"
 
 
@@ -196,37 +202,37 @@ def _header(title: str, day, lang: str) -> list[str]:
     t = T[lang]
     return [
         f"# {title}", f"{day.isoformat()} · {t['warning']}", t["missing"].format(site=site()),
-        f"{t['guide']} : {site()}/api/agent?lang={lang}", "",
+        f"{t['guide']}{t[':']}{site()}/api/agent?lang={lang}", "",
     ]
 
 
 def _footer(next_url: str | None, lang: str) -> str:
-    return f"{T[lang]['next']} : {next_url}" if next_url else T[lang]["last"]
+    return f"{T[lang]['next']}{T[lang][':']}{next_url}" if next_url else T[lang]["last"]
 
 
 def dossier_markdown(d: DossierRead) -> str:
     lang, t, found = d.lang, T[d.lang], d.recognition
     lines = _header(t["file"], d.date, lang)
-    lines.append(f"{t['asked']} : {safe(d.question)}")
+    lines.append(f"{t['asked']}{t[':']}{safe(d.question)}")
     if found.concepts:
-        lines.append(f"{t['concepts']} :")
-        lines += [f"- {safe(c.name)} (« {safe(c.matched)} ») : {c.page_url}" for c in found.concepts]
-    else:
+        lines.append(f"{t['concepts']}{t[':']}".rstrip())
+        lines += [f"- {safe(c.name)} (« {safe(c.matched)} »){t[':']}{c.page_url}" for c in found.concepts]
+    elif not found.ambiguous:
         lines += [t["no_concept"], t["absence"]]
     if found.ignored:
-        lines.append(f"{t['ignored']} : {', '.join(safe(word) for word in found.ignored)}")
+        lines.append(f"{t['ignored']}{t[':']}{', '.join(safe(word) for word in found.ignored)}")
     for term in found.ambiguous:
         lines.append(t["ambiguous"].format(term=safe(term.matched)))
-        lines += [f"- {safe(c.name)} ({c.slug}) : {c.api_url}" for c in term.candidates]
+        lines += [f"- {safe(c.name)} ({c.slug}){t[':']}{c.api_url}" for c in term.candidates]
     for label, concepts in (
         (t["nearby"], d.nearby), (t["subtypes"].format(shown=len(d.subtypes), total=d.subtypes_total), d.subtypes),
     ):
         if concepts:
-            lines.append(f"{label} :")
-            lines += [f"- {safe(c.name)} : {c.api_url}" for c in concepts]
+            lines.append(f"{label}{t[':']}".rstrip())
+            lines += [f"- {safe(c.name)}{t[':']}{c.api_url}" for c in concepts]
     if d.related:
-        lines.append(f"{t['related']} :")
-        lines += [f"- {safe(link.label)} : {link.api_url}" for link in d.related]
+        lines.append(f"{t['related']}{t[':']}".rstrip())
+        lines += [f"- {safe(link.label)}{t[':']}{link.api_url}" for link in d.related]
     if found.concepts:
         lines.append("")
         if d.partial_match:
@@ -252,11 +258,11 @@ def dossier_markdown(d: DossierRead) -> str:
 def _details(assertion: str | None, note: str | None, scope: dict[str, str], lang: str) -> list[str]:
     t, lines = T[lang], []
     if assertion:
-        lines.append(f"  {t['assertion']} : « {safe(assertion)} »")
+        lines.append(f"  {t['assertion']}{t[':']}{safe(assertion)}")
     if scope:
-        lines.append(f"  {t['scope']} : " + " ; ".join(f"{safe(k)} : {safe(v)}" for k, v in scope.items()))
+        lines.append(f"  {t['scope']}{t[':']}" + " ; ".join(f"{safe(k)}{t[':']}{safe(v)}" for k, v in scope.items()))
     if note:
-        lines.append(f"  {t['note']} : {safe(note)}")
+        lines.append(f"  {t['note']}{t[':']}{safe(note)}")
     return lines
 
 
@@ -275,8 +281,8 @@ def claim_markdown(c: ClaimRead) -> str:
         lines += [
             "", f"- **{facts[0]}** · {safe(s.title)} ({safe(s.authors)}, {s.year or '?'}) · {' · '.join(facts[1:])}",
             *_details(s.assertion, s.note, s.scope, lang),
-            f"  {t['study']} : {s.api_url}", f"  {t['page']} : {s.page_url}",
-            f"  {t['publication']} : {safe(s.publication_url)}",
+            f"  {t['study']}{t[':']}{s.api_url}", f"  {t['page']}{t[':']}{s.page_url}",
+            f"  {t['publication']}{t[':']}{safe(s.publication_url)}",
         ]
     return "\n".join([*lines, "", _footer(c.next_url, lang), ""])
 
@@ -286,7 +292,7 @@ def study_markdown(s: StudyRead) -> str:
     lines = _header(t["study"], s.date, lang)
     lines += [
         f"**{safe(s.title)}**", f"{safe(s.authors)} · {safe(s.journal)} · {s.year or '?'}",
-        f"{t['publication']} : {safe(s.publication_url)}", f"{t['page']} : {s.page_url}", "",
+        f"{t['publication']}{t[':']}{safe(s.publication_url)}", f"{t['page']}{t[':']}{s.page_url}", "",
         f"## {t['findings'].format(total=s.total)}" if s.total else t["no_finding"],
     ]
     for f in s.findings:
@@ -295,8 +301,8 @@ def study_markdown(s: StudyRead) -> str:
             *_details(f.assertion, f.note, f.scope, lang),
         ]
         if f.passage:
-            lines.append(f"  {t['passage']} : « {safe(f.passage)} » {safe(f.passage_url)}")
-        lines.append(f"  {t['page']} : {f.page_url}")
+            lines.append(f"  {t['passage']}{t[':']}« {safe(f.passage)} » {safe(f.passage_url)}")
+        lines.append(f"  {t['page']}{t[':']}{f.page_url}")
     return "\n".join([*lines, "", _footer(s.next_url, lang), ""])
 
 

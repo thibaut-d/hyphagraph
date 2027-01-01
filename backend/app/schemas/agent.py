@@ -27,6 +27,11 @@ class Recognition(Schema):
     ignored: list[str]  # meaningful words of the question that name nothing here
 
 
+class ConceptsRead(Recognition):
+    """What a question names, without reading any claim: the preview of the chat page."""
+    nearby: list[AgentConcept] = []
+
+
 class AgentClaim(Schema):
     """A claim reduced to what an assistant needs. Every number is the site's own."""
     claim_id: str

@@ -239,7 +239,7 @@ def test_guide_names_every_endpoint():
 | 3 | Is exercise as effective as pregabalin for fibromyalgia? | `exercise`, `pregabalin`, `fibromyalgia`, sans `ankylosing-spondylitis` |
 | 4 | Que sait-on de l'acupuncture dans la migraine ? | `acupuncture`, `migraine` |
 | 5 | Le CBD aide-t-il à dormir ? | `cannabidiol` · « dormir » non reconnu |
-| 6 | Les AINS soulagent-ils la lombalgie ? | Deux termes ambigus, 3 et 2 candidats |
+| 6 | Les AINS soulagent-ils la lombalgie ? | Deux termes ambigus, 2 candidats chacun |
 | 7 | Quel traitement pour l'arthrose ? | Non reconnu, sans dire qu'il n'y a pas d'étude |
 | 8 | Fibromyalgie | Un seul concept, plusieurs pages |
 | 9 | Quelle est la capitale du Portugal ? | Rien de reconnu |

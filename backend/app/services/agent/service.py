@@ -19,6 +19,7 @@ from app.schemas.agent import (
     AgentFinding,
     ClaimLink,
     ClaimRead,
+    ConceptsRead,
     DossierRead,
     Recognition,
     RelatedLink,
@@ -110,9 +111,12 @@ class AgentService:
 
     # ------------------------------------------------------------------ answers
 
+    async def concepts(self, question: str, lang: str) -> ConceptsRead:
+        found = self._limited(await recognise(self.db, question, lang))
+        return ConceptsRead(**found.model_dump(), nearby=await self._nearby(found, lang))
+
     async def dossier(self, question: str, lang: str, page: int = 1, fmt: Format = "md") -> DossierRead:
-        found = await recognise(self.db, question, lang)
-        found = self._limited(found)
+        found = self._limited(await recognise(self.db, question, lang))
         slugs = {c.entity_id: c.slug for c in found.concepts}
         ids = list(slugs)
         asked = [f"concept:{c.slug}" for c in found.concepts]
@@ -123,9 +127,7 @@ class AgentService:
                 "page_url": f"{self._site()}/entities/{quote(concept.slug, safe='')}",
             })
 
-        nearby = [
-            linked(c, *asked) for c in await nearby_terms(self.db, found.ignored, lang) if c.entity_id not in slugs
-        ]
+        nearby = [linked(c, *asked) for c in await self._nearby(found, lang)]
         waiting = [term.matched for term in found.ambiguous]
         recognition = Recognition(
             concepts=[linked(c) for c in found.concepts],
@@ -290,6 +292,10 @@ class AgentService:
             concepts=found.concepts[:MAX_CONCEPTS], ambiguous=found.ambiguous[:MAX_AMBIGUOUS],
             ignored=[*found.ignored, *extra],
         )
+
+    async def _nearby(self, found: Recognition, lang: str) -> list[AgentConcept]:
+        known = {c.entity_id for c in found.concepts}
+        return [c for c in await nearby_terms(self.db, found.ignored, lang) if c.entity_id not in known]
 
     async def _joining(
         self, ids: list[UUID], slugs: dict[UUID, str],

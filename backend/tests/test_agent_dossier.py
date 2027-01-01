@@ -235,3 +235,40 @@ def test_guide_names_every_endpoint():
         for path in ("/api/agent/dossier?q=", "/api/agent/claims/", "/api/agent/studies/", "format=json", "concept:"):
             assert path in text
         assert len(text.encode()) <= MAX_BYTES
+
+
+@pytest.mark.asyncio
+async def test_an_ambiguous_name_alone_is_not_called_unknown(graph):
+    text = dossier_markdown(await ask(graph, "lombalgie"))
+    assert "« lombalgie » désigne plusieurs concepts" in text
+    assert "Aucun concept reconnu" not in text
+
+
+@pytest.mark.asyncio
+async def test_extracted_statement_is_not_shown_as_a_quotation(graph):
+    source = await graph.source("Trial Q")
+    await graph.relation(
+        source, [("agent", "pregabalin"), ("target", "fatigue")],
+        scope={"evidence_context": {"assertion_text": "No effect on fatigue."}},
+    )
+    text = study_markdown(await AgentService(graph.db).study(source, "fr"))
+    assert "Énoncé extrait, à vérifier dans la publication : No effect on fatigue." in text
+
+
+@pytest.mark.asyncio
+async def test_long_comparator_lists_are_counted(graph):
+    source = await graph.source("Trial R")
+    for i in range(9):
+        await graph.entity(f"comparator-number-{i}", {"fr": f"Témoin {i}"})
+    await graph.relation(source, [
+        ("agent", "pregabalin"), ("target", "fatigue"),
+        *(("control_group", f"comparator-number-{i}") for i in range(9)),
+    ])
+    text = dossier_markdown(await ask(graph, "prégabaline fatigue"))
+    assert len(re.findall(r"Témoin \d", text)) == 6 and "(+3)" in text
+
+
+@pytest.mark.asyncio
+async def test_english_has_no_space_before_colons(graph):
+    text = dossier_markdown(await ask(graph, "duloxetine fibromyalgia", lang="en"))
+    assert "Comparator: " in text and " : " not in text

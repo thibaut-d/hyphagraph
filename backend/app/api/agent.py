@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel
 
 from app.api.service_dependencies import get_agent_service
+from app.schemas.agent import ConceptsRead
 from app.services.agent.render import claim_markdown, dossier_markdown, guide, study_markdown
 from app.services.agent.service import AgentService, Format
 from app.utils.rate_limit import limiter
@@ -16,6 +17,7 @@ router = APIRouter()
 READS_PER_MINUTE = "300/minute"
 
 Service = Annotated[AgentService, Depends(get_agent_service)]
+Question = Annotated[str, Query(min_length=2, max_length=500, description="The question, in French or English")]
 Lang = Annotated[Literal["fr", "en"], Query()]
 Page = Annotated[int, Query(ge=1)]
 Fmt = Annotated[Format, Query(alias="format", description="md or json, same structure")]
@@ -42,12 +44,18 @@ async def read_guide(request: Request, lang: Lang = "fr"):
     return _answer(request, guide(lang), "text/markdown")
 
 
+@router.get("/concepts", response_model=ConceptsRead)
+@limiter.limit(READS_PER_MINUTE)
+async def read_concepts(request: Request, service: Service, q: Question, lang: Lang = "fr"):
+    """The concepts a question names, for the preview of the chat page."""
+    return await service.concepts(q, lang)
+
+
 @router.head("/dossier", include_in_schema=False)
 @router.get("/dossier")
 @limiter.limit(READS_PER_MINUTE)
 async def read_dossier(
-    request: Request, service: Service,
-    q: Annotated[str, Query(min_length=2, max_length=500, description="The question, in French or English")],
+    request: Request, service: Service, q: Question,
     lang: Lang = "fr", fmt: Fmt = "md", page: Page = 1,
 ):
     """What the base holds on a question: recognised concepts, claims, disagreements."""
