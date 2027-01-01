@@ -86,6 +86,7 @@ describe("EvidenceView navigation", () => {
     );
     renderEvidenceView("/entities/paracetamol/claims/claim-before-merge/evidence");
 
-    expect(await screen.findByText("Server unavailable")).toBeInTheDocument();
+    // The page and the notification both say it, one just after the other.
+    await waitFor(() => expect(screen.getAllByText("Server unavailable")).toHaveLength(2));
   });
 });
