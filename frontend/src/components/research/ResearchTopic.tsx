@@ -81,7 +81,9 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
   // Start the one matching bundle alongside the API. UUID search results and
   // named links share the same index. The graph remains usable on chunk failure.
-  const entry = !work && studyTopics().find((s) => s.slug === topic || s.entity === topic);
+  const entry =
+    !work &&
+    (studyTopics().find((s) => s.slug === topic) ?? studyTopics().find((s) => s.entity === topic));
   const detail = useAsyncResource({
     enabled: !!entry,
     deps: [entry],
@@ -164,7 +166,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
               <Groups
                 picked={picked}
                 setPicked={setPicked}
-                detail={detail.data?.slug === request.data.entity.slug ? detail.data : null}
+                detail={detail.data?.entity === request.data.entity.id ? detail.data : null}
                 reading={request.data.reading}
                 slug={request.data.entity.slug}
                 onOpen={request.reload}

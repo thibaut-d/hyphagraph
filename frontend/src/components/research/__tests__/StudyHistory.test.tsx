@@ -7,7 +7,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '../../../i18n';
 import type { InferenceRead } from '../../../types/inference';
 import { StudyHistory } from '../StudyHistory';
-import { studyFor } from './allStudies';
+import { studyFor, studyTopics } from './allStudies';
 import { studyReading, type StudyReading } from '../studyReading';
 import publicHistory from '../studyPublicHistory.json';
 import selections from '../studySelections.json';
@@ -72,9 +72,11 @@ describe('Public study history', () => {
   it('associates the release history with its exact question and compilation', () => {
     // A prepared batch must be deployable before its first confirmed receipt.
     expect(publicHistory.length).toBeGreaterThanOrEqual(22);
-    expect(new Set(publicHistory.map((item) => item.entity)).size).toBe(publicHistory.length);
-    for (const { entity, slug, compilation, events } of publicHistory) {
-      expect(studyFor(slug, entity)?.compilation.outputSha256).toBe(compilation);
+    expect(new Set(publicHistory.map((item) => item.slug)).size).toBe(publicHistory.length);
+    for (const { slug, compilation, events } of publicHistory) {
+      // A merge can move a question to another record without changing its history.
+      const study = studyTopics().find((item) => item.slug === slug);
+      expect(study?.compilation.outputSha256).toBe(compilation);
       expect(events[0].fields).toContain('first');
       for (const { fields } of events) {
         for (const name of fields) {

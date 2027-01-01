@@ -105,7 +105,12 @@ describe('Documentary selections', () => {
     const entries = catalogue();
     expect(entries).toHaveLength(studyTopics().length);
     expect(new Set(entries.map((t) => t.slug)).size).toBe(entries.length);
-    expect(new Set(entries.map((t) => t.entity)).size).toBe(entries.length);
+    // Only these two questions read the same record, since its duplicate was merged.
+    const shared = entries.filter((a) => entries.some((b) => b !== a && b.entity === a.entity));
+    expect(shared.map((t) => t.slug)).toEqual([
+      'ibs-d',
+      'diarrhea-predominant-irritable-bowel-syndrome',
+    ]);
     for (const entry of entries)
       expect(Object.keys(entry).sort()).toEqual(['batch', 'entity', 'question', 'slug']);
     const first = entries[0];

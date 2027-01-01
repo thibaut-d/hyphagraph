@@ -296,7 +296,6 @@ function HistoryBody({
     study.history.find(
       (item) =>
         item.slug === study.slug &&
-        item.entity === study.entity &&
         item.compilation === study.compilation.outputSha256,
     )?.events ?? [];
 

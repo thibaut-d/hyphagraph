@@ -152,7 +152,9 @@ describe('public physician discovery', () => {
       for (const study of studyTopics()) {
         expect(slugs(study.question.fr)).toContain(study.slug);
         expect(slugs(study.question.en)).toContain(study.slug);
-        expect(matchingStudies('unknown synonym', [study.entity])).toEqual([study]);
+        expect(matchingStudies('unknown synonym', [study.entity])).toEqual(
+          studyTopics().filter((item) => item.entity === study.entity),
+        );
       }
     } finally {
       studyTopics().pop();

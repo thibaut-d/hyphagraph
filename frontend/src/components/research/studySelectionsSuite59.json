@@ -602,7 +602,7 @@
       ],
       "results": [
         {
-          "claim": "195e6a326dd610ec",
+          "claim": "b204d7787f296e62",
           "relation": "1c4862c8-0d0e-4c2e-9ce8-7c5311b66feb",
           "revision": "d502bb69-6cb2-4169-aea6-b29feaeea2ff",
           "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
@@ -637,7 +637,7 @@
           "i2": null
         },
         {
-          "claim": "2adecf6028dfd5b2",
+          "claim": "ac9cc12b4c1f0e2b",
           "relation": "4382bea2-b74b-42e7-bca8-76d97df9ee34",
           "revision": "715571d8-ed41-466b-b7d7-83480c90ce3f",
           "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
@@ -675,7 +675,7 @@
     },
     {
       "slug": "diarrhea-predominant-irritable-bowel-syndrome",
-      "entity": "57874505-cf51-4ee8-a761-be623d1f5778",
+      "entity": "77ff2f84-5b43-4cba-80eb-4a44b3c6b0d4",
       "question": {
         "fr": "Intestin irritable · anxiété et dépression dans la forme diarrhéique — que rapporte la revue ?",
         "en": "IBS · anxiety and depression in diarrhoeal IBS — what did the review find?"
@@ -696,7 +696,7 @@
       ],
       "results": [
         {
-          "claim": "84ed65e9139d4f39",
+          "claim": "60114b0027f1065d",
           "relation": "0cfde251-b660-4812-afdc-f0ece5267e58",
           "revision": "61192b1d-c1ff-44e8-94e7-45abb38c803a",
           "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
@@ -731,7 +731,7 @@
           "i2": null
         },
         {
-          "claim": "f0513ac5fde42d6a",
+          "claim": "88ee412cb844125b",
           "relation": "6e4e5ac6-6cd5-4d6e-8a2a-bca357d47497",
           "revision": "b78bff08-3486-4a37-9feb-32dcd628fc5e",
           "source": "6a028181-dab4-470b-9cc0-30c2a3a955ba",
@@ -790,7 +790,7 @@
       ],
       "results": [
         {
-          "claim": "9ae4807382156aec",
+          "claim": "7b4bfbc73d00b845",
           "relation": "6d063f2a-e3f7-400b-ab95-f5367135d514",
           "revision": "e0f63e75-fc1d-407a-b82b-c5855dc8f0af",
           "source": "6813074b-7d24-4f2d-89ef-ea6f53d9f545",
@@ -825,7 +825,7 @@
           "i2": 83
         },
         {
-          "claim": "e8490ab6c69707b4",
+          "claim": "d3966383b68a56ed",
           "relation": "72adb357-0417-4743-81b7-c6962d025900",
           "revision": "76d5a2d6-e49f-441b-82ed-70cacb0b57f1",
           "source": "6813074b-7d24-4f2d-89ef-ea6f53d9f545",

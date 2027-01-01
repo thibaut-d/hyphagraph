@@ -52,8 +52,9 @@ function snapshot(commit) {
     assert.match(batch.outputSha256, /^[0-9a-f]{64}$/);
     if (guides) assert.equal(guides.compilationSha256, batch.outputSha256);
     for (const { alert, alerts, ...topic } of batch.topics) {
-      const { entity, slug } = topic;
-      assert(!readings.has(entity), 'Duplicate topic in ' + commit);
+      const { slug } = topic;
+      // The slug names the question: two questions may read the same record.
+      assert(!readings.has(slug), 'Duplicate topic in ' + commit);
       const references = guides?.entries.filter((g) => g.slug === slug) ?? [];
       assert(references.length <= 1, 'Multiple guidance records require explicit comparison');
       const guide = references[0];
@@ -63,7 +64,7 @@ function snapshot(commit) {
         item.edition === guide.edition &&
         item.original_url === guide.url &&
         item.original_locator === guide.locator;
-      readings.set(entity, {
+      readings.set(slug, {
         ...topic,
         alerts: alerts ?? (alert ? [alert] : []),
         compilation: batch.outputSha256,
@@ -123,12 +124,12 @@ function history() {
     const current = snapshot(commit);
     // Never silently replay an old entry for a removed or reintroduced reading.
     for (const id of previous.keys()) if (!current.has(id)) records.delete(id);
-    for (const [entity, reading] of current) {
-      const { slug, compilation } = reading;
-      const events = records.get(entity)?.events ?? [];
-      const delta = changes(previous.get(entity), reading);
+    for (const [slug, reading] of current) {
+      const { entity, compilation } = reading;
+      const events = records.get(slug)?.events ?? [];
+      const delta = changes(previous.get(slug), reading);
       if (delta.fields.length) events.push({ commit, at, ...delta });
-      records.set(entity, { entity, slug, compilation, events });
+      records.set(slug, { entity, slug, compilation, events });
     }
     previous = current;
   }

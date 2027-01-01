@@ -74,8 +74,9 @@ export function studyCataloguePlugin() {
         .filter((name) => /^studySelections(?:Suite\d*)?\.json$/.test(name))
         .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
       if (!names.length) throw new Error('Missing study catalogue');
-      const slugs = new Set<string>(),
-        entities = new Set<string>();
+      // Two questions may concern the same record, for example after a merge: the slug
+      // names the question, the entity the record it reads.
+      const slugs = new Set<string>();
       const index = [];
       const loaders = [];
       batches.clear();
@@ -137,8 +138,7 @@ export function studyCataloguePlugin() {
             !entity ||
             !question.fr ||
             !question.en ||
-            slugs.has(slug) ||
-            entities.has(entity)
+            slugs.has(slug)
           )
             throw new Error('Missing or ambiguous question in ' + name + ': ' + slug);
           if (
@@ -149,7 +149,6 @@ export function studyCataloguePlugin() {
           )
             throw new Error('Missing search terms for ' + slug);
           slugs.add(slug);
-          entities.add(entity);
           members.add(slug);
           index.push({ slug, entity, question, batch: number });
         }
