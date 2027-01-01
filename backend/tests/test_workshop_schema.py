@@ -1,9 +1,9 @@
 """The dossier a person carries in a file: what is accepted, what is refused."""
 import pytest
 from pydantic import ValidationError
+from workshop_cases import pool_dossier, study
 
 from app.schemas.workshop import Dossier
-from workshop_cases import pool_dossier, study
 
 
 def refused(dossier: dict, match: str) -> None:

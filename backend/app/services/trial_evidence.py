@@ -1,7 +1,6 @@
 """Read-only trial evidence. Checks are never inputs to the consensus scorer."""
 
 from functools import lru_cache
-from math import sqrt
 from pathlib import Path
 
 from pydantic import TypeAdapter
@@ -17,6 +16,7 @@ from app.schemas.trial_evidence import (
     TrialExplanation,
     VisitCheck,
 )
+from app.services.meta_analysis import standardized_difference
 
 
 @lru_cache(maxsize=1)
@@ -63,12 +63,11 @@ def _estimate(
         return unavailable("missing_value")
     if x.sd is None or y.sd is None:
         return unavailable("missing_sd")
-    pooled = sqrt(((n - 1) * x.sd**2 + (m - 1) * y.sd**2) / (n + m - 2))
-    if not pooled:
+    score = standardized_difference(
+        x.mean, x.sd, n, y.mean, y.sd, m, corrected=figure.method == "change_g"
+    )
+    if score is None:
         return unavailable("zero_variance")
-    score = (x.mean - y.mean) / pooled
-    if figure.method == "change_g":
-        score *= 1 - 3 / (4 * (n + m) - 9)
     return Calculation(
         review=figure.review, value=score, agrees=round(score, 2) == round(figure.smd, 2)
     )
