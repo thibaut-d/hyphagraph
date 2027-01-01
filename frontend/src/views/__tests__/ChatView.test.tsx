@@ -40,7 +40,7 @@ beforeEach(() => {
 
 describe("ChatView", () => {
   it("has exactly one prompt button, unusable under two characters", async () => {
-    expect(screen.getAllByRole("button", { name: /copier/i })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: /copier.*prompt/i })).toHaveLength(1);
     expect(copyButton()).toBeDisabled();
     await ask("a");
     expect(copyButton()).toBeDisabled();
@@ -102,5 +102,13 @@ describe("ChatView", () => {
     await act(async () => { fireEvent.click(copyButton()); });
     expect((screen.getByLabelText("Prompt") as HTMLTextAreaElement).value).toContain("« duloxétine »");
     expect(notify.showError).toHaveBeenCalled();
+  });
+
+  it("copies the address of the MCP server", async () => {
+    const address = `${window.location.origin}/api/mcp`;
+    expect(screen.getByText(address)).toBeInTheDocument();
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Copier l’adresse" })); });
+    expect(writeText).toHaveBeenCalledWith(address);
+    expect(notify.showSuccess).toHaveBeenCalledWith("Adresse copiée.");
   });
 });

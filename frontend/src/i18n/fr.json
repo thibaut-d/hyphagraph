@@ -1586,7 +1586,13 @@
     "step_copy": "Copiez le prompt.",
     "step_paste": "Collez-le dans Claude, ChatGPT, Mistral ou un autre assistant capable d’ouvrir une adresse web.",
     "step_check": "Vérifiez les liens de sa réponse : elle vient de votre IA, pas d’AlgiaGraph.",
-    "guide": "Mode d’emploi pour les assistants"
+    "guide": "Mode d’emploi pour les assistants",
+    "mcp_title": "Connecter votre assistant",
+    "mcp_text": "Avec un connecteur MCP, votre assistant consulte AlgiaGraph sans prompt à recoller. Ajoutez cette adresse dans ses réglages, sans authentification.",
+    "mcp_who": "Essayez dans Claude ou Mistral. ChatGPT le réserve aux comptes professionnels, et Gemini à certains pays.",
+    "mcp_copy": "Copier l’adresse",
+    "mcp_copied": "Adresse copiée.",
+    "mcp_failed": "La copie a échoué. Sélectionnez l’adresse."
   },
   "nav": {
     "section": {

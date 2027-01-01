@@ -65,6 +65,8 @@ export function ChatView() {
   const question = text.trim();
   const prompt = agentPrompt(question, language);
 
+  const mcpAddress = `${window.location.origin}/api/mcp`;
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(prompt);
@@ -73,6 +75,15 @@ export function ChatView() {
     } catch {
       setRefused(true);
       showError(t("chat.copy_failed"));
+    }
+  };
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(mcpAddress);
+      showSuccess(t("chat.mcp_copied"));
+    } catch {
+      showError(t("chat.mcp_failed"));
     }
   };
 
@@ -111,6 +122,16 @@ export function ChatView() {
           <Link href={`/api/agent?lang=${language}`} target="_blank" rel="noopener noreferrer" variant="body2">
             {t("chat.guide")}
           </Link>
+        </SectionCard>
+        <SectionCard title={t("chat.mcp_title")}>
+          <Typography sx={{ mb: 1 }}>{t("chat.mcp_text")}</Typography>
+          <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap" alignItems="center" sx={{ mb: 1 }}>
+            <Typography component="code" sx={{ fontFamily: "monospace", overflowWrap: "anywhere" }}>{mcpAddress}</Typography>
+            <Button size="small" variant="outlined" startIcon={<ContentCopyRoundedIcon />} onClick={() => void copyAddress()}>
+              {t("chat.mcp_copy")}
+            </Button>
+          </Stack>
+          <Typography variant="body2" color="text.secondary">{t("chat.mcp_who")}</Typography>
         </SectionCard>
       </Stack>
     </>

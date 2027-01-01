@@ -35,6 +35,9 @@ dependencies = [
     # --- Rate Limiting ---
     "slowapi>=0.1.9",
 
+    # --- MCP server for visitors' own AI assistants (app/mcp_server.py) ---
+    "mcp>=2.3,<2.4",
+
     # --- Email ---
     "aiosmtplib>=3.0",  # Async SMTP client
     "email-validator>=2.1",  # Email validation

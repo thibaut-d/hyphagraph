@@ -32,6 +32,7 @@ from app.api import (
     watch,
     workshop,
 )
+from app import mcp_server
 from app.config import settings
 from app.database import AsyncSessionLocal
 from app.middleware.error_handler import register_error_handlers
@@ -132,7 +133,8 @@ async def lifespan(app: FastAPI):
     # Background task: periodic refresh-token purge
     purge_task = asyncio.create_task(_token_purge_loop())
 
-    yield
+    async with mcp_server.mcp.session_manager.run():
+        yield
 
     # Shutdown: cancel background tasks
     purge_task.cancel()
@@ -192,6 +194,7 @@ app.include_router(long_running_jobs.router, prefix="/api")
 app.include_router(watch.router, prefix="/api/watch", tags=["watch"])
 app.include_router(workshop.router, prefix="/api/workshop", tags=["workshop"])
 app.include_router(agent.router, prefix="/api/agent", tags=["agent"])
+app.router.routes.extend(mcp_server.routes())
 
 # --- Test Helpers (only in testing mode) ---
 if settings.TESTING:
