@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { DiscoveryGuide } from '../DiscoveryGuide';
+// DiscoveryGuide loads this page lazily. Load it here, outside the timed queries.
+import '../PracticeGuide';
 import { areas, discoveryPath, tagged } from '../discovery';
 import { publicReadingParams } from '../discoveryLinks';
-import { commonArea, practicePath } from '../practiceNav';
+import { commonArea, needs, practicePath, tasksFor } from '../practiceNav';
 import { practiceSubjects, subjectPath } from '../practiceSubjects';
 import { readings } from '../practiceReadings.json';
 import consultations from '../consultationReadings.json';
@@ -79,6 +81,58 @@ describe('Physician subjects for the chronic pain theme', () => {
     expect(ids.length).toBeGreaterThan(0);
     expect(ids.length).toBeLessThan(subject('cancer').questions.length);
     for (const id of ids) expect(subject('cancer').questions).toContain(id);
+  });
+
+  it.each(needs.flatMap((need) => (['fr', 'en'] as const).map((lang) => ({ need, lang }))))(
+    'splits $need.id by subject in $lang without losing a question',
+    async ({ need, lang }) => {
+      const expected = common.filter((c) => tasksFor(c).includes(need.id)).map((c) => c.id);
+      const page = visit(practicePath('', need.id), { lang });
+      await screen.findByRole('heading', { level: 2, name: need[lang] });
+      expect(screen.queryByText(areas[commonArea][lang])).toBeNull();
+      const links = Array.from(page.container.querySelectorAll('a'), (a) => [
+        a.getAttribute('href'),
+        a.textContent,
+      ]);
+      const found = new Set<string>();
+      page.unmount();
+      for (const s of practiceSubjects) {
+        const ids = s.questions.filter((id) => expected.includes(id));
+        const row = [subjectPath(s, need.id), s[lang]];
+        if (!ids.length) {
+          expect(links).not.toContainEqual(row);
+          continue;
+        }
+        expect(links).toContainEqual(row);
+        const { container, unmount } = visit(row[0], { lang });
+        await screen.findByRole('heading', { level: 2, name: s[lang] });
+        expect(shown(container).sort()).toEqual([...ids].sort());
+        for (const id of ids) found.add(id);
+        unmount();
+      }
+      expect([...found].sort()).toEqual([...expected].sort());
+    },
+  );
+
+  it('keeps both the need and the subject around a card', async () => {
+    const s = subject('cancer');
+    const card = readings.find(
+      (c) => s.questions.includes(c.id) && subject('opioids').questions.includes(c.id),
+    )!;
+    const { container } = visit(practicePath('', card.need));
+    fireEvent.click(await screen.findByText(s.fr));
+    fireEvent.click(await screen.findByText(visibleText(card.question.fr)));
+    expect(await screen.findByText(card.answer.fr)).toBeVisible();
+    const crumbs = within(screen.getByRole('navigation', { name: 'Mon parcours' }));
+    const need = needs.find((n) => n.id === card.need)!;
+    expect(crumbs.getByText(need.fr)).toHaveAttribute('href', practicePath('', need.id));
+    expect(crumbs.getByText(s.fr)).toHaveAttribute('href', subjectPath(s, need.id));
+    fireEvent.click(container.querySelector('[data-clinical-back]')!);
+    expect(await screen.findByRole('heading', { level: 2, name: s.fr })).toBeVisible();
+    expect(screen.getByText('Toutes les questions du thème')).toHaveAttribute(
+      'href',
+      subjectPath(s),
+    );
   });
 
   it('returns to the subject the reader came from when a card has two', async () => {

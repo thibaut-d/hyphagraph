@@ -11,8 +11,13 @@ export function practiceSubject(id: string | null | undefined) {
   return subjects.find((subject) => subject.id === id);
 }
 
-export function subjectPath(subject: PracticeSubject) {
-  return discoveryPath(true, { area: commonArea, goal: 'practice', subject: subject.id });
+export function subjectPath(subject: PracticeSubject, need?: string) {
+  return discoveryPath(true, {
+    area: commonArea,
+    goal: 'practice',
+    facet: need,
+    subject: subject.id,
+  });
 }
 
 // Follow the list the reader came from, including the full theme on older
