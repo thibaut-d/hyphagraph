@@ -218,7 +218,9 @@
     "chronic-pain-neuropathic-second-line",
     "chronic-pain-neuropathic-expected-benefit",
     "chronic-pain-postherpetic-prevention",
-    "chronic-pain-central-post-stroke-pain"
+    "chronic-pain-central-post-stroke-pain",
+    "chronic-pain-neuromodulation-home-device",
+    "chronic-pain-neuromodulation-pregnancy"
   ],
   "focused": [
     "fibromyalgia-exercise-walking",
@@ -488,7 +490,11 @@
     "chronic-pain-neuropathic-focal-topical",
     "chronic-pain-neuropathic-capsaicin",
     "chronic-pain-neuropathic-third-line",
-    "chronic-pain-postherpetic-neuralgia"
+    "chronic-pain-postherpetic-neuralgia",
+    "chronic-pain-neuromodulation-target",
+    "chronic-pain-neuromodulation-course",
+    "chronic-pain-neuromodulation-direct-current",
+    "chronic-pain-neuromodulation-long-term"
   ],
   "specialist": [
     "fibromyalgia-exercise-water",
@@ -524,6 +530,10 @@
     "chronic-pain-cannabis-dementia-observed-pain",
     "chronic-pain-neuropathic-botulinum",
     "chronic-pain-neuropathic-rtms-when",
-    "chronic-pain-neuropathic-scs-indications"
+    "chronic-pain-neuropathic-scs-indications",
+    "chronic-pain-neuromodulation-motor-cortex-implant",
+    "chronic-pain-neuromodulation-deep-brain",
+    "chronic-pain-neuromodulation-beyond-neuropathic",
+    "chronic-pain-neuromodulation-peripheral-targets"
   ]
 }

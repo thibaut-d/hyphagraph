@@ -3775,6 +3775,23 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
   (`PracticeGuide.test.tsx:186`), d'où un seul lien retenu sur trente candidats
   (`strong-opioids`), les autres slugs pertinents étant classés `migraine`,
   `back-pain` ou `fibromyalgia`.
+- [x] FA-10-P2 · Phase 2 de FA-10, neuromodulation. 10 questions de pratique sous
+  `chronic-pain` (492 → 502 cartes), classées dans `clinicalOrder.json` : 2 `general`,
+  4 `focused`, 4 `specialist`. Cible corticale, séances, courant continu, appareil à
+  domicile, cortex moteur implanté, stimulation profonde, indications hors douleur
+  neuropathique, effet à long terme, cibles périphériques, grossesse. Ancrées sur 11
+  sources déjà dans le graphe, lues sur leur résumé PubMed : 17718686, 25034472,
+  27511815, 27866120, 34196698, 34561393, 34682790, 37436342, 38901112, 40252663,
+  42235384. La carte tDCS montre le désaccord sur la fibromyalgie (niveau B en 2017,
+  non concluant en 2016) et l'essai négatif de 2022. La névralgie du trijumeau, sans
+  carte en phase 1, est désormais trouvée en français et en anglais.
+  Attentes de recherche étendues dans `PracticeGuide.test.tsx` : rTMS, tDCS, lombalgie.
+  Rédaction par IA, sans relecture clinique humaine. Pas encore en ligne.
+  Reste : à l'arrivée de `practiceSubjects.json` sur `main` (ACCUEIL-SUJETS), y
+  classer les 13 cartes de la phase 1 et ces 10 cartes.
+- [ ] FA-10-TEST-DELAI · Mineur · `ClinicalList.test.tsx:46` échoue aussi sur `main`
+  sans ce lot sur une machine chargée : `findByText` attend 1 s alors que la page
+  charge encore ses questions. Les mêmes assertions passent avec 20 s. Allonger ce délai.
 - [ ] FA-10-P1-SDRC · Mineur · Le sigle SDRC est réservé à la zone `regional-pain` :
   `PracticeGuide.test.tsx:1648` exige `searchIds('CRPS') === regional`. Deux faits
   ont donc dû être retirés des cartes `chronic-pain` de FA-10-P1 : le SDRC dans la
