@@ -44,6 +44,7 @@ import { entityPath } from '../../utils/entityPath';
 import type { ClaimParticipant, TopicRead } from '../../types/inference';
 import { SectionCard } from '../ui';
 import { ResearchEvidence } from './ResearchEvidence';
+import { MergedFinding } from './MergedFinding';
 
 import { ReadingState } from './ReadingState';
 import { filterClaims, opposed } from './researchSelection';
@@ -467,6 +468,16 @@ function Groups({
               claim={selected}
               reading={reading}
               slug={slug}
+              matches={matches}
+            />
+          ) : relation && /^[a-f0-9]{16}$/.test(active) &&
+            !claims.some((c) => c.claim_id === active) &&
+            matches.some((c) => c.relation_ids.includes(relation)) ? (
+            <MergedFinding
+              key={JSON.stringify([reading.entity_id, active, relation])}
+              entity={reading.entity_id}
+              previous={active}
+              relation={relation}
               matches={matches}
             />
           ) : (
