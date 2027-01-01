@@ -3,6 +3,7 @@
 import hashlib
 import json
 from functools import lru_cache
+from itertools import product
 from pathlib import Path
 from uuid import UUID
 
@@ -26,6 +27,7 @@ from app.services.abstract_location import (
     candidate_text,
     imported_abstract,
 )
+from app.services.merge_history import merges_into
 
 INDEX = Path(__file__).resolve().parents[2] / "data" / "publication_passages.json"
 ARTICLES = INDEX.with_name("article_locations.json")
@@ -58,6 +60,44 @@ def scientific_key(kind, direction, scope, context, roles: list[tuple[str, str]]
             roles=sorted(roles),
         )
     )
+
+
+def known_keys() -> set[str]:
+    """Every finding for which a passage or an article location is recorded."""
+    keys = {key for _, key in catalogue()}
+    keys.update(entry.finding_sha256 for entry in candidate_index().values())
+    for entry in article_index().values():
+        keys.update(entry.matches, entry.ambiguous)
+    return keys
+
+
+async def as_recorded(db: AsyncSession, readings: list[RelationRead]) -> dict[UUID, RelationRead]:
+    """Merged relations under the slugs their passage was recorded with.
+
+    A finding key contains entity slugs, which a merge replaces. Only the roles listed in the
+    merge records get a former slug back, and only when that gives an exact recorded key.
+    """
+    known = known_keys()
+    unmatched = [r for r in readings if finding_key(r) not in known]
+    former: dict[str, list[str]] = {}
+    for merge in await merges_into(db, {role.entity_id for r in unmatched for role in r.roles}):
+        for role_id in merge.moved_roles:
+            former.setdefault(role_id, []).append(merge.source_slug)
+    recorded = {}
+    for relation in unmatched:
+        slugs = [[role.entity_slug, *former.get(str(role.id), [])] for role in relation.roles]
+        if all(len(names) == 1 for names in slugs):
+            continue
+        for names in product(*slugs):
+            roles = [
+                role.model_copy(update={"entity_slug": name})
+                for role, name in zip(relation.roles, names)
+            ]
+            before = relation.model_copy(update={"roles": roles})
+            if finding_key(before) in known:
+                recorded[relation.id] = before
+                break
+    return recorded
 
 
 @lru_cache(maxsize=1)
@@ -156,6 +196,10 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
     index = catalogue()
     keys = {key for _, key in index}
     candidates = []
+    eligible = [
+        r for r in readings if r.roles and r.evidence_context and r.status == "confirmed"
+    ]
+    recorded = await as_recorded(db, eligible)
     for relation in readings:
         relation.abstract_match = None
         relation.transcription_ref = None
@@ -165,7 +209,7 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
         revisions = {role.relation_revision_id for role in relation.roles}
         if len(revisions) != 1:
             continue
-        key = finding_key(relation)
+        key = finding_key(recorded.get(relation.id, relation))
         assertion = candidate_text(relation.evidence_context)
         if key in keys or assertion:
             candidates.append((relation, revisions.pop(), key, assertion))
@@ -229,4 +273,4 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
                 if ref := relation.transcription_ref:
                     doi = source.source_metadata.get("doi")
                     attach_article(ref, key, source.title, doi, assertion)
-                    attach_candidate(ref, relation, key, source.title, doi)
+                    attach_candidate(ref, recorded.get(relation.id, relation), key, source.title, doi)
