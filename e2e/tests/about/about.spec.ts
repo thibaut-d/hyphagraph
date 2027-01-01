@@ -4,6 +4,7 @@ import { test, expect, type Page } from '@playwright/test';
 const PAGES = [
   { path: '/about', tab: 'Why' },
   { path: '/about/how-it-works', tab: 'How it works' },
+  { path: '/about/physician', tab: 'Physician space' },
   { path: '/about/reading', tab: 'Reading a page' },
   { path: '/about/scores', tab: 'Scores' },
   { path: '/about/data', tab: 'Data' },
@@ -42,7 +43,7 @@ test.describe('About section', () => {
 
   test('the home page leads to the About section and the patients page', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('link', { name: /chronic pain/i }).click();
+    await page.getByRole('link', { name: /patients and families/i }).click();
     await expect(page).toHaveURL(/\/about\/patients$/);
     await expect(page.getByRole('heading', { level: 1, name: /chronic pain/i })).toBeVisible();
   });

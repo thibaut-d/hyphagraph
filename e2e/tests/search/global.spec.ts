@@ -88,13 +88,14 @@ test.describe('Global Search', () => {
     await page.waitForLoadState('networkidle');
 
     // Target the main page search input (not the navbar autocomplete)
-    const searchInput = page.getByLabel(/search entities|search.*sources|search.*relations/i);
+    const searchInput = page.locator('main').getByRole('textbox', { name: /^search/i });
     await expect(searchInput).toBeVisible({ timeout: 5000 });
     // Use the plain label suffix (no special chars) as the search query
     const searchQuery = 'searchable-source';
     await searchInput.fill(searchQuery);
 
-    await expect(page.getByText(searchQuery).first()).toBeVisible({ timeout: 10000 });
+    await searchInput.press('Enter');
+    await expect(page.locator('main').getByText(sourceTitle).first()).toBeVisible({ timeout: 10000 });
   });
 
   test('should show autocomplete results from the nav search bar', async ({ page, cleanup, testSlug }) => {
@@ -111,7 +112,7 @@ test.describe('Global Search', () => {
     await page.goto('/entities');
     await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible();
 
-    const searchInput = page.getByRole('combobox', { name: /search the knowledge base/i });
+    const searchInput = page.getByRole('combobox', { name: /search papers, concepts and relations/i });
     await expect(searchInput).toBeVisible({ timeout: 5000 });
     await searchInput.fill(slug);
 
