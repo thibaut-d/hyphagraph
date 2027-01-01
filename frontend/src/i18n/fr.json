@@ -2827,7 +2827,7 @@
     "message_too_short": "Écrivez un message d’au moins 10 caractères.",
     "privacy": "{{site}} ne donne pas d’avis médical. N’indiquez aucune information permettant d’identifier un patient. Votre e-mail est effacé 90 jours après la clôture de votre demande.",
     "submit": "Envoyer",
-    "success": "Merci, votre message est bien arrivé. Nous vous répondrons par e-mail.",
+    "success": "Merci, votre message est bien arrivé. Nous vous répondrons par e-mail. Pensez à regarder dans vos spams.",
     "too_many": "Trop de messages à la fois. Réessayez dans une minute.",
     "error": "Votre message n’a pas pu être envoyé. Réessayez."
   },

@@ -2742,7 +2742,7 @@
     "message_too_short": "Write a message of at least 10 characters.",
     "privacy": "{{site}} does not give medical advice. Do not include any information that could identify a patient. Your email address is erased 90 days after your request is closed.",
     "submit": "Send",
-    "success": "Thank you, your message has arrived. We will reply by email.",
+    "success": "Thank you, your message has arrived. We will reply by email. Remember to check your spam folder.",
     "too_many": "Too many messages at once. Try again in a minute.",
     "error": "Your message could not be sent. Please try again."
   },

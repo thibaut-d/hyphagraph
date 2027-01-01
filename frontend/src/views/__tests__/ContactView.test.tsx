@@ -43,7 +43,7 @@ describe("ContactView", () => {
     render(<ContactView />);
     await fill();
     send();
-    expect(await screen.findByText(/we will reply by email/i)).toBeInTheDocument();
+    expect(await screen.findByText(/reply by email\..*check your spam folder/i)).toBeInTheDocument();
     expect(vi.mocked(submitBugReport).mock.calls).toEqual([
       [
         {

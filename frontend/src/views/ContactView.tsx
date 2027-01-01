@@ -72,7 +72,10 @@ export function ContactView() {
     return (
       <AuthCard title={title}>
         <Alert severity="success">
-          {t("contact.success", "Thank you, your message has arrived. We will reply by email.")}
+          {t(
+            "contact.success",
+            "Thank you, your message has arrived. We will reply by email. Remember to check your spam folder.",
+          )}
         </Alert>
       </AuthCard>
     );
