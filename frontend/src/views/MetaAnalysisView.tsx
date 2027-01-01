@@ -95,8 +95,9 @@ export function MetaAnalysisView() {
         />
       </Stack>
       <Tabs
-        value={step} onChange={(_, next: Step) => go(next)} variant="scrollable" allowScrollButtonsMobile
-        aria-label={t("metaAnalysis.step.label")} sx={{ mb: 2 }}
+        value={step} onChange={(_, next: Step) => go(next)} variant="scrollable" scrollButtons={false}
+        aria-label={t("metaAnalysis.step.label")}
+        sx={{ mb: 2, "& .MuiTab-root": { minWidth: 0, px: { xs: 1, sm: 2 }, fontSize: { xs: "0.8125rem", sm: "0.875rem" } } }}
       >
         {STEPS.map((name, i) => (
           <Tab key={name} value={name} id={`meta-tab-${name}`} aria-controls="meta-panel" label={`${i + 1}. ${t(`metaAnalysis.step.${name}`)}`} />

@@ -1419,6 +1419,7 @@
       "study": "Étude",
       "effect": "Écart et intervalle à 95 %",
       "weight": "Poids",
+      "drawing": "Losange : résultat combiné. Trait épais : intervalle à 95 %. Trait fin : intervalle prudent.",
       "combined_row": "Résultat combiné",
       "in_calculation": "Compter {{name}} dans le calcul",
       "counted": "Compter",

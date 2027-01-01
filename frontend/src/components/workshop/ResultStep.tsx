@@ -126,7 +126,7 @@ export function ResultStep({ dossier, onChange, onGo }: StepProps & { onGo: (ste
                 <dd>{t("metaAnalysis.result.heterogeneity_value", { i2: show(combined.i2, 0), tau2: show(combined.tau2, 3), q: show(combined.q) })}</dd>
               </div>
               <div>
-                <dt>{t("metaAnalysis.csv.study")}</dt>
+                <dt>{t("metaAnalysis.combined.studies")}</dt>
                 <dd>{t("metaAnalysis.result.based_on", { studies: combined.studies, people: combined.people.toLocaleString(language) })}</dd>
               </div>
             </Box>

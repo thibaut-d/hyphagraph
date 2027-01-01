@@ -85,7 +85,7 @@ function NavLinkItem({
           primaryTypographyProps={{
             fontSize: nested ? "0.875rem" : "1rem",
             fontWeight: active ? 700 : 500,
-            noWrap: true,
+            noWrap: nested, lineHeight: 1.3,
           }}
         />
       </ListItemButton>

@@ -1419,6 +1419,7 @@
       "study": "Study",
       "effect": "Difference and 95% interval",
       "weight": "Weight",
+      "drawing": "Diamond: combined result. Thick line: 95% interval. Thin line: cautious interval.",
       "combined_row": "Combined result",
       "in_calculation": "Count {{name}} in the calculation",
       "counted": "Count",

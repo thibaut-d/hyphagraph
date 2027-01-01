@@ -93,7 +93,7 @@ export function ForestPlot({ dossier, result, names, onRemove }: ForestPlotProps
               />
             </Box>
             <Box role="rowheader" sx={{ overflowWrap: "anywhere" }}>{label}</Box>
-            <Box role="cell" sx={plot}><Plot limit={limit} {...effect} /></Box>
+            <Box role="cell" sx={plot}><Plot limit={limit} value={effect.value} low={effect.low} high={effect.high} weight={effect.weight} /></Box>
             <Box role="cell" sx={number}>{show(effect.value)} {interval(effect.low, effect.high)}</Box>
             <Box role="cell" sx={{ ...onlyWide, ...number }}>
               {effect.weight === null ? "" : `${showNumber(effect.weight, i18n.language, 1)} %`}
@@ -122,6 +122,11 @@ export function ForestPlot({ dossier, result, names, onRemove }: ForestPlotProps
           ))}
         </Box>
       </Box>
+      {combined && (
+        <Typography variant="body2" color="text.secondary" sx={{ px: { xs: 2, sm: 3 }, pb: 2 }}>
+          {t("metaAnalysis.result.drawing")}
+        </Typography>
+      )}
     </Box>
   );
 }
