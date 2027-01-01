@@ -271,6 +271,7 @@ Key fields:
 
 - `Source`: `id`, `created_at`
 - `SourceRevision`: `source_id`, `kind`, `title`, `authors`, `year`, `origin`, `url`, `trust_level`, `summary`, `metadata`, `created_with_llm`, `created_by_user_id`, `created_at`, `is_current`
+  - `metadata.pubmed_date` is the day PubMed created the record (`YYYY-MM-DD`). Imports store it; `scripts/fill_pubmed_dates.py` adds it to earlier sources. `/api/watch` orders recent publications by it, because `year` is too coarse.
 
 ### Relation
 
