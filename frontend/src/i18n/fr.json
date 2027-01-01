@@ -2555,6 +2555,7 @@
     "back_button": "Retour"
   },
   "claim": {
+    "tabs_label": "Vues du résultat",
     "loading": "Chargement de l'affirmation...",
     "in_condition": "contexte : {{condition}}",
     "versus": "vs {{comparators}}",
@@ -2721,6 +2722,7 @@
     }
   },
   "evidence": {
+    "description_claim": "Tous les éléments de preuve enregistrés pour ce résultat. Chaque ligne est une relation tirée d'un document source.",
     "original_note": "Note d’origine en anglais :",
     "header_claim": "Preuves pour : {{claim}}",
     "neutral": "Neutre",

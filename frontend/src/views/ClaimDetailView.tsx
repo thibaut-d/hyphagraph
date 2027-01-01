@@ -212,6 +212,8 @@ export function ClaimDetailView() {
       <EntityPageHeader
         entityRef={entity.slug || entity.id}
         entityLabel={entityLabel}
+        claimId={claimId}
+        activeTab="calculation"
         extraCrumbs={[{ label: t("research.calculation") }]}
         longTitle
         title={statement}

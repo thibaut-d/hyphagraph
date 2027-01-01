@@ -2555,6 +2555,7 @@
     "back_button": "Back"
   },
   "claim": {
+    "tabs_label": "Result views",
     "loading": "Loading claim details...",
     "in_condition": "in {{condition}}",
     "versus": "vs {{comparators}}",
@@ -2637,6 +2638,7 @@
     "overlap_hint": "Reviews largely pool the same trials: together they make one vote, where each weighs by what it reports (number of studies, risk-of-bias assessment, GRADE, meta-analysis). Studies published after the latest review vote on their own; earlier ones, covered by the reviews, are shown without a vote."
   },
   "evidence": {
+    "description_claim": "Every evidence item recorded for this result. Each row represents a relation from a source document.",
     "original_note": "Original note in English:",
     "header_claim": "Evidence for: {{claim}}",
     "neutral": "Neutral",

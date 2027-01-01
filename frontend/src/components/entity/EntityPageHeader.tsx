@@ -6,8 +6,11 @@ import Back from "@mui/icons-material/ArrowBackRounded";
 
 import { PageHeader } from "../ui";
 import { topicReturn } from "../research/topicNavigation";
+import { claimPath } from "../../utils/claimPresentation";
 
 export type EntityTab = "overview" | "synthesis" | "disagreements" | "evidence";
+/** Views of one result; its synthesis and disagreements are on the calculation page. */
+type ClaimTab = "calculation" | "evidence";
 
 interface Crumb {
   label: ReactNode;
@@ -23,16 +26,17 @@ interface EntityPageHeaderProps {
   actions?: ReactNode;
   /** Crumbs after "Entities / <entity>". */
   extraCrumbs?: Crumb[];
-  /** Highlighted tab; none when the page is deeper (claim evidence). */
-  activeTab?: EntityTab;
+  activeTab?: EntityTab | ClaimTab;
+  /** Set on the pages of one result: the tabs then stay on that result. */
+  claimId?: string;
   /** Long titles such as claim statements. */
   longTitle?: boolean;
 }
 
 /**
  * Header shared by every page about one entity: in-page breadcrumb, title,
- * actions and tabs to move between overview, synthesis, disagreements and
- * evidence. Tabs are links, so each view keeps its own URL.
+ * actions and tabs. Tabs are links to the views of what the title names: the
+ * entity, or one result about it. The breadcrumb leads back to the entity.
  */
 export function EntityPageHeader({
   entityRef,
@@ -42,6 +46,7 @@ export function EntityPageHeader({
   actions,
   extraCrumbs = [],
   activeTab,
+  claimId,
   longTitle = false,
 }: EntityPageHeaderProps) {
   const { t } = useTranslation();
@@ -54,7 +59,13 @@ export function EntityPageHeader({
     ...extraCrumbs,
   ];
 
-  const tabs: Array<{ value: EntityTab; label: string; to: string }> = [
+  // "Resume" on a result steps back one page: that only holds before changing tab.
+  const tabState = claimId ? { ...location.state, fromResearchClaim: undefined } : location.state;
+  const claimBase = claimId && claimPath(entityRef, claimId);
+  const tabs: Array<{ value: EntityTab | ClaimTab; label: string; to: string }> = claimBase ? [
+    { value: "calculation", label: t("research.calculation", "Calculation and limitations"), to: claimBase },
+    { value: "evidence", label: t("entity.tab_evidence", "Evidence"), to: `${claimBase}/evidence` },
+  ] : [
     { value: "overview", label: t("entity.tab_overview", "Overview"), to: base },
     { value: "synthesis", label: t("entity.synthesis", "Synthesis"), to: `${base}/synthesis` },
     { value: "disagreements", label: t("entity.disagreements", "Disagreements"), to: `${base}/disagreements` },
@@ -100,7 +111,7 @@ export function EntityPageHeader({
         value={activeTab ?? false}
         variant="scrollable"
         allowScrollButtonsMobile
-        aria-label={t("entity.tabs_label", "Entity views")}
+        aria-label={claimId ? t("claim.tabs_label", "Result views") : t("entity.tabs_label", "Entity views")}
         sx={{ mt: -1, borderBottom: 1, borderColor: "divider" }}
       >
         {tabs.map((tab) => (
@@ -110,7 +121,7 @@ export function EntityPageHeader({
             label={tab.label}
             component={RouterLink}
             to={tab.to}
-            state={location.state}
+            state={tabState}
           />
         ))}
       </Tabs>

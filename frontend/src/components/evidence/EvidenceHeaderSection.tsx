@@ -30,7 +30,8 @@ export function EvidenceHeaderSection({
     <EntityPageHeader
       entityRef={entityId}
       entityLabel={entityLabel}
-      activeTab={claim ? undefined : "evidence"}
+      activeTab="evidence"
+      claimId={claim?.id}
       extraCrumbs={extraCrumbs}
       longTitle={Boolean(claim)}
       title={
@@ -40,7 +41,10 @@ export function EvidenceHeaderSection({
       }
       subtitle={
         <>
-          {t(
+          {claim ? t(
+            "evidence.description_claim",
+            "Every evidence item recorded for this result. Each row represents a relation from a source document."
+          ) : t(
             "evidence.description",
             "Complete audit trail of all evidence items (hyperedges) involving this entity. Each row represents a relation from a source document."
           )}
