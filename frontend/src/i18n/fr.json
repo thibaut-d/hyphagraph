@@ -1264,6 +1264,10 @@
       "other": "Autre étude",
       "withdrawn": "Étude retirée"
     },
+    "narrower_one": "Inclure {{count}} sous-sujet",
+    "narrower_other": "Inclure les {{count}} sous-sujets",
+    "narrower_more_one": "et {{count}} autre",
+    "narrower_more_other": "et {{count}} autres",
     "link_label": "Lien entre les sujets",
     "link_any": "Un de ces sujets",
     "link_all": "Reliés dans un même résultat",

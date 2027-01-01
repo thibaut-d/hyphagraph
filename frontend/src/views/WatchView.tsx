@@ -8,7 +8,8 @@ import {
 import ShareRoundedIcon from "@mui/icons-material/ShareRounded";
 
 import { listWatchPublications, listWatchReadings, WATCH_DESIGNS, WATCH_PERIODS } from "../api/watch";
-import type { WatchFilters, WatchPeriod, WatchSubject } from "../api/watch";
+import type { WatchChosenSubject, WatchFilters, WatchPeriod, WatchSubject } from "../api/watch";
+import { NarrowerSubjects } from "../components/watch/NarrowerSubjects";
 import { SubjectPicker } from "../components/watch/SubjectPicker";
 import type { ChosenSubject } from "../components/watch/SubjectPicker";
 import { PublicationItem, ReadingItem } from "../components/watch/WatchItems";
@@ -27,6 +28,7 @@ function readFilters(params: URLSearchParams): WatchFilters {
   return {
     subjects: [...new Set((params.get("subjects") ?? "").split(",").filter(Boolean))],
     link: params.get("link") === "all" ? "all" : "any",
+    narrower: params.get("narrower") !== "no",
     months: WATCH_PERIODS.includes(months) ? months : DEFAULT_MONTHS,
     design: (WATCH_DESIGNS as readonly string[]).includes(design) ? design : "",
   };
@@ -36,6 +38,7 @@ function writeFilters(filters: WatchFilters, view: ViewName): URLSearchParams {
   const params = new URLSearchParams();
   if (filters.subjects.length) params.set("subjects", filters.subjects.join(","));
   if (filters.subjects.length > 1 && filters.link === "all") params.set("link", "all");
+  if (filters.subjects.length && !filters.narrower) params.set("narrower", "no");
   if (filters.months !== DEFAULT_MONTHS) params.set("months", String(filters.months));
   if (filters.design) params.set("design", filters.design);
   if (view === "readings") params.set("view", view);
@@ -132,6 +135,7 @@ export function WatchView() {
   const filters = useMemo(() => readFilters(params), [params]);
   const view: ViewName = params.get("view") === "readings" ? "readings" : "publications";
   const [picked, setPicked] = useState<Record<string, string>>({});
+  const [named, setNamed] = useState<Record<string, WatchChosenSubject>>({});
 
   const publications = useWatchPages(listWatchPublications, filters);
   const readings = useWatchPages(listWatchReadings, filters);
@@ -141,10 +145,17 @@ export function WatchView() {
     setParams(writeFilters({ ...filters, ...change }, to));
   };
 
-  // A shared link only carries slugs: the answer brings the names.
-  const known = publications.page?.subjects ?? readings.page?.subjects ?? [];
+  // A shared link only carries slugs: the answer brings the names and subtypes. They are kept
+  // while the next answer loads, so that the controls stay in place.
+  const answered = publications.page?.subjects ?? readings.page?.subjects;
+  useEffect(() => {
+    if (answered) setNamed((all) => ({ ...all, ...Object.fromEntries(answered.map((s) => [s.slug, s])) }));
+  }, [answered]);
+  const known = filters.subjects.flatMap((slug) => named[slug] ?? []);
+  const narrower = [...new Map(known.flatMap((s) => s.narrower).map((s) => [s.slug, s])).values()]
+    .filter((s) => !filters.subjects.includes(s.slug));
   const chosen: ChosenSubject[] = filters.subjects.map((slug) => {
-    const subject = known.find((candidate) => candidate.slug === slug);
+    const subject = named[slug];
     return {
       slug,
       label: (subject && subjectLabel(subject, language)) ?? picked[slug] ?? subjectLabel({ slug, display_names: {} }, language),
@@ -256,6 +267,12 @@ export function WatchView() {
           <FormControlLabel value="any" control={<Radio size="small" />} label={t("watch.link_any", "Any of these subjects")} />
           <FormControlLabel value="all" control={<Radio size="small" />} label={t("watch.link_all", "Linked in one finding")} />
         </RadioGroup>
+      )}
+      {narrower.length > 0 && (
+        <NarrowerSubjects
+          key={filters.subjects.join()} subjects={narrower} included={filters.narrower}
+          onChange={(included) => update({ narrower: included })}
+        />
       )}
       <Tabs
         value={view} onChange={(_, next: ViewName) => update({}, next)} sx={{ mb: 2 }}

@@ -19,10 +19,14 @@ class WatchSubject(Schema):
     display_names: dict[str, str] = {}
 
 
+class WatchChosenSubject(WatchSubject):
+    narrower: list[WatchSubject] = Field([], description="Its subtypes, whether or not they are included")
+
+
 class WatchSubjectOption(WatchSubject):
     category: dict[str, str] | None = None
     matched: str | None = Field(None, description="Other name that matched, when no displayed name did")
-    recent_count: int = Field(..., description="Publications of the last 24 months with a finding on it")
+    recent_count: int = Field(..., description="Publications of the last 24 months with a finding on it or a subtype")
 
 
 class WatchParticipant(Schema):
@@ -70,7 +74,7 @@ class WatchReading(Schema):
 
 
 class WatchPublications(Schema):
-    subjects: list[WatchSubject]
+    subjects: list[WatchChosenSubject]
     since: date
     items: list[WatchPublication]
     total: int = Field(..., description="Publications matching, over all pages")
@@ -79,7 +83,7 @@ class WatchPublications(Schema):
 
 
 class WatchReadings(Schema):
-    subjects: list[WatchSubject]
+    subjects: list[WatchChosenSubject]
     since: date
     items: list[WatchReading]
     total: int = Field(..., description="Sources matching, over all pages")

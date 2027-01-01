@@ -8,6 +8,11 @@ export interface WatchSubject {
   display_names: Record<string, string>;
 }
 
+export interface WatchChosenSubject extends WatchSubject {
+  /** Its subtypes, whether or not they are included. */
+  narrower: WatchSubject[];
+}
+
 export interface WatchSubjectOption extends WatchSubject {
   category: Record<string, string> | null;
   /** Other name that matched the search, when no displayed name did. */
@@ -59,7 +64,7 @@ export interface WatchReading {
 }
 
 export interface WatchPage<T> {
-  subjects: WatchSubject[];
+  subjects: WatchChosenSubject[];
   since: string;
   items: T[];
   total: number;
@@ -80,6 +85,8 @@ export interface WatchFilters {
   /** Slugs, so that a shared address stays readable. */
   subjects: string[];
   link: "any" | "all";
+  /** Also the subtypes of each subject. */
+  narrower: boolean;
   months: WatchPeriod;
   design: string;
 }
@@ -88,6 +95,7 @@ function query(filters: WatchFilters, limit: number, offset: number): string {
   return buildQueryString(createSearchParams((params) => {
     filters.subjects.forEach((subject) => params.append("subject", subject));
     appendOptionalParam(params, "link", filters.link);
+    if (!filters.narrower) params.set("narrower", "false");
     appendOptionalNumber(params, "months", filters.months);
     appendOptionalParam(params, "design", filters.design);
     appendOptionalNumber(params, "limit", limit);

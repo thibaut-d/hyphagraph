@@ -22,7 +22,9 @@ vi.mock("react-i18next", async (importOriginal) => {
   return { ...actual, useTranslation: () => ({ t, i18n: instance }) };
 });
 
-const fibro = { id: "e1", slug: "fibromyalgia", display_names: { fr: "fibromyalgie", en: "fibromyalgia" } };
+const fibro: watchApi.WatchChosenSubject = {
+  id: "e1", slug: "fibromyalgia", display_names: { fr: "fibromyalgie", en: "fibromyalgia" }, narrower: [],
+};
 const person = (slug: string, role_type: string, fr: string) => ({
   entity_id: slug, role_type, entity_slug: slug, display_names: { fr },
 });
@@ -94,7 +96,7 @@ describe("WatchView", () => {
     renderView("/watch?subjects=fibromyalgia,cannabidiol&link=all&months=6&design=trial&view=readings");
     expect(await screen.findByText("Contredit")).toBeInTheDocument();
     expect(filtersOf(watchApi.listWatchReadings)).toEqual({
-      subjects: ["fibromyalgia", "cannabidiol"], link: "all", months: 6, design: "trial",
+      subjects: ["fibromyalgia", "cannabidiol"], link: "all", narrower: true, months: 6, design: "trial",
     });
     expect(screen.getByRole("button", { name: "Fibromyalgie" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Reliés dans un même résultat" })).toBeChecked();
@@ -106,7 +108,7 @@ describe("WatchView", () => {
   it("ignores values the address cannot hold", async () => {
     renderView("/watch?months=5&design=nope&link=x&view=y");
     await screen.findByRole("link", { name: "Étude A" });
-    expect(filtersOf(watchApi.listWatchPublications)).toEqual({ subjects: [], link: "any", months: 3, design: "" });
+    expect(filtersOf(watchApi.listWatchPublications)).toEqual({ subjects: [], link: "any", narrower: true, months: 3, design: "" });
   });
 
   it("adds a subject found by another of its names, then removes it", async () => {
@@ -139,6 +141,26 @@ describe("WatchView", () => {
     await act(async () => arrive(page([{ source: source("A", "2026-12-30"), findings: [] }])));
     await screen.findByRole("link", { name: "Étude A" });
     expect(input).toHaveValue("migr");
+  });
+
+  it("names the subtypes covered and can leave them out, in the address too", async () => {
+    const narrower = ["fa", "ea", "da", "ca", "ba", "aa", "cannabidiol"].map((slug) => ({ id: slug, slug, display_names: { fr: slug } }));
+    vi.mocked(watchApi.listWatchPublications).mockResolvedValue({
+      ...page([{ source: source("A", "2026-12-30"), findings: [] }]), subjects: [{ ...fibro, narrower }],
+    });
+    renderView("/watch?subjects=fibromyalgia,cannabidiol");
+    // A subtype already chosen on its own is not announced twice.
+    const box = await screen.findByRole("checkbox", { name: "Inclure les 6 sous-sujets" });
+    expect(box).toBeChecked();
+    expect(screen.getByText(/^Aa, Ba, Ca, Da, Ea/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "et 1 autre" }));
+    expect(screen.getByText(/^Aa, Ba, Ca, Da, Ea, Fa/)).toBeInTheDocument();
+    fireEvent.click(box);
+    await waitFor(() => expect(address).toContain("narrower=no"));
+    expect(filtersOf(watchApi.listWatchPublications).narrower).toBe(false);
+    expect(box).toBeInTheDocument();
+    expect(box).not.toBeChecked();
+    expect(screen.queryByText(/^Aa, Ba, Ca/)).not.toBeInTheDocument();
   });
 
   it("shares the address with one button", async () => {

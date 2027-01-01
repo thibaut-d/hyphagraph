@@ -18,6 +18,7 @@ router = APIRouter()
 
 Subjects = Annotated[list[str], Query(alias="subject", max_length=20, description="Entity slug or id, repeatable")]
 Link = Annotated[WatchLink, Query(description="any subject, or all of them in one finding")]
+Narrower = Annotated[bool, Query(description="also the subtypes of each subject")]
 Service = Annotated[WatchService, Depends(get_watch_service)]
 
 
@@ -36,13 +37,16 @@ async def publications(
     service: Service,
     subjects: Subjects = [],
     link: Link = "any",
+    narrower: Narrower = True,
     months: WatchPeriod = 3,
     design: WatchDesign | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ):
     """Publications that entered PubMed in the period, with their findings on the subjects."""
-    return await service.publications(subjects, link=link, months=months, design=design, limit=limit, offset=offset)
+    return await service.publications(
+        subjects, link=link, narrower=narrower, months=months, design=design, limit=limit, offset=offset,
+    )
 
 
 @router.get("/readings", response_model=WatchReadings)
@@ -50,10 +54,13 @@ async def readings(
     service: Service,
     subjects: Subjects = [],
     link: Link = "any",
+    narrower: Narrower = True,
     months: WatchPeriod = 3,
     design: WatchDesign | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ):
     """Findings whose direction was corrected in the period, by source."""
-    return await service.readings(subjects, link=link, months=months, design=design, limit=limit, offset=offset)
+    return await service.readings(
+        subjects, link=link, narrower=narrower, months=months, design=design, limit=limit, offset=offset,
+    )

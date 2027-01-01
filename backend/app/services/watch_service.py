@@ -6,6 +6,8 @@ Two questions are kept apart:
   each one reports on the subjects;
 - readings: findings already stored whose direction was corrected in the period. That is not
   a new study, and the previous direction stays visible.
+
+A subject brings its subtypes (active entity_subsumptions), as the roll-ups of its page do.
 """
 from __future__ import annotations
 
@@ -30,6 +32,7 @@ from app.models.source_revision import SourceRevision
 from app.models.ui_category import UiCategory
 from app.schemas.watch import (
     WatchChange,
+    WatchChosenSubject,
     WatchFinding,
     WatchParticipant,
     WatchPublication,
@@ -41,6 +44,7 @@ from app.schemas.watch import (
     WatchSubjectOption,
 )
 from app.services.entity_service import EntityService
+from app.services.entity_subsumption_service import EntitySubsumptionService
 from app.services.inference.read_models import load_display_names, resolve_entity_slugs
 from app.services.query_predicates import canonical_entity_predicate, canonical_relation_predicate
 from app.utils.pubmed_dates import KEY as PUBMED_DATE
@@ -66,9 +70,9 @@ def _today() -> date:
 
 
 def _plain(text: str) -> str:
-    decomposed = unicodedata.normalize("NFD", text)
-    bare = "".join(c for c in decomposed if not unicodedata.combining(c))
-    return re.sub(r"[-_\s]+", " ", bare).strip().lower()
+    if not text.isascii():
+        text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+    return re.sub(r"[-_\s]+", " ", text).strip().lower()
 
 
 def _match(name: str, wanted: str) -> int | None:
@@ -99,9 +103,10 @@ def _published_since(since: date):
     )
 
 
-def _about(subject_ids: list[UUID], link: str) -> list:
-    """Relation revisions naming any subject, or all of them in one finding."""
-    def naming(ids: list[UUID]):
+def _about(groups: dict[UUID, set[UUID]], link: str) -> list:
+    """Relation revisions naming any subject, or all of them in one finding. Each subject comes
+    with the entities that stand for it: itself, and its subtypes when they are included."""
+    def naming(ids: set[UUID]):
         return RelationRevision.id.in_(
             select(RelationRoleRevision.relation_revision_id).where(
                 RelationRoleRevision.entity_id.in_(ids),
@@ -109,9 +114,16 @@ def _about(subject_ids: list[UUID], link: str) -> list:
             )
         )
 
-    if not subject_ids:
+    if not groups:
         return []
-    return [naming([i]) for i in subject_ids] if link == "all" else [naming(subject_ids)]
+    if link != "all":
+        return [naming(set().union(*groups.values()))]
+    # A subtype chosen on its own no longer stands for its parent: one participant would
+    # otherwise count as two linked subjects.
+    return [
+        naming(ids.difference(*(other for j, other in groups.items() if j != i and j in ids)))
+        for i, ids in groups.items()
+    ]
 
 
 def _source_read(revision: SourceRevision) -> WatchSource:
@@ -173,9 +185,17 @@ class WatchService:
         ]
 
     async def _recent_counts(self, entity_ids: list[UUID] | None) -> dict[UUID, int]:
-        """Recent publications per entity; None: every entity of the suggested categories."""
-        statement = (
-            select(RelationRoleRevision.entity_id, func.count(func.distinct(Relation.source_id)))
+        """Recent publications per entity, subtypes included; None: every entity of the
+        suggested categories."""
+        if entity_ids is None:
+            entity_ids = list((await self.db.execute(
+                select(EntityRevision.entity_id)
+                .join(Entity, Entity.id == EntityRevision.entity_id)
+                .join(UiCategory, UiCategory.id == EntityRevision.ui_category_id)
+                .where(canonical_entity_predicate(), UiCategory.slug.in_(SUGGESTED_CATEGORIES))
+            )).scalars())
+        rows = await self.db.execute(
+            select(RelationRoleRevision.entity_id, Relation.source_id).distinct()
             .join(RelationRevision, RelationRevision.id == RelationRoleRevision.relation_revision_id)
             .join(Relation, Relation.id == RelationRevision.relation_id)
             .join(SourceRevision, SourceRevision.source_id == Relation.source_id)
@@ -186,38 +206,53 @@ class WatchService:
                 _published_since(period_start(LONGEST_PERIOD, _today())),
                 RelationRoleRevision.role_type.not_in(COMPARATOR_ROLES),
             )
-            .group_by(RelationRoleRevision.entity_id)
         )
-        if entity_ids is None:
-            statement = statement.where(
-                RelationRoleRevision.entity_id.in_(
-                    select(EntityRevision.entity_id)
-                    .join(Entity, Entity.id == EntityRevision.entity_id)
-                    .join(UiCategory, UiCategory.id == EntityRevision.ui_category_id)
-                    .where(canonical_entity_predicate(), UiCategory.slug.in_(SUGGESTED_CATEGORIES))
-                )
-            )
-        else:
-            statement = statement.where(RelationRoleRevision.entity_id.in_(entity_ids))
-        return {entity_id: count for entity_id, count in await self.db.execute(statement)}
+        sources: dict[UUID, set[UUID]] = defaultdict(set)
+        for entity_id, source_id in rows:
+            sources[entity_id].add(source_id)
+        below = await EntitySubsumptionService(self.db).descendants_of_each(entity_ids)
+        counts = {i: len(set().union(*(sources[j] for j in (below[i] | {i}) & sources.keys()))) for i in entity_ids}
+        return {i: count for i, count in counts.items() if count}
 
-    async def _subjects(self, refs: list[str]) -> list[WatchSubject]:
+    async def _subjects(self, refs: list[str]) -> list[WatchChosenSubject]:
         """Slugs or ids, following merges so that an old link keeps working. An unknown one is
         an error: ignoring it would answer another question."""
         entities = EntityService(self.db)
         found = [await entities.get_by_ref_following_moves(ref) for ref in dict.fromkeys(refs)]
-        names = await load_display_names(self.db, {entity.id for entity in found})
         unique = {entity.id: entity for entity in found}
-        return [WatchSubject(id=i, slug=e.slug, display_names=names.get(i, {})) for i, e in unique.items()]
+        below = await EntitySubsumptionService(self.db).descendants_of_each(unique)
+        rows = await self.db.execute(
+            select(Entity.id, EntityRevision.slug)
+            .join(EntityRevision, EntityRevision.entity_id == Entity.id)
+            .where(canonical_entity_predicate(), Entity.id.in_(set().union(*below.values())))
+            .order_by(EntityRevision.slug)
+        )
+        slugs = {i: slug for i, slug in rows}
+        names = await load_display_names(self.db, unique.keys() | slugs.keys())
+        return [
+            WatchChosenSubject(
+                id=i, slug=e.slug, display_names=names.get(i, {}),
+                narrower=[
+                    WatchSubject(id=j, slug=slug, display_names=names.get(j, {}))
+                    for j, slug in slugs.items() if j in below[i]
+                ],
+            )
+            for i, e in unique.items()
+        ]
+
+    @staticmethod
+    def _groups(subjects: list[WatchChosenSubject], narrower: bool) -> dict[UUID, set[UUID]]:
+        return {s.id: {s.id, *(n.id for n in s.narrower if narrower)} for s in subjects}
 
     async def publications(
-        self, refs: list[str], *, link: str = "any", months: int = 3, design: str | None = None,
+        self, refs: list[str], *, link: str = "any", narrower: bool = True, months: int = 3, design: str | None = None,
         limit: int = 20, offset: int = 0,
     ) -> WatchPublications:
         subjects = await self._subjects(refs)
-        ids = [subject.id for subject in subjects]
+        groups = self._groups(subjects, narrower)
+        ids = set().union(*groups.values())
         since = period_start(months, _today())
-        about = _about(ids, link)
+        about = _about(groups, link)
         conditions = [
             SourceRevision.is_current.is_(True), SourceRevision.status == "confirmed", _published_since(since),
         ]
@@ -275,7 +310,7 @@ class WatchService:
         )
 
     async def readings(
-        self, refs: list[str], *, link: str = "any", months: int = 3, design: str | None = None,
+        self, refs: list[str], *, link: str = "any", narrower: bool = True, months: int = 3, design: str | None = None,
         limit: int = 20, offset: int = 0,
     ) -> WatchReadings:
         subjects = await self._subjects(refs)
@@ -309,7 +344,7 @@ class WatchService:
         conditions = [
             canonical_relation_predicate(), SourceRevision.is_current.is_(True),
             SourceRevision.status == "confirmed", ranked.c.place == 1,
-            *_about([s.id for s in subjects], link),
+            *_about(self._groups(subjects, narrower), link),
         ]
         if design:
             conditions.append(_DESIGN == design)

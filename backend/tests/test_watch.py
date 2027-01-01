@@ -11,6 +11,7 @@ from app.main import app
 from app.models.entity import Entity
 from app.models.entity_merge_record import EntityMergeRecord
 from app.models.entity_revision import EntityRevision
+from app.models.entity_subsumption import EntitySubsumption
 from app.models.entity_term import EntityTerm
 from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
@@ -43,6 +44,13 @@ class Graph:
             self.db.add(EntityTerm(id=uuid4(), entity_id=entity.id, term=term, language=None))
         self.entities[slug] = entity.id
         return entity.id
+
+    async def kind_of(self, child, parent, active=True):
+        self.db.add(EntitySubsumption(
+            id=uuid4(), child_entity_id=self.entities[child], parent_entity_id=self.entities[parent],
+            origin="manual", is_active=active,
+        ))
+        await self.db.flush()
 
     async def source(self, title, pubmed_date=None, year=2026, design="trial"):
         source = Source(id=uuid4())
@@ -241,3 +249,41 @@ async def test_merged_subject_is_followed_and_unknown_one_refused(graph, get, db
     assert (await get("publications", 404, subject="nope"))["error"]["context"]["entity_id"] == "nope"
     await get("publications", 422, months=5)
     await get("publications", 422, months="x")
+
+
+@pytest.mark.asyncio
+async def test_a_subject_brings_its_subtypes_unless_told_otherwise(graph, get):
+    await graph.kind_of("fibromyalgia", "pain")
+    await graph.kind_of("juvenile-fibromyalgia", "fibromyalgia")
+    await graph.kind_of("post-herpetic-neuralgia", "pain", active=False)
+    for title, slug in [("broad", "pain"), ("narrow", "juvenile-fibromyalgia"), ("unlinked", "post-herpetic-neuralgia")]:
+        source = await graph.source(title, "2026-12-01")
+        await graph.relation(source, [("agent", "cannabidiol"), ("target", slug)], ("supports", "neutral"))
+
+    answer = await get("publications", subject="pain")
+    assert set(titles(answer)) == {"broad", "narrow"}
+    [pain] = answer["subjects"]
+    assert {s["slug"] for s in pain["narrower"]} == {"fibromyalgia", "juvenile-fibromyalgia"}
+    readings = await get("readings", subject="pain")
+    assert readings["change_total"] == 2 and len(readings["subjects"][0]["narrower"]) == 2
+
+    exact = await get("publications", subject="pain", narrower="false")
+    assert titles(exact) == ["broad"]
+    assert len(exact["subjects"][0]["narrower"]) == 2, "still says what is left out"
+    assert titles(await get("publications", subject="juvenile-fibromyalgia")) == ["narrow"]
+
+    # The count beside a name is the number of publications that choosing it lists.
+    [option] = [o for o in await get("subjects", query="douleur") if o["slug"] == "pain"]
+    assert option["recent_count"] == (await get("publications", subject="pain", months=24))["total"] == 2
+
+
+@pytest.mark.asyncio
+async def test_a_subject_and_its_subtype_are_linked_only_by_two_participants(graph, get):
+    await graph.kind_of("juvenile-fibromyalgia", "fibromyalgia")
+    alone = await graph.source("subtype alone", "2026-12-01")
+    await graph.relation(alone, [("target", "juvenile-fibromyalgia")])
+    compared = await graph.source("both named", "2026-12-01")
+    await graph.relation(compared, [("target", "juvenile-fibromyalgia"), ("population", "fibromyalgia")])
+    both = ["fibromyalgia", "juvenile-fibromyalgia"]
+    assert titles(await get("publications", subject=both, link="all")) == ["both named"]
+    assert set(titles(await get("publications", subject=both))) == {"subtype alone", "both named"}

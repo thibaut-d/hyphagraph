@@ -5,7 +5,8 @@ The hierarchy is a directed acyclic graph: an entity may have several parents
 (chronic-low-back-pain is a low-back-pain and a chronic-pain). Links are never
 deleted, only deactivated with who, when and why.
 """
-from collections import deque
+from collections import defaultdict, deque
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from uuid import UUID
@@ -135,6 +136,26 @@ class EntitySubsumptionService:
 
     async def descendant_ids(self, entity_id: UUID) -> set[UUID]:
         return await self._walk(entity_id, upward=False)
+
+    async def descendants_of_each(self, entity_ids: Iterable[UUID]) -> dict[UUID, set[UUID]]:
+        """descendant_ids for many entities, from one read of the active links."""
+        children: dict[UUID, set[UUID]] = defaultdict(set)
+        rows = await self.db.execute(
+            select(EntitySubsumption.parent_entity_id, EntitySubsumption.child_entity_id)
+            .where(EntitySubsumption.is_active.is_(True))
+        )
+        for parent_id, child_id in rows:
+            children[parent_id].add(child_id)
+        found: dict[UUID, set[UUID]] = {}
+        for start in entity_ids:
+            seen: set[UUID] = set()
+            frontier = [start]
+            while frontier:
+                below = children.get(frontier.pop(), set()) - seen - {start}
+                seen |= below
+                frontier.extend(below)
+            found[start] = seen
+        return found
 
     # ------------------------------------------------------------------ helpers
 

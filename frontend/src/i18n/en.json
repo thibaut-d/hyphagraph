@@ -1264,6 +1264,10 @@
       "other": "Other study",
       "withdrawn": "Withdrawn study"
     },
+    "narrower_one": "Include {{count}} subtype",
+    "narrower_other": "Include the {{count}} subtypes",
+    "narrower_more_one": "and {{count}} more",
+    "narrower_more_other": "and {{count}} more",
     "link_label": "How the subjects are linked",
     "link_any": "Any of these subjects",
     "link_all": "Linked in one finding",
