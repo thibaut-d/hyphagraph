@@ -300,6 +300,57 @@ class TestRelationService:
         assert await found(entity_id=drug.id, kind="treats") == {treats.id}
         assert await found(entity_id=uuid4()) == set()
 
+    async def test_export_writes_every_relation_as_turtle(self, db_session, monkeypatch):
+        """Whatever its roles, each relation is a node naming its reading, source and participants."""
+        # One id per query: a batch boundary must not lose or mix up any role.
+        monkeypatch.setattr("app.services.export_service.ROLE_LOOKUP_BATCH_SIZE", 1)
+        source = await SourceService(db_session).create(
+            SourceWrite(kind="study", title='The "first" trial', url="https://example.com/study")
+        )
+        entity_service = EntityService(db_session)
+        drug = await entity_service.create(EntityWrite(slug="pregabalin"))
+        pain = await entity_service.create(EntityWrite(slug="chronic-pain"))
+        adults = await entity_service.create(EntityWrite(slug="adults"))
+        relation_service = RelationService(db_session)
+
+        async def record(kind, roles, **fields):
+            return await relation_service.create(RelationWrite(
+                source_id=str(source.id), kind=kind, confidence=0.8, direction="supports",
+                roles=[RoleWrite(role_type=role, entity_id=str(entity.id)) for role, entity in roles],
+                **fields,
+            ))
+
+        treats = await record(
+            "treats", [("agent", drug), ("target", pain), ("population", adults)],
+            notes={"en": "Two arms"}, scope={"dose": "300 mg"},
+        )
+        prevalence = await record("prevalence_in", [("target", pain), ("population", adults)])
+
+        export_service = ExportService(db_session)
+        turtle = await export_service.export_relations("rdf")
+        exported = json.loads(await export_service.export_relations("json"))["relations"]
+
+        assert {item["id"]: len(item["roles"]) for item in exported} == {
+            str(treats.id): 3, str(prevalence.id): 2,
+        }
+        nodes = {
+            block.split(" ", 1)[0]: block
+            for block in turtle.split("\n\n") if block.startswith("relation:")
+        }
+        assert set(nodes) == {f"relation:{treats.id}", f"relation:{prevalence.id}"}
+        node = nodes[f"relation:{treats.id}"]
+        assert "a hypha:Relation ;" in node
+        assert 'hypha:kind "treats" ;' in node
+        assert 'hypha:direction "supports" ;' in node
+        assert "hypha:confidence 0.8 ;" in node
+        assert f"dc:source source:{source.id} ;" in node
+        assert '300 mg' in node
+        assert 'Two arms' in node
+        for role, slug in (("agent", "pregabalin"), ("target", "chronic-pain"), ("population", "adults")):
+            assert f'hypha:role [ hypha:roleType "{role}" ; hypha:entity entity:{slug}' in node
+        assert turtle.count(f"source:{source.id} a hypha:Source ;") == 1
+        assert 'dc:title "The \\"first\\" trial"' in turtle
+
     async def test_update_relation(self, db_session):
         """Test updating a relation."""
         # Arrange
