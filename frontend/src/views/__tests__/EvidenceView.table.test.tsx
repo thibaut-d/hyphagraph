@@ -90,7 +90,7 @@ describe("EvidenceView table", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole("heading", { level: 1, name: "Evidence for: treats: paracetamol" }),
+        screen.getByRole("heading", { level: 1, name: "Evidence for: paracetamol (treats)" }),
       ).toBeInTheDocument();
       expect(screen.getAllByRole("row").length).toBe(2);
     });
