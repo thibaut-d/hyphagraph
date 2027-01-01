@@ -1,0 +1,83 @@
+{
+  "verified": "2026-12-31T12:22:28.718Z",
+  "instance": "https://algiagraph.com",
+  "commit": "7412c1cc5b4dc7768dbc7325ade699ee56c959b7",
+  "authorization": "Accord explicite du propriétaire le 31 décembre 2026 pour la réaffectation du seul alias, sans fusion.",
+  "source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/018677Orig1s017lbl.pdf#page=1",
+  "before": {
+    "counts": {
+      "delta-9-tetrahydrocannabinol": 2,
+      "nabilone": 2,
+      "tetrahydrocannabinol": 16
+    },
+    "event_utc": null,
+    "events": 0,
+    "row": {
+      "created_at": "2026-05-09T10:57:48.584357Z",
+      "display_order": 15,
+      "entity_id": "eb4606dd-abfe-44b2-9531-a94b8360c666",
+      "id": "3c27ec0e-a100-4cbd-9250-5d359443c9db",
+      "is_display_name": false,
+      "language": null,
+      "term": "Cesamet",
+      "term_kind": "brand"
+    },
+    "slug": "tetrahydrocannabinol"
+  },
+  "after": {
+    "counts": {
+      "delta-9-tetrahydrocannabinol": 2,
+      "nabilone": 3,
+      "tetrahydrocannabinol": 15
+    },
+    "event_utc": "2026-12-31T12:20:24.414426+00:00",
+    "events": 1,
+    "row": {
+      "created_at": "2026-05-09T10:57:48.584357Z",
+      "display_order": 15,
+      "entity_id": "8b08a24c-ecc9-4c19-88bf-087c71bcb89e",
+      "id": "3c27ec0e-a100-4cbd-9250-5d359443c9db",
+      "is_display_name": false,
+      "language": null,
+      "term": "Cesamet",
+      "term_kind": "brand"
+    },
+    "slug": "nabilone"
+  },
+  "event": "brand_cesamet_realigned",
+  "writes": {
+    "audit_logs": [
+      1,
+      0,
+      0
+    ],
+    "entity_terms": [
+      0,
+      1,
+      0
+    ]
+  },
+  "preserved": 16,
+  "protected": {
+    "protected": "2026-12-31T12:20:11Z",
+    "reopened": "2026-12-31T12:21:09Z"
+  },
+  "merge": false,
+  "links": [
+    "https://algiagraph.com/entities/nabilone",
+    "https://algiagraph.com/entities/tetrahydrocannabinol"
+  ],
+  "search": {
+    "time": "2026-12-31T13:21:48.818590+01:00",
+    "verified": 20,
+    "count": {
+      "tetrahydrocannabinol": 15,
+      "nabilone": 3,
+      "delta-9-tetrahydrocannabinol": 2
+    },
+    "brand": "nabilone",
+    "suggestions": true,
+    "search": true
+  },
+  "browser": "64824929c39ef1c19e4966bd1df3c57cdded702f4986e7935586df4505f026f9"
+}

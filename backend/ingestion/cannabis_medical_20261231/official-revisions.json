@@ -1,0 +1,63 @@
+[
+  {
+    "source_id": "413bd60c-deca-41cb-9a43-072c5d87ef8e",
+    "initial_revision_id": "34c81d7f-fd9c-42c9-8bcd-06d86efa4351",
+    "revision_id": "b69cbfbb-669e-4580-a662-f03a2aa75d50",
+    "imported_at": "2026-12-31T12:25:01.621617+00:00",
+    "document_sha256": "3f3451b924ce2ce949937ab4c7573888793445f983c81ab917ffb236af9d5475",
+    "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/deuxieme-seance-du-mardi-24-novembre-2026",
+    "locator": "24 novembre 2026, 2e séance, « Cannabis thérapeutique », réponse de Stéphanie Rist à Nicole Dubré-Chirat, alinéa 4 (annonce de calendrier) · CRSANR5L17S2027O1N073, sous-titres officiels 882–883, 01:44:08–01:44:23",
+    "edition": {
+      "edition": "2026-11-24",
+      "access": "Indexed official proceedings checked verbatim against official parliamentary subtitles",
+      "record_id": "CRSANR5L17S2027O1N073",
+      "video_url": "https://videos.assemblee-nationale.fr/video.19749382_6b0594e254f3c.2eme-seance--questions-au-gouvernement--relance-et-decentralisation-du-logement-vote-solennel---24-novembre-2026?timecode=6181200",
+      "transcript_url": "https://videos.assemblee-nationale.fr/Datas/an/19749382_6b0594e254f3c/files/hemi_20261124144506_1.srt",
+      "transcript_sha256": "86395ee503e71340321dba375e6dfe45a66f857c8393e2875a6a3398b0c912a2"
+    }
+  },
+  {
+    "source_id": "2b0b7ac5-47c6-4fd0-a657-568ebc7b6650",
+    "initial_revision_id": "9ad41d93-d998-440c-b9ba-0709a716bc4c",
+    "revision_id": "2491e251-670a-4eb3-a037-90a7a90e53b7",
+    "imported_at": "2026-12-31T12:25:01.664609+00:00",
+    "document_sha256": "ebdb98d6552fbb7ae17585c172e557bee2039953d5cd437320991cc728c243a7",
+    "url": "https://www.ft.dk/samling/20241/almdel/SUU/bilag/68/2939781.pdf",
+    "locator": "November 2024, del 5, kapitel 15, p. 81 (PDF 82/88), § 2",
+    "edition": {
+      "edition": "2024-11",
+      "access": "Official parliamentary PDF text",
+      "record_id": "SUU 2024-25, bilag 68, 1131696",
+      "alternate_url": "https://www.ft.dk/samling/20241/almdel/SUU/bilag/68/2939784.pdf"
+    }
+  },
+  {
+    "source_id": "6faf4736-11ad-4f4a-8913-aeaab8656ec4",
+    "initial_revision_id": "e1809024-1515-4b3f-b848-e0e222278922",
+    "revision_id": "9ac2de14-2a8c-4940-811d-05c3f8ad180a",
+    "imported_at": "2026-12-31T12:25:01.695218+00:00",
+    "document_sha256": "18cca5a2f891399384efe92a0b14438dd93a5fed6956155228fe9241910b17b7",
+    "url": "https://www.bag.admin.ch/dam/de/sd-web/r02VRYyk0Jxh/bericht-mecanna-data-2022-2023.pdf",
+    "locator": "Februar 2025, 1 Zusammenfassung, p. 3 (PDF 3/10), § 1",
+    "edition": {
+      "edition": "2025-02",
+      "access": "Official PDF",
+      "pdf_sha256": "b65ea3bc3d2b35f4eddd0c7fb6230a4ffa40fdf024e99c08dead556924023aba"
+    }
+  },
+  {
+    "source_id": "5f46a5c7-a75b-44dd-8c70-f6f5efe4ca2e",
+    "initial_revision_id": "1eda30a9-91d2-4beb-bacd-b125e365627e",
+    "revision_id": "080cb5ad-371f-4c7b-8004-49ad4ddefc69",
+    "imported_at": "2026-12-31T12:25:01.731460+00:00",
+    "document_sha256": "aa123d7761bdf71cd55db377e957efa0e6b1fe0620944d5dbb8b6a1003691162",
+    "url": "https://www.tga.gov.au/resources/explore-topic/medicinal-cannabis-hub/medicinal-cannabis-guidance-documents/guidance-use-medicinal-cannabis-treatment-chronic-non-cancer-pain-australia",
+    "locator": "Version 1.1, 28 November 2024, after Table 1, before Table 2, opening sentence of the paragraph on 102 studies",
+    "edition": {
+      "edition": "1.1, 2024-11-28",
+      "access": "Official HTML",
+      "previous_edition": "1, 2017-12",
+      "previous_edition_url": "https://www.tga.gov.au/sites/default/files/guidance-use-medicinal-cannabis-treatment-chronic-non-cancer-pain-australia.pdf"
+    }
+  }
+]
