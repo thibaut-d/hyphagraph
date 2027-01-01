@@ -19,6 +19,22 @@ import TranslateIcon from "@mui/icons-material/Translate";
 
 import { listEntityTerms, EntityTermRead } from "../api/entityTerms";
 
+// A merge keeps the absorbed slug ("hair-loss") as a name: show it as words, once.
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)+$/;
+
+function readableTerms(terms: EntityTermRead[]): EntityTermRead[] {
+  const shown = new Set(
+    terms.filter((term) => !SLUG.test(term.term)).map((term) => term.term.toLowerCase().replace(/-/g, " ")),
+  );
+  return terms.flatMap((term) => {
+    if (!SLUG.test(term.term)) return [term];
+    const name = term.term.replace(/-/g, " ");
+    if (shown.has(name)) return [];
+    shown.add(name);
+    return [{ ...term, term: name }];
+  });
+}
+
 interface EntityTermsDisplayProps {
   entityId: string;
   compact?: boolean;
@@ -67,7 +83,7 @@ export function EntityTermsDisplay({
     );
   }
 
-  const visibleTerms = terms.filter(
+  const visibleTerms = readableTerms(terms).filter(
     (term) =>
       !term.is_display_name &&
       (term.language === null || term.language === currentLanguage),

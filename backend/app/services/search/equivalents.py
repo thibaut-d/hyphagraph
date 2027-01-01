@@ -1,4 +1,6 @@
 """Extend a query with the names already recorded for the concepts it names."""
+import re
+
 from sqlalchemy import select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -11,6 +13,7 @@ from app.services.entity_display_name_service import INTERFACE_LANGUAGES
 from .common import QueryPart, fold, made_only_of
 
 MAX_WORDS = 8  # longest concept name looked up inside a query
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)+")  # a merge keeps the absorbed slug as a name
 
 
 def _current(statement):
@@ -90,12 +93,16 @@ async def find_equivalents(db: AsyncSession, query: str) -> list[QueryEquivalent
         recorded = terms.get(entity_id, [])
         if any(fold(term) == span and kind == "abbreviation" for term, kind, _ in recorded):
             continue
-        names: dict[str, str] = {}
-        for name in [slugs[entity_id].replace("-", " ")] + [
+        usable = [
             term
             for term, kind, language in recorded
             if kind != "abbreviation" and (language is None or language in INTERFACE_LANGUAGES)
-        ]:
+        ]
+        # A recorded spelling wins over the same name read from a slug.
+        written = [term for term in usable if not SLUG.fullmatch(term)]
+        former = [term.replace("-", " ") for term in usable if SLUG.fullmatch(term)]
+        names: dict[str, str] = {}
+        for name in [slugs[entity_id].replace("-", " "), *written, *former]:
             key = fold(name)
             # A name that contains the typed words is already found by them.
             if len(key) > 3 and span not in key:

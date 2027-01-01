@@ -152,6 +152,18 @@ async def test_query_in_another_language_still_reaches_interface_names(corpus):
     assert [e.names for e in equivalents] == [["sleep", "Sommeil"]]
 
 
+async def test_slug_kept_by_a_merge_reads_as_a_name(corpus):
+    await entity(
+        corpus, "alopecia",
+        ("Perte de cheveux", "alias", "fr"), ("hair-loss", "alias", "en"),
+        ("balding-scalp", "alias", "en"), ("Balding scalp", "alias", "en"),
+    )
+    equivalents = await SearchService(corpus).find_equivalents("perte de cheveux")
+    assert [e.names for e in equivalents] == [["alopecia", "Balding scalp", "hair loss"]]
+    await source(corpus, "Hair loss under treatment")
+    assert await titles(corpus, "perte de cheveux", "source") == ["Hair loss under treatment"]
+
+
 async def test_abbreviations_are_not_extended(corpus):
     assert await SearchService(corpus).find_equivalents("FM") == []
     assert await titles(corpus, "FM", "source") == []

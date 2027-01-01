@@ -73,6 +73,23 @@ describe("EntityTermsDisplay", () => {
     });
   });
 
+  it("shows a slug kept by a merge as words, and only once", async () => {
+    vi.spyOn(entityTermsApi, "listEntityTerms").mockResolvedValue([
+      createMockTerm({ id: "1", term: "Alopecia", is_display_name: true }),
+      createMockTerm({ id: "2", term: "hair-loss" }),
+      createMockTerm({ id: "3", term: "balding-scalp" }),
+      createMockTerm({ id: "4", term: "Balding scalp" }),
+      createMockTerm({ id: "5", term: "IL-6" }),
+    ]);
+
+    renderWithNotifications(<EntityTermsDisplay entityId={mockEntityId} />);
+
+    expect(await screen.findByText("hair loss")).toBeInTheDocument();
+    expect(screen.queryByText("hair-loss")).not.toBeInTheDocument();
+    expect(screen.getAllByText(/balding.scalp/i)).toHaveLength(1);
+    expect(screen.getByText("IL-6")).toBeInTheDocument();
+  });
+
   describe("Error state", () => {
     it("handles error gracefully by showing empty state", async () => {
       const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
