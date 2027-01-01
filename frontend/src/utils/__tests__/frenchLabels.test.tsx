@@ -55,7 +55,7 @@ describe("labels on the French pages", () => {
   });
 
   it("writes the statement in French and leaves the comparator to the context", () => {
-    expect(formatRelationStatement(relation, i18n.t, "fr")).toBe("Tramadol · cause de : Somnolence");
+    expect(formatRelationStatement(relation, i18n.t, "fr")).toBe("Tramadol · lien causal étudié avec : Somnolence");
     expect(formatScopeFilterLabel("dosage", "300 mg", i18n.t)).toBe("Dose: 300 mg");
     expect(formatScopeFilterLabel("subgroup.agent.dosage", "300 mg", i18n.t)).toBe("Dose: 300 mg");
     expect(formatScopeFilterLabel("outcome_measure", "NRS", i18n.t)).toBe("Critère évalué: NRS");
