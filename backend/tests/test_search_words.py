@@ -20,14 +20,14 @@ from app.services.search_service import SearchService
 
 
 async def entity(db, slug, *names, status="confirmed"):
-    """names: a term, or a (term, kind) pair."""
+    """names: a term, or a (term, kind[, language]) tuple."""
     item = Entity(id=uuid4())
     db.add(item)
     await db.flush()
     db.add(EntityRevision(entity_id=item.id, slug=slug, is_current=True, status=status))
     for name in names:
-        term, kind = name if isinstance(name, tuple) else (name, "alias")
-        db.add(EntityTerm(entity_id=item.id, term=term, term_kind=kind))
+        term, kind, language = (*name, None)[:3] if isinstance(name, tuple) else (name, "alias", None)
+        db.add(EntityTerm(entity_id=item.id, term=term, term_kind=kind, language=language))
     await db.flush()
     return item
 
@@ -126,6 +126,26 @@ async def test_recorded_names_reach_sources_and_relations(corpus):
     assert await titles(corpus, "exercise fibromyalgie", "relation") == ["treats"]
     equivalents = await SearchService(corpus).find_equivalents("exercise fibromyalgie")
     assert [(e.term, e.names) for e in equivalents] == [("fibromyalgie", ["fibromyalgia"])]
+
+
+async def test_only_interface_languages_extend_without_redundant_variants(corpus):
+    await entity(
+        corpus, "exercise",
+        *((term, "alias", language) for term, language in [
+            ("Exercise", "en"), ("Exercice", "fr"), ("Ejercicio", "es"), ("Bewegung", "de"),
+            ("運動療法", "ja"), ("Exercice physique", "fr"), ("Activité physique", "fr"),
+            ("exercise therapy", "en"),
+        ]),
+    )
+    equivalents = await SearchService(corpus).find_equivalents("exercise")
+    # "Exercice physique" is already found by "Exercice".
+    assert [(e.term, e.names) for e in equivalents] == [("exercise", ["Activité physique", "Exercice"])]
+
+
+async def test_query_in_another_language_still_reaches_interface_names(corpus):
+    await entity(corpus, "sleep", ("Sueño", "alias", "es"), ("Sommeil", "alias", "fr"))
+    equivalents = await SearchService(corpus).find_equivalents("sueno")
+    assert [e.names for e in equivalents] == [["sleep", "Sommeil"]]
 
 
 async def test_abbreviations_are_not_extended(corpus):
