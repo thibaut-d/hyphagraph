@@ -1,0 +1,177 @@
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { MetaAnalysisView } from "../MetaAnalysisView";
+import { listSources } from "../../api/sources";
+import { computeMetaAnalysis, LEFT_OUT_REASONS } from "../../api/workshop";
+import type { Dossier } from "../../api/workshop";
+import fr from "../../i18n/fr.json";
+import { resultOf, twoStudies } from "../../test/dossier";
+import { changeStudy } from "../../utils/dossier";
+import { downloadText } from "../../utils/downloadText";
+
+vi.mock("../../notifications/NotificationContext", () => ({
+  useNotification: () => ({ showSuccess: () => undefined, showError: () => undefined }),
+}));
+vi.mock("../../utils/downloadText", () => ({ downloadText: vi.fn() }));
+vi.mock("../../api/sources", () => ({ listSources: vi.fn() }));
+vi.mock("../../api/workshop", async (original) => ({
+  ...(await original<typeof import("../../api/workshop")>()), computeMetaAnalysis: vi.fn(),
+}));
+vi.mock("react-i18next", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("react-i18next")>();
+  const { default: words } = await import("../../i18n/fr.json");
+  const instance = (await import("i18next")).default.createInstance();
+  await instance.init({ lng: "fr", resources: { fr: { translation: words } }, interpolation: { escapeValue: false } });
+  const t = instance.getFixedT("fr");
+  return { ...actual, useTranslation: () => ({ t, i18n: instance }) };
+});
+
+const words = fr.metaAnalysis;
+const KEY = "workshop.dossier";
+
+function show(step: string, dossier?: Dossier, unsaved = true) {
+  if (dossier) sessionStorage.setItem(KEY, JSON.stringify({ dossier, unsaved }));
+  return render(<MemoryRouter initialEntries={[`/meta-analysis?step=${step}`]}><MetaAnalysisView /></MemoryRouter>);
+}
+const kept = (): Dossier => JSON.parse(sessionStorage.getItem(KEY)!).dossier;
+const sent = () => vi.mocked(computeMetaAnalysis).mock.lastCall![0];
+
+describe("MetaAnalysisView", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf());
+  });
+
+  it("warns that the dossier stays in the tab", () => {
+    show("question");
+    expect(screen.getByText("Votre dossier reste dans cet onglet. Exportez-le pour le garder.")).toBeInTheDocument();
+  });
+
+  it("keeps the question, and a search with its date", () => {
+    show("question");
+    fireEvent.change(screen.getByLabelText(words.question.intervention), { target: { value: "Piscine" } });
+    fireEvent.click(screen.getByText(words.search.add));
+    fireEvent.change(screen.getByLabelText(words.search.results), { target: { value: "12" } });
+    const day = screen.getByLabelText(words.search.day);
+    fireEvent.change(day, { target: { value: "" } });
+    fireEvent.blur(day);
+    expect(kept().question.intervention).toBe("Piscine");
+    expect(kept().searches).toEqual([{ database: "PubMed", query: "", day: expect.stringMatching(/^\d{4}-\d\d-\d\d$/), results: 12 }]);
+  });
+
+  it("adds a publication from AlgiaGraph with its identity and no figure", async () => {
+    vi.mocked(listSources).mockResolvedValue({
+      total: 1, limit: 12, offset: 0, items: [{
+        id: "11111111-1111-4111-8111-111111111111", created_at: "", kind: "study", title: "Aquatic exercise", status: "confirmed",
+        authors: ["Hans Lund"], year: 2008, url: "https://pubmed.ncbi.nlm.nih.gov/18311794/",
+      }],
+    });
+    show("studies");
+    fireEvent.change(screen.getByLabelText(words.studies.find), { target: { value: "aquatic" } });
+    fireEvent.click(await screen.findByText("Aquatic exercise"));
+    expect(kept().studies[0]).toMatchObject({
+      label: "Lund 2008", pmid: "18311794", source_id: "11111111-1111-4111-8111-111111111111", decision: "pending", figures: null,
+    });
+  });
+
+  it("asks for a reason before excluding a study", () => {
+    show("studies", twoStudies());
+    const card = within(screen.getByRole("article", { name: "Lund 2008" }));
+    fireEvent.click(card.getByRole("button", { name: words.decision.excluded }));
+    expect(kept().studies[0].decision).toBe("included");
+    expect(card.getByRole("button", { name: words.studies.exclude })).toBeDisabled();
+    const reason = card.getByLabelText(words.studies.reason);
+    fireEvent.change(reason, { target: { value: "Autre comparateur" } });
+    fireEvent.click(card.getByRole("button", { name: words.studies.exclude }));
+    expect(kept().studies[0]).toMatchObject({ decision: "excluded", reason: "Autre comparateur" });
+    fireEvent.change(card.getByLabelText(words.studies.reason), { target: { value: " " } });
+    fireEvent.blur(card.getByLabelText(words.studies.reason));
+    expect(kept().studies[0].reason).toBe("Autre comparateur");
+    expect(card.getByLabelText(words.studies.reason)).toHaveValue("Autre comparateur");
+  });
+
+  it("offers to declare two studies with one identifier as the same trial", () => {
+    show("studies", changeStudy(twoStudies({ registry: "NCT01" }), "assar-2020", { registry: "NCT01" }));
+    fireEvent.click(screen.getByText(words.studies.repeat_confirm));
+    expect(kept().studies[1].same_trial_as).toBe("lund-2008");
+  });
+
+  it("records 2,5 as 2.5, and keeps an unreadable entry visible but out of the dossier", () => {
+    show("figures", twoStudies({ figures: null }));
+    const mean = screen.getByLabelText(`Moyenne, ${words.figures.group_a}`);
+    fireEvent.change(mean, { target: { value: "2,5" } });
+    expect(kept().studies[0].figures?.intervention.mean).toBe(2.5);
+    fireEvent.change(mean, { target: { value: "2,5,1" } });
+    expect(mean).toHaveValue("2,5,1");
+    expect(screen.getByText(words.number.unreadable)).toBeInTheDocument();
+    expect(kept().studies[0].figures?.intervention.mean).toBeNull();
+  });
+
+  it("shows the result, both intervals and the imposed warning", async () => {
+    show("result", twoStudies());
+    expect(await screen.findByTestId("combined")).toHaveTextContent("−0,32");
+    expect(screen.getAllByText(/\[−0,56 ; −0,09\]/).length).toBeGreaterThan(0);
+    expect(screen.getByText("[−0,59 ; −0,06]")).toBeInTheDocument();
+    expect(screen.getByText("Ce résultat sert à explorer. Le risque de biais et la certitude ne sont pas évalués.")).toBeInTheDocument();
+  });
+
+  it.each(LEFT_OUT_REASONS)("shows a study left out with its reason: %s", async (reason) => {
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({
+      effects: [], combined: null, refusal: "too_few", without: [], left_out: [{ key: "lund-2008", reason }],
+    }));
+    show("result", twoStudies());
+    expect(await screen.findByText(words.left_out[reason])).toBeInTheDocument();
+    expect(screen.getByText("Lund 2008")).toBeInTheDocument();
+  });
+
+  it("shows no combined figure when a trial is counted twice", async () => {
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({
+      combined: null, refusal: "same_trial_twice", repeated: ["lund-2008", "assar-2020"], without: [],
+    }));
+    show("result", twoStudies());
+    expect(await screen.findByText(/Un même essai est compté plusieurs fois.*Lund 2008, Assar 2020/)).toBeInTheDocument();
+    expect(screen.queryByTestId("combined")).toBeNull();
+  });
+
+  it("takes a study out of the calculation, and puts it back", async () => {
+    show("result", twoStudies());
+    fireEvent.click(await screen.findByLabelText("Compter Lund 2008 dans le calcul"));
+    await waitFor(() => expect(sent().removed).toEqual(["lund-2008"]));
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({ left_out: [{ key: "lund-2008", reason: "removed" }] }));
+    fireEvent.click(screen.getByLabelText("Compter Assar 2020 dans le calcul"));
+    fireEvent.click(await screen.findByText(words.result.put_back));
+    expect(kept().removed).toEqual(["assar-2020"]);
+  });
+
+  it("shows an error, not an old result, when the calculation fails", async () => {
+    show("result", twoStudies());
+    await screen.findByTestId("combined");
+    vi.mocked(computeMetaAnalysis).mockRejectedValue(new Error("down"));
+    fireEvent.click(screen.getByLabelText("Compter Lund 2008 dans le calcul"));
+    expect(await screen.findByText(words.result.failed)).toBeInTheDocument();
+    expect(screen.queryByTestId("combined")).toBeNull();
+  });
+
+  it("says how many studies still await a decision", async () => {
+    vi.mocked(computeMetaAnalysis).mockResolvedValue(resultOf({ pending: 3 }));
+    show("result", twoStudies());
+    expect(await screen.findByText("3 études attendent encore une décision.")).toBeInTheDocument();
+  });
+
+  it("exports the whole dossier, then keeps it when an unusable file is opened", async () => {
+    show("question", twoStudies(), false);
+    fireEvent.click(screen.getByText(words.export));
+    expect(JSON.parse(vi.mocked(downloadText).mock.lastCall![0])).toEqual(twoStudies());
+    await act(async () => {
+      fireEvent.change(screen.getByTestId("dossier-file"), { target: { files: [{ name: "x.json", text: () => Promise.resolve("{") }] } });
+    });
+    expect(await screen.findByText(words.problem.not_json)).toBeInTheDocument();
+    expect(screen.getByLabelText(words.name)).toHaveValue("Piscine ou terre");
+  });
+
+  it("never claims that a treatment works", () => {
+    expect(JSON.stringify(words)).not.toMatch(/efficace|prouvé|significati/i);
+  });
+});

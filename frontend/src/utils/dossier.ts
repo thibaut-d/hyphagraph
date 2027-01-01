@@ -1,4 +1,5 @@
 import type { Dossier, Figures, Study } from "../api/workshop";
+import type { SourceRead } from "../types/source";
 import { toSlug } from "./dossierFile";
 
 /** Changes that keep a dossier consistent, as the server requires. */
@@ -64,4 +65,26 @@ export function possibleRepeats(dossier: Dossier): Map<string, Study> {
     if (earlier && group.get(earlier.key) !== group.get(study.key)) found.set(study.key, earlier);
   });
   return found;
+}
+
+/** Boxes the calculation needs and that are still empty. The server alone decides what it can use. */
+export function missingFigures(figures: Figures | null): number {
+  const { intervention: a, comparator: b, spread_kind, high_means, counted } = figures ?? emptyFigures();
+  return [a.mean, a.spread, a.size, b.mean, b.spread, b.size].filter((value) => value === null).length
+    + [spread_kind, high_means, counted].filter((value) => value === "unknown").length;
+}
+
+function text(value: unknown): string | null {
+  return typeof value === "string" || typeof value === "number" ? String(value).slice(0, 200) : null;
+}
+
+/** Identity only: no figure is taken from the database. */
+export function studyFromSource(source: SourceRead): Partial<Study> & { label: string } {
+  const author = source.authors?.[0]?.trim().split(/\s+/).pop();
+  return {
+    label: (author ? [author, source.year].filter(Boolean).join(" ") : source.title).slice(0, 200),
+    pmid: text(source.source_metadata?.pmid) ?? source.url.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/)?.[1] ?? null,
+    doi: text(source.source_metadata?.doi),
+    source_id: source.id,
+  };
 }

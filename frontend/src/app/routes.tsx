@@ -42,6 +42,7 @@ import { ImportEntitiesView } from "../views/ImportEntitiesView";
 import { ImportSourcesView } from "../views/ImportSourcesView";
 import { BatchCreateRelationsView } from "../views/BatchCreateRelationsView";
 import { WatchView } from "../views/WatchView";
+import { MetaAnalysisView } from "../views/MetaAnalysisView";
 import { ContactView } from "../views/ContactView";
 import { AboutLayout } from "../views/about/AboutLayout";
 import { AboutWhyView } from "../views/about/AboutWhyView";
@@ -118,6 +119,7 @@ export const router = createBrowserRouter([
       { path: "resend-verification", element: <ResendVerificationView /> },
 
       { path: "watch", element: <WatchView /> },
+      { path: "meta-analysis", element: <MetaAnalysisView /> },
 
       { path: "relations", element: <RelationsView /> },
       { path: "relations/new", element: <ProtectedRoute><CreateRelationView /></ProtectedRoute> },
